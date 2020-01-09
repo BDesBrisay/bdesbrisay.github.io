@@ -219,7 +219,7 @@ const projects = [
       }
     ]
   }
-]
+];
 
 let activeTags = [];
 
@@ -264,6 +264,7 @@ function loadProjects() {
               <a
                 href="${link.link}"
                 class="link"
+                target="_blank"
               >
                 ${link.label}
               </a>
@@ -275,8 +276,8 @@ function loadProjects() {
               <a 
                 onclick="toggleTag('${tag}'); return false;" 
                 href="#${tag}"
-                ${activeTags.includes(tag) ? 'class="activeTag"' : ''}
                 class="noAfter"
+                ${activeTags.includes(tag) ? 'id="activeTag"' : ''}
               >
                 ${tag}
               </a>
@@ -302,7 +303,7 @@ function loadProjects() {
         <a 
           onclick="toggleTag('${tag}'); return false;" 
           href="#${tag}"
-          ${activeTags.includes(tag) ? 'class="activeTag"' : ''}
+          ${activeTags.includes(tag) ? 'id="activeTag"' : ''}
           data-count="${counts[tag]}"
         >
           ${tag}
