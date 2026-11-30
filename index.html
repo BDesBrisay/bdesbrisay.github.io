@@ -180,6 +180,7 @@
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
   }
+  .socials .side-projects { color: #fff; border-color: rgba(120,150,255,.56); }
   .socials a:hover { color: #fff; border-color: rgba(255,255,255,.55); transform: translateY(-2px); }
 
   .scroll-hint {
@@ -1448,6 +1449,7 @@ const PROFILE = {
         <div class="hero-loc">${esc(profile.location)}</div>
         <p class="hero-bio">${formatBio(profile)}</p>
         <div class="socials">
+          <a class="side-projects" href="./projects/">Side Projects</a>
           ${profile.socials.map((s) =>
             `<a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join("")}
         </div>

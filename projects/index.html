@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="Side projects by Bryce DesBrisay. Try Posture Bot, explore GitHub activity in 3D, or build with Asteria LCARS Classic.">
+  <title>Side Projects — Bryce DesBrisay</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="projects.css">
+</head>
+<body>
+  <header class="site-header wrap">
+    <nav aria-label="Site">
+      <a class="name" href="../">Bryce DesBrisay</a>
+      <a href="https://github.com/BDesBrisay">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Side <em>projects.</em></h1>
+        <p>Things I’ve shipped that you can try, install, or build with.</p>
+      </div>
+      <div class="orbit" aria-hidden="true"><span></span></div>
+    </div>
+
+    <article class="feature" aria-labelledby="posture-title">
+      <div class="feature-copy">
+        <p class="eyebrow">Featured project</p>
+        <h2 id="posture-title">Posture Bot</h2>
+        <p>A quiet webcam companion for your desk. Set a comfortable baseline and get a gentle nudge when you drift. Camera processing stays on your device.</p>
+        <div class="actions">
+          <a class="button" href="https://bdesbrisay.github.io/posture-bot/#app">Try the demo</a>
+          <a class="text-link" href="https://bdesbrisay.github.io/posture-bot/">Get the app</a>
+        </div>
+      </div>
+      <figure class="feature-art">
+        <img src="assets/posture-bot.webp" width="880" height="760" alt="Posture Bot’s camera-free demo showing a green Good posture indicator and session stats." fetchpriority="high">
+      </figure>
+    </article>
+
+    <section class="more" aria-labelledby="more-title">
+      <h2 id="more-title">Also shipped</h2>
+      <div class="project-grid">
+        <article class="project" aria-labelledby="activity-title">
+          <figure class="project-art activity-art">
+            <img src="assets/activity-explorer.webp" width="747" height="888" alt="Activity Explorer showing a year of GitHub contributions as green 3D bars, with a weekly timeline and selected-day details." loading="lazy">
+          </figure>
+          <p class="eyebrow">Chrome &amp; Firefox extension</p>
+          <h3 id="activity-title">Activity Explorer for GitHub</h3>
+          <p>Orbit a year of GitHub contributions in 3D, zoom into a week, or switch to a flat heatmap to find the busiest days.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/BDesBrisay/github-activity-explorer/releases/latest">Get the extension</a>
+            <a class="text-link" href="https://github.com/BDesBrisay/github-activity-explorer#install-from-github">Install guide</a>
+          </div>
+        </article>
+
+        <article class="project" aria-labelledby="asteria-title">
+          <figure class="project-art asteria-art">
+            <img src="assets/asteria-lcars.webp" width="1440" height="1210" alt="Asteria’s orange and lavender component kit showing a workspace settings form next to editable React source." loading="lazy">
+          </figure>
+          <p class="eyebrow">React component library</p>
+          <h3 id="asteria-title">Asteria LCARS Classic</h3>
+          <p>Build Star Trek–inspired interfaces with React controls, console panels and instruments. Try the components in the live kit.</p>
+          <div class="actions">
+            <a class="button" href="https://bdesbrisay.github.io/asteria-lcars-classic/?station=kit">Explore the kit</a>
+            <a class="text-link" href="https://www.npmjs.com/package/asteria-lcars-classic">View on npm</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <a href="../">Back to the homepage</a>
+  </footer>
+</body>
+</html>
