@@ -243,6 +243,9 @@ a:focus-visible {
   border-radius: .95rem;
 }
 
+.launch-preview { background: #ebe7df; }
+.launch-preview img { width: 100%; height: 100%; object-fit: contain; box-shadow: none; }
+
 .activity-art {
   background: repeating-linear-gradient(0deg, transparent 0 19px, #6264a32b 19px 20px), #cfcef2;
 }
