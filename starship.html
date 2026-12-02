@@ -393,6 +393,68 @@
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     .surface-scan > span { display: none; }
   }
+  .bridge-stations {
+    bottom: max(14px,env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 20px);
+    padding: 5px; gap: 2px; border-radius: 28px; background:#100f16f5;
+    box-shadow:0 4px 18px #08061175;
+  }
+  .bridge-stations button { border-radius:22px; font:600 .83rem/1.1 var(--sans,system-ui); padding:0 13px; }
+  .bridge-stations button[aria-pressed=true] {background:#f5c598; color:#24191b; border-color:#ffdcb6;}
+  .command-strip {
+    position:fixed; z-index:4; bottom:max(75px,calc(env(safe-area-inset-bottom) + 66px)); left:50%; transform:translateX(-50%);
+    display:flex; align-items:center; gap:clamp(12px,2.5vw,34px); width:max-content; max-width:calc(100vw - 24px);
+    border:1px solid #a787696e; border-left:6px solid #dfac83; border-radius:18px 9px 9px 18px;
+    background:linear-gradient(105deg,#211b20f7,#121119f7); padding:10px 12px 10px 18px;
+    box-shadow:0 6px 24px #1009105c; color:#fff1e2;
+  }
+  .command-strip small,.reader-kicker {display:block;color:#ffcca1;font:650 .75rem/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;}
+  #command-name {display:block;margin-top:3px;font-size:clamp(1rem,1.6vw,1.35rem);line-height:1.14;overflow-wrap:anywhere;}
+  .command-strip button,.panel-reader button.panel-close {
+    background:#332935;color:#fff0e5;border:1px solid #9f808c;border-radius:5px;padding:9px 15px;
+    font:650 .9rem/1.15 system-ui; white-space:nowrap;cursor:pointer;
+  }
+  .command-strip button:last-child {background:#f6c49b;color:#26181a;border-color:#f6c49b;}
+  .command-actions {display:flex;gap:7px;}
+  .panel-reader {position:fixed;inset:0;margin:auto;width:min(850px,94vw); max-height:88dvh; padding:0;
+    border:1px solid #a78876;border-left:8px solid #e2ad83;border-radius:22px 12px 12px 22px;
+    color:#f5ede7;background:#100f18;box-shadow:0 24px 100px #000c;}
+  .panel-reader::backdrop {background:#070713c9;}
+  .panel-reader[open] {display:flex;flex-direction:column;}
+  .reader-head {display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 24px;border-bottom:1px solid #65515e;}
+  .reader-head p {margin:0;}
+  .panel-reader .bridge-display {position:static!important;visibility:visible;transform:none!important;width:auto;height:auto;
+    inset:auto;background:none;animation:none;border:0;border-radius:0; padding:clamp(16px,3vw,32px);min-height:0;overflow:auto; display:block;}
+  .panel-reader .scan-reading {display:block;overflow:visible;margin:20px 0;padding:0;}
+  .panel-reader .scan-identity {margin-bottom:20px;}
+  .panel-reader .scan-identity h2,.instrument-reader h2 {margin:0;font-size:clamp(1.8rem,4vw,3rem);line-height:1.08;}
+  .panel-reader .description {font-size:1.05rem;line-height:1.6;max-width:68ch;}
+  .panel-reader .stop-links a,.panel-reader #stop-position {font-size:1rem;}
+  .panel-reader .skills li,.panel-reader #stop-dates,.panel-reader .route-buttons button,.panel-reader .route-select select {font-size:.875rem;}
+  .instrument-reader {padding:clamp(16px,3vw,32px);overflow:auto;}
+  .instrument-reader canvas {display:block;width:100%;height:auto;margin:18px 0 0;border-radius:6px;}
+  .instrument-reader dl {display:flex;gap:12px 36px;flex-wrap:wrap;margin:18px 0 0;}
+  .instrument-reader dt {font:600 .8rem var(--mono);color:#d1adc1;}
+  .instrument-reader dd {margin:5px 0;font:600 1.05rem system-ui;}
+  .reader-open .command-strip,.reader-open .bridge-stations {visibility:hidden;}
+  @media(max-width:620px) {
+    .command-strip {width:calc(100vw - 24px);gap:6px;padding:8px 7px 8px 10px; justify-content:space-between;}
+    .command-strip small {font-size:.68rem;} .command-strip button {padding:9px 7px;font-size:.79rem;}
+    .bridge-stations button {padding:0 11px;min-height:36px;}
+    .reader-head {padding:12px 14px;}
+    .panel-reader {max-height:94dvh;}
+    .panel-reader .route-select {width:38%;}
+  }
+  @media(max-height:515px) and (orientation:landscape) {
+    .command-strip {left:12px;bottom:10px;transform:none;max-width:58vw;gap:10px;}
+    .bridge-stations {left:auto;right:10px;transform:none;bottom:10px;}
+    .bridge-stations button,.command-strip button {padding:7px;font-size:.72rem;}
+  }
+  .glass-tools {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px;}
+  .glass-tools select,.glass-tools button {min-height:38px;border:1px solid #8c758b;border-radius:5px;
+    background:#251e2b;color:#f9ece2;font:600 .9rem system-ui;padding:6px 10px;max-width:60%;}
+  #instrument-glass {overflow:auto;overscroll-behavior:contain;min-width:0;}
+  #instrument-glass:focus-visible {outline:2px solid #fac69c;outline-offset:2px;}
+  #instrument-glass.expanded canvas {min-width:1100px;}
 </style>
 </head>
 <body data-view="intro">
@@ -434,7 +496,7 @@
           <input id="custom-palette" type="color" value="#bd70ff" aria-label="Custom palette color" title="Custom palette color">
         </div>
         <button class="pill" id="reset" type="button">Reset view</button>
-        <small>Drag to look around the bridge. During flight, drag or use WASD to bank. Scroll or pinch to zoom the view outside.</small>
+        <small>Drag to turn all the way around the captain’s chair. Choose Tactical to face the aft rail, or Read panel for a straight-on instrument view. During flight, drag or use WASD to bank. Scroll or pinch to zoom the view outside.</small>
       </section>
     </div>
   </div>
@@ -460,7 +522,21 @@
     <button type="button" data-station="helm" aria-pressed="false">Helm</button>
     <button type="button" data-station="forward" aria-pressed="true">Forward</button>
     <button type="button" data-station="science" aria-pressed="false">Science</button>
+    <button type="button" data-station="tactical" aria-pressed="false">Tactical</button>
   </nav>
+  <div id="command-strip" class="command-strip" hidden>
+    <div><small id="command-id"></small><strong id="command-name"></strong></div>
+    <div class="command-actions"><button id="inspect-panel" type="button" aria-haspopup="dialog">Read report</button><button id="command-next" type="button">Next world</button></div>
+  </div>
+  <dialog id="panel-reader" class="panel-reader" aria-labelledby="reader-kicker">
+    <header class="reader-head"><p class="reader-kicker" id="reader-kicker">Captain’s log</p><button class="panel-close" id="reader-close" type="button">Back to bridge</button></header>
+    <section class="instrument-reader" id="instrument-reader" hidden><h2 id="instrument-title"></h2><div class="glass-tools">
+        <select id="panel-select" aria-label="Instrument station"></select>
+        <button type="button" id="glass-size" aria-pressed="false" aria-controls="instrument-glass">Enlarge diagram</button>
+      </div><div id="instrument-glass" tabindex="0" aria-label="Instrument diagram"></div>
+      <dl><div><dt>Orbital target</dt><dd id="instrument-world"></dd></div><div><dt>Flight plan</dt><dd id="instrument-count"></dd></div></dl>
+    </section>
+  </dialog>
   <section class="bridge-display" id="flight-log" aria-labelledby="stop-title" hidden>
     <div class="scan-header">
       <p id="stop-type"></p>
@@ -658,13 +734,70 @@ function showLog(index) {
   $('route-stop').value = index;
   $('previous-stop').disabled = bio;
   $('next-stop').textContent = index === stops.length - 1 ? 'Return to launch' : 'Next world';
+  $('command-name').textContent=stop.title;
+  $('command-id').textContent=(bio?'Homeworld':'Project')+' · '+(index+1)+' / '+stops.length;
+  $('command-next').textContent=$('next-stop').textContent;
   $('stop-reading').scrollTop = 0;
 }
 
+const reader=$('panel-reader');
+const report=$('flight-log');
+const readerAnchor=document.createComment('captain report');
+report.before(readerAnchor);
+function closeReader() {
+  if (!reader.open) return;
+  document.body.classList.remove('reader-open');
+  reader.close();
+  readerAnchor.after(report);
+  report.hidden=view!=='bridge' || !!scene?.available;
+  document.body.classList.remove('reader-open');
+  $('instrument-glass').replaceChildren();
+}
+function selectInstrument(station) {
+  $('instrument-title').textContent=station.label;
+  $('instrument-glass').replaceChildren(station.enlarge());
+  $('instrument-glass').scrollLeft=0;
+  $('panel-select').value=station.label;
+}
+$('panel-select').addEventListener('change',event=>selectInstrument(scene.instruments.find(item=>item.label===event.target.value)));
+$('glass-size').addEventListener('click',()=>{
+  const zoomed=$('instrument-glass').classList.toggle('expanded');
+  $('glass-size').setAttribute('aria-pressed',String(zoomed));
+  $('glass-size').textContent=zoomed?'Fit diagram':'Enlarge diagram';
+});
+function openReader(selected) {
+  if (view!=='bridge' || reader.open) return;
+  const station=selected || scene?.instrument();
+  const isReport=!station;
+  $('instrument-reader').hidden=isReport;
+  $('reader-kicker').textContent=isReport?'Captain’s log':'Bridge instrumentation';
+  if (isReport) {
+    reader.append(report);
+    report.hidden=false;
+  } else {
+    $('panel-select').replaceChildren(...scene.instruments.map(item=>new Option(item.label,item.label)));
+    $('instrument-glass').classList.remove('expanded');
+    $('glass-size').setAttribute('aria-pressed','false');
+    $('glass-size').textContent='Enlarge diagram';
+    selectInstrument(station);
+    $('instrument-world').textContent=stops[sceneConfig.selected].title;
+    $('instrument-count').textContent=(sceneConfig.selected+1)+' / '+stops.length;
+  }
+  document.body.classList.add('reader-open');
+  reader.showModal();
+  $('reader-close').focus({preventScroll:true});
+}
+$('inspect-panel').addEventListener('click',()=>openReader());
+$('command-next').addEventListener('click',()=>$('next-stop').click());
+$('reader-close').addEventListener('click',closeReader);
+reader.addEventListener('cancel',event=>{event.preventDefault();closeReader();});
+
 function setView(next) {
+  closeReader();
+  $('command-strip').hidden=next!=='bridge'||!scene?.available;
   view = document.body.dataset.view = next;
   $('intro').hidden = $('ship-tag').hidden = next !== 'intro';
-  $('flight-log').hidden = next !== 'bridge';
+  $('flight-log').hidden = next !== 'bridge' || !!scene?.available;
   $('phase').hidden = next !== 'flight';
   $('viewport-readout').hidden = $('surface-scan').hidden = $('bridge-stations').hidden = next !== 'bridge' || !scene?.available;
   $('back').hidden = next === 'intro';
@@ -672,11 +805,12 @@ function setView(next) {
 }
 
 function focusFlightLog() {
-  $('stop-title').focus({ preventScroll: true });
+  (scene?.available ? $('inspect-panel') : $('stop-title')).focus({ preventScroll: true });
 }
 
 function travelTo(index) {
   if (!stops[index] || view === 'flight' || sceneConfig.selected === index) return;
+  closeReader();
   const arrive = () => {
     sceneConfig.selected = index;
     showLog(index);
@@ -729,7 +863,7 @@ document.addEventListener('pointerdown', event => {
   if (!$('settings').hidden && !event.target.closest('.toolbar-buttons')) toggleSettings(false);
 });
 document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
+  if (event.key !== 'Escape' || reader.open) return;
   if (!$('settings').hidden) toggleSettings(false, true);
   else if (view !== 'intro') returnToLaunch();
 });
@@ -1713,7 +1847,7 @@ function makeScene(T, earthImage) {
     for (let j=0;j<map.height;j++) {
       for (let i=0;i<map.width;i++) {
         const at = (j*map.width+i)*4;
-        const tone = 52+rand()*20+(i%3===0 ? 8 : 0)+(j%3===1 ? 5 : 0);
+        const tone = 119+rand()*24+(i%3===0 ? 8 : 0)+(j%3===1 ? 5 : 0);
         pixels.data.set([tone*.89,tone*.97,tone*1.12,255],at);
       }
     }
@@ -1727,13 +1861,13 @@ function makeScene(T, earthImage) {
   function bridgeMaterial(color,roughness=.56,metalness=.12) {
     return new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
   }
-  const deck = new T.MeshStandardMaterial({color:0x9da8ba,map:deckTexture(),roughness:.96});
+  const deck = new T.MeshStandardMaterial({color:0xc18e85,map:deckTexture(),roughness:.96});
   const pearl = bridgeMaterial(0x9a8776,.45,.23);
-  const warmGray = bridgeMaterial(0x665d5e,.53,.31);
+  const warmGray = bridgeMaterial(0x997e70,.69,.14);
   const graphite = bridgeMaterial(0x283342,.44,.35);
   const soot = bridgeMaterial(0x101a26,.59,.18);
   const anodized = bridgeMaterial(0x42526a,.33,.58);
-  const leather = bridgeMaterial(0x704e4a,.78,.025);
+  const leather = bridgeMaterial(0xb59983,.81,.018);
   const seam = bridgeMaterial(0x493a37,.67,.21);
   const copper = bridgeMaterial(0xb98256,.45,.37);
   const amberLED = new T.MeshBasicMaterial({color:new T.Color(1.76,1.06,.54)});
@@ -1784,12 +1918,12 @@ function makeScene(T, earthImage) {
     return mesh;
   }
 
-  block(deck,13.6,.23,16.6,0,-.125,1.12);
+  block(deck,13.6,.23,19.5,0,-.125,1.95);
   block(soot,5.1,.25,5.8,0,.105,3.55);
   block(deck,4.98,.095,5.72,0,.245,3.55);
   block(graphite,5.22,.15,.43,0,.09,.54);
   block(amberLED,4.82,.018,.020,0,.175,.765);
-  block(soot,13.7,.28,16.1,0,4.23,1.16);
+  block(pearl,13.7,.28,19.6,0,4.23,1.99);
 
   // Soft grounding under the consoles and crew seats stays fixed in ship coordinates.
   const [shadowMap,shadowCtx]=textureCanvas(96,96);
@@ -1806,37 +1940,26 @@ function makeScene(T, earthImage) {
   }
   floorShade(0,.297,1.46,5.65,3.1);
 
-  const glassZ = -4.38;
-  const viewportFrame = [
-    [-4.14,1.24,glassZ],[-5.01,2.15,glassZ],[-4.46,3.54,glassZ],
-    [-3.46,3.91,glassZ],[3.46,3.91,glassZ],[4.46,3.54,glassZ],
-    [5.01,2.15,glassZ],[4.14,1.24,glassZ]
-  ];
-  const hull = [
-    [-6.77,.01,glassZ+.34],[-6.77,2.0,glassZ+.34],[-6.77,4.19,glassZ+.34],
-    [-3.46,4.20,glassZ+.34],[3.46,4.20,glassZ+.34],[6.77,4.19,glassZ+.34],
-    [6.77,2.0,glassZ+.34],[6.77,.01,glassZ+.34]
-  ];
-  const lowerWall = [[-6.77,.01,glassZ+.34],[6.77,.01,glassZ+.34],viewportFrame[7],viewportFrame[0]];
-  patch(lowerWall,warmGray);
-  block(graphite,11.65,.29,1.06,0,.96,-3.92);
-  block(pearl,8.24,.105,.46,0,1.17,-3.99);
-  for (let i=0;i<viewportFrame.length-1;i++) {
-    patch([hull[i],hull[i+1],viewportFrame[i+1],viewportFrame[i]],i===3 ? graphite : warmGray);
-    const inner = viewportFrame[i], next = viewportFrame[i+1];
-    const bump = [inner[0],inner[1],inner[2]+.18];
-    const bumpedNext = [next[0],next[1],next[2]+.18];
-    beam(graphite,bump,bumpedNext,.37,.38);
-    beam(anodized,[inner[0],inner[1],inner[2]+.33],[next[0],next[1],next[2]+.33],.215,.13);
-    beam(amberLED,[inner[0]*.993,inner[1]*.996,inner[2]+.263],
-      [next[0]*.993,next[1]*.996,next[2]+.263],.019,.058);
+  const glassZ=-4.38;
+  const viewportFrame=[];
+  const screenLoops=[];
+  const frameProfile=[[5.24,1.42,.00],[5.32,1.49,.09],[5.45,1.59,.18],[5.54,1.64,.13]];
+  const frameMats=[soot,graphite,pearl,warmGray];
+  for(let i=0;i<96;i++) {
+    const a=tau*i/96;
+    const x=Math.sign(Math.cos(a))*Math.pow(Math.abs(Math.cos(a)),.40);
+    const y=Math.sign(Math.sin(a))*Math.pow(Math.abs(Math.sin(a)),.40);
+    const loop=frameProfile.map(([rx,ry,d])=>[rx*x,2.47+ry*y,glassZ+d]);
+    const v=loop[3];
+    const k=Math.min(6.83/Math.max(.001,Math.abs(v[0])),(y>0?1.79:2.49)/Math.max(.001,Math.abs(v[1]-2.47)));
+    loop.push([v[0]*k,2.47+(v[1]-2.47)*k,glassZ+.25]);
+    screenLoops.push(loop);
+    viewportFrame.push(loop[0]);
   }
-  beam(soot,viewportFrame[0],viewportFrame[7],.18,.18);
-  beam(tealLED,[-3.51,1.24,-4.16],[3.51,1.24,-4.16],.024,.03);
-  block(warmGray,13.5,3.98,.35,0,2.06,8.13);
-  block(graphite,2.45,3.76,.42,0,1.79,7.89);
-  block(soot,2.16,3.42,.24,0,1.84,7.64);
-  block(anodized,.029,3.32,.055,0,1.84,7.46);
+  for(let i=0;i<screenLoops.length;i++) {
+    const a=screenLoops[i],b=screenLoops[(i+1)%screenLoops.length];
+    for(let j=0;j<frameMats.length;j++) patch([a[j],b[j],b[j+1],a[j+1]],frameMats[j]);
+  }
   for (const side of [-1,1]) {
     const x=side*6.62;
     block(graphite,.28,4.12,13.76,x,2.01,1.29);
@@ -1855,20 +1978,11 @@ function makeScene(T, earthImage) {
     }
   }
 
-  block(graphite,8.9,.16,3.70,0,4.08,-.21);
-  block(pearl,8.2,.12,3.19,0,3.99,.01);
-  block(soot,7.62,.10,2.75,0,3.91,.08);
-  for (const side of [-1,1]) {
-    block(pearlLED,6.91,.017,.092,0,3.849,.08+side*1.12);
-    block(amberLED,7.19,.020,.038,0,3.867,.08+side*1.28);
-  }
-  for (let i=0;i<12;i++) {
-    const x=-3.29+i*.60;
-    block(warmGray,.055,.018,2.08,x,3.851,.09);
-  }
-
+  const readingGlass=document.createElement('canvas');
+  let magnifiedStation=null;
   function makeInstrument(label,type) {
-    const [atlas,ctx] = textureCanvas(746,320);
+    const [atlas,localContext]=textureCanvas(746,320);
+    let ctx=localContext;
     const tex = colorTexture(atlas);
     const colors = {helm:'#7ce8db',science:'#bda7ff',ops:'#f1b090',systems:'#ffbd89'};
     const hue = colors[type];
@@ -1885,7 +1999,60 @@ function makeScene(T, earthImage) {
       ctx.lineWidth=width;
       ctx.stroke();
     }
-    function draw(t, lock, steering, thrust) {
+    function paint(t, lock, steering, thrust) {
+      if (label==='TACTICAL') {
+        // A side-elevation cutaway of the ship is shared by the wall glass and its reader.
+        ctx.fillStyle='#080910';ctx.fillRect(0,0,746,320);
+        const lilac='#b7a1ea', cream='#ffd09a', peach='#e8a784';
+        function cell(x,y,w,h,c,r=4) {
+          ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+        }
+        cell(14,16,126,14,lilac);cell(147,16,30,14,peach);cell(182,16,64,14,cream);cell(253,17,469,5,'#655474');
+        labelAt('MASTER SYSTEMS DISPLAY',20,62,27,cream);
+        labelAt('NCC–1701–D',543,58,22,lilac);
+        cell(16,75,28,153,lilac,7);cell(16,218,126,13,lilac);cell(16,240,68,16,peach);
+        cell(91,240,51,16,cream);cell(16,263,126,21,'#856f96');
+        const hull=new Path2D();
+        hull.moveTo(76,125);
+        hull.bezierCurveTo(86,116,135,114,170,111);
+        hull.quadraticCurveTo(189,101,202,110);
+        hull.bezierCurveTo(238,111,284,114,305,120);
+        hull.quadraticCurveTo(289,130,251,131);
+        hull.lineTo(229,135);hull.quadraticCurveTo(249,140,279,149);
+        hull.lineTo(348,150);hull.quadraticCurveTo(374,149,405,140);
+        hull.lineTo(449,136);hull.quadraticCurveTo(421,155,389,160);
+        hull.quadraticCurveTo(355,168,305,182);hull.quadraticCurveTo(272,195,244,185);
+        hull.quadraticCurveTo(213,177,209,160);hull.lineTo(187,139);
+        hull.quadraticCurveTo(122,140,76,125);hull.closePath();
+        ctx.save();ctx.clip(hull);
+        ctx.fillStyle='#503b46';ctx.fillRect(60,90,410,115);
+        for(let deckNo=0;deckNo<17;deckNo++){
+          const y=104+deckNo*5;
+          rule(68,y,474,y,'#e2b07e',.9);
+          for(let x=70+deckNo%3*4;x<469;x+=12)rule(x,y,x,y+4,deckNo%3?'#a38391':lilac,.85);
+        }
+        rule(194,124,262,168,'#ffd17c',3);rule(262,168,333,158,'#ffc982',2);
+        ctx.restore();ctx.lineWidth=1.6;ctx.strokeStyle=cream;ctx.stroke(hull);
+        ctx.beginPath();ctx.moveTo(323,156);ctx.lineTo(348,119);ctx.lineTo(384,117);ctx.lineTo(349,153);ctx.closePath();
+        ctx.fillStyle='#635561';ctx.fill();ctx.strokeStyle=lilac;ctx.stroke();
+        cell(307,107,145,14,'#ab8c99',7);cell(313,110,8,8,'#ffaa86',4);
+        cell(327,111,116,3,'#b9d7fb',2);
+        for(const [x,y,tx,ty,id] of [[187,111,148,91,'01'],[263,173,287,208,'02'],[383,109,402,90,'03']]){
+          rule(x,y,tx,ty,'#b09da6');labelAt(id,tx+4,ty+4,13,lilac);
+        }
+        const names=['PRIMARY HULL','DEFLECTOR','WARP DRIVE'];
+        for(let j=0;j<3;j++){
+          const y=98+j*49;
+          labelAt(names[j],489,y,17,lilac);
+          for(let k=0;k<10;k++)cell(490+k*22,y+9,17,7,k<7+(j%2)?cream:'#463746',2);
+        }
+        labelAt('GALAXY CLASS',163,253,22,cream);
+        labelAt(lock?'STANDARD ORBIT':'IMPULSE DRIVE',488,252,18,cream);
+        rule(160,265,718,265,'#8d7397',2);
+        labelAt('U.S.S. ENTERPRISE',163,288,15,lilac);
+        return;
+      }
+
       ctx.fillStyle='#081017';
       ctx.fillRect(0,0,746,320);
       const glow=ctx.createLinearGradient(0,0,746,320);
@@ -1984,10 +2151,29 @@ function makeScene(T, earthImage) {
         ctx.fillStyle=i%5===0?'#c7a5ff':i%3===0?hue:'#516279';
         ctx.fillRect(505+i*17,263,13,16);
       }
+    }
+    function draw(t,lock,steering,thrust) {
+      paint(t,lock,steering,thrust);
       tex.needsUpdate=true;
+      if (magnifiedStation===label && readingGlass.isConnected) {
+        ctx=readingGlass.getContext('2d');
+        paint(t,lock,steering,thrust);
+        ctx=localContext;
+      }
+    }
+    function enlarge() {
+      magnifiedStation=label;
+      const density=Math.min(3,Math.max(2,Math.ceil(window.devicePixelRatio||1)));
+      readingGlass.width=746*density;
+      readingGlass.height=320*density;
+      ctx=readingGlass.getContext('2d');
+      ctx.setTransform(density,0,0,density,0,0);
+      paint(elapsed,true,0,0);
+      ctx=localContext;
+      return readingGlass;
     }
     draw(0,false,0,0);
-    return { tex,draw };
+    return {tex,draw,enlarge,label};
   }
 
   function station(label,kind,position,heading,size,interactive=true) {
@@ -2002,7 +2188,8 @@ function makeScene(T, earthImage) {
     const instrument=makeInstrument(label,kind);
     const surface=bridgeObject(glassShape,new T.MeshBasicMaterial({map:instrument.tex}),[w,h,1],[0,0,.213],group);
     surface.userData.station=kind==='science'?'science':'helm';
-    if (interactive) stationTargets.push(surface);
+    surface.userData.instrument=instrument;
+    stationTargets.push(surface);
     liveStations.push(instrument);
     block(pearl,w+.27,.105,.275,0,-h*.5-.167,.045,group);
     block(graphite,w*.86,.24,.62,0,-h*.5-.325,.288,group);
@@ -2020,12 +2207,45 @@ function makeScene(T, earthImage) {
     return group;
   }
 
-  station('FLIGHT CONTROL','helm',[-4.30,1.74,-1.02],.69,[2.75,1.18]);
-  station('SCIENCE STATION','science',[4.30,1.74,-1.02],-.69,[2.75,1.18]);
-  station('ENGINEERING','systems',[-6.08,2.0,2.99],Math.PI*.46,[3.15,1.40],false);
-  station('OPERATIONS','ops',[6.08,2.0,2.99],-Math.PI*.46,[3.15,1.40],false);
-  station('CONN','helm',[-2.16,1.13,-3.67],.08,[1.72,.73],false).rotation.x=-.18;
-  station('MISSION OPS','ops',[2.16,1.13,-3.67],-.08,[1.72,.73],false).rotation.x=-.18;
+  // Cross sections in height and depth give the conn and ops desks their sloping faces.
+  function deskShell(width,outline,material,parent) {
+    const xyz=[],tri=[];
+    for (const [y,z,span] of outline) xyz.push(-width*span,y,z,width*span,y,z);
+    for (let j=0;j<outline.length;j++) {
+      const k=j*2;
+      const next=(j+1)%outline.length*2;
+      tri.push(k,k+1,next,next,k+1,next+1);
+      if (j>0&&j<outline.length-1) tri.push(0,k,next,1,next+1,k+1);
+    }
+    const geom=new T.BufferGeometry();
+    geom.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+    geom.setIndex(tri);
+    const hard=geom.toNonIndexed();
+    hard.computeVertexNormals();geom.dispose();
+    parent.add(new T.Mesh(hard,material));
+  }
+  function connDesk(label,kind,x,z,heading,width) {
+    const group=new T.Group();
+    group.position.set(x,0,z);group.rotation.y=heading;bridgeWorld.add(group);
+    deskShell(width,[[.05,-.39,.46],[.78,-.54,.44],[1.34,-.32,.51],[1.0,.42,.55],[.86,.43,.53],[.72,.13,.45],[.05,.13,.36]],pearl,group);
+    deskShell(width,[[1.345,-.335,.512],[1.36,-.302,.512],[1.035,.42,.55],[.999,.43,.552]],soot,group);
+    const panel=makeInstrument(label,kind);
+    liveStations.push(panel);
+    const face=bridgeObject(glassShape,new T.MeshBasicMaterial({map:panel.tex}),[width*.98,.74,1],[0,1.204,.047],group);
+    face.rotation.x=-1.15;
+    face.userData.instrument=panel;stationTargets.push(face);
+    const edge=block(copper,width*1.075,.06,.085,0,1.015,.435,group);
+    edge.rotation.x=.12;
+    block(graphite,width*.89,.08,.66,0,.082,-.103,group);
+    floorShade(x,.015,z+.12,width*1.55,2.1);
+    return group;
+  }
+  connDesk('FLIGHT CONTROL','helm',-3.86,.25,.72,2.72);
+  connDesk('SCIENCE STATION','science',3.86,.25,-.72,2.72);
+  connDesk('CONN','helm',-1.50,-1.72,.05,2.45);
+  connDesk('MISSION OPS','ops',1.50,-1.72,-.05,2.45);
+  station('ENGINEERING','systems',[-6.08,2.0,2.99],Math.PI*.46,[3.15,1.40]);
+  station('OPERATIONS','ops',[6.08,2.0,2.99],-Math.PI*.46,[3.15,1.40]);
 
   function chair(x,z,turn,floor=0) {
     const group=new T.Group();
@@ -2037,61 +2257,52 @@ function makeScene(T, earthImage) {
     bridgeObject(screwShape,anodized,[.237,.42,.237],[0,.30,0],group);
     block(graphite,.82,.14,.76,0,.515,0,group);
     block(leather,.74,.16,.67,0,.617,-.035,group);
-    const back=block(soot,.76,.71,.145,0,.985,.34,group);
-    back.rotation.x=-.105;
-    const cushion=block(leather,.68,.67,.12,0,.97,.253,group);
-    cushion.rotation.x=-.105;
-    block(warmGray,.58,.13,.14,0,1.344,.34,group);
-    for (const side of [-1,1]) {
-      block(graphite,.115,.19,.44,side*.43,.76,-.025,group);
-      block(leather,.156,.075,.46,side*.43,.862,-.03,group);
-      block(seam,.019,.089,.39,side*.273,.7,-.05,group);
+    // Upholstered shell tapers toward the headrest and curls around the shoulders.
+    function cushion(rings,mat) {
+      const pos=[],indices=[],n=32;
+      for(let j=0;j<rings.length;j++) {
+        const [h,halfWidth,depth,center]=rings[j];
+        for(let i=0;i<n;i++) {
+          const t=tau*i/n,c=Math.cos(t),s=Math.sin(t);
+          pos.push(halfWidth*Math.sign(c)*Math.pow(Math.abs(c),.71),h,center+depth*Math.sign(s)*Math.pow(Math.abs(s),.71));
+          if(j) {
+            const k=j*n+i,next=j*n+(i+1)%n;
+            indices.push(k-n,k,next-n,next-n,k,next);
+          }
+        }
+      }
+      const g=new T.BufferGeometry();g.setIndex(indices);
+      g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();
+      group.add(new T.Mesh(g,mat));
+    }
+    cushion([[.56,.03,.02,.19],[.60,.36,.12,.20],[.70,.44,.15,.22],[1.03,.46,.13,.30],[1.29,.39,.105,.35],[1.38,.31,.085,.35],[1.40,.15,.025,.35],[1.401,.002,.002,.35]],leather);
+    cushion([[1.18,.425,.126,.33],[1.188,.424,.126,.332]],seam);
+    for(const side of [-1,1]) {
+      const arm=block(pearl,.155,.24,.55,side*.435,.756,-.04,group);
+      arm.rotation.x=-.12;
+      block(leather,.182,.094,.59,side*.435,.89,-.03,group);
+      block(soot,.117,.018,.22,side*.434,.944,-.16,group);
+      for(let j=0;j<3;j++) block(j===1?roseLED:amberLED,.052,.007,.022,side*.435,.956,-.218+j*.05,group);
     }
   }
-  chair(-2.18,-2.42,-.10);
-  chair(2.18,-2.42,.10);
-  chair(-3.86,.38,-.52);
-  chair(3.86,.38,.52);
-  chair(-3.25,3.05,.13);
-  chair(3.25,3.05,-.13);
-  chair(0,5.36,0,.28);
+  chair(-1.50,-.62,-.04);
+  chair(1.50,-.62,.04);
+  chair(-3.35,1.35,-.58);
+  chair(3.35,1.35,.58);
+  chair(-1.44,4.55,-.10,.28);
+  chair(1.44,4.55,.10,.28);
+  chair(0,4.38,0,.28);
 
-  // The reader is projected onto this actual display surface from the captain's camera.
-  const displayVertices = [[-1.92,1.39,.56],[1.92,1.39,.56],[1.92,.64,1.24],[-1.92,.64,1.24]];
-  const displayCorners = displayVertices.map(point=>new T.Vector3(...point));
-  const outline=[[-2.12,1.465,.48],[2.12,1.465,.48],[2.12,.586,1.36],[-2.12,.586,1.36]];
-  for (let i=0;i<4;i++) {
-    const n=(i+1)%4;
-    const offset = outline[i].map((v,k)=>k===1?v+.014:v);
-    const end = outline[n].map((v,k)=>k===1?v+.014:v);
-    beam(pearl,offset,end,.118,.10);
-    beam(anodized,displayVertices[i],displayVertices[n],.054,.045);
-  }
-  patch(displayVertices,screenGlass);
-  patch([outline[3],outline[2],[2.12,.33,1.38],[-2.12,.33,1.38]],warmGray);
-  patch([outline[0],outline[3],[-2.12,.33,1.38],[-2.12,.42,.48]],graphite);
-  patch([outline[2],outline[1],[2.12,.42,.48],[2.12,.33,1.38]],graphite);
-  block(soot,3.02,.33,.88,0,.19,.89);
-  block(graphite,3.37,.10,1.03,0,.346,.92);
-  beam(tealLED,[-1.86,.655,1.43],[1.86,.655,1.43],.017,.024);
-  for (const side of [-1,1]) {
-    const x=side*2.036;
-    for (let i=0;i<7;i++) {
-      const q=i/7;
-      block(i%3===0?tealLED:amberLED,.033,.022,.060,x,lerp(1.35,.70,q)+.034,lerp(.60,1.19,q),bridgeWorld);
-    }
-  }
-
-  // The wood lip follows the sloping rail around the captain's station.
+  // Varnished wood veneer for the tactical horseshoe.
   const [veneerMap,veneerCtx]=textureCanvas(512,64);
   const grain=random(603);
-  veneerCtx.fillStyle='#846049';
+  veneerCtx.fillStyle='#a46e43';
   veneerCtx.fillRect(0,0,512,64);
   for (let row=0;row<165;row++) {
     const y=grain()*64, phase=grain()*7;
     veneerCtx.beginPath();
     for (let x=0;x<=512;x+=8) {
-      const dy=y+Math.sin(x*.015+phase)*1.6+Math.sin(x*.038+phase)*.48;
+      const dy=y+Math.sin(x*tau/512+phase)*1.6+Math.sin(x*tau*3/512+phase)*.48;
       if (x===0) veneerCtx.moveTo(x,dy); else veneerCtx.lineTo(x,dy);
     }
     veneerCtx.strokeStyle=row%4===0?'rgba(255,200,133,.15)':'rgba(34,13,8,.15)';
@@ -2099,10 +2310,135 @@ function makeScene(T, earthImage) {
     veneerCtx.stroke();
   }
   const veneer=new T.MeshStandardMaterial({map:colorTexture(veneerMap),roughness:.32,metalness:.08});
-  block(veneer,4.28,.115,.148,0,.636,1.385);
-  block(anodized,4.21,.029,.09,0,.557,1.384);
-  const lip=block(veneer,4.22,.09,.15,0,1.464,.473);
-  lip.rotation.x=.14;
+  // Sweep a closed molding profile around an ellipse. Grain and highlights follow the bend.
+  function molding(material,rx,rz,cz,profile,start=-Math.PI,end=Math.PI) {
+    const positions=[],uv=[],indices=[];
+    const segments=96,n=profile.length;
+    for (let i=0;i<=segments;i++) {
+      const a=lerp(start,end,i/segments);
+      for (let j=0;j<n;j++) {
+        const [offset,y]=profile[j];
+        positions.push((rx+offset)*Math.sin(a),y,cz+(rz+offset)*Math.cos(a));
+        uv.push(i/segments*4,j/(n-1));
+        if (i<segments && j<n-1) {
+          const k=i*n+j;
+          indices.push(k,k+n,k+1,k+1,k+n,k+n+1);
+        }
+      }
+    }
+    const geo=new T.BufferGeometry();
+    geo.setIndex(indices);
+    geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+    geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+    geo.computeVertexNormals();
+    const mesh=new T.Mesh(geo,material);
+    bridgeWorld.add(mesh);
+    return mesh;
+  }
+  function rail(material,profile) {
+    return molding(material,4.44,3.57,3.95,profile,-2.09,2.09);
+  }
+  veneer.map.wrapS=T.RepeatWrapping;
+  veneer.side=T.DoubleSide;
+  rail(veneer,[[-.27,1.08],[-.36,1.13],[-.36,1.27],[-.31,1.38],[-.24,1.41],[.21,1.43],[.31,1.39],[.33,1.33],[.28,1.16],[-.27,1.08]]);
+  rail(soot,[[-.28,1.08],[.25,1.16],[.18,1.03],[-.21,.97],[-.28,1.08]]);
+  const railGlass=rail(screenGlass,[[-.14,1.423],[.18,1.443]]);
+  rail(copper,[[-.359,1.18],[-.361,1.20]]);
+  const champagne=bridgeMaterial(0xc3a387,.65,.13);
+  for (let i=-3;i<=3;i++) {
+    const a=i*.586, x=4.44*Math.sin(a), z=3.95+3.57*Math.cos(a);
+    const leg=new T.Group();
+    leg.position.set(x,0,z); leg.rotation.y=a; bridgeWorld.add(leg);
+    block(champagne,.45,.99,.40,0,.61,.06,leg).rotation.x=.14;
+    block(soot,.53,.13,.45,0,.15,.00,leg);
+  }
+  // Input tiles sit in the rail's recessed glass and face the standing operator.
+  for (let i=-31;i<=31;i++) {
+    const a=i*.064;
+    for (let row=0;row<2;row++) {
+      const offset=row?.07:-.055;
+      const tile=block(i%6===0?roseLED:i%3===0?tealLED:amberLED,
+        i%5===0?.18:.095,.009,.047,(4.44+offset)*Math.sin(a),1.445+row*.004,
+        3.95+(3.57+offset)*Math.cos(a));
+      tile.rotation.y=a;
+    }
+  }
+
+  // Concentric cove lighting and a softly lit overhead canopy.
+  const ceilingLight=new T.MeshBasicMaterial({color:new T.Color(1.14,.94,.74),side:T.DoubleSide});
+  molding(champagne,4.85,6.10,2.5,[[-.33,4.04],[-.22,3.91],[.04,3.85],[.27,4.05]]);
+  molding(ceilingLight,4.85,6.10,2.5,[[-.16,3.905],[.016,3.866]]);
+  molding(soot,4.85,6.10,2.5,[[.05,3.86],[.09,3.87],[.25,4.04]]);
+  molding(champagne,2.72,4.55,2.6,[[-.14,4.055],[0,3.985],[.12,4.06]]);
+  molding(ceilingLight,2.72,4.55,2.6,[[-.09,4.024],[0,3.982]]);
+
+  const interiorKey=new T.DirectionalLight(0xffdfb6,1.2);
+  interiorKey.position.set(-3.7,3.82,2.55);
+  interiorKey.target.position.set(.45,.15,-.15);
+  interiorKey.castShadow=true;
+  Object.assign(interiorKey.shadow.camera,{left:-9,right:9,top:8,bottom:-8,near:.2,far:24});
+  interiorKey.shadow.camera.updateProjectionMatrix();
+  interiorKey.shadow.mapSize.set(1024,1024);
+  interiorKey.shadow.bias=-.0004;
+  interiorKey.shadow.normalBias=.023;
+  interiorKey.shadow.autoUpdate=false;
+  bridgeLights.add(interiorKey,interiorKey.target);
+  const canopyGlass=new T.MeshBasicMaterial({color:new T.Color(.84,.78,.67),side:T.DoubleSide});
+  molding(canopyGlass,2.72,4.55,2.6,[[-.12,4.032],[-.36,4.056]]);
+  const canopyCore=bridgeMaterial(0xe1cfb5,.83,.04);
+  bridgeObject(screwShape,canopyCore,[5.02,.085,8.63],[0,4.09,2.6]);
+  for (const side of [-1,1]) {
+    block(pearl,.18,.10,3.9,side*5.98,3.69,8.88);
+    block(pearlLED,.065,.035,3.7,side*5.94,3.63,8.88);
+  }
+  const aftLamp=new T.PointLight(0xffddb3,25,11,1.65);
+  aftLamp.position.set(-1.1,3.56,7.6);
+  bridgeLights.add(aftLamp);
+  const wash=new T.PointLight(0xffce9d,15,10,1.60);
+  wash.position.set(3.8,2.90,5.0);
+  bridgeLights.add(wash);
+  block(warmGray,13.5,4.28,.38,0,2.0,11.02);
+  block(deck,13.1,.31,4.5,0,.10,8.90);
+  for (const side of [-1,1]) {
+    block(champagne,.39,4.16,4.5,side*6.53,2.0,9.02);
+    const bay=new T.Group(); bay.position.set(side*4.45,0,9.94);
+    bay.rotation.y=side*.32; bridgeWorld.add(bay);
+    block(pearl,2.87,3.49,.29,0,1.88,0,bay);
+    block(soot,2.29,3.06,.26,0,1.75,-.14,bay);
+    for(const j of [-1,1]) {
+      block(warmGray,1.02,2.85,.13,j*.53,1.76,-.29,bay);
+      block(copper,.021,2.83,.045,j*.1,1.76,-.37,bay);
+    }
+    block(ceilingLight,1.7,.06,.10,0,3.28,-.34,bay);
+  }
+
+  // Aft master systems display, mounted above the raised tactical station.
+  const tactical=makeInstrument('TACTICAL','systems');
+  liveStations.push(tactical);
+  block(champagne,6.58,2.55,.35,0,2.55,10.76);
+  block(graphite,6.20,2.23,.22,0,2.55,10.48);
+  const aftGlass=bridgeObject(glassShape,new T.MeshBasicMaterial({map:tactical.tex}),[5.99,2.04,1],[0,2.55,10.34]);
+  aftGlass.rotation.y=Math.PI;
+  aftGlass.userData.station='tactical';
+  aftGlass.userData.instrument=tactical;
+  railGlass.userData.instrument=tactical;stationTargets.push(railGlass);
+  stationTargets.push(aftGlass);
+  block(pearl,6.12,.17,.69,0,1.37,10.06);
+  block(soot,5.85,.045,.52,0,1.48,10.03);
+  for(let k=0;k<48;k++) {
+    block(k%7===0?roseLED:k%4===0?tealLED:amberLED,k%5===0?.091:.066,.009,.055,-2.69+k*.115,1.508,10.00+(k%3)*.08);
+  }
+  for(const side of [-1,1]) {
+    const bank=new T.Group();
+    bank.position.set(side*6.04,2.36,8.16);
+    bank.rotation.y=-side*2.08;
+    bridgeWorld.add(bank);
+    block(pearl,2.80,1.42,.29,0,0,0,bank);
+    block(soot,2.60,1.29,.12,0,0,.18,bank);
+    const aux=makeInstrument(side<0?'ENVIRONMENT':'SENSOR ARRAY',side<0?'ops':'science');
+    const glass=bridgeObject(glassShape,new T.MeshBasicMaterial({map:aux.tex}),[2.49,1.08,1],[0,0,.25],bank);
+    glass.userData.instrument=aux;stationTargets.push(glass);liveStations.push(aux);
+  }
 
   // A shallow, illuminated service fascia gives the forward wall a sense of scale.
   for (const side of [-1,1]) {
@@ -2132,6 +2468,8 @@ function makeScene(T, earthImage) {
     post.uniforms.scale.value = ratio * quality.cell;
     post.uniforms.bloom.value = quality.glow && hdr ? 1 : 0;
     key.castShadow = quality.shadow;
+    interiorKey.castShadow=quality.shadow;
+    interiorKey.shadow.needsUpdate=true;
     camera.aspect = viewportWidth / viewportHeight;
     camera.updateProjectionMatrix();
     bridgeCamera.aspect=camera.aspect;
@@ -2180,23 +2518,17 @@ function makeScene(T, earthImage) {
   const flightLabel = $('phase-text');
   const flightReticle = flightOverlay.querySelector('.flight-reticle');
   const scanner = $('surface-scan');
-  const bridgeDisplay = $('flight-log');
+
   const roomPanel = $('bridge-stations');
   const roomButtons = [...roomPanel.querySelectorAll('[data-station]')];
-  const screenSamples = displayCorners.map(()=>new T.Vector3());
-  const windowSamples = viewportFrame.map(point=>new T.Vector3(...point));
+
+  const windowSamples = viewportFrame.filter((_,i)=>i%4===0).map(point=>new T.Vector3(...point));
   const windowClip = windowSamples.map(()=>new T.Vector3());
   const aperture = $('surface-scan').parentElement;
-  const screenUV = new T.Float32BufferAttribute([0,1,1,1,1,0,0,1,1,0,0,0],2);
-  const navigationDisplay = makeInstrument('HELM / COURSE','helm');
-  liveStations.push(navigationDisplay);
-  const flightScreen = patch(displayVertices.map(([x,y,z])=>[x,y+.01,z+.016]),
-    new T.MeshBasicMaterial({map:navigationDisplay.tex,side:T.DoubleSide}));
-  flightScreen.geometry.setAttribute('uv',screenUV);
   bridgeWorld.updateMatrixWorld(true);
   const materialGroups=new Map();
   bridgeWorld.traverse(mesh=>{
-    if (!mesh.isMesh || mesh===flightScreen || stationTargets.includes(mesh)) return;
+    if (!mesh.isMesh || stationTargets.includes(mesh)) return;
     if (!materialGroups.has(mesh.material)) materialGroups.set(mesh.material,[]);
     materialGroups.get(mesh.material).push(mesh);
   });
@@ -2212,55 +2544,36 @@ function makeScene(T, earthImage) {
     for (const geo of copies) geo.dispose();
     if (!merged) continue;
     for (const part of parts) part.removeFromParent();
-    bridgeWorld.add(new T.Mesh(merged,material));
+    const batch=new T.Mesh(merged,material);
+    batch.castShadow=batch.receiveShadow=material.isMeshStandardMaterial===true;
+    bridgeWorld.add(batch);
   }
 
   let roomYaw=0, roomPitch=-.045, roomGoalYaw=0, roomGoalPitch=-.045;
   let cockpitVisible=false, lastStationDraw=-Infinity, activeLook='forward';
-  let glassScreenSet=false;
+  const headings={forward:0,helm:.82,science:-.82,tactical:Math.PI-.16};
+  const signedAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  let seatVelocity=0;
 
   function lookAtStation(destination, focusViewport=true) {
-    roomGoalYaw = destination==='helm' ? .76 : destination==='science' ? -.76 : 0;
-    roomGoalPitch = destination==='forward' ? -.045 : -.105;
+    roomGoalYaw=roomYaw+signedAngle(headings[destination]-roomYaw);
+    roomGoalPitch = destination==='forward' ? -.045 : destination==='tactical' ? -.15 : -.095;
     updateRoomUI(false);
     if (focusViewport) canvas.focus({preventScroll:true});
   }
   for (const button of roomButtons) button.addEventListener('click',()=>lookAtStation(button.dataset.station));
   function updateRoomUI(focus) {
-    const id = roomGoalYaw > .47 ? 'helm' : roomGoalYaw < -.47 ? 'science' : 'forward';
+    const angle=signedAngle(roomGoalYaw);
+    const id=Math.abs(angle)>2.18?'tactical':angle>.47?'helm':angle<-.47?'science':'forward';
     if (id === activeLook && !focus) return;
     activeLook=id;
+    $('inspect-panel').textContent=id==='forward'?'Read report':'Read panel';
     for (const button of roomButtons) button.setAttribute('aria-pressed', String(button.dataset.station===id));
   }
 
-  function updateDisplayProjection() {
-    const lookingForward=Math.abs(roomYaw)<(compact?.37:.33) && roomPitch > -.29 && roomPitch < .19;
-    const show=lookingForward && cockpitVisible;
-    if (show !== glassScreenSet) {
-      glassScreenSet=show;
-      bridgeDisplay.classList.toggle('display-away',!show);
-    }
-    if (!show || compact) return;
-
-    // Project the four corners of the physical console. This maps the HTML reader
-    // to the same plane as the glass, including perspective as the captain turns.
-    const pts=screenSamples.map((point,index)=>{
-      point.copy(displayCorners[index]).project(bridgeCamera);
-      return [(point.x+1)*viewportWidth*.5,(1-point.y)*viewportHeight*.5];
-    });
-    const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=pts;
-    const ex=x1-x2, ey=y1-y2, fx=x3-x2, fy=y3-y2;
-    const sx=x0-x1+x2-x3, sy=y0-y1+y2-y3;
-    const det=ex*fy-fx*ey;
-    if (Math.abs(det)<1e-6) return;
-    const g=(sx*fy-fx*sy)/det, h=(ex*sy-sx*ey)/det;
-    const w=880, height=272;
-    const values=[
-      (x1-x0+g*x1)/w,(y1-y0+g*y1)/w,0,g/w,
-      (x3-x0+h*x3)/height,(y3-y0+h*y3)/height,0,h/height,
-      0,0,1,0,x0,y0,0,1
-    ];
-    bridgeDisplay.style.transform='matrix3d('+values.map(value=>value.toFixed(6)).join(',')+')';
+  function instrument() {
+    const names={helm:'FLIGHT CONTROL',science:'SCIENCE STATION',tactical:'TACTICAL'};
+    return liveStations.find(item=>item.label===names[activeLook]);
   }
 
   function updateWindowProjection() {
@@ -2277,7 +2590,7 @@ function makeScene(T, earthImage) {
     const rect=canvas.getBoundingClientRect();
     pointer.set((x-rect.left)/rect.width*2-1,1-(y-rect.top)/rect.height*2);
     raycaster.setFromCamera(pointer,bridgeCamera);
-    return raycaster.intersectObjects(stationTargets,false)[0]?.object.userData.station || '';
+    return raycaster.intersectObjects(stationTargets,false)[0]?.object.userData.instrument || null;
   }
 
 
@@ -2294,11 +2607,11 @@ function makeScene(T, earthImage) {
     activeView=next;
     stateStarted=performance.now();
     flightKeys.clear();
+    roomPanel.hidden=next!=='bridge'||!running;
     if (next==='bridge') {
       preparePlanet(sceneConfig.selected);
       warmStop(sceneConfig.selected+1);
       if (last!=='flight') reset();
-      lookAtStation('forward',false);
       updateRoomUI(true);
     } else if (next==='flight') {
       flightBeat=-1;
@@ -2306,7 +2619,8 @@ function makeScene(T, earthImage) {
       flightOrigin.copy(camera.position);
       flightOrientation.copy(camera.quaternion);
       helmGoalX=helmGoalY=0;
-      reset();
+      zoomTarget=1;
+      if (last==='intro') reset();
     } else {
       warmStop(0);
       reset();
@@ -2336,7 +2650,7 @@ function makeScene(T, earthImage) {
     const outside=inFlight&&firstLeg&&progress<transfer;
     const holdOldWorld=inFlight&&!firstLeg&&progress<.29;
     const ease=reduce?1:1-Math.exp(-dt*5);
-    const orbitDistance=compact?13.1:15.2;
+    const orbitDistance=compact?9.8:9.55;
     const flightRamp=smooth(.19,.40,progress);
     const brake=smooth(.57,.94,progress);
     const releaseBank=1-smooth(.82,.995,progress);
@@ -2359,10 +2673,11 @@ function makeScene(T, earthImage) {
     const controlY=helmY*steerBlend;
 
     cockpitVisible=!launch&&!outside;
+    if (inFlight) roomPanel.hidden=!cockpitVisible;
     foreground.visible=launch||outside;
     orbitView.visible=cockpitVisible;
     ship.visible=launch||outside;
-    flightScreen.visible=true;
+
     heroPlanet.surface.rotation.y=.92+idle*.018;
     moon.surface.rotation.y=.32+idle*.023;
 
@@ -2398,11 +2713,12 @@ function makeScene(T, earthImage) {
       if (inFlight && progress>=.29) preparePlanet(targetStop);
       const headingSign=(Math.max(0,targetStop)%2===0?1:-1);
       const warpSight=smooth(.29,.54,progress);
-      const far=holdOldWorld?0:inFlight?lerp(46,0,smooth(.48,.96,progress)):0;
+      const far=holdOldWorld?0:inFlight?44*Math.pow(1-smooth(.43,.997,progress),1.55):0;
       const flyAway=holdOldWorld?smooth(0,.29,progress):0;
       const portalNudge=holdOldWorld?flyAway*3.95:inFlight?(1-smooth(.50,.91,progress))*2.15*headingSign:0;
-      const planetScale=compact?Math.min(.88,camera.aspect*1.48):1;
-      orbitView.position.set(portalNudge,.78-flyAway*8.1,-1.92-far-flyAway*16.8);
+      const planetScale=compact?Math.min(.99,camera.aspect*1.72):1.32;
+      const capture=holdOldWorld?1:inFlight?smooth(.58,.995,progress):1;
+      orbitView.position.set(portalNudge+capture*((compact?-.12:-.66)+.21*Math.sin(idle*.083)),.67-flyAway*8.1,-1.55-far-flyAway*16.8);
       orbitView.scale.setScalar(planetScale);
       orbitView.rotation.z=.065*Math.sin(idle*.21);
       if (currentPlanet) {
@@ -2413,21 +2729,28 @@ function makeScene(T, earthImage) {
       companion.group.position.set((compact?2.93:4.65)+Math.sin(idle*.14)*.29,1.02,-1.9);
       companion.surface.rotation.y=idle*.046;
 
-      roomYaw=lerp(roomYaw,roomGoalYaw,reduce?1:1-Math.exp(-dt*8.9));
+      // Critically damped yaw preserves momentum as the captain changes direction.
+      const gap=signedAngle(roomYaw-roomGoalYaw), rate=6.4, fall=Math.exp(-rate*dt);
+      const drive=seatVelocity+rate*gap;
+      roomYaw=reduce?roomGoalYaw:roomGoalYaw+(gap+drive*dt)*fall;
+      seatVelocity=reduce?0:(seatVelocity-rate*drive*dt)*fall;
       roomPitch=lerp(roomPitch,roomGoalPitch,reduce?1:1-Math.exp(-dt*8.9));
+      windowside.intensity=12+capture*9+impulse*(1.2+.67*Math.sin(idle*9));
+      overhead.intensity=19-impulse*2.1;
       const bank=bankCurve*.183*headingSign-controlX*.139;
       const noseLift=bankCurve*.042+controlY*.063;
       const yawLead=bankCurve*.065*headingSign-controlX*.086;
       const sideSway=controlX*.043-bankCurve*.066*headingSign;
-      bridgeCamera.position.set(sideSway,1.86+bankCurve*.047,4.42+impulse*.08-bankCurve*.10);
+      const turn=1-Math.cos(roomYaw);
+      bridgeCamera.position.set(sideSway-.15*Math.sin(roomYaw),1.86+turn*.092+bankCurve*.047,4.42+turn*.065+impulse*.08-bankCurve*.10);
       bridgeCamera.rotation.order='YXZ';
-      bridgeCamera.rotation.set(roomPitch-noseLift*.24,roomYaw,-bank*.115);
+      bridgeCamera.rotation.set(roomPitch-noseLift*.24,roomYaw,-bank*.115+clamp(seatVelocity,-2,2)*.008);
       bridgeCamera.updateMatrixWorld();
       distance=lerp(distance,orbitDistance*zoomTarget,ease);
       camera.position.set(-portalNudge*.09,compact?.28:.18,distance);
       camera.rotation.order='YXZ';
       camera.rotation.set(roomPitch+noseLift+(compact?-.02:-.023),roomYaw+yawLead,bank);
-      const zoomFov=lerp(53.0,57.0,impulse);
+      const zoomFov=lerp(53.0,57.0,impulse)+turn*9;
       if (Math.abs(camera.fov-zoomFov)>.015) {
         camera.fov=zoomFov;
         camera.updateProjectionMatrix();
@@ -2436,12 +2759,6 @@ function makeScene(T, earthImage) {
         bridgeCamera.fov=zoomFov;
         bridgeCamera.updateProjectionMatrix();
       }
-      if (!inFlight && camera.fov!==53) {
-        camera.fov=bridgeCamera.fov=53;
-        camera.updateProjectionMatrix();
-        bridgeCamera.updateProjectionMatrix();
-      }
-
       if ((!reduce && now-lastStationDraw>125) || lastStationDraw<stateStarted) {
         const t=idle;
         for (const screen of liveStations) screen.draw(t,!inFlight,controlX,impulse);
@@ -2449,15 +2766,15 @@ function makeScene(T, earthImage) {
       }
       if (inFlight && firstLeg && progress<.29) orbitView.visible=false;
       if (!holdOldWorld && inFlight && warpSight<.24 && progress>=.29) orbitView.visible=false;
-      if (!inFlight && Math.abs(roomYaw-.0)>.45) $('viewport-readout').classList.add('off-axis');
+      if (!inFlight && Math.abs(signedAngle(roomYaw))>.45) $('viewport-readout').classList.add('off-axis');
       else $('viewport-readout').classList.remove('off-axis');
-      if (!inFlight) updateDisplayProjection();
+
     }
     camera.updateMatrixWorld();
     sun.quaternion.copy(camera.quaternion);
 
     if (activeView==='bridge'&&currentPlanet) {
-      updateWindowProjection();
+      if (Math.abs(signedAngle(roomYaw))<.32) updateWindowProjection();
       currentPlanet.group.getWorldPosition(scanCenter);
       scanProjection.copy(scanCenter).project(camera);
       const radius=2.37*orbitView.scale.x;
@@ -2466,7 +2783,7 @@ function makeScene(T, earthImage) {
       scanner.style.left=((scanProjection.x+1)*viewportWidth*.5).toFixed(1)+'px';
       scanner.style.top=((1-scanProjection.y)*viewportHeight*.5).toFixed(1)+'px';
       scanner.style.width=pixels.toFixed(1)+'px';
-      scanner.style.visibility=scanProjection.z>1||Math.abs(roomYaw)>.31?'hidden':'';
+      scanner.style.visibility=scanProjection.z>1||Math.abs(signedAngle(roomYaw))>.31?'hidden':'';
     }
 
     const warpAmount=inFlight?smooth(.23,.40,progress)*(1-smooth(.50,.72,progress)):0;
@@ -2545,14 +2862,16 @@ function makeScene(T, earthImage) {
   }
   function orbit(deltaX, deltaY) {
     if (activeView==='bridge') {
-      roomGoalYaw=clamp(roomGoalYaw+deltaX*.005,-1.60,1.60);
+      roomGoalYaw+=deltaX*.006;
       roomGoalPitch=clamp(roomGoalPitch+deltaY*.0048,-.53,.49);
       updateRoomUI(false);
       return;
     }
     if (activeView==='flight') {
+      roomGoalYaw=signedAngle(roomGoalYaw);
       steer(deltaX*.009,-deltaY*.009);
-      roomGoalYaw=clamp(roomGoalYaw+deltaX*.0019,-.46,.46);
+      roomGoalYaw+=deltaX*.002;
+      updateRoomUI(false);
       roomGoalPitch=clamp(roomGoalPitch+deltaY*.0015,-.29,.18);
       return;
     }
@@ -2596,8 +2915,8 @@ function makeScene(T, earthImage) {
     if (!contacts.has(event.pointerId)) return;
     if (event.type === 'pointerup' && !drag && contacts.size === 1) {
       const station=roomStationAt(event.clientX,event.clientY);
-      if (station) lookAtStation(station);
-      else if (Math.abs(roomYaw)<.31&&hitPlanet(event.clientX,event.clientY)) focusFlightLog();
+      if (station) openReader(station);
+      else if (Math.abs(signedAngle(roomYaw))<.31&&hitPlanet(event.clientX,event.clientY)) openReader();
     }
     contacts.delete(event.pointerId);
     lastPointer = contacts.size === 1 ? [...contacts.values()][0] : undefined;
@@ -2651,10 +2970,13 @@ function makeScene(T, earthImage) {
   palette();
   setSceneView(view);
   requestAnimationFrame(render);
-  return { available: true, setView: setSceneView, resize, palette, zoom, reset };
+  return { available: true, instrument,instruments:liveStations, setView: setSceneView, resize, palette, zoom, reset };
 }
 
 function showFallback(show = true) {
+  closeReader();
+  $('command-strip').hidden=show || view!=='bridge';
+  report.hidden=!show || view!=='bridge';
   $('fallback').hidden = !show;
   document.body.classList.toggle('scene-unavailable', show);
   $('viewport-readout').hidden = $('surface-scan').hidden = $('bridge-stations').hidden = show || view !== 'bridge';
