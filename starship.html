@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0813">
-<meta name="description" content="A guided flight through Bryce DesBrisay’s résumé, from his San Francisco Bay Area homeworld to his work and projects.">
+<meta name="description" content="Fly the Enterprise from Bryce DesBrisay’s homeworld to twelve experience stops and read the scans from the bridge.">
 <title>Bryce DesBrisay | Starship Résumé</title>
 <style>
   :root {
@@ -56,9 +56,7 @@
     transition: opacity .5s;
   }
 
-  body[data-view="log"] .veil {
-    background: linear-gradient(270deg, #070510ab, transparent 61%), linear-gradient(0deg, #070510a5, transparent 33%);
-  }
+
   .frame {
     position: fixed; z-index: 2; inset: 22px 27px; border: 1px solid #c0a6e321;
     border-radius: 12px; pointer-events: none;
@@ -101,7 +99,7 @@
     content: ""; width: 3px; height: 5px; background: currentColor; position: absolute; top: 0; left: 4px;
   }
   .sliders-icon::after { top: 8px; left: 9px; }
-  .settings, .detail {
+  .settings {
     background: var(--glass); border: 1px solid var(--line); border-radius: 12px;
     box-shadow: 0 18px 65px #030208a0; backdrop-filter: blur(22px);
   }
@@ -160,15 +158,8 @@
     border-top: 1px solid #ddbdff7a; border-left: 1px solid #ddbdff7a; margin-top: 5px;
   }
   .ship-tag small { color: #bcb0ce; display: block; margin-top: 6px; letter-spacing: .09em; }
-  .foot {
-    position: fixed; z-index: 5; inset: auto 54px 42px;
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;
-    gap: 14px; pointer-events: none;
-  }
-  .foot > * { pointer-events: auto; }
-  .controls { display: flex; flex-direction: column; gap: 8px; }
-  .controls .caption { margin: 0 0 0 2px; color: var(--dim); }
-  .mode-buttons { display: inline-flex; align-items: stretch; padding: 3px; gap: 2px;
+  .mode-buttons {
+    display: inline-flex; align-items: stretch; padding: 3px; gap: 2px;
     border: 1px solid var(--line); border-radius: 8px; background: var(--glass);
   }
   .mode-buttons button {
@@ -177,71 +168,148 @@
   }
   .mode-buttons button:hover { color: var(--text); }
   .mode-buttons button[aria-pressed="true"] { background: #cab0f02b; border-color: #ceb0ef54; color: var(--text); }
-  .instrument { display: flex; align-items: center; gap: 19px; color: var(--muted); }
-  .instrument .hint { text-transform: none; letter-spacing: .025em; }
-  .zoom { display: inline-flex; gap: 5px; }
-  .zoom button { min-width: 35px; min-height: 36px; padding: 0; font-size: 1.05rem; }
-  .detail {
-    position: fixed; z-index: 4; right: 6.3%; top: 50%; transform: translateY(-50%);
-    width: min(485px, 44vw); max-height: calc(100dvh - 195px);
-    padding: 24px 26px 21px; display: flex; flex-direction: column;
-    border-top: 2px solid color-mix(in srgb, var(--planet-color, var(--accent)), #f4eefb 40%);
+  .bridge-display {
+    --readout: #ffe1aa;
+    position: fixed; z-index: 4;
+    left: 23.5%; right: 8%; top: 65%; bottom: 3.9%;
+    display: flex; flex-direction: column; min-width: 0;
+    color: #f3e9e2; text-shadow: 0 0 10px #ac7e6a24;
+    animation: screen-on .48s ease-out both;
   }
-  .route-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .detail .eyebrow { color: color-mix(in srgb, var(--planet-color, var(--accent)), #f4eefb 45%); margin: 0; }
-  .route-heading .caption, .route-next .caption { color: var(--muted); letter-spacing: .06em; }
-  .detail progress {
-    display: block; width: 100%; height: 3px; padding: 0; margin: 10px 0 19px;
-    border: 0; border-radius: 4px; background: #ded0f12b; flex: none;
-    accent-color: var(--gold);
+  @keyframes screen-on { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .scan-header, .scan-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none;
   }
-  .detail progress::-webkit-progress-bar { border-radius: 4px; background: #ded0f12b; }
-  .detail progress::-webkit-progress-value { border-radius: 4px; background: var(--gold); }
-  .detail progress::-moz-progress-bar { border-radius: 4px; background: var(--gold); }
-  .stop-reading { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 1px 7px 14px 1px; scrollbar-width: thin; }
-  .stop-reading:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
-  .stop-heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
-  .detail h2 { margin: 0; font-size: clamp(1.8rem, 3.2vw, 3.1rem); line-height: .98; letter-spacing: -.055em; overflow-wrap: anywhere; }
-  .detail h2:focus { outline: none; }
-  .stop-position { margin: 10px 0 3px; font-weight: 650; line-height: 1.31; }
-  .stop-dates { margin: 0; color: var(--muted); font-size: .86rem; }
+  .scan-header {
+    color: var(--readout); border-bottom: 1px solid #e8b08961; padding-bottom: 7px;
+    font: 650 .7rem var(--mono); text-transform: uppercase; letter-spacing: .13em;
+  }
+  .scan-header > p { margin: 0; }
+  .scan-header > span { white-space: nowrap; }
+  .scan-header progress {
+    display: block; flex: 1; max-width: 110px; height: 2px; margin-left: auto;
+    border: 0; background: #e8b08935; accent-color: var(--readout);
+  }
+  .scan-header progress::-webkit-progress-bar { background: #e8b08935; }
+  .scan-header progress::-webkit-progress-value { background: var(--readout); }
+  .scan-header progress::-moz-progress-bar { background: var(--readout); }
+  .scan-reading {
+    margin: 10px 0; min-height: 0; flex: 1;
+    display: grid; grid-template-columns: minmax(0, .81fr) minmax(0, 1.59fr); align-content: start; gap: 20px;
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 2px 9px 2px 1px;
+  }
+  .scan-reading:focus-visible { outline: 1px solid var(--readout); outline-offset: 2px; }
+  .scan-identity { display: flex; gap: 11px; align-items: flex-start; }
+  .scan-identity h2 {
+    font-size: clamp(1.28rem, 2.9vw, 3rem); line-height: .96; letter-spacing: -.05em;
+    margin: 0; overflow-wrap: anywhere;
+  }
+  .scan-identity h2:focus { outline: none; }
+  #stop-position { margin: 8px 0 4px; font-size: .91rem; font-weight: 650; line-height: 1.25; }
+  #stop-dates { margin: 0; color: #ceafaa; font: .72rem/1.4 var(--mono); }
   .stop-image {
-    width: 50px; height: 50px; object-fit: contain; border: 1px solid var(--line);
-    background: #e3d4f51a; border-radius: 8px; flex: none; padding: 3px;
+    width: clamp(28px, 4vw, 49px); height: clamp(28px, 4vw, 49px); object-fit: contain;
+    border: 1px solid #e8b08961; background: #d9c4e522; flex: none; padding: 3px; border-radius: 5px;
   }
-  .stop-image.portrait { width: 63px; height: 63px; object-fit: cover; padding: 0; border-radius: 50%; }
-  .detail .description { color: var(--muted); line-height: 1.57; margin: 13px 0 0; font-size: .98rem; }
-  .skills { list-style: none; padding: 0; margin: 15px 0 0; display: flex; flex-wrap: wrap; gap: 5px; }
-  .skills li { border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; font-size: .76rem; color: var(--muted); }
-  .stop-links { display: flex; gap: 8px 15px; flex-wrap: wrap; margin-top: 14px; }
+  .stop-image.portrait { object-fit: cover; padding: 0; }
+  .scan-reading .description { margin: 0 0 6px; color: #e2d4df; font-size: .91rem; line-height: 1.47; }
+  .skills { list-style: none; padding: 0; margin: 9px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .skills li {
+    border: 1px solid #b997c04d; color: #ebd5ef; padding: 2px 5px; font: .66rem var(--mono);
+  }
+  .stop-links { display: flex; gap: 6px 13px; flex-wrap: wrap; margin-top: 8px; }
   .stop-links:empty { display: none; }
-  .stop-links a { color: var(--gold); font-size: .85rem; text-underline-offset: 3px; }
-  .route-nav {
-    padding-top: 14px; border-top: 1px solid var(--line);
-    display: flex; gap: 12px; justify-content: space-between; align-items: end; flex: none;
-  }
-  .route-select, .route-next { min-width: 0; display: grid; gap: 5px; }
-  .route-select { flex: 1; }
-  .route-select label { font-size: .75rem; color: var(--muted); }
+  .stop-links a { color: #ffda9a; font-size: .83rem; text-underline-offset: 3px; }
+  .scan-nav { padding-top: 8px; border-top: 1px solid #e8b08961; }
+  .route-select { min-width: 0; width: min(38%, 235px); }
   .route-select select {
-    width: 100%; min-height: 39px; border: 1px solid var(--line); border-radius: 6px;
-    padding: 4px 6px; background: #211832; font-size: .79rem;
+    width: 100%; min-height: 35px; background: #1b1620; border: 1px solid #aa87945e;
+    color: #efdfde; border-radius: 3px; padding: 4px 7px; font-size: .8rem;
   }
-  .route-next .caption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: end; }
-  .route-buttons { display: flex; gap: 5px; }
-  .route-buttons .primary, .route-buttons .pill { min-height: 39px; white-space: nowrap; padding: 0 10px; }
-  .route-buttons .pill:disabled { opacity: .4; cursor: default; }
-  .phase {
-    position: fixed; display: grid; place-items: center; inset: 0; z-index: 4;
-    pointer-events: none; color: #fff1df; text-align: center; text-shadow: 0 0 24px #be8dff;
+  .route-buttons { display: flex; gap: 6px; flex: none; }
+  .route-buttons button {
+    min-height: 35px; padding: 0 14px; border: 1px solid #b98e8265; border-radius: 3px;
+    font: 650 .74rem var(--mono); white-space: nowrap;
   }
-  .phase .caption { padding: 11px 15px; border: 1px solid #d3b8f255; border-radius: 5px; background: #110a21b9; }
+  .previous { background: #2a2026; color: #f0c9ac; }
+  .previous:disabled { opacity: .34; cursor: default; }
+  .route-buttons .next { background: #ffca91; color: #261723; border-color: #ffca91; }
+  .route-buttons .next:hover { background: #ffdeb1; }
+  .viewport-readout {
+    position: fixed; z-index: 3; left: 50%; transform: translateX(-50%); top: 10.8%;
+    color: #fbdfbb; pointer-events: none; display: flex; align-items: center; gap: 10px;
+    font: 650 .72rem var(--mono); text-transform: uppercase; letter-spacing: .14em; white-space: nowrap;
+    text-shadow: 0 1px 7px #06040a, 0 0 12px #0a0710; animation: screen-on .52s ease-out both;
+  }
+  @keyframes readout-on { from { opacity: 0; } to { opacity: 1; } }
+  .viewport-readout { animation-name: readout-on; }
+  .viewport-line { width: clamp(16px, 5vw, 64px); height: 1px; background: #f0b27cb0; }
+  .scan-aperture {
+    position: fixed; z-index: 2; inset: 0; pointer-events: none;
+    clip-path: polygon(0 20%,18% 6%,82% 6%,100% 20%,94% 61%,6% 61%);
+  }
+  .surface-scan {
+    position: absolute; transform: translate(-50%, -50%); pointer-events: none;
+    aspect-ratio: 1; --scan-color: #ffd0a693; animation: scan-frame 1.7s ease both;
+  }
+  .surface-scan > i {
+    position: absolute; width: clamp(12px,3vw,35px); height: clamp(12px,3vw,35px);
+    border-color: var(--scan-color); border-style: solid; border-width: 0;
+  }
+  .surface-scan > i:nth-child(1) { top: 11%; left: 11%; border-top-width: 1px; border-left-width: 1px; }
+  .surface-scan > i:nth-child(2) { top: 11%; right: 11%; border-top-width: 1px; border-right-width: 1px; }
+  .surface-scan > i:nth-child(3) { bottom: 11%; left: 11%; border-bottom-width: 1px; border-left-width: 1px; }
+  .surface-scan > i:nth-child(4) { bottom: 11%; right: 11%; border-bottom-width: 1px; border-right-width: 1px; }
+  .surface-scan > span { position: absolute; overflow: hidden; inset: 1%; border-radius: 50%; }
+  .surface-scan > span::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 16%;
+    background: linear-gradient(0deg,#ffda8355,transparent); border-bottom: 1px solid #ffd39bb8;
+    animation: scan-sweep 1.35s cubic-bezier(.38,.02,.42,1) .14s both;
+  }
+  @keyframes scan-frame { 0% {opacity: 0;} 30%,70% {opacity: .87;} 100% {opacity: .19;} }
+  @keyframes scan-sweep {
+    0% {transform: translateY(-100%); opacity: 0;} 17%,75% {opacity: 1;}
+    100% {transform: translateY(629%); opacity: 0;}
+  }
+  .flight-instruments.entering .flight-reticle { opacity: 0; }
+  .flight-instruments.entering .flight-status { bottom: 12%; }
+  .flight-instruments { position: fixed; z-index: 3; inset: 0; pointer-events: none; }
+  .flight-reticle {
+    position: absolute; left: 50%; top: 43%; width: clamp(76px, 13vw, 166px);
+    aspect-ratio: 1; transform: translate(-50%,-50%) rotate(45deg);
+    border: 1px dashed #ffddaa9d; border-radius: 50%; box-shadow: 0 0 30px #bd7eff20;
+  }
+  .flight-reticle::after, .flight-reticle::before {
+    content: ""; position: absolute; background: #ffe1b7bc; width: 12px; height: 1px; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .flight-reticle::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .flight-reticle span { position: absolute; inset: 10%; border: 1px solid #f9c9903b; border-radius: 50%; }
+  .flight-status {
+    position: absolute; bottom: 8%; left: 50%; transform: translateX(-50%); text-align: center;
+    width: min(330px, 86vw); color: #ffe5c9; text-shadow: 0 0 14px #0b0512, 0 1px 3px #000;
+    font: .75rem/1.4 var(--mono);
+  }
+  .flight-status p { margin: 0 0 9px; }
+  #phase-text { font-weight: 700; text-transform: uppercase; letter-spacing: .16em; }
+  .flight-meter { height: 2px; background: #e3b5a65c; }
+  .flight-meter span { display: block; width: 100%; transform: scaleX(0); transform-origin: left; height: 2px; background: #ffd298; }
+  .flight-status .steer-hint { margin: 9px 0 0; color: #eed6ed; }
+  .settings .mode-buttons { display: flex; width: 100%; }
+  .settings .mode-buttons button { flex: 1; }
+  .settings small { display: block; color: var(--muted); margin-top: 12px; line-height: 1.35; }
+  body[data-view="bridge"] .frame, body[data-view="flight"] .frame { opacity: 0; }
+  body[data-view="bridge"] .veil { opacity: 0; }
+  body[data-view="flight"] .veil { opacity: .34; }
+  body.scene-unavailable[data-view="bridge"] .bridge-display {
+    left: 50%; right: auto; transform: translateX(-50%); width: min(860px, 92vw);
+    top: 19%; bottom: 10%; padding: 20px; background: #140f1ded;
+    border: 1px solid #dfa17c8c; border-radius: 10px; animation: readout-on .3s both;
+  }
   @media (max-width: 850px) {
     .frame { inset: 13px; }
     .bar { top: 26px; left: 27px; right: 27px; }
-    .foot { left: 27px; right: 27px; bottom: 26px; }
     .hero { left: 6.3%; }
-    .detail { right: 5%; max-height: calc(100dvh - 165px); }
   }
   @media (max-width: 640px), (orientation: portrait) and (max-width: 850px) {
     .frame { inset: 9px; border-radius: 8px; }
@@ -258,43 +326,41 @@
     .hero .role { margin-top: 15px; }
     .hero .intro { margin: 5px 0 16px; max-width: 315px; line-height: 1.43; }
     .primary, .hero .launch { min-height: 46px; }
-    .ship-tag, .instrument .hint { display: none; }
+    .ship-tag { display: none; }
     .veil { background: linear-gradient(0deg, #070510 5%, #070510d9 27%, transparent 68%), linear-gradient(180deg,#070511b8,transparent 21%); }
-    .foot { left: 18px; right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); gap: 7px; }
-    .controls { gap: 5px; }
-    .mode-buttons button { padding: 6px 7px; min-height: 31px; font-size: .71rem; }
-    .zoom .pill { min-height: 33px; min-width: 31px; }
-    .detail {
-      top: auto; transform: none; bottom: max(81px, calc(env(safe-area-inset-bottom) + 63px));
-      left: 18px; right: 18px; width: auto; max-height: 51dvh; padding: 14px 15px 13px;
-    }
-    .detail h2 { font-size: 1.9rem; }
-    .detail .description { font-size: .91rem; line-height: 1.49; margin-top: 9px; }
-    .detail progress { margin-bottom: 12px; }
-    .stop-reading { padding-bottom: 11px; }
-    .stop-position { margin-top: 6px; }
-    .stop-image.portrait { width: 48px; height: 48px; }
-    .route-nav { padding-top: 9px; gap: 6px; }
-    .route-buttons .pill, .route-buttons .primary { padding: 0 7px; min-height: 36px; font-size: .72rem; }
-    .route-select select { min-height: 36px; }
-    .route-next .caption { font-size: .62rem; }
+    .bridge-display { left: 5.5%; right: 5.5%; top: 52%; bottom: max(3.3%, env(safe-area-inset-bottom)); }
+    .scan-reading { grid-template-columns: minmax(0,1fr); gap: 10px; margin: 7px 0; }
+    .scan-identity h2 { font-size: clamp(1.62rem, 7vw, 2.4rem); }
+    #stop-position { margin-top: 5px; }
+    .scan-header { padding-bottom: 6px; }
+    .scan-nav { gap: 7px; }
+    .route-select { flex: 1; }
+    .route-buttons { gap: 4px; }
+    .route-buttons button { padding: 0 8px; min-height: 36px; }
+    .scan-aperture { clip-path: polygon(0 16%,17% 1%,83% 1%,100% 16%,100% 44%,0 44%); }
+    .viewport-readout { top: max(13%, 69px); gap: 7px; font-size: .61rem; }
+    .steer-hint span { display: none; }
   }
   @media (max-width: 365px) {
     body:not([data-view="intro"]) .brand > span:last-child { display: none; }
   }
   @media (max-height: 535px) and (orientation: landscape) {
     .bar { top: 17px; }
-    .foot { bottom: 14px; }
     .hero { top: 48%; }
     .hero h1 { font-size: clamp(2rem, 7vw, 4rem); }
     .hero .eyebrow { margin-bottom: 10px; }
     .hero .role { margin-top: 10px; }
     .hero .intro { margin: 4px 0 10px; line-height: 1.35; }
     .primary, .hero .launch { min-height: 38px; }
-    .detail { max-height: calc(100dvh - 125px); }
+    .bridge-display { top: 62%; bottom: 2%; }
+    .scan-reading { margin: 5px 0; }
+    .scan-header { padding-bottom: 4px; }
+    .scan-nav { padding-top: 4px; }
+    .route-buttons button, .route-select select { min-height: 28px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: .01ms !important; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    .surface-scan > span { display: none; }
   }
 </style>
 </head>
@@ -309,13 +375,19 @@
     <span><strong>USS Enterprise</strong><small>NCC-1701-D</small></span>
   </a>
   <div class="toolbar">
-    <button class="pill" id="back" type="button" hidden>Back to launch</button>
+    <button class="pill" id="back" type="button" hidden>Exit flight</button>
     <div class="toolbar-buttons">
       <button class="pill" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings">
         <span class="sliders-icon" aria-hidden="true"></span> Settings
       </button>
       <section id="settings" class="settings" aria-labelledby="settings-title" hidden>
         <h2 id="settings-title">Display settings</h2>
+        <label id="render-label">Render mode</label>
+        <div class="mode-buttons" role="group" aria-labelledby="render-label">
+          <button type="button" data-mode="0" aria-pressed="true">3D</button>
+          <button type="button" data-mode="1" aria-pressed="false">ASCII</button>
+          <button type="button" data-mode="2" aria-pressed="false">Dither</button>
+        </div>
         <label for="detail-level">Rendering detail</label>
         <select id="detail-level">
           <option value="low">Low</option>
@@ -330,7 +402,8 @@
           <button type="button" data-palette="amber" aria-label="Amber palette" aria-pressed="false" style="--swatch:#ffc069"></button>
           <input id="custom-palette" type="color" value="#bd70ff" aria-label="Custom palette color" title="Custom palette color">
         </div>
-        <button class="pill" id="reset" type="button">Reset camera</button>
+        <button class="pill" id="reset" type="button">Reset view</button>
+        <small>Drag to steer in flight and look around from the bridge. Scroll or pinch to zoom.</small>
       </section>
     </div>
   </div>
@@ -341,7 +414,7 @@
     <p class="eyebrow">Résumé tour · San Francisco Bay Area</p>
     <h1 id="intro-title">Bryce <span>DesBrisay</span></h1>
     <p class="role">Full-stack developer &amp; designer</p>
-    <p class="intro">I build web and mobile products, from early design through production. Board the Enterprise for a guided tour of my experience.</p>
+    <p class="intro">I build web and mobile products, from early design through production. Take the helm of the Enterprise and scan the worlds along my résumé route.</p>
     <div class="actions">
       <a class="primary" href="./simple.html" id="engage" data-portfolio-link><span class="spark" aria-hidden="true">✦</span> Start résumé tour</a>
       <a class="pill launch" href="./simple.html" data-portfolio-link>Printable résumé</a>
@@ -352,60 +425,55 @@
     <div>Galaxy class<small>NCC-1701-D</small></div>
   </div>
 
-  <section class="detail" id="flight-log" aria-labelledby="stop-title" hidden>
-    <div class="route-heading">
-      <p class="eyebrow" id="stop-type"></p>
-      <span class="caption" id="route-count"></span>
+  <section class="bridge-display" id="flight-log" aria-labelledby="stop-title" hidden>
+    <div class="scan-header">
+      <p id="stop-type"></p>
+      <progress id="route-progress" aria-label="Résumé tour progress"></progress>
+      <span id="route-count"></span>
     </div>
-    <progress id="route-progress" aria-label="Résumé tour progress"></progress>
-    <article class="stop-reading" id="stop-reading" tabindex="0" aria-label="Current résumé stop">
-      <div class="stop-heading">
+    <article class="scan-reading" id="stop-reading" tabindex="0" aria-label="Planetary scan report">
+      <div class="scan-identity">
+        <img class="stop-image" id="stop-image" alt="" hidden>
         <div>
           <h2 id="stop-title" tabindex="-1"></h2>
-          <p class="stop-position" id="stop-position"></p>
-          <p class="stop-dates" id="stop-dates"></p>
+          <p id="stop-position"></p>
+          <p id="stop-dates"></p>
         </div>
-        <img class="stop-image" id="stop-image" alt="" hidden>
       </div>
       <div id="stop-body"></div>
     </article>
-    <nav class="route-nav" aria-label="Résumé tour navigation">
+    <nav class="scan-nav" aria-label="Résumé tour navigation">
       <div class="route-select">
-        <label for="route-stop">Jump to stop</label>
+        <label for="route-stop" class="sr-only">Jump to stop</label>
         <select id="route-stop"></select>
       </div>
-      <div class="route-next">
-        <span class="caption" id="next-destination"></span>
-        <div class="route-buttons">
-          <button class="pill" type="button" id="previous-stop">Previous</button>
-          <button class="primary" type="button" id="next-stop">Next stop</button>
-        </div>
+      <div class="route-buttons">
+        <button class="previous" type="button" id="previous-stop" aria-label="Previous world">Previous</button>
+        <button class="next" type="button" id="next-stop">Next world</button>
       </div>
     </nav>
   </section>
 
-  <div class="phase" id="phase" hidden><span class="caption" id="phase-text">Warp drive engaged</span></div>
-  <p class="fallback sr-only" id="fallback" role="status" hidden>The 3D viewport is unavailable. The résumé tour is ready.</p>
+  <div class="scan-aperture" aria-hidden="true">
+    <div class="surface-scan" id="surface-scan" hidden><i></i><i></i><i></i><i></i><span></span></div>
+  </div>
+  <aside id="viewport-readout" class="viewport-readout" aria-hidden="true" hidden>
+    <span class="viewport-line"></span>
+    <span id="readout-state"></span>
+    <span class="viewport-line"></span>
+  </aside>
+  <aside class="flight-instruments" id="phase" aria-label="Flight controls" hidden>
+    <div class="flight-reticle" aria-hidden="true"><span></span></div>
+    <div class="flight-status">
+      <p id="phase-text"></p>
+      <div class="flight-meter" aria-hidden="true"><span id="flight-progress"></span></div>
+      <p class="steer-hint" id="steer-hint">Drag to steer <span>· WASD / arrows</span></p>
+    </div>
+  </aside>
+  <p class="sr-only" id="fallback" role="status" hidden>3D is unavailable. The résumé route is ready.</p>
   <p class="sr-only" id="announcement" role="status"></p>
 </main>
 
-<footer class="foot">
-  <div class="controls" id="render-controls">
-    <p class="caption" id="render-label">Render mode</p>
-    <div class="mode-buttons" role="group" aria-labelledby="render-label">
-      <button type="button" data-mode="0" aria-pressed="true">3D</button>
-      <button type="button" data-mode="1" aria-pressed="false">ASCII</button>
-      <button type="button" data-mode="2" aria-pressed="false">Dither</button>
-    </div>
-  </div>
-  <div class="instrument" id="camera-controls">
-    <span class="hint">Drag to orbit · Scroll to zoom</span>
-    <div class="zoom" aria-label="Camera zoom">
-      <button class="pill" id="zoom-out" aria-label="Zoom out" type="button">−</button>
-      <button class="pill" id="zoom-in" aria-label="Zoom in" type="button">+</button>
-    </div>
-  </div>
-</footer>
 <!-- The embedded data lets the downloaded file display the tour on its own. The hosted page uses PROJECTS.js. -->
 <script id="resume-data" type="application/json">[{"id":"fulcrum","title":"Fulcrum","position":"Senior Software Engineer","dates":"2025 - Present","description":"Fulcrum builds AI-powered workflows for insurance agencies — automating document processing, data extraction, and policy operations end to end. I work across the stack on agentic document pipelines, chat-driven workflows, and the platform that orchestrates them. (Placeholder description — replace with the real one.)","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"AI Agents","type":"Technology"},{"title":"Temporal","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://withfulcrum.com"}],"colors":{"background":"#f5a623","primary":"#f5a623"}},{"id":"greenline","title":"greenline.trading","position":"Founder","dates":"2024","description":"greenline.trading is an automated stock investing platform — rules-based strategies that watch the market and execute for you. I designed and built the product end to end. (Placeholder description — replace with the real one.)","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Trading APIs","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://greenline.trading"}],"colors":{"background":"#22c55e","primary":"#22c55e"}},{"id":"inspectmind","image":"./images/inspectmind.png","title":"InspectMind.AI","position":"Senior Software Engineer","dates":"October 2024 - Present","description":"InspectMind is a Y-Combinator AI-powered platform that transforms photos and notes taken on-site into comprehensive, customized reports. As a Senior Software Engineer, I lead various projects and have successfully shipped numerous features, including camera functionality, real-time collaboration, markup tools, AI-generated reports, user authentication, push notifications, offline support, and more.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"DynamoDB","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"React Native","type":"Technology"},{"title":"React Native Web","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"AWS","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"}],"links":[{"label":"Website","link":"https://www.inspectmind.ai"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/inspectmind-ai/id6475725008"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.inspectmindapp&hl=en_US"}],"colors":{"background":"#ce6fd3","primary":"#ce6fd3"}},{"id":"ready","image":"./images/ready.svg","title":"Ready.net","position":"Fullstack Engineer, Platform Frontend Lead","dates":"June 2020 - June 2024","description":"Ready is a Y-Combinator (S20) funded platform specializing in providing internet services to internet service providers. As the Lead Frontend Engineer I built out the entire frontend clients for an enterprise BSS/OSS solution for ISPs, a subscriber facing subscription management portal (both web & mobile app). Built and maintained a large codebase over the span of 4 years. Led various teams and product design efforts for the frontend. Spearheaded the development of developer experience focused tools and libraries such as the shared React.js component library and the creation of frontend guidelines and standard shared across numerous repos.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Apollo","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"Jest","type":"Technology"},{"title":"GCP","type":"Technology"},{"title":"Jenkins","type":"Technology"},{"title":"Node.js","type":"Technology"}],"links":[{"label":"Website","link":"https://ready.net"}],"colors":{"background":"#706FD3","primary":"#706FD3"}},{"id":"blazebuddies","image":"./images/blazebuddies.png","imageStyle":"margin-left: -12px;","title":"Howlix","position":"Founder, Frontend Developer & Designer","dates":"January 2020 - June 2020","description":"Howlix enables peer-to-peer, fully encrypted live streams and group video chats. I put together and styled the frontend client with a homemade single-page-application (SPA) framework using vanilla JavaScript, HTML, & CSS. I designed the logo as well as the overall UI and UX of the site.","tags":[{"title":"Socket.io","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"Peer.js","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://howlix.com"}],"colors":{"background":"#4a90e2","primary":"#e7596a"}},{"id":"donedingo","image":"./images/donedingo.png","imageStyle":"margin-left: -12px;","title":"Donedingo","position":"Founder","dates":"October 2019 - December 2019","description":"Donedingo is your private personal project planner based off of OKR and KPI techniques. This was a project for CSCI 3010 at the Univeristy of Colorado, Boulder during the semester of fall 2019. I built this project with a React.js frontend, CSS Modules for style, Firebase Auth for user accounts, Firebase Firestore for the database and storage, and custom unit tests for all database queries and mutations.","tags":[{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Firebase Auth","type":"Technology"},{"title":"Firebase Firestore","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://donedingo.herokuapp.com"}],"colors":{"background":"#302b63","primary":"#ffaf7b"}},{"id":"soapely","image":"./images/soapely.png","title":"Soapely","position":"Software Developer Consultant","dates":"July 2019 - October 2019","description":"Soapely brings car washes and detailing to your driveway in 30 minutes or less. I desgined the logo, graphics, UI, & UX of the site and built the entire frontend in React.js & CSS Modules with a data layer of Apollo + GraphQL.","tags":[{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"UI/UX","type":"SKill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Firebase Auth","type":"Technology"}],"links":[{"label":"Website","link":"https://soapelyapp.com"}],"colors":{"background":"#58b8bf","primary":"#58b8bf"}},{"id":"appearix","image":"./images/appearix.png","title":"Appearix","position":"Founder, VP Engineering","dates":"December 2018 - January 2020","description":"Appearix is a single place to discover, create, and share events. I designed the logos, modified wireframes, styled the client, and built out the entire frontend interface in React.js, Apollo/GraphQL, CSS Modules. I also built out an entire app using React Native that was deployed to both the iOS app store and the Google Play store. Worked on event outreach with the administration at University of Colorado, Boulder and various clubs there too.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://appearix.com"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/appearix/id1474876873"}],"colors":{"background":"#4a90e2","primary":"#4a90e2"}},{"id":"presearch","image":"./images/presearch.png","title":"Presearch","position":"Software Developer Consultant","dates":"October 2017 - December 2018","description":"Presearch is an open, decentralized search engine that rewards community members with PRE, Presearch's cryptocurrency token, for their use of the engine. I built an entire frontend for this search engine using the bing API, Socket.io, React.js, CSS Modules, GraphQL, & Apollo. I also setup and built out a browser + search engine prototype in Electron and vanilla Javascript, HTML, and CSS. There is also a version with alternative results called Dsearch.com.","tags":[{"title":"Electron","type":"Technology"},{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://engine.presearch.org"},{"label":"Dsearch.com","link":"https://dsearch.com"}],"colors":{"background":"#127fff","primary":"#127fff"}},{"id":"magnifyprogress","image":"./images/magnifyprogress.png","title":"Magnify.Progress","position":"Frontend Engineer","dates":"July 2017 - July 2018","description":"Magnify Progress is a political social network that allows you to take action today and make a difference in your local politics. Assisted in front-end development of React.js components and assembly of React Native iOS/Android app. Facilitated UX/UI and overall design of website and mobile app.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://www.magnifyprogress.com/"},{"label":"iOS App Store","link":"https://itunes.apple.com/us/app/magnify-progress/id1345672005"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.magnifyprogress"}],"colors":{"background":"#6090c9","primary":"#847aa0"}},{"id":"realid","image":"./images/realid.png","title":"Real Identities","position":"Freelance Web Developer","dates":"August 2016 - February 2017","description":"Real Identities help vendors check and verify the integrity of an ID card. Remodeled the user interface and assembled entire website from scratch. Used HTML, CSS, Javascript, and PHP in both design and development of website. Created SEO focused design and interface.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"PHP","type":"Language"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"SEO","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://realidentities.com"}],"colors":{"background":"#628ba1","primary":"#628ba1"}},{"id":"harvix","title":"\u003ch1 style=\"color: white;\">Har\u003cspan style=\"color: red;\">vix\u003c/span>\u003c/h1>","position":"Founder, Web Developer","dates":"January 2011 - August 2015","description":"Harvix is a research engine designed to provide students with relevant data upfront. I developed the front-end aspects for a new web search engine for students. I recruited and collaborated successfully with an international team while acquiring partnerships with WolframAlpha, Seattle Public Schools, and Reddit. Organized meetings with Sequoia Union High School District about widespread implementation.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"Web Application","type":"Skill"},{"title":"Recruiting","type":"Skill"},{"title":"Marketing","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"}],"links":[{"label":"Website","link":"https://harvix.com"}],"colors":{"background":"#000000","primary":"#ff0000"}}]</script>
 <script>
@@ -459,7 +527,8 @@ const sceneConfig = { mode: 0, detail: 'balanced', color: colors.violet, selecte
 let view = 'intro';
 let scene;
 let launchTimer;
-let flightDuration = 1400;
+let flightDuration = 4600;
+let targetStop = -1;
 
 for (const [index, stop] of stops.entries()) {
   $('route-stop').append(new Option(index ? stop.title : 'Homeworld · Bio', index));
@@ -486,14 +555,14 @@ function createParagraph(text, className) {
 
 function showLog(index) {
   const stop = stops[index];
-  const next = stops[index + 1];
   const bio = index === 0;
   const title = $('stop-title');
   const logo = $('stop-image');
   const content = $('stop-body');
   const stopColor = index ? stop.colors?.primary : '#75e4ff';
-  $('flight-log').style.setProperty('--planet-color', /^#[a-f\d]{3}(?:[a-f\d]{3})?$/i.test(stopColor || '') ? stopColor : '#a691ee');
-  $('stop-type').textContent = bio ? 'Homeworld · Bio' : 'Experience';
+  $('flight-log').style.setProperty('--planet-color', /^#[a-f\d]{3}(?:[a-f\d]{3})?$/i.test(stopColor || '') ? stopColor : '#e4b6a3');
+  $('flight-log').style.setProperty('--readout', 'color-mix(in srgb, var(--planet-color, #ffc88a), #ffe5c4 72%)');
+  $('stop-type').textContent = bio ? 'Planetary scan · Homeworld' : 'Planetary scan · Work archive';
   $('route-count').textContent = (index+1) + ' / ' + stops.length;
   $('route-progress').max = stops.length;
   $('route-progress').value = index + 1;
@@ -533,16 +602,16 @@ function showLog(index) {
   content.append(links);
   $('route-stop').value = index;
   $('previous-stop').disabled = bio;
-  $('next-stop').textContent = next ? 'Next stop' : 'Back to launch';
-  $('next-destination').textContent = next ? 'Next · ' + next.title : 'Final stop';
+  $('next-stop').textContent = index === stops.length - 1 ? 'Return to launch' : 'Next world';
   $('stop-reading').scrollTop = 0;
 }
 
 function setView(next) {
   view = document.body.dataset.view = next;
   $('intro').hidden = $('ship-tag').hidden = next !== 'intro';
-  $('flight-log').hidden = next !== 'log';
-  $('phase').hidden = next !== 'warp';
+  $('flight-log').hidden = next !== 'bridge';
+  $('phase').hidden = next !== 'flight';
+  $('viewport-readout').hidden = $('surface-scan').hidden = next !== 'bridge' || !scene?.available;
   $('back').hidden = next === 'intro';
   scene?.setView(next);
 }
@@ -552,19 +621,24 @@ function focusFlightLog() {
 }
 
 function travelTo(index) {
-  if (!stops[index] || view === 'warp' || sceneConfig.selected === index) return;
+  if (!stops[index] || view === 'flight' || sceneConfig.selected === index) return;
   const arrive = () => {
     sceneConfig.selected = index;
     showLog(index);
-    setView('log');
+    $('readout-state').textContent = (index === 0 ? 'Homeworld' : stops[index].title) + ' · Orbit locked';
+    setView('bridge');
     focusFlightLog();
   };
   if (!scene?.available || motion.matches) { arrive(); return; }
-  flightDuration = view === 'intro' ? 1560 : 940;
+  targetStop = index;
+  flightDuration = view === 'intro' ? 4650 : 3850;
   const destination = index ? stops[index].title : 'Homeworld';
-  $('phase-text').textContent = 'Warp to ' + destination;
+  $('phase-text').textContent = 'Departing for ' + destination;
+  $('flight-progress').style.transform = 'scaleX(0)';
+  $('steer-hint').hidden = false;
+  $('phase').classList.remove('entering');
   $('announcement').textContent = 'Traveling to ' + destination;
-  setView('warp');
+  setView('flight');
   launchTimer = setTimeout(() => {
     arrive();
     $('announcement').textContent = 'Arrived at ' + destination;
@@ -574,6 +648,7 @@ function travelTo(index) {
 function returnToLaunch() {
   clearTimeout(launchTimer);
   sceneConfig.selected = -1;
+  targetStop = -1;
   $('announcement').textContent = '';
   setView('intro');
   $('engage').focus({ preventScroll: true });
@@ -608,8 +683,6 @@ document.addEventListener('keydown', event => {
   if (!$('settings').hidden) toggleSettings(false, true);
   else if (view !== 'intro') returnToLaunch();
 });
-[[$('zoom-in'), .86], [$('zoom-out'), 1.16]].forEach(([button, factor]) =>
-  button.addEventListener('click', () => scene?.zoom(factor)));
 $('reset').addEventListener('click', () => scene?.reset());
 for (const button of modeButtons) {
   button.addEventListener('click', () => {
@@ -650,7 +723,7 @@ function makeScene(T) {
   const gl = new T.WebGLRenderer({ alpha: false, antialias: false, powerPreference: 'high-performance' });
   const canvas = gl.domElement;
   canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label', 'Interactive space scene. Use arrow keys to orbit and plus or minus to zoom.');
+  canvas.setAttribute('aria-label', 'Starship viewport. Drag or use arrow keys to look around. In flight, drag or use WASD to steer.');
   $('viewport').append(canvas);
   gl.shadowMap.enabled = true;
   gl.shadowMap.type = T.PCFShadowMap;
@@ -711,7 +784,7 @@ function makeScene(T) {
       image: { value: target.texture }, glow: { value: blurred.texture },
       resolution: { value: new T.Vector2() }, palette: { value: new T.Color() },
       mode: { value: 0 }, scale: { value: 1 }, glyphAtlas: { value: glyphAtlas },
-      glyphCount: { value: glyphs.length }, flash: { value: 0 }, bloom: { value: 1 }
+      glyphCount: { value: glyphs.length }, flash: { value: 0 }, shutter: { value: 0 }, bloom: { value: 1 }
     },
     vertexShader: fullScreenVertex,
     fragmentShader: `
@@ -720,7 +793,7 @@ function makeScene(T) {
       uniform vec2 resolution;
       uniform vec3 palette;
       uniform int mode;
-      uniform float scale, glyphCount, flash, bloom;
+      uniform float scale, glyphCount, flash, shutter, bloom;
       float brightness(vec3 c) { return dot(c, vec3(.2126,.7152,.0722)); }
       vec3 lit(vec2 p) {
         vec3 c = texture2D(image,p).rgb + texture2D(glow,p).rgb * .33 * bloom;
@@ -762,7 +835,8 @@ function makeScene(T) {
         } else {
           c = lit(vUv);
         }
-        c = mix(c, vec3(.92,.81,1.0), flash);
+        c = mix(c, vec3(.49,.36,.85), flash);
+        c = mix(c, vec3(.004,.002,.008), shutter);
         gl_FragColor = vec4(c,1.0);
         #include <colorspace_fragment>
       }`,
@@ -1353,12 +1427,147 @@ function makeScene(T) {
   };
   let viewportWidth = 1, viewportHeight = 1, compact = false;
   let activeView = 'intro', stateStarted = 0, lastFrame = performance.now(), elapsed = 0;
-  let ratio = 1, quality = settings.balanced, warpAmount = 0;
+  let ratio = 1, quality = settings.balanced;
   let zoomTarget = 1, yawTarget = 0, pitchTarget = .095;
   let yaw = yawTarget, pitch = pitchTarget, distance = 16;
   let pointerX = 0, pointerY = 0, lastPointer, drag = false, pinchDistance = 0;
   let running = true;
   const contacts = new Map();
+
+  const cockpit = new T.Group();
+  camera.add(cockpit);
+  const cockpitMaterial = new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, toneMapped: false });
+  let cockpitMesh;
+
+  function rebuildCockpit(shortScreen) {
+    const points = [], colors = [];
+    const vertical = heightAt(1), horizontal = widthAt(1);
+    const shell = [0x100d17,0x1e1a28,0x30273a,0x433245,0x221d2d];
+    const rail = 0xb96649, gold = 0xffbb79, violet = 0x966778, green = 0x79bda5;
+    function polygon(vertices, tones) {
+      const shades = (Array.isArray(tones) ? tones : vertices.map(() => tones)).map(tone => new T.Color(tone));
+      const add = index => {
+        const [x,y,depth] = vertices[index];
+        const color = shades[index];
+        points.push(x*depth*horizontal,y*depth*vertical,-depth);
+        colors.push(color.r,color.g,color.b);
+      };
+      for (let i = 1; i < vertices.length-1; i++) {
+        add(0);
+        add(i);
+        add(i+1);
+      }
+    }
+    function ribbon(a, b, tones) {
+      for (let i = 0; i < a.length-1; i++) polygon([a[i],a[i+1],b[i+1],b[i]], tones);
+    }
+    function strip(x1,y1,x2,y2,depth,shade) {
+      polygon([[x1,y1,depth],[x2,y1,depth],[x2,y2,depth],[x1,y2,depth]],shade);
+    }
+    const lower = compact ? .13 : -.22;
+    const sill = compact ? .07 : -.272;
+    const screenTop = compact ? .018 : shortScreen ? -.178 : -.267;
+    const screenLeft = compact ? -.944 : -.584;
+    const screenRight = compact ? .944 : .892;
+
+    // Layered forward window frame. Different depths give the jambs a beveled profile.
+    const lip = compact ? .975 : .895;
+    const upper = [[-1.10,.55],[-.90,.75],[-.68,lip],[-.40,lip+.045],
+      [.40,lip+.045],[.68,lip],[.90,.75],[1.10,.55]];
+    const roof = upper.map(([x]) => [x,1.23,2.75]);
+    const frontLip = upper.map(([x,y]) => [x,y,3.66]);
+    const innerLip = upper.map(([x,y]) => [x,y-.027,3.58]);
+    ribbon(roof,frontLip,[shell[0],shell[0],shell[2],shell[2]]);
+    ribbon(frontLip,innerLip,[shell[3],shell[3],rail,rail]);
+    ribbon(innerLip,upper.map(([x,y]) => [x,y-.034,3.57]),gold);
+    const cross = compact ? .46 : .36;
+    strip(-cross,1.025,cross,1.012,3.64,rail);
+
+    for (const side of [-1,1]) {
+      const outer = [[side*1.25,.95,2.82],[side*1.18,.47,2.8],[side*1.21,lower-.03,2.45],
+        [side*1.23,sill-.075,2.43]];
+      const seam = [[side*1.05,.64,3.6],[side*.94,.349,3.22],[side*.905,lower+.086,3.03],
+        [side*.871,lower-.016,2.94]];
+      const inside = [[side*1.034,.64,3.58],[side*.924,.349,3.19],[side*.889,lower+.086,3.0],
+        [side*.853,lower-.012,2.91]];
+      if (compact) {
+        for (const point of [...seam,...inside]) point[0] += side*.072;
+      }
+      ribbon(outer,seam,[shell[0],shell[1],shell[2],shell[3]]);
+      ribbon(seam,inside,[shell[3],shell[3],rail,rail]);
+      ribbon(inside,inside.map(([x,y,d]) => [x-side*.006,y,d-.012]), gold);
+    }
+
+    // Contoured console deck with a recessed scan screen and independent instrument wells.
+    const arc = [[-1.2,lower+.11],[-.84,lower],[-.47,lower-.016],[0,lower-.022],
+      [.47,lower-.016],[.84,lower],[1.2,lower+.11]];
+    const behind = arc.map(([x,y]) => [x,y,3.48]);
+    const edge = arc.map(([x,y]) => [x,y-.017,3.43]);
+    const fascia = arc.map(([x,y]) => [x,y-.069,3.35]);
+    ribbon(behind,edge,[rail,rail,shell[3],shell[3]]);
+    ribbon(edge,fascia,[shell[3],shell[3],shell[1],shell[1]]);
+    ribbon(fascia,arc.map(([x]) => [x,-1.23,2.38]),[shell[2],shell[2],shell[0],shell[0]]);
+
+    const l = screenLeft, r = screenRight, a = screenTop, b = -.975;
+    polygon([[l-.02,a-.028,2.32],[l+.026,a+.019,2.40],[r-.025,a+.019,2.40],
+      [r+.02,a-.028,2.32],[r+.02,b-.013,2.17],[l-.02,b-.013,2.17]],0x110d18);
+    polygon([[l,a-.025,2.26],[l+.031,a,2.32],[r-.032,a,2.32],
+      [r,a-.025,2.26],[r,b,2.13],[l,b,2.13]],
+      [0x180f1b,0x201323,0x1a1423,0x17121d,0x0d0b13,0x100e17]);
+    strip(l+.03,a-.004,r-.03,a+.003,2.19,rail);
+    strip(l+.034,a-.001,l+(r-l)*.28,a+.003,2.18,gold);
+    strip(r-.15,a-.001,r-.035,a+.003,2.18,violet);
+    strip(l+.018,b+.004,r-.018,b-.001,2.06,0x4e3442);
+    for (let i = 0; i < 24; i++) {
+      const y = lerp(a-.054,b+.035,i/24);
+      strip(l+.016,y,r-.015,y-.0009,2.04,0x1e1725);
+    }
+
+    if (!compact) {
+      polygon([[-.929,sill-.052,2.54],[-.660,sill-.079,2.44],[-.623,-.92,2.30],
+        [-.976,-.94,2.30]], [0x12141f,0x17151f,0x1c1621,0x15131d]);
+      const cx = -.801, cy = -.59, rx = .121, ry = .157;
+      function circle(radius, start, end, color) {
+        const ring = Array.from({ length: 34 }, (_, index) => lerp(start,end,index/33));
+        const stroke = radius < .54 ? .018 : .013;
+        const angles = spread => ring.map(t => [cx + rx*spread*Math.cos(t),cy + ry*spread*Math.sin(t),2.19]);
+        ribbon(angles(radius), angles(radius-stroke), color);
+      }
+      circle(1,0,tau,0x638e80);
+      circle(.76,0,tau,0x385c57);
+      circle(.49,0,tau,0x476657);
+      circle(1.05,.33,1.78,gold);
+      circle(1.05,2.80,4.45,rail);
+      strip(cx-.10,cy-.002,cx+.10,cy+.002,2.18,0x45645d);
+      strip(cx-.002,cy-.13,cx+.002,cy+.13,2.18,0x45645d);
+      polygon([[cx-.021,cy-.018,2.13],[cx+.025,cy+.069,2.13],[cx+.016,cy-.002,2.13]],green);
+      for (let i = 0; i < 9; i++) {
+        const x = -.943+i*.033;
+        const height = .021+(i%3)*.006;
+        strip(x,-.815,x+.023,-.815+height,2.12,[rail,violet,gold][i%3]);
+        strip(x,-.866,x+.023,-.856,2.12,0x42343f);
+      }
+    }
+
+    for (const side of [-1,1]) {
+      const place = compact ? .872 : .95;
+      for (let i=0;i<5;i++) {
+        const x = side*(place-i*.025);
+        const y = compact ? .073 : -.272;
+        strip(x-.008,y-.003,x+.008,y+.005,2.13,[gold,rail,green,violet,rail][i]);
+      }
+    }
+    const geometry = new T.BufferGeometry();
+    geometry.setAttribute('position',new T.Float32BufferAttribute(points,3));
+    geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+    if (cockpitMesh) {
+      cockpit.remove(cockpitMesh);
+      cockpitMesh.geometry.dispose();
+    }
+    cockpitMesh = new T.Mesh(geometry,cockpitMaterial);
+    cockpitMesh.frustumCulled = false;
+    cockpit.add(cockpitMesh);
+  }
 
   function resize() {
     viewportWidth = Math.max(1, $('viewport').clientWidth);
@@ -1379,6 +1588,7 @@ function makeScene(T) {
     key.castShadow = quality.shadow;
     camera.aspect = viewportWidth / viewportHeight;
     camera.updateProjectionMatrix();
+    rebuildCockpit(matchMedia('(max-height: 535px) and (orientation: landscape)').matches);
 
     heroPlanet.group.position.set(widthAt(30)*.83, heightAt(30)*.27, -15);
     if (compact) {
@@ -1402,91 +1612,214 @@ function makeScene(T) {
     atmospheres.forEach(({ haze, atmosphereColor }) => haze.material.uniforms.color.value.copy(atmosphereColor).lerp(tint, .29));
   }
 
+  const launchAnchor = new T.Vector3();
+  const viewAim = new T.Vector3();
+  const approachAim = new T.Vector3();
+  const bridgeDome = new T.Vector3();
+  const flightOrigin = new T.Vector3();
+  const flightOrientation = camera.quaternion.clone();
+  const scanCenter = new T.Vector3();
+  const scanProjection = new T.Vector3();
+  const flightKeys = new Set();
+  const steeringKeys = {
+    a: [-1,0], arrowleft: [-1,0], d: [1,0], arrowright: [1,0],
+    w: [0,1], arrowup: [0,1], s: [0,-1], arrowdown: [0,-1]
+  };
+  let helmX = 0, helmY = 0, helmGoalX = 0, helmGoalY = 0;
+  let flightBeat = -1;
+  const flightMeter = $('flight-progress');
+  const flightOverlay = $('phase');
+  const flightLabel = $('phase-text');
+  const flightReticle = flightOverlay.querySelector('.flight-reticle');
+  const scanner = $('surface-scan');
+
   function reset() {
     zoomTarget = 1;
     yawTarget = 0;
-    pitchTarget = activeView === 'intro' ? .095 : .04;
+    pitchTarget = .095;
+    helmGoalX = helmGoalY = 0;
   }
+
   function setSceneView(next) {
+    const last = activeView;
     activeView = next;
     stateStarted = performance.now();
-    if (next === 'log') preparePlanet(sceneConfig.selected);
-    if (next !== 'warp') reset();
+    flightKeys.clear();
+    if (next === 'bridge') {
+      preparePlanet(sceneConfig.selected);
+      if (last !== 'flight') reset();
+    } else if (next === 'flight') {
+      flightBeat = -1;
+      flightOrigin.copy(camera.position);
+      flightOrientation.copy(camera.quaternion);
+      helmGoalX = helmGoalY = 0;
+      zoomTarget = 1;
+    } else {
+      reset();
+    }
   }
-  function zoom(factor) { zoomTarget = clamp(zoomTarget * factor, .59, 1.85); }
+
+  function zoom(factor) {
+    zoomTarget = activeView === 'intro'
+      ? clamp(zoomTarget*factor,.62,1.7) : clamp(zoomTarget*factor,.78,1.46);
+  }
+
+  function steer(x, y) {
+    helmGoalX = clamp(helmGoalX + x, -1, 1);
+    helmGoalY = clamp(helmGoalY + y, -1, 1);
+  }
 
   function updateFlight(now, dt) {
     const seconds = (now-stateStarted)/1000;
     const reduce = motion.matches;
     const idle = reduce ? 0 : elapsed;
-    const inWarp = activeView === 'warp';
-    const departingLaunch = inWarp && sceneConfig.selected < 0;
-    const isIntro = activeView === 'intro' || departingLaunch;
-    const time = inWarp ? clamp(seconds*1000/flightDuration, 0, 1) : 0;
-    const arrival = activeView === 'log' && !reduce ? smooth(0, .88, seconds) : 1;
-    const exit = smooth(.15, .95, time);
-    warpAmount = inWarp ? smooth(.13,.47,time) * (1-smooth(.79,1,time)) : 0;
+    const inFlight = activeView === 'flight';
+    const progress = inFlight ? clamp(seconds*1000/flightDuration,0,1) : 0;
+    const launch = activeView === 'intro';
+    const beginsExterior = sceneConfig.selected < 0;
+    const departingBridge = inFlight && !beginsExterior && progress < .13;
+    const enteringBridge = inFlight && progress >= .806;
+    const inside = activeView === 'bridge' || departingBridge || enteringBridge;
+    const approach = inFlight ? smooth(.49,.79,progress) : 1;
+    const entry = enteringBridge ? smooth(.806,.921,progress) : 1;
+    const departure = departingBridge ? 1-smooth(.01,.13,progress) : 1;
+    const authority = inFlight ? 1-smooth(.61,.80,progress) : 1;
+    const launchBlend = inFlight && beginsExterior ? smooth(0,.24,progress) : 1;
+    const ease = reduce ? 1 : 1-Math.exp(-dt*6.5);
+    const launchDistance = compact ? 19.4 : 15.35;
+    const launchX = widthAt(launchDistance)*(compact ? -.026 : .405);
+    const launchY = compact ? heightAt(launchDistance)*.30 : -.17;
+    const launchYaw = -1.10+.055*Math.sin(idle*.35);
+    const launchPitch = .24+.025*Math.sin(idle*.4);
+    const launchRoll = .26+.028*Math.sin(idle*.48);
+    const launchScale = compact ? Math.min(1.04,camera.aspect*1.40) : 1;
 
-    foreground.visible = isIntro;
-    orbitView.visible = !isIntro && Boolean(currentPlanet);
-    let baseDistance;
-    let offsetX, offsetY;
-    if (isIntro) {
-      baseDistance = compact ? 19.4 : 15.35;
-      offsetX = compact ? -widthAt(baseDistance)*.026 : widthAt(baseDistance)*.405;
-      offsetY = compact ? heightAt(baseDistance)*.30 : -.17;
-      ship.position.set(offsetX - (compact ? .46 : 3.5)*time*time, offsetY+.14*Math.sin(idle*.56)+time*1.3, -22*time*time*time);
-      ship.rotation.set(.24 - time*.16 + .025*Math.sin(idle*.4), -1.10 - time*.85 + .055*Math.sin(idle*.35), .26+.028*Math.sin(idle*.48)-time*.32);
-      ship.scale.setScalar(compact ? Math.min(1.04, camera.aspect*1.40) : 1);
-      heroPlanet.surface.rotation.y = .92 + idle*.018;
-      moon.surface.rotation.y = .32 + idle*.023;
-    } else {
-      baseDistance = compact ? 9.35 : 10.2;
-      offsetX = compact ? 0 : -widthAt(baseDistance)*.37;
-      offsetY = compact ? heightAt(baseDistance)*.47 : heightAt(baseDistance)*.045;
-      const bodyScale = compact ? Math.min(.66,camera.aspect*.93) : 1;
-      orbitView.position.set(offsetX - .60*(1-arrival) - 2.4*exit, offsetY, -3.3*exit);
-      orbitView.scale.setScalar(bodyScale * (1 - .13*(1-arrival) - .35*exit));
-      if (currentPlanet) currentPlanet.surface.rotation.y = .32 + sceneConfig.selected*.27 + idle*.091;
-
-      const flybyDepth = compact ? 2.95 : 5.3;
-      const perspective = (baseDistance-flybyDepth)/(baseDistance-1.6);
-      const trailX = widthAt(baseDistance)*(compact ? -.44 : -.45)*perspective;
-      const trailY = heightAt(baseDistance)*(compact ? .22 : -.47)*perspective;
-      ship.position.set(trailX - (1-arrival)*3.1 + 2.3*exit, trailY+.07*Math.sin(idle*.65), flybyDepth - 16*exit);
-      ship.rotation.set(.23, -.97 - .72*exit + .15*Math.sin(idle*.41), .16+.10*Math.sin(idle*.44));
-      ship.scale.setScalar((compact ? .105 : .31)*perspective);
+    for (const key of flightKeys) {
+      const [x,y] = steeringKeys[key];
+      steer(x*dt*1.3,y*dt*1.3);
     }
-    nextAnchor.set(offsetX,offsetY,0);
+    if (inFlight && !contacts.size && !flightKeys.size) {
+      helmGoalX *= Math.exp(-dt*2.6);
+      helmGoalY *= Math.exp(-dt*2.6);
+    }
+    helmX = lerp(helmX,helmGoalX,ease);
+    helmY = lerp(helmY,helmGoalY,ease);
+    const controlX = helmX*authority;
+    const controlY = helmY*authority;
 
-    const ease = reduce ? 1 : 1-Math.exp(-dt*5.8);
-    anchor.lerp(nextAnchor, ease);
-    distance = lerp(distance, baseDistance * zoomTarget, ease);
-    yaw = lerp(yaw, yawTarget, ease);
-    pitch = lerp(pitch, pitchTarget, ease);
+    foreground.visible = launch || (inFlight && beginsExterior && launchBlend < .94);
+    orbitView.visible = !launch && (inside || progress > .28);
+    cockpit.visible = inside;
+    cockpit.position.set(0,-.43*(1-entry)-.28*(1-departure),.51*(1-entry)+.4*(1-departure));
+    cockpit.rotation.z = (.023*(1-entry)-.018*(1-departure))*(compact ? .60 : 1);
+    ship.visible = !inside;
+    heroPlanet.surface.rotation.y = .92+idle*.018;
+    moon.surface.rotation.y = .32+idle*.023;
 
-    // Orbit around the current subject and retain room for the résumé text.
-    spherical.set(distance, Math.PI/2 - pitch, yaw);
-    cameraOffset.setFromSpherical(spherical);
-    camera.position.copy(anchor).add(cameraOffset);
-    camera.lookAt(anchor);
-    camera.translateX(-anchor.x);
-    camera.translateY(-anchor.y);
+    if (launch) {
+      ship.position.set(launchX,launchY+.14*Math.sin(idle*.56),0);
+      ship.rotation.set(launchPitch,launchYaw,launchRoll);
+      ship.scale.setScalar(launchScale);
+      launchAnchor.set(launchX,launchY,0);
+      anchor.lerp(launchAnchor,ease);
+      distance = lerp(distance,launchDistance*zoomTarget,ease);
+      yaw = lerp(yaw,yawTarget,ease);
+      pitch = lerp(pitch,pitchTarget,ease);
+      spherical.set(distance,Math.PI/2-pitch,yaw);
+      camera.position.copy(anchor).add(cameraOffset.setFromSpherical(spherical));
+      camera.lookAt(anchor);
+      camera.translateX(-anchor.x);
+      camera.translateY(-anchor.y);
+    } else {
+      if (inFlight && progress > .23) preparePlanet(targetStop);
+      const planetScale = compact ? Math.min(.86,camera.aspect*1.45) : 1;
+      const distanceToOrbit = departingBridge ? 0 : lerp(31,0,approach);
+      orbitView.position.set(0,compact ? .76 : .66,-2-distanceToOrbit);
+      orbitView.rotation.z = .10*Math.sin(idle*.21);
+      orbitView.scale.setScalar(planetScale*(departingBridge ? 1 : lerp(.66,1,approach)));
+      if (currentPlanet) currentPlanet.surface.rotation.y = .32+currentIndex*.27+idle*.047;
+
+      if (inside) {
+        const desiredDistance = compact ? 10.8 : 10.65;
+        distance = lerp(distance,desiredDistance*zoomTarget,ease);
+        camera.position.set(helmX*.16, .27+helmY*.13, distance - (1-entry)*.24 - (1-departure)*.16);
+        camera.lookAt(helmX*(compact ? -.53 : -.74), (compact ? -.80 : -.38)-helmY*.71,-1.1);
+        camera.rotateZ(-helmX*.037);
+      } else {
+        const chaseDistance = compact ? 15.85 : 13.05;
+        const dolly = smooth(.61,.797,progress);
+        const chaseY = (compact ? -1.08 : -1.13) + controlY*.50;
+        const chaseZ = 1.8-.85*smooth(.28,.53,progress);
+        ship.position.set(lerp(launchX,controlX*(compact ? .55 : 1.25),launchBlend),
+          lerp(launchY,chaseY+.49*approach,launchBlend),lerp(0,chaseZ,launchBlend));
+        ship.rotation.set(lerp(launchPitch,.19-controlY*.14-.18*approach,launchBlend),
+          lerp(launchYaw,-Math.PI+.20+controlX*.30-.25*approach,launchBlend),
+          lerp(launchRoll,-.28*controlX+.14*Math.sin(progress*7)*approach,launchBlend));
+        ship.scale.setScalar(lerp(launchScale,compact ? .45 : .63,launchBlend));
+        ship.updateMatrixWorld();
+        ship.localToWorld(bridgeDome.set(0,1.04,nose));
+
+        const departureAim = .16*(1-launchBlend);
+        camera.position.set(controlX*.26, lerp(launchDistance*.095,.32,launchBlend),
+          lerp(launchDistance,chaseDistance,launchBlend));
+        camera.position.lerp(approachAim.copy(bridgeDome).add(cameraOffset.set(.09,.16,1.04)),dolly);
+        viewAim.set(controlX*.12, departureAim-.12+controlY*.13, -3.5);
+        viewAim.lerp(bridgeDome,dolly);
+        camera.lookAt(viewAim);
+        camera.rotateZ(-.068*controlX);
+        if (beginsExterior && launchBlend < 1) {
+          camera.position.lerp(flightOrigin,1-launchBlend);
+          camera.quaternion.slerp(flightOrientation,1-launchBlend);
+        }
+        distance = compact ? 10.8 : 10.65;
+      }
+    }
     camera.updateMatrixWorld();
 
-    warp.visible = inWarp && warpAmount > 0;
+    if (activeView === 'bridge' && currentPlanet) {
+      currentPlanet.group.getWorldPosition(scanCenter);
+      scanProjection.copy(scanCenter).project(camera);
+      const radius = 2.37*orbitView.scale.x;
+      const range = scanCenter.distanceTo(camera.position);
+      const pixels = viewportHeight*radius/heightAt(Math.sqrt(Math.max(1,range*range-radius*radius)));
+      scanner.style.left = ((scanProjection.x+1)*viewportWidth*.5).toFixed(1)+'px';
+      scanner.style.top = ((1-scanProjection.y)*viewportHeight*.5).toFixed(1)+'px';
+      scanner.style.width = pixels.toFixed(1)+'px';
+    }
+
+    const warpAmount = inFlight ? smooth(.18,.33,progress)*(1-smooth(.46,.60,progress)) : 0;
+    warp.visible = warpAmount > .005;
     if (warp.visible) {
-      const speed = seconds * (2.65 + time*.64);
-      const length = .21 + warpAmount * 3.8;
-      particles.forEach(([x,y,depth], index) => {
-        const z = .72 + ((depth + 12 - speed) % 1) * 24;
-        warpVertices.set([x*.79, y*.79, -z-length, x,y,-z], index*6);
+      const speed = seconds*(2.45+progress);
+      const length = .19+warpAmount*4.15;
+      const bankX = controlX*.52, bankY = controlY*.36;
+      particles.forEach(([x,y,depth],index) => {
+        const z = .72+((depth+30-speed)%1)*24;
+        warpVertices.set([x*.77+bankX,y*.77+bankY,-z-length,x+bankX,y+bankY,-z],index*6);
       });
       streaks.attributes.position.needsUpdate = true;
-      warp.material.opacity = warpAmount*.92;
+      warp.material.opacity = warpAmount*.89;
     }
-    post.uniforms.flash.value = inWarp ? smooth(.93,1,time)*.58 + Math.pow(warpAmount,6)*.125
-      : activeView === 'log' && !reduce ? (1-smooth(0,.46,seconds))*.24 : 0;
+
+    // Bulkhead occlusion covers the move from the exterior camera to the pilot's seat.
+    const boardingShadow = inFlight ? smooth(.743,.801,progress)*(1-smooth(.818,.921,progress))*.99 : 0;
+    const leavingShadow = inFlight && !beginsExterior
+      ? smooth(.067,.126,progress)*(1-smooth(.135,.20,progress))*.93 : 0;
+    post.uniforms.shutter.value = Math.max(boardingShadow,leavingShadow);
+    post.uniforms.flash.value = Math.pow(warpAmount,6)*.069;
+
+    if (inFlight) {
+      flightReticle.style.translate = (controlX*28).toFixed(1)+'px '+(-controlY*24).toFixed(1)+'px';
+      flightMeter.style.transform = 'scaleX('+progress.toFixed(3)+')';
+      const beat = progress < .24 ? 0 : progress < .50 ? 1 : progress < .75 ? 2 : 3;
+      if (beat !== flightBeat) {
+        flightBeat = beat;
+        const target = targetStop === 0 ? 'Homeworld' : stops[targetStop].title;
+        flightLabel.textContent = ['Departing for '+target,'Warp drive engaged','Approaching '+target,'Entering the bridge'][beat];
+        flightOverlay.classList.toggle('entering',beat === 3);
+        $('steer-hint').hidden = beat === 3;
+      }
+    }
   }
 
   function render(now) {
@@ -1522,15 +1855,19 @@ function makeScene(T) {
   }
 
   function hitPlanet(x, y) {
-    if (activeView !== 'log' || !currentPlanet) return false;
+    if (activeView !== 'bridge' || !currentPlanet) return false;
     const rect = canvas.getBoundingClientRect();
     pointer.set((x-rect.left)/rect.width*2-1, 1-(y-rect.top)/rect.height*2);
     raycaster.setFromCamera(pointer,camera);
     return raycaster.intersectObject(currentPlanet.surface, false).length > 0;
   }
   function orbit(deltaX, deltaY) {
-    yawTarget -= deltaX * .0066;
-    pitchTarget = clamp(pitchTarget + deltaY * .0064, -1.23, 1.28);
+    if (activeView !== 'intro') {
+      steer(deltaX*.009,-deltaY*.009);
+      return;
+    }
+    yawTarget -= deltaX*.0066;
+    pitchTarget = clamp(pitchTarget+deltaY*.0064,-1.23,1.28);
   }
   canvas.addEventListener('pointerdown', event => {
     if (event.button !== 0) return;
@@ -1583,7 +1920,17 @@ function makeScene(T) {
     const magnitude = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewportHeight : 1;
     zoom(Math.exp(clamp(event.deltaY*magnitude,-160,160)*.0014));
   }, { passive: false });
+  document.addEventListener('keydown',event => {
+    const key = event.key.toLowerCase();
+    if (activeView !== 'flight' || !steeringKeys[key] || !$('settings').hidden || event.altKey ||
+      event.metaKey || event.ctrlKey || event.target.matches?.('input, select, textarea, [contenteditable]')) return;
+    event.preventDefault();
+    flightKeys.add(key);
+  });
+  document.addEventListener('keyup',event => flightKeys.delete(event.key.toLowerCase()));
+  window.addEventListener('blur',() => flightKeys.clear());
   canvas.addEventListener('keydown',event => {
+    if (activeView === 'flight' && steeringKeys[event.key.toLowerCase()]) return;
     const actions = {
       ArrowLeft: () => orbit(-23,0), ArrowRight: () => orbit(23,0),
       ArrowUp: () => orbit(0,-23), ArrowDown: () => orbit(0,23),
@@ -1617,7 +1964,8 @@ function makeScene(T) {
 
 function showFallback(show = true) {
   $('fallback').hidden = !show;
-  $('render-controls').hidden = $('camera-controls').hidden = show;
+  document.body.classList.toggle('scene-unavailable', show);
+  $('viewport-readout').hidden = $('surface-scan').hidden = show || view !== 'bridge';
   $('settings-toggle').hidden = show;
   if (show) toggleSettings(false);
 }
