@@ -1,6 +1,6 @@
 # Landing-party plan for the starship résumé
 
-The ship now carries the visitor from launch to standard orbit. The next chapter would let the visitor beam down and discover how a project works on its own world. The complete résumé entry and its links should still be available as soon as the Enterprise reaches orbit.
+The InspectMind pilot is playable. Choose **Beam down** on its bridge record, or open the survey site directly. Both stations and the return trip are available from the arrival point. [Visit the landing site](https://bdesbrisay.github.io/starship.html#landing-party)
 
 ## First mission — InspectMind.AI
 
