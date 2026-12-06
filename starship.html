@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0813">
-<meta name="description" content="Fly the Enterprise from Bryce DesBrisay’s homeworld to twelve experience stops and read the scans from the bridge.">
-<title>Bryce DesBrisay | Starship Résumé</title>
+<meta name="description" content="Captain the Enterprise through Bryce DesBrisay’s interactive résumé. Explore project worlds on foot and complete their field missions.">
+<title>Bryce DesBrisay | The Atlas Expedition</title>
 <style>
   :root {
     color-scheme: dark;
@@ -428,38 +428,94 @@
   .scene-unavailable .mission-screen{opacity:1!important}
   @media(max-height:520px){#world-name{margin-bottom:3px;font-size:.6rem}#stop-type{display:none}.identity-line .stop-image{width:30px;height:30px}}
   @media(max-aspect-ratio:94/100){#world-name{margin-bottom:3px}.identity-line .stop-image{width:37px;height:37px}.glass-reading{padding-left:3px}}
-  #beam-down {align-self:flex-start;margin:3px 4px 3px 0;padding:7px 13px;color:#e4fbff;background:#104356bf;border:1px solid #80def2;border-radius:3px;font:650 .88rem var(--sans)}
-  .record-tools{display:flex;flex:none;align-items:center;gap:8px}
-  #landing {position:fixed;inset:0;z-index:4;pointer-events:none}
-  body[data-view=surface] .veil {opacity:0}
-  .site-picks button {position:absolute;transform:translate(-50%,-100%);background:#0a192ad9;color:#def7ff;border:1px solid #a6dbeaab;border-radius:3px;padding:7px 12px;white-space:nowrap;pointer-events:auto;font:600 .84rem var(--sans)}
-  .site-picks button::after {content:'';position:absolute;left:50%;top:100%;height:14px;border-left:1px solid #b2dce4}
-  .site-picks button[aria-pressed=true] {background:#cbf0ff;color:#143047}
-  .site-log{position:absolute;left:0;right:0;bottom:58px;display:flex;align-items:end;justify-content:space-between;gap:22px;color:#eff8ff;padding:42px 5vw 16px;background:linear-gradient(0deg,#08131afc,#0a1520c9 58%,transparent);text-shadow:0 1px 5px #13212d}
-  .site-copy{max-width:67ch;min-width:0;pointer-events:auto}
-  #surface-project{color:#b6e4ee;font:650 .74rem var(--mono);letter-spacing:.13em;text-transform:uppercase;margin:0 0 6px}
-  #site-heading{font:600 clamp(1.5rem,3.1vw,2.8rem)/1.04 var(--sans);letter-spacing:-.05em;margin:0}
+  #campaign-saved{color:#b0e1db;font:600 .74rem/1.5 var(--mono);margin:10px 0 0}
+  #bridge-order{margin:8px 0 6px;color:#a6eeee;font:650 .82rem/1.4 var(--sans)}
+  #course-order{font:650 .72rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:#b1dfe8;margin:0 0 4px}
+  #beam-down {align-self:start;margin:3px 3px 3px 0;padding:7px 13px;border:1px solid #80def2;border-radius:3px;color:#e2fbff;background:#123f54e8;font:650 .86rem var(--sans)}
+  .record-tools{display:flex;flex:none;align-items:center;gap:7px}
+  #landing{position:fixed;inset:0;z-index:4;pointer-events:none;--field-accent:#c4eddc}
+  body[data-view=surface] .veil{opacity:0}
+  #bearing{position:absolute;top:max(36px,4.55vh);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:white;text-shadow:0 1px 5px #112028;font:600 .74rem var(--mono);letter-spacing:.1em}
+  #bearing span{width:42px;height:6px;background:repeating-linear-gradient(90deg,#e3e7e7a9 0 1px,transparent 1px 10px)}
+  .site-picks button{position:absolute;transform:translate(-50%,-100%);z-index:1;display:inline-flex;gap:7px;align-items:center;padding:6px 10px 6px 6px;border:1px solid #d0e1de77;border-radius:3px;background:#101f27eb;color:#f0f4f0;box-shadow:0 1px 9px #09121b38;white-space:nowrap;pointer-events:auto;font:620 .83rem/1.2 var(--sans)}
+  .site-picks button::before{content:attr(data-order);display:grid;place-items:center;min-width:20px;height:20px;border-radius:2px;background:#d5e5df;color:#24363c;font:650 .69rem var(--mono)}
+  .site-picks button::after{content:'';position:absolute;left:50%;top:100%;height:15px;border-left:1px solid #dce9dfb3}
+  .site-picks button[aria-pressed=true]{border-color:#c9ffec}
+  .field-log{position:absolute;left:0;right:0;bottom:55px;display:flex;align-items:flex-end;gap:clamp(12px,2.2vw,38px);padding:clamp(42px,8vh,95px) 5vw 19px;color:#f6f7ef;background:linear-gradient(0deg,#0a1420f5 0%,#0a1520d6 43%,#0d171f73 73%,transparent);text-shadow:0 1px 6px #162029}
+  .field-copy{flex:1;min-width:0;max-width:72ch;pointer-events:auto}
+  .field-kicker{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font:650 .71rem/1.35 var(--mono);letter-spacing:.105em;text-transform:uppercase}
+  #surface-project{color:#e6eae4}
+  .field-kicker i{display:block;width:20px;height:1px;background:#c4dbd7}
+  #field-state{color:#c6dcd5}#field-state.logged{color:#9df4c7}
+  #site-heading{font:600 clamp(1.8rem,3.2vw,3.5rem)/1.03 var(--sans);letter-spacing:-.045em;margin:7px 0}
   #site-heading:focus{outline:none}
-  #surface-note{font:450 clamp(.94rem,1.22vw,1.18rem)/1.43 var(--sans);margin:7px 0}
-  #surface-links{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:.9rem;color:#a8eaff;text-underline-offset:3px}
-  #sample-photo{width:min(17vw,216px);border:1px solid #b9d7d8aa;align-self:center}
+  #surface-note{font:440 clamp(.96rem,1.17vw,1.18rem)/1.40 var(--sans);margin:0 0 7px;max-height:6em;overflow:auto;overscroll-behavior:contain}
+  #surface-links{display:flex;flex-wrap:wrap;gap:2px 14px;color:#cfecf3;text-underline-offset:3px;font-size:.86rem}
+  #sample-photo{width:min(13vw,166px);align-self:flex-end;border:1px solid #cad8d496;margin-bottom:5px;box-shadow:0 2px 9px #0c121881}
+  .field-orders{pointer-events:auto;margin-left:auto;flex:0 0 auto;max-width:270px;display:grid;gap:6px;align-content:end;color:#e5efed}
+  .order-meter{display:flex;align-items:center;gap:3px;font:550 .71rem var(--mono);text-shadow:0 1px 5px #07121b}
+  .order-meter b{width:24px;height:3px;background:#81929b}
+  .order-meter span{margin-left:4px}
+  [data-stage="1"] .order-meter b:first-child,[data-stage="2"] .order-meter b{background:#a0f2c5}
+  #site-action{min-height:42px;text-align:left;padding:8px 15px;background:#d1eee0;color:#14252a;border:1px solid #e5fbec;border-radius:3px;font:700 .96rem/1.1 var(--sans);box-shadow:0 1px 10px #11182055}
+  #site-action.replay{background:#183440dc;border-color:#68919b;color:#daebe7}
+  .field-options{display:flex;align-items:center;justify-content:space-between;gap:10px;font:550 .69rem/1.4 var(--mono)}
+  #field-overview{border:0;background:transparent;color:#e1eee8;text-decoration:underline;text-underline-offset:3px;padding:0;font:inherit}
+  #variant-wrap{display:flex;gap:8px;align-items:center;font:550 .70rem var(--mono);color:#c9d6d7}
+  #mission-variant{min-width:0;max-width:150px;background:#132632e8;color:#f1f3e9;border:1px solid #718789;border-radius:2px;font:600 .76rem var(--sans);padding:3px 5px}
   #transporter{position:fixed;inset:-7% 0;z-index:8;pointer-events:none;opacity:0;background:repeating-linear-gradient(91deg,transparent 0 3px,#cafaef87 4px,transparent 6px 22px),linear-gradient(0deg,transparent,#99f6ff,transparent)}
-  .surface-text-mode[data-view=surface] #viewport,.scene-unavailable[data-view=surface] #viewport{background:linear-gradient(156deg,#301a39,#754c68 45%,#182634 76%)}
-  .surface-text-mode[data-view=surface] #viewport canvas,.scene-unavailable[data-view=surface] #viewport canvas{visibility:hidden}
+  :is(.surface-text-mode,.scene-unavailable)[data-view=surface] #viewport{background:linear-gradient(0deg,#0d192a33,#0c1a2833),var(--field-photo,linear-gradient(152deg,#253747,#456073));background-size:cover;background-position:center}
+  :is(.surface-text-mode,.scene-unavailable)[data-view=surface] #viewport canvas{visibility:hidden}
   :is(.surface-text-mode,.scene-unavailable) .site-picks{position:absolute;top:32%;width:100%;display:flex;gap:12px;justify-content:center}
-  :is(.surface-text-mode,.scene-unavailable) .site-picks button{position:static;transform:none}
+  :is(.surface-text-mode,.scene-unavailable) .site-picks button{position:static;transform:none;visibility:visible!important}
   :is(.surface-text-mode,.scene-unavailable) .site-picks button::after{display:none}
-  @media(max-width:720px){.site-log{bottom:53px;padding:30px 5vw 11px;gap:8px}.site-picks button{font-size:.75rem;padding:7px 8px}#sample-photo{width:23vw;max-width:108px}.site-copy{flex:1}#surface-links{gap:3px 11px;font-size:.79rem}}
-  @media(max-height:500px) and (orientation:landscape){.site-log{bottom:37px;padding:12px 3vw 4px}.site-copy{max-width:92ch}#surface-project{display:none}#site-heading{font-size:1.12rem}#surface-note{font-size:.8rem;line-height:1.2;margin:3px 0}#surface-links{font-size:.75rem}#sample-photo{max-width:100px}}
-  @media(max-width:540px) and (max-height:690px){
-    .site-log{display:block;bottom:51px;padding:18px 14px 8px}
-    .site-log:has(#sample-photo:not([hidden])) #site-heading{padding-right:80px}
-    #surface-project{font-size:.63rem;letter-spacing:.07em;margin-bottom:4px}
-    #site-heading{font-size:1.22rem}
-    #surface-note{font-size:.86rem;line-height:1.3;margin:6px 0}
-    #sample-photo{position:absolute;right:14px;top:11px;width:60px}
-    #surface-links{font-size:.75rem;gap:3px 9px}
+  :is(.surface-text-mode,.scene-unavailable) #bearing{display:none}
+  @media(max-width:760px){
+    #bearing{top:75px;font-size:.64rem}#bearing span{width:22px}
+    .field-log{bottom:50px;display:block;padding:40px 4vw 10px}.field-kicker{font-size:.64rem;gap:6px}
+    #site-heading{font-size:1.62rem;margin:4px 0}#surface-note{font-size:.92rem;line-height:1.30;max-height:4.1em;margin-bottom:4px}
+    #surface-links{font-size:.77rem;gap:2px 11px}
+    .field-orders{display:grid;grid-template-columns:minmax(100px,1.02fr) minmax(0,1fr);gap:4px 12px;margin:7px 0 0;max-width:none;align-items:center}
+    #site-action{grid-column:1;grid-row:1/3;min-height:40px;padding:6px 9px;font-size:.86rem}
+    .order-meter{grid-column:2;font-size:.65rem}.order-meter b{width:14px}
+    .field-options{grid-column:2;font-size:.61rem;gap:3px}
+    #variant-wrap{grid-column:1/-1;font-size:.61rem}#mission-variant{font-size:.70rem;padding:1px 4px}
+    .site-picks button{padding:4px 6px 4px 4px;gap:4px;font-size:.73rem}.site-picks button::before{min-width:15px;height:17px;font-size:.62rem}
+    #sample-photo{float:right;width:66px;margin:1px 0 0 8px}.field-log:has(#sample-photo:not([hidden])) .field-orders{margin-right:76px}
   }
+  @media(max-width:400px){#bearing{top:65px}.field-log{padding-top:25px}.field-log:has(#sample-photo:not([hidden])) .field-orders{margin-right:0}#sample-photo{position:absolute;width:53px;right:4vw;top:5px}#site-heading{font-size:1.47rem}.field-orders{gap:3px 7px}}
+  @media(max-height:520px) and (orientation:landscape){
+    #bearing{top:13px}.field-log{display:flex;gap:14px;bottom:36px;padding:15px 3vw 4px}.field-copy{flex:1}.field-kicker{font-size:.56rem}
+    #site-heading{font-size:1.2rem;margin:2px 0}#surface-note{font-size:.79rem;line-height:1.15;max-height:3.5em;margin:0}
+    #surface-links{font-size:.69rem}.field-orders{display:grid;grid-template-columns:auto;gap:2px;max-width:192px;margin:0 0 0 auto}
+    #site-action{min-height:28px;font-size:.78rem;grid-area:auto}.order-meter,.field-options,#variant-wrap{grid-column:1}.field-options,.order-meter{font-size:.56rem}
+    #sample-photo{max-width:80px}#campaign-saved{font-size:.60rem}
+  }
+  @media(max-width:400px){
+    .flight-deck{gap:6px;padding-right:7px;padding-left:7px}
+    .route-location{flex:1;min-width:0;max-width:unset}
+    .route-location label{white-space:nowrap;font-size:.56rem;letter-spacing:.025em}
+    .route-location label span{margin-left:3px}
+    .route-actions{gap:4px}.route-actions button{padding:4px 7px;font-size:.76rem}
+  }
+  #local-map{position:absolute;left:4.9vw;top:max(86px,10.2vh);width:134px;margin:0;border-top:2px solid #afdbd5b0}
+  #map-diagram{display:block;width:100%;height:auto;border:1px solid #bed5d34a}
+  #local-map figcaption{font:550 .58rem/1.35 var(--mono);color:#e5f3ec;background:#132632df;padding:4px 5px;text-align:center}
+  .touch-tip{display:none}
+  @media(pointer:coarse){.touch-tip{display:inline}.keys-tip{display:none}}
+  :is(.scene-unavailable,.surface-text-mode) #local-map{display:none}
+  #sensor-reading{color:#ffe1a7;font:580 .77rem/1.35 var(--mono);margin:4px 0 6px}
+  #field-feedback{margin:4px 0 6px;color:#ffdea6;font:.91rem/1.25 var(--sans)}
+  #field-choices{display:flex;gap:5px}
+  #field-choices button{border:1px solid #a1c5c7;border-radius:3px;background:#152f3b;color:#f0f5ed;padding:8px 10px;min-height:42px;font:640 .83rem/1.2 var(--sans)}
+  #field-choices button:hover,#field-choices button:focus-visible{background:#d5eee3;color:#18302f}
+  @media(max-width:760px){
+    #local-map{width:83px;top:64px;left:4vw}#local-map figcaption{display:none}
+    #field-feedback{font-size:.79rem}#sensor-reading{font-size:.67rem;line-height:1.25;margin:2px 0 3px}
+    #field-choices{grid-column:1/-1;grid-row:1}#field-choices button{flex:1;padding:5px 6px;min-height:32px}
+    .field-orders:has(#field-choices:not([hidden])) .order-meter{grid-column:1}.field-orders:has(#field-choices:not([hidden])) .field-options{grid-column:2}
+  }
+  @media(max-height:520px) and (orientation:landscape){#local-map{width:88px;top:44px}#local-map figcaption{display:none}#sensor-reading,#field-feedback{font-size:.68rem}#field-choices button{min-height:26px;font-size:.67rem;padding:3px}}
 </style>
 </head>
 <body data-view="intro">
@@ -499,8 +555,9 @@
           <button type="button" data-palette="amber" aria-label="Amber palette" aria-pressed="false" style="--swatch:#ffc069"></button>
           <input id="custom-palette" type="color" value="#bd70ff" aria-label="Custom palette color" title="Custom palette color">
         </div>
-        <button class="pill" id="reset" type="button">Reset view</button>
-        <small>Drag to orbit at launch or bank during flight. In orbit, drag the scenery to look along the bridge glass. Scroll the résumé to read or pinch the scenery to zoom.</small>
+        <button class="pill" id="sound-toggle" type="button" aria-pressed="false">Sound off</button>
+      <button class="pill" id="reset" type="button">Reset view</button>
+        <small>Drag to orbit at launch or bank during flight. In orbit, drag the scenery to look along the bridge glass. On a landing site, tap an objective for a guided approach, drag to look, or explore the apron with WASD or a tap on the ground.</small>
         <small>Gas giant imagery adapted from the <a href="https://svs.gsfc.nasa.gov/12021/">Hubble Jupiter maps</a> by NASA’s Goddard Space Flight Center and the Space Telescope Science Institute.</small>
       </section>
     </div>
@@ -509,15 +566,16 @@
 
 <main>
   <section class="hero" id="intro" aria-labelledby="intro-title">
-    <p class="eyebrow">Interactive résumé</p>
+    <p class="eyebrow">The Atlas Expedition · Interactive résumé</p>
     <h1 id="intro-title">Bryce <span>DesBrisay</span></h1>
     <p class="role">Full-stack developer &amp; designer</p>
-    <p class="intro">Board the Enterprise for a guided flight through the products I’ve designed and built.</p>
+    <p class="intro">Captain the Enterprise through my work. Beam down, take a field assignment, and see what I built.</p>
     <div class="actions">
-      <a class="primary" href="./simple.html" id="engage" data-portfolio-link><span class="spark" aria-hidden="true">✦</span> <span id="engage-label">Start résumé tour</span></a>
-      <a class="pill launch" id="try-landing" href="#landing-party">Try the landing party</a>
+      <a class="primary" href="./simple.html" id="engage" data-portfolio-link><span class="spark" aria-hidden="true">✦</span> <span id="engage-label">Start campaign</span></a>
+      <a class="pill launch" id="try-landing" href="#landing-party">Play a field mission</a>
       <a class="pill launch" href="./simple.html" data-portfolio-link>Printable résumé</a>
     </div>
+    <p id="campaign-saved" hidden></p>
   </section>
 
   <div class="ship-tag caption" id="ship-tag" aria-hidden="true">
@@ -533,26 +591,35 @@
           <img class="stop-image" id="stop-image" alt="" hidden>
           <h2 id="stop-title" tabindex="-1"></h2>
         </div>
-        <p id="stop-position"></p><p id="stop-dates"></p>
+        <p id="stop-position"></p><p id="stop-dates"></p><p id="bridge-order"></p>
         <div id="stop-body"></div>
       </div>
       <div class="record-tools"><button type="button" id="beam-down" hidden>Beam down</button>
       <button type="button" id="read-more" hidden>Scroll résumé ↓</button></div>
     </article>
   </section>
-  <section id="landing" aria-label="InspectMind surface mission" hidden>
-    <div class="site-picks" aria-label="Survey equipment" role="group">
-      <button id="pick-camera" type="button" data-site-station="camera" aria-pressed="false">Field camera</button>
-      <button id="pick-report" type="button" data-site-station="report" aria-pressed="false">Report console</button>
+  <section id="landing" aria-label="Away mission" hidden>
+    <div id="bearing" aria-label="Compass heading"><span></span><output id="bearing-value">N · 000°</output><span></span></div>
+    <figure id="local-map"><canvas id="map-diagram" width="256" height="166" role="img" aria-label="Local navigation map showing both stations and your heading"></canvas><figcaption><span class="keys-tip">WASD to walk</span><span class="touch-tip">Tap ground to move</span> · drag to look</figcaption></figure>
+    <div class="site-picks" aria-label="Field stations" role="group">
+      <button id="pick-camera" type="button" data-site-station="camera" aria-pressed="false"></button>
+      <button id="pick-report" type="button" data-site-station="report" aria-pressed="false"></button>
     </div>
-    <section class="site-log" aria-label="Landing party field log">
-      <div class="site-copy">
-        <p id="surface-project"></p>
-        <div aria-live="polite" aria-atomic="true"><h2 id="site-heading" tabindex="-1">Survey site</h2>
-        <p id="surface-note"></p></div>
+    <section class="field-log" aria-label="Mission log">
+      <div class="field-copy">
+        <div class="field-kicker"><span id="surface-project"></span><i></i><span id="field-state"></span></div>
+        <div aria-live="polite" aria-atomic="true"><h2 id="site-heading" tabindex="-1"></h2><p id="surface-note"></p></div>
+        <p id="sensor-reading" hidden></p><p id="field-feedback" role="status" hidden></p>
         <div id="surface-links" aria-label="Project links"></div>
       </div>
-      <img id="sample-photo" alt="Simulated field capture of a marked rock sample on the survey site" hidden>
+      <img id="sample-photo" alt="Field camera capture from the simulated survey site" hidden>
+      <div class="field-orders">
+        <div class="order-meter"><b aria-hidden="true"></b><b aria-hidden="true"></b><span id="field-progress"></span></div>
+        <div id="field-choices" role="group" aria-label="Instrument response" hidden><button id="field-choice-0" type="button"></button><button id="field-choice-1" type="button"></button></div>
+        <button id="site-action" type="button"></button>
+        <div class="field-options"><span id="campaign-tally"></span><button id="field-overview" type="button" hidden>Overview</button></div>
+        <label id="variant-wrap" hidden>Assignment <select id="mission-variant" aria-label="Mission variation"></select></label>
+      </div>
     </section>
   </section>
   <div id="transporter" aria-hidden="true"></div>
@@ -566,6 +633,7 @@
   </div>
   <aside class="flight-instruments" id="phase" aria-label="Flight controls" hidden>
     <div class="flight-status">
+      <p id="course-order"></p>
       <p id="phase-text"></p>
       <button id="skip-flight" type="button">Skip flight</button>
       <p class="steer-hint" id="steer-hint">Drag to bank <span>· WASD / arrows</span></p>
@@ -576,6 +644,7 @@
 </main>
 
 <!-- The embedded data lets the downloaded file display the tour on its own. The hosted page uses PROJECTS.js. -->
+<script id="mission-data" type="application/json">{"fulcrum":{"title":"The policy foundry","biome":"caldera","rig":"mill","seed":17,"brief":"A policy packet has arrived at the foundry. Pull the fields off the intake line and send the case to its next workflow.","steps":[{"label":"Intake press","action":"Read the packet","result":"The intake press extracts the carrier, policy number and renewal date from the simulated packet."},{"label":"Dispatch terminal","action":"Route the case","result":"The dispatch terminal sends the structured case to the renewal queue."}],"debrief":"At Fulcrum, Bryce works across the stack on agentic document pipelines, chat-driven workflows and orchestration.","check":{"reading":"Packet type · existing policy, renewal due","prompt":"Which queue handles this packet?","options":["Renewals","New applications"],"answer":0,"hint":"This policy already exists. Route the packet to the renewal workflow."}},"greenline":{"title":"The closing signal","biome":"alpine","rig":"array","seed":64,"brief":"The exchange is quiet. Tune the receiver to a simulated market feed and see which rule fires at the close.","steps":[{"label":"Market receiver","action":"Tune the feed","result":"A simulated close crosses the threshold. The receiver tags the event for the rule engine."},{"label":"Strategy console","action":"Run the rule","result":"The rule engine records the signal and a simulated order in its event log."}],"debrief":"Bryce founded greenline.trading and built its rules-based investing platform from the interface to the trading API.","check":{"reading":"Close · 102   |   Prior close · 98   |   Threshold · 100","prompt":"Which simulated rule fired at the close?","options":["Crossed below","Crossed above"],"answer":1,"hint":"The close moved from below 100 to above it."}},"inspectmind":{"title":"Fault line","biome":"caldera","rig":"scanner","seed":73,"brief":"A survey crew found a fracture below the arch. Capture it in the field and transmit an inspection report from the ridge.","steps":[{"label":"Field camera","action":"Capture the fracture","result":"The field camera saves an image of the marked fracture to the local survey record."},{"label":"Report console","action":"Transmit the report","result":"The console pairs the field capture with the inspection note and transmits the demonstration report."}],"debrief":"At InspectMind.AI, Bryce shipped camera capture, offline support, markup tools, AI-generated reports and real-time collaboration.","variants":[{"id":"storm-watch","title":"Storm watch","biome":"harbor","seed":209,"brief":"After a storm, a cracked sample from the seawall needs documenting. Take an offline field capture and deliver it to the harbor team.","steps":[{"label":"Field camera","action":"Capture the seawall sample","result":"The field camera stores the marked seawall sample in its offline record."},{"label":"Report console","action":"Sync the inspection","result":"The inspection arrives at the harbor console with the capture and field note together."}],"check":{"reading":"Offline observation · seawall fracture   |   Sync queue · 1","prompt":"Choose the record to sync after the storm.","options":["Seawall inspection","Traffic count"],"answer":0,"hint":"The cached observation belongs to the seawall inspection."}}],"check":{"reading":"Optical scan · a continuous break runs through the sample","prompt":"Classify the finding for the report.","options":["Surface stain","Fracture"],"answer":1,"hint":"The line cuts through the material. A stain would lie on the surface."}},"ready":{"title":"First light","biome":"harbor","rig":"array","seed":48,"brief":"The harbor’s fiber landing is live. Align the relay and bring the first subscriber terminal online across the inlet.","steps":[{"label":"Coastal relay","action":"Align the relay","result":"The array locks onto the coastal repeater. Its carrier reaches the harbor exchange."},{"label":"Subscriber terminal","action":"Connect the subscriber","result":"A subscriber session opens. The harbor exchange confirms the link."}],"debrief":"At Ready.net, Bryce led frontend work on the ISP operations platform and built the web and mobile subscriber portal.","variants":[{"id":"polar-handoff","title":"Polar handoff","biome":"alpine","seed":124,"brief":"A remote research camp is changing uplinks. Acquire its carrier and hand the connection to the subscriber terminal.","steps":[{"label":"Uplink array","action":"Acquire the carrier","result":"The polar array acquires a stable carrier from the camp."},{"label":"Subscriber terminal","action":"Hand off the session","result":"The mobile subscriber session transfers to the camp’s new uplink."}],"check":{"reading":"Polar handoff · mobile subscriber   |   carrier P-12","prompt":"Which link should inherit the subscriber session?","options":["Harbor E-07","Polar P-12"],"answer":1,"hint":"The polar array acquired P-12 for this handoff."}}],"check":{"reading":"Exchange · HARBOR EAST   |   Port 07 locked","prompt":"Which subscriber circuit has carrier?","options":["East · 07","West · 12"],"answer":0,"hint":"The east receiver has a lock on port 07."}},"blazebuddies":{"title":"Open channel","biome":"alpine","rig":"beacon","seed":188,"brief":"Two polar camps need a private video link. Pair their beacons and open a live channel before the next shift.","steps":[{"label":"Peer beacon","action":"Pair the beacons","result":"The two simulated peers exchange connection signals. Both beacons acknowledge the pairing."},{"label":"Channel monitor","action":"Open the channel","result":"The monitor receives its first video signal through the peer-to-peer link."}],"debrief":"For Howlix, Bryce designed the brand and interface and built the encrypted streaming client with his own vanilla JavaScript SPA framework.","check":{"reading":"Handshake · Camp East ↔ Camp West   |   Peers 2","prompt":"Open the channel for the paired endpoints.","options":["Public broadcast","Private peer link"],"answer":1,"hint":"The handshake identifies the two camps that requested a private connection."}},"donedingo":{"title":"The shift ledger","biome":"metro","rig":"vault","seed":92,"brief":"The dock crew has a goal for the next shift. File the objective and attach a measurable result to its board.","steps":[{"label":"Goal archive","action":"File the objective","result":"The archive registers a private shift objective and gives it a place on the board."},{"label":"Planning board","action":"Log a key result","result":"The board links one measurable result to the objective and saves the shift plan."}],"debrief":"Bryce built Donedingo, an OKR and KPI planner, with React, Firebase Auth and Firestore. He wrote unit tests for its database operations.","check":{"reading":"Objective · clear the dock   |   Target · unload 12 crates","prompt":"Which entry is a measurable key result?","options":["Unloading is important","12 crates unloaded"],"answer":1,"hint":"A measurable key result has a number the next shift can check."}},"soapely":{"title":"Tidewater dispatch","biome":"harbor","rig":"drone","seed":123,"brief":"A service request came in from the waterfront. Locate the customer and dispatch a mobile wash unit to the quay.","steps":[{"label":"Dispatch drone","action":"Locate the pickup","result":"The scout locates the marked berth and relays the service position."},{"label":"Booking terminal","action":"Dispatch the unit","result":"The dispatch board assigns a mobile unit to the waterfront booking."}],"debrief":"For Soapely, Bryce designed the logo, graphics and user experience and built the React frontend and its Apollo and GraphQL data layer.","check":{"reading":"Customer beacon · pier C / berth 04","prompt":"Choose the destination for the wash unit.","options":["Pier C · 04","Pier A · 09"],"answer":0,"hint":"The customer beacon is on pier C at berth 04."}},"appearix":{"title":"After the lights","biome":"metro","rig":"beacon","seed":36,"brief":"Tonight’s event is missing from the district guide. Activate the venue beacon and publish its listing to nearby crews.","steps":[{"label":"Venue beacon","action":"Mark the venue","result":"The beacon fixes the event location on the district map."},{"label":"Events terminal","action":"Publish the event","result":"The listing appears on the local event feed with its venue attached."}],"debrief":"At Appearix, Bryce led frontend development, designed the branding and shipped the React Native app to both mobile stores.","check":{"reading":"Venue beacon · East Market   |   Event · night assembly","prompt":"Publish the event under its detected venue.","options":["North Concourse","East Market"],"answer":1,"hint":"The venue beacon is transmitting from East Market."}},"presearch":{"title":"The cold index","biome":"alpine","rig":"array","seed":145,"brief":"A search request has reached the polar array. Retrieve a result set and send it to the expedition browser.","steps":[{"label":"Index receiver","action":"Query the index","result":"The receiver collects a simulated result set for the expedition query."},{"label":"Search terminal","action":"Open the results","result":"The terminal displays a ranked response and an alternate result channel."}],"debrief":"Bryce built the Presearch frontend and an Electron browser and search prototype. His work also included the alternate Dsearch experience.","check":{"reading":"Query · ice shelf   |   Channel · alternate index","prompt":"Which result channel did the crew request?","options":["Primary index","Alternate index"],"answer":1,"hint":"The query packet names the alternate index."}},"magnifyprogress":{"title":"Assembly point","biome":"harbor","rig":"beacon","seed":208,"brief":"A waterfront neighborhood is organizing a meeting. Register its local action and relay the invitation across the district.","steps":[{"label":"Assembly beacon","action":"Register the action","result":"The beacon records the location of the public assembly."},{"label":"Community console","action":"Relay the invitation","result":"The local action is published to the district feed. The meeting point is lit."}],"debrief":"At Magnify.Progress, Bryce helped build React Native components, connected the client to GraphQL and contributed to the web and mobile UX.","check":{"reading":"Meeting point · ferry square   |   Scope · harbor district","prompt":"Choose the audience for this local action.","options":["Harbor district","Polar research camps"],"answer":0,"hint":"The meeting is at ferry square in the harbor district."}},"realid":{"title":"Port of entry","biome":"metro","rig":"scanner","seed":266,"brief":"The port has issued a training credential. Scan its markings and log the verification at the entry desk.","steps":[{"label":"Credential reader","action":"Scan the credential","result":"The optical reader captures the training credential and compares its printed fields."},{"label":"Entry desk","action":"Log the verification","result":"The entry desk records the result of the simulated credential check."}],"debrief":"For Real Identities, Bryce remodeled the interface and built the website using HTML, CSS, JavaScript and PHP.","check":{"reading":"Training credential · printed number 814   |   readback 841","prompt":"Compare the fields before logging the check.","options":["Fields match","Flag mismatch"],"answer":1,"hint":"The final two digits occur in a different order."}},"harvix":{"title":"The ember archive","biome":"caldera","rig":"vault","seed":308,"brief":"A research crew needs an answer before departure. Recover a reference from the archive and assemble a briefing for the students.","steps":[{"label":"Reference archive","action":"Recover the source","result":"The archive indexes a source for the crew’s research question."},{"label":"Research terminal","action":"Assemble the briefing","result":"The terminal places the reference alongside a direct answer in the research brief."}],"debrief":"Bryce founded Harvix, built its student search frontend, and recruited an international team while developing education and data partnerships.","check":{"reading":"Question · local surface temperature   |   Available · probe log, event calendar","prompt":"Choose a source for the student research brief.","options":["Probe log","Event calendar"],"answer":0,"hint":"The probe log contains the instrument readings."}}}</script>
 <script id="resume-data" type="application/json">[{"id":"fulcrum","title":"Fulcrum","position":"Senior Software Engineer","dates":"2025 - Present","description":"Fulcrum builds AI-powered workflows for insurance agencies — automating document processing, data extraction, and policy operations end to end. I work across the stack on agentic document pipelines, chat-driven workflows, and the platform that orchestrates them. (Placeholder description — replace with the real one.)","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"AI Agents","type":"Technology"},{"title":"Temporal","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://withfulcrum.com"}],"colors":{"background":"#f5a623","primary":"#f5a623"}},{"id":"greenline","title":"greenline.trading","position":"Founder","dates":"2024","description":"greenline.trading is an automated stock investing platform — rules-based strategies that watch the market and execute for you. I designed and built the product end to end. (Placeholder description — replace with the real one.)","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Trading APIs","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://greenline.trading"}],"colors":{"background":"#22c55e","primary":"#22c55e"}},{"id":"inspectmind","image":"./images/inspectmind.png","title":"InspectMind.AI","position":"Senior Software Engineer","dates":"October 2024 - Present","description":"InspectMind is a Y-Combinator AI-powered platform that transforms photos and notes taken on-site into comprehensive, customized reports. As a Senior Software Engineer, I lead various projects and have successfully shipped numerous features, including camera functionality, real-time collaboration, markup tools, AI-generated reports, user authentication, push notifications, offline support, and more.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"DynamoDB","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"React Native","type":"Technology"},{"title":"React Native Web","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"AWS","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"}],"links":[{"label":"Website","link":"https://www.inspectmind.ai"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/inspectmind-ai/id6475725008"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.inspectmindapp&hl=en_US"}],"colors":{"background":"#ce6fd3","primary":"#ce6fd3"}},{"id":"ready","image":"./images/ready.svg","title":"Ready.net","position":"Fullstack Engineer, Platform Frontend Lead","dates":"June 2020 - June 2024","description":"Ready is a Y-Combinator (S20) funded platform specializing in providing internet services to internet service providers. As the Lead Frontend Engineer I built out the entire frontend clients for an enterprise BSS/OSS solution for ISPs, a subscriber facing subscription management portal (both web & mobile app). Built and maintained a large codebase over the span of 4 years. Led various teams and product design efforts for the frontend. Spearheaded the development of developer experience focused tools and libraries such as the shared React.js component library and the creation of frontend guidelines and standard shared across numerous repos.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Apollo","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"Jest","type":"Technology"},{"title":"GCP","type":"Technology"},{"title":"Jenkins","type":"Technology"},{"title":"Node.js","type":"Technology"}],"links":[{"label":"Website","link":"https://ready.net"}],"colors":{"background":"#706FD3","primary":"#706FD3"}},{"id":"blazebuddies","image":"./images/blazebuddies.png","imageStyle":"margin-left: -12px;","title":"Howlix","position":"Founder, Frontend Developer & Designer","dates":"January 2020 - June 2020","description":"Howlix enables peer-to-peer, fully encrypted live streams and group video chats. I put together and styled the frontend client with a homemade single-page-application (SPA) framework using vanilla JavaScript, HTML, & CSS. I designed the logo as well as the overall UI and UX of the site.","tags":[{"title":"Socket.io","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"Peer.js","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://howlix.com"}],"colors":{"background":"#4a90e2","primary":"#e7596a"}},{"id":"donedingo","image":"./images/donedingo.png","imageStyle":"margin-left: -12px;","title":"Donedingo","position":"Founder","dates":"October 2019 - December 2019","description":"Donedingo is your private personal project planner based off of OKR and KPI techniques. This was a project for CSCI 3010 at the Univeristy of Colorado, Boulder during the semester of fall 2019. I built this project with a React.js frontend, CSS Modules for style, Firebase Auth for user accounts, Firebase Firestore for the database and storage, and custom unit tests for all database queries and mutations.","tags":[{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Firebase Auth","type":"Technology"},{"title":"Firebase Firestore","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://donedingo.herokuapp.com"}],"colors":{"background":"#302b63","primary":"#ffaf7b"}},{"id":"soapely","image":"./images/soapely.png","title":"Soapely","position":"Software Developer Consultant","dates":"July 2019 - October 2019","description":"Soapely brings car washes and detailing to your driveway in 30 minutes or less. I desgined the logo, graphics, UI, & UX of the site and built the entire frontend in React.js & CSS Modules with a data layer of Apollo + GraphQL.","tags":[{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"UI/UX","type":"SKill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Firebase Auth","type":"Technology"}],"links":[{"label":"Website","link":"https://soapelyapp.com"}],"colors":{"background":"#58b8bf","primary":"#58b8bf"}},{"id":"appearix","image":"./images/appearix.png","title":"Appearix","position":"Founder, VP Engineering","dates":"December 2018 - January 2020","description":"Appearix is a single place to discover, create, and share events. I designed the logos, modified wireframes, styled the client, and built out the entire frontend interface in React.js, Apollo/GraphQL, CSS Modules. I also built out an entire app using React Native that was deployed to both the iOS app store and the Google Play store. Worked on event outreach with the administration at University of Colorado, Boulder and various clubs there too.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://appearix.com"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/appearix/id1474876873"}],"colors":{"background":"#4a90e2","primary":"#4a90e2"}},{"id":"presearch","image":"./images/presearch.png","title":"Presearch","position":"Software Developer Consultant","dates":"October 2017 - December 2018","description":"Presearch is an open, decentralized search engine that rewards community members with PRE, Presearch's cryptocurrency token, for their use of the engine. I built an entire frontend for this search engine using the bing API, Socket.io, React.js, CSS Modules, GraphQL, & Apollo. I also setup and built out a browser + search engine prototype in Electron and vanilla Javascript, HTML, and CSS. There is also a version with alternative results called Dsearch.com.","tags":[{"title":"Electron","type":"Technology"},{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://engine.presearch.org"},{"label":"Dsearch.com","link":"https://dsearch.com"}],"colors":{"background":"#127fff","primary":"#127fff"}},{"id":"magnifyprogress","image":"./images/magnifyprogress.png","title":"Magnify.Progress","position":"Frontend Engineer","dates":"July 2017 - July 2018","description":"Magnify Progress is a political social network that allows you to take action today and make a difference in your local politics. Assisted in front-end development of React.js components and assembly of React Native iOS/Android app. Facilitated UX/UI and overall design of website and mobile app.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://www.magnifyprogress.com/"},{"label":"iOS App Store","link":"https://itunes.apple.com/us/app/magnify-progress/id1345672005"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.magnifyprogress"}],"colors":{"background":"#6090c9","primary":"#847aa0"}},{"id":"realid","image":"./images/realid.png","title":"Real Identities","position":"Freelance Web Developer","dates":"August 2016 - February 2017","description":"Real Identities help vendors check and verify the integrity of an ID card. Remodeled the user interface and assembled entire website from scratch. Used HTML, CSS, Javascript, and PHP in both design and development of website. Created SEO focused design and interface.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"PHP","type":"Language"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"SEO","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://realidentities.com"}],"colors":{"background":"#628ba1","primary":"#628ba1"}},{"id":"harvix","title":"\u003ch1 style=\"color: white;\">Har\u003cspan style=\"color: red;\">vix\u003c/span>\u003c/h1>","position":"Founder, Web Developer","dates":"January 2011 - August 2015","description":"Harvix is a research engine designed to provide students with relevant data upfront. I developed the front-end aspects for a new web search engine for students. I recruited and collaborated successfully with an international team while acquiring partnerships with WolframAlpha, Seattle Public Schools, and Reddit. Organized meetings with Sequoia Union High School District about widespread implementation.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"Web Application","type":"Skill"},{"title":"Recruiting","type":"Skill"},{"title":"Marketing","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"}],"links":[{"label":"Website","link":"https://harvix.com"}],"colors":{"background":"#000000","primary":"#ff0000"}}]</script>
 <script>
 if ('noModule' in HTMLScriptElement.prototype) {
@@ -590,6 +659,8 @@ if ('noModule' in HTMLScriptElement.prototype) {
   });
 }
 if (location.protocol !== 'file:') {
+  const abortCatalog=new AbortController(),catalogTimer=setTimeout(()=>abortCatalog.abort(),2500);
+  window.starshipCatalogReady=fetch('./starship/missions.json',{signal:abortCatalog.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(catalogTimer));
   window.starshipProjectsReady = new Promise(resolve => {
     const script = document.createElement('script');
     script.src = './PROJECTS.js';
@@ -602,7 +673,8 @@ if (location.protocol !== 'file:') {
 }
 </script>
 <script type="module">
-await window.starshipProjectsReady;
+const [,hostedCatalog]=await Promise.all([window.starshipProjectsReady,window.starshipCatalogReady]);
+const missionCatalog=hostedCatalog && typeof hostedCatalog==='object' && !Array.isArray(hostedCatalog)?hostedCatalog:JSON.parse(document.getElementById('mission-data').textContent);
 const $ = id => document.getElementById(id);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const portfolio = new URL('./', location.protocol === 'file:' ? 'https://bdesbrisay.github.io/' : location.href);
@@ -644,7 +716,7 @@ let launchTimer;
 let flightDuration = 4600;
 let targetStop = -1;
 
-$('route-length').textContent=(stops.length-1)+' experience stops';
+$('route-length').textContent=(stops.length-1)+' field missions';
 for (const [index, stop] of stops.entries()) {
   $('route-stop').append(new Option(index ? stop.title : 'Homeworld · Bio', index));
 }
@@ -690,11 +762,11 @@ function destinationFor(stop) {
 function showLog(index) {
   const stop = stops[index];
   const bio = index === 0;
-  $('beam-down').hidden=stop.id!=='inspectmind';
+  updateBridgeMission(index);
   const title = $('stop-title');
   const logo = $('stop-image');
   const content = $('stop-body');
-  $('stop-type').textContent=bio?'Personal profile':'Experience record';
+  $('stop-type').textContent=bio?'Captain’s briefing':'Orbital briefing';
   updateRoute(index,false);
   title.textContent = stop.title;
   $('stop-position').textContent = stop.position || '';
@@ -760,58 +832,253 @@ more.addEventListener('click',()=>{
 reading.addEventListener('scroll',updateScrollCue,{passive:true});
 const contentSize=new ResizeObserver(updateScrollCue);
 contentSize.observe(reading);contentSize.observe($('stop-body'));
-const pilotIndex=stops.findIndex(stop=>stop.id==='inspectmind');
-let savedReading=0,beamFocus=false;
-function selectStation(station){
-  if(view!=='surface')return;
-  const log=$('surface-note'),photo=$('sample-photo');
-  for(const button of document.querySelectorAll('[data-site-station]'))button.setAttribute('aria-pressed',String(button.dataset.siteStation===station));
-  photo.hidden=true;
-  if(station==='camera'){
-    $('site-heading').textContent='Field camera';
-    log.textContent='Demo field note — the marked sample has a fracture. Bryce shipped camera capture and offline support so inspectors could document findings in the field.';
-    const image=scene?.available&&scene.samplePhoto();
-    if(image){photo.src=image;photo.hidden=false;}
-  }else if(station==='report'){
-    $('site-heading').textContent='Report console';
-    log.textContent='Demo report — fracture observed in the ridge sample. InspectMind turns photos and notes into reports. Bryce shipped AI-generated reports, markup tools, and real-time collaboration.';
-  }else{
-    $('site-heading').textContent='Survey site';
-    log.textContent='Inspect the field camera or report console to see how a site observation becomes an inspection report.';
+const biomes=['caldera','harbor','alpine','metro'], rigs=['scanner','array','beacon','drone','vault','mill'];
+const journalKey='enterprise.campaign.v1';
+let journal=readJournal(),currentMission=null,stage=0,selectedStation=-1;
+let savedReading=0,beamFocus=false,choosing=false,feedback='';
+
+function readJournal(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(journalKey));
+    if(saved && typeof saved.runs==='object' && saved.runs!==null && !Array.isArray(saved.runs))return saved;
+  }catch{}
+  return {runs:{},at:null};
+}
+function stableSeed(id){
+  let h=2166136261;
+  for(const char of id)h=Math.imul(h^char.charCodeAt(0),16777619);
+  return h>>>0;
+}
+function variations(stop){
+  const items=missionCatalog[stop.id]?.variants;
+  return Array.isArray(items)?items.filter(v=>v && typeof v.id==='string' && v.id!=='main' && v.id.length>0):[];
+}
+function missionFor(stop,variantId='main'){
+  const base=missionCatalog[stop.id]||{},variation=variations(stop).find(v=>v.id===variantId);
+  const spec={...base,...variation},variant=variation?.id||'main',hash=stableSeed(stop.id);
+  const defaults=[
+    {label:'Survey scanner',action:'Survey the site',result:'The survey scanner records a source observation for the project briefing.'},
+    {label:'Field terminal',action:'File the briefing',result:'The field terminal attaches the observation to the project record.'}
+  ];
+  const input=spec.check;
+  const check=input && typeof input.prompt==='string' && typeof input.reading==='string' &&
+    Array.isArray(input.options) && input.options.length===2 && input.options.every(v=>typeof v==='string' && v.trim()) &&
+    [0,1].includes(input.answer)?input:null;
+  const steps=defaults.map((fallback,i)=>Object.fromEntries(Object.entries(fallback).map(([key,text])=>[key,
+    typeof spec.steps?.[i]?.[key]==='string' && spec.steps[i][key].trim() || text])));
+  return {
+    project:stop.id,variant,key:[stop.id,variant,String(spec.revision||1)].map(encodeURIComponent).join(':'),
+    title:spec.title||stop.title+' field survey',seed:Number.isFinite(spec.seed)?spec.seed:hash,
+    biome:biomes.includes(spec.biome)?spec.biome:biomes[hash%biomes.length],
+    rig:rigs.includes(spec.rig)?spec.rig:rigs[hash%rigs.length],
+    brief:spec.brief||'Survey the field site and file a briefing on '+stop.title+'.',
+    steps,check,debrief:spec.debrief||stop.description||stop.position||stop.title,
+    accent:stop.colors?.primary||'#78d3ec',logo:stop.image||(stop.id==='harvix'?'./images/harvix.png':'')
+  };
+}
+function earned(mission){return Math.max(0,Math.min(2,Number(journal.runs[mission.key])||0));}
+function projectComplete(stop){
+  return [null,...variations(stop)].some(v=>earned(missionFor(stop,v?.id))===2);
+}
+function completedProjects(){return stops.slice(1).filter(projectComplete).length;}
+function checkpoint(next,award=false){
+  const stop=stops[sceneConfig.selected];
+  if(!stop || !['bridge','surface'].includes(next))return;
+  const variant=currentMission && currentMission.project===stop.id?currentMission.variant:'main';
+  const newer=readJournal();
+  for(const [key,value] of Object.entries(newer.runs))journal.runs[key]=Math.max(Number(journal.runs[key])||0,Number(value)||0);
+  if(award && currentMission)journal.runs[currentMission.key]=Math.max(earned(currentMission),stage);
+  journal.at={id:stop.id||'',variant,view:next};
+  try{localStorage.setItem(journalKey,JSON.stringify(journal));}catch{}
+}
+function updateLaunch(){
+  const cursor=journal.at,stop=cursor?.id&&stops.find(s=>s.id===cursor.id);
+  $('engage-label').textContent=stop?'Resume campaign':'Start campaign';
+  $('campaign-saved').hidden=!stop;
+  if(stop)$('campaign-saved').textContent=(completedProjects()===projects.length?'Expedition complete':'Captain’s log')+' · '+completedProjects()+' / '+projects.length+' missions · '+stop.title;
+}
+const chartCredits=new Set();
+function markRoute(){
+  chartCredits.clear();for(const stop of stops.slice(1))if(projectComplete(stop))chartCredits.add(stop.id);
+  stops.slice(1).forEach((stop,i)=>{$('route-stop').options[i+1].text=stop.title+(projectComplete(stop)?' ✓':'');});
+}
+function updateBridgeMission(index){
+  const stop=stops[index],bio=index===0;
+  $('beam-down').hidden=bio;
+  const brief=$('bridge-order');
+  if(bio){brief.textContent='Flight orders · Visit the project worlds and record a field mission at each landing site.';return;}
+  const variant=currentMission && currentMission.project===stop.id?currentMission.variant:journal.at?.id===stop.id?journal.at.variant:'main';
+  const mission=missionFor(stop,variant),progress=earned(mission);
+  brief.textContent=(progress===2?'Mission logged':progress?'Mission in progress':'Away mission')+' · '+mission.title;
+  $('beam-down').textContent=progress===1?'Resume mission':'Beam down';
+}
+function missionRoute(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  if(location.hash==='#landing-party')return {id:'inspectmind',variant:'main',view:'surface'};
+  const id=p.get('mission')||p.get('orbit');
+  return id?{id,variant:p.get('variant')||'main',view:p.has('mission')?'surface':'bridge'}:null;
+}
+function writeRoute(next){
+  if(!['bridge','intro','surface'].includes(next))return;
+  const id=stops[sceneConfig.selected]?.id;
+  const p=new URLSearchParams();
+  if(id && next!=='intro'){
+    p.set(next==='surface'?'mission':'orbit',id);
+    if(currentMission?.project===id && currentMission.variant!=='main')p.set('variant',currentMission.variant);
   }
+  try{history.replaceState(history.state,'',location.pathname+location.search+(p.size?'#'+p:''));}catch{}
 }
 function transport(next){
   const fx=$('transporter');
   fx.getAnimations().forEach(a=>a.cancel());
-  if(!motion.matches)fx.animate([{opacity:.50,transform:'translateY(-4%)'},{opacity:0,transform:'translateY(2%)'}],{duration:220,easing:'ease-out'});
-  setView(next);
+  if(!motion.matches)fx.animate([{opacity:.40,transform:'translateY(-3%)'},{opacity:0,transform:'translateY(1%)'}],{duration:220,easing:'ease-out'});
+  setView(next);soundscape.cue('beam');
+}
+function refreshField(){
+  const m=currentMission,stop=stops[sceneConfig.selected],total=projects.length;
+  const station=selectedStation>=0?m.steps[selectedStation]:null;
+  const waiting=selectedStation>stage,done=stage===2;
+  $('surface-project').textContent=stop.title+'  /  '+String(sceneConfig.selected).padStart(2,'0');
+  $('field-state').textContent=choosing?'Operator input':done?(completedProjects()===total?'Expedition complete':'Mission complete'):'Field operation';
+  $('field-state').classList.toggle('logged',done);
+  $('site-heading').textContent=m.title;
+  $('surface-note').textContent=choosing?m.check.prompt:waiting?station.label+' is standing by. '+m.steps[stage].action+' to supply its input.':
+    done?m.debrief:station?station.result:stage===1?m.steps[0].result:m.brief;
+  $('sample-photo').hidden=!(m.rig==='scanner' && selectedStation===0 && $('sample-photo').hasAttribute('src'));
+  $('site-action').textContent=done?'Replay mission':m.steps[stage].action+' →';
+  $('site-action').classList.toggle('replay',done);$('site-action').hidden=choosing;
+  const readingVisible=Boolean(m.check&&stage===1);
+  $('sensor-reading').hidden=!readingVisible;
+  if(readingVisible)$('sensor-reading').textContent=m.check.reading;
+  $('field-choices').hidden=!choosing;
+  if(choosing){for(let i=0;i<2;i++)$('field-choice-'+i).textContent=m.check.options[i];}
+  $('field-feedback').hidden=!feedback;$('field-feedback').textContent=feedback;
+  $('field-progress').textContent=stage+' / 2 objectives';
+  $('campaign-tally').textContent=completedProjects()+' / '+total+' missions logged';
+  $('landing').dataset.stage=stage;
+  for(const [i,id] of ['camera','report'].entries()){
+    const button=$('pick-'+id);button.textContent=m.steps[i].label;
+    button.dataset.order=stage>i?'✓':'0'+(i+1);
+    button.setAttribute('aria-pressed',String(i===selectedStation));
+  }
+}
+function selectStation(station){
+  if(view!=='surface')return;
+  const index=station==='camera'?0:1;
+  selectedStation=index;feedback='';
+  choosing=Boolean(index===1 && stage===1 && currentMission.check);
+  if(index===stage && !choosing){stage++;soundscape.cue(stage===2?'logged':'input');checkpoint('surface',true);markRoute();}
+  scene?.surfaceAction?.(index,stage);
+  if(index===0 && currentMission.rig==='scanner'){
+    try{const shot=scene?.available && scene.samplePhoto();if(shot)$('sample-photo').src=shot;}catch{}
+  }
+  refreshField();
+  $('field-overview').hidden=false;
+  if(choosing)$('field-choice-0').focus({preventScroll:true});
+}
+function submitChoice(answer){
+  if(view!=='surface'||!choosing||stage!==1)return;
+  if(answer!==currentMission.check.answer){
+    feedback=currentMission.check.hint||'Check the instrument reading and try again.';refreshField();return;
+  }
+  choosing=false;feedback='';stage=2;soundscape.cue('logged');checkpoint('surface',true);markRoute();
+  scene?.surfaceAction?.(1,stage);refreshField();$('site-heading').focus({preventScroll:true});
+}
+for(let i=0;i<2;i++)$('field-choice-'+i).addEventListener('click',()=>submitChoice(i));
+function openSite(variant='main'){
+  const stop=stops[sceneConfig.selected];
+  if(!stop?.id)return;
+  currentMission=missionFor(stop,variant);stage=earned(currentMission);selectedStation=-1;beamFocus=false;choosing=false;feedback='';
+  const options=[{id:'main',title:missionFor(stop).title},...variations(stop)];
+  $('mission-variant').replaceChildren(...options.map(v=>new Option(v.title||v.id,v.id)));
+  $('mission-variant').value=currentMission.variant;$('variant-wrap').hidden=options.length<2;
+  $('surface-links').replaceChildren(...Array.from($('stop-body').querySelectorAll('.stop-links a'),a=>a.cloneNode(true)));
+  $('sample-photo').removeAttribute('src');$('field-overview').hidden=true;
+  refreshField();transport('surface');$('site-heading').focus({preventScroll:true});
 }
 function beamDown(){
-  if(view!=='bridge'||sceneConfig.selected!==pilotIndex||pilotIndex<0)return;
+  const stop=stops[sceneConfig.selected];if(view!=='bridge'||!stop?.id)return;
   savedReading=reading.scrollTop;
-  openSite();
-}
-function openSite(){
-  beamFocus=false;
-  $('surface-project').textContent=stops[pilotIndex].title+' · Landing party';
-  $('surface-links').replaceChildren(...Array.from($('stop-body').querySelectorAll('.stop-links a'),a=>a.cloneNode(true)));
-  transport('surface');selectStation(null);$('site-heading').focus({preventScroll:true});
+  openSite(currentMission && currentMission.project===stop.id?currentMission.variant:journal.at?.id===stop.id?journal.at.variant:'main');
 }
 function beamUp(){
   if(view!=='surface')return;
-  beamFocus=true;transport('bridge');reading.scrollTop=savedReading;
+  beamFocus=true;updateBridgeMission(sceneConfig.selected);transport('bridge');reading.scrollTop=savedReading;
   if(!scene?.available){$('beam-down').focus({preventScroll:true});beamFocus=false;}
 }
-function startLanding(){
-  if(pilotIndex<0||view!=='intro')return;
-  sceneConfig.selected=pilotIndex;showLog(pilotIndex);savedReading=0;openSite();
+function startAt(route){
+  const index=route&&stops.findIndex(s=>s.id===route.id);
+  if(!Number.isInteger(index)||index<1)return false;
+  clearTimeout(launchTimer);finishLeg=null;targetStop=-1;
+  sceneConfig.selected=index;currentMission=missionFor(stops[index],route.variant);savedReading=0;
+  showLog(index);markRoute();
+  if(route.view==='surface')openSite(currentMission.variant);
+  else {setView('bridge');focusFlightLog();}
+  return true;
 }
 $('beam-down').addEventListener('click',beamDown);
 $('try-landing').addEventListener('click',event=>{
   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  event.preventDefault();startLanding();
+  event.preventDefault();startAt({id:stops.some(s=>s.id==='inspectmind')?'inspectmind':stops[1]?.id,view:'surface'});
 });
+$('mission-variant').addEventListener('change',e=>openSite(e.target.value));
 for(const el of document.querySelectorAll('[data-site-station]'))el.addEventListener('click',()=>selectStation(el.dataset.siteStation));
+$('site-action').addEventListener('click',()=>{
+  if(stage<2){selectStation(stage===0?'camera':'report');return;}
+  stage=0;selectedStation=-1;choosing=false;feedback='';scene?.surfaceOverview?.(0);$('field-overview').hidden=true;refreshField();
+});
+$('field-overview').addEventListener('click',()=>{
+  selectedStation=-1;choosing=false;feedback='';scene?.surfaceOverview?.(stage);$('field-overview').hidden=true;refreshField();
+});
+
+// The mixer is allocated on the first sound gesture. It shares the tour's view and transport states.
+function makeSoundscape(){
+  const button=$('sound-toggle'),supported=window.AudioContext||window.webkitAudioContext;
+  let wanted=false,ctx,master,hull,wind,filter,noiseGain,humGain;
+  try{wanted=localStorage.getItem('enterprise.sound')==='on';}catch{}
+  function label(){button.setAttribute('aria-pressed',String(wanted));button.textContent=wanted?'Sound on':'Sound off';}
+  function bed(){
+    if(!ctx||!wanted)return;
+    const t=ctx.currentTime,surface=view==='surface',flight=view==='flight';
+    hull.frequency.setTargetAtTime(surface?37:flight?80:48,t,.4);
+    humGain.gain.setTargetAtTime(surface?.045:flight?.28:.15,t,.35);
+    filter.frequency.setTargetAtTime(surface?(currentMission?.biome==='harbor'?1080:680):flight?1240:250,t,.45);
+    noiseGain.gain.setTargetAtTime(surface?.35:flight?.37:.13,t,.35);
+  }
+  async function activate(){
+    if(!wanted||!supported||document.hidden)return;
+    if(!ctx){
+      ctx=new supported();master=ctx.createGain();master.gain.value=.13;master.connect(ctx.destination);
+      humGain=ctx.createGain();humGain.gain.value=0;humGain.connect(master);
+      hull=ctx.createOscillator();hull.type='triangle';hull.frequency.value=48;hull.connect(humGain);hull.start();
+      const buf=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),samples=buf.getChannelData(0);
+      let last=0;for(let i=0;i<samples.length;i++){last=.976*last+.024*(Math.random()*2-1);samples[i]=last*3.9;}
+      wind=ctx.createBufferSource();wind.buffer=buf;wind.loop=true;filter=ctx.createBiquadFilter();filter.type='lowpass';
+      noiseGain=ctx.createGain();noiseGain.gain.value=0;wind.connect(filter);filter.connect(noiseGain);noiseGain.connect(master);wind.start();
+    }
+    await ctx.resume().catch(()=>{});bed();
+  }
+  function cue(kind){
+    if(!wanted||!ctx||ctx.state!=='running'||document.hidden)return;
+    const notes=kind==='logged'?[393,523,659]:kind==='beam'?[617,927]:[511,639];
+    notes.forEach((hz,i)=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+i*.081;
+      osc.type='sine';osc.frequency.setValueAtTime(hz,t);osc.frequency.exponentialRampToValueAtTime(hz*(kind==='beam'?1.18:1.012),t+.12);
+      gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(.16,t+.016);gain.gain.exponentialRampToValueAtTime(.001,t+.21);
+      osc.connect(gain);gain.connect(master);osc.start(t);osc.stop(t+.23);osc.onended=()=>{osc.disconnect();gain.disconnect();};
+    });
+  }
+  button.hidden=!supported;label();
+  button.addEventListener('click',()=>{
+    wanted=!wanted;label();try{localStorage.setItem('enterprise.sound',wanted?'on':'off');}catch{}
+    if(wanted)activate();else ctx?.suspend().catch(()=>{});
+  });
+  document.addEventListener('pointerdown',()=>{if(wanted&&ctx?.state!=='running')activate();},{passive:true});
+  document.addEventListener('keydown',()=>{if(wanted&&ctx?.state!=='running')activate();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)ctx?.suspend().catch(()=>{});else if(ctx&&wanted)activate();});
+  return {bed,cue};
+}
+const soundscape=makeSoundscape();
 
 let finishLeg=null;
 $('skip-flight').addEventListener('click',()=>finishLeg?.());
@@ -837,7 +1104,9 @@ function setView(next) {
   $('back').textContent=next==='surface'?'Beam up':'Exit flight';
   $('landing').hidden=next!=='surface';
   if(next!=='surface'){$('sample-photo').removeAttribute('src');$('sample-photo').hidden=true;}
-  scene?.setView(next);
+  if(next==='surface')document.body.style.setProperty('--field-photo','url("./starship/worlds/'+currentMission.biome+'.webp")');
+  scene?.setView(next);checkpoint(next);writeRoute(next);soundscape.bed();
+  if(next==='intro')updateLaunch();
 }
 
 function focusFlightLog() {
@@ -860,6 +1129,7 @@ function travelTo(index) {
   updateRoute(index,true);
   flightDuration=view==='intro'?8600:7600;
   const destination = index ? stops[index].title : 'Homeworld';
+  $('course-order').textContent=index?destination+' · '+missionFor(stops[index]).title:'Sol system · Captain’s briefing';
   $('phase-text').textContent = 'Departing for ' + destination;
   $('steer-hint').hidden = false;
   $('phase').classList.remove('entering');
@@ -1146,6 +1416,24 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }));
   sky.renderOrder = -5;
   world.add(sky);
+  const nebulaSource=sky.material,nebulaTarget=new T.WebGLRenderTarget(1280,640,{type:targetType,depthBuffer:false});
+  nebulaTarget.texture.wrapS=T.RepeatWrapping;
+  const paintNebula=new T.ShaderMaterial({uniforms:nebulaSource.uniforms,vertexShader:fullScreenVertex,
+    fragmentShader:nebulaSource.fragmentShader.replace('varying vec3 vDirection;','varying vec2 vUv;')
+      .replace('vec3 d=normalize(vDirection);','float az=(vUv.x-.5)*6.2831853,el=(vUv.y-.5)*3.14159265;vec3 d=vec3(sin(az)*cos(el),sin(el),-cos(az)*cos(el));'),
+    depthWrite:false,depthTest:false});
+  let nebulaPalette='';
+  sky.material=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{skyMap:{value:nebulaTarget.texture}},
+    vertexShader:nebulaSource.vertexShader,fragmentShader:`varying vec3 vDirection;uniform sampler2D skyMap;
+    void main(){vec3 d=normalize(vDirection);vec2 uv=vec2(atan(d.x,-d.z)/6.2831853+.5,asin(clamp(d.y,-1.,1.))/3.14159265+.5);
+    gl_FragColor=texture2D(skyMap,uv);}`});
+  function bakeNebula(color,accent){
+    if(nebulaPalette===sceneConfig.color)return;
+    nebulaPalette=sceneConfig.color;nebulaSource.uniforms.tint.value.copy(color);nebulaSource.uniforms.tint2.value.copy(accent);
+    const before=gl.getRenderTarget(),material=plane.material;
+    try{plane.material=paintNebula;gl.setRenderTarget(nebulaTarget);gl.render(screen,screenCamera);}
+    finally{plane.material=material;gl.setRenderTarget(before);}
+  }
 
   function starfield() {
     const rng = random(8191);
@@ -1633,7 +1921,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
     const {kind,color}=worldStyle(index);
     currentPlanet = makePlanet({ radius: 2.37, kind, seed: 4 + index*17, color, tint: index ? color : null, rings:false,theme:index?destinationFor(stops[index]):null });
-    if(stops[index]?.id==='inspectmind'){
+    if(stops[index]?.id){
       const normal=new T.Vector3(-.76,.26,.59).normalize();
       const marker=new T.Group();
       marker.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),normal);
@@ -1680,8 +1968,11 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     parent.add(object);
     return object;
   }
+  // Planet-scale tessellation is only needed on a planetary limb. Even zoomed in,
+  // the lamps, vents and individual fairings cover a small part of the viewport.
+  const fairingShell=new T.SphereGeometry(1,40,24),fittingShell=new T.SphereGeometry(1,18,12);
   function ellipsoid(material, position, scale, rotation, parent) {
-    return part(sphere, material, position, scale, rotation, parent);
+    return part(Math.max(...scale)<.34?fittingShell:fairingShell,material,position,scale,rotation,parent);
   }
 
   function hullPanels() {
@@ -2022,6 +2313,16 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   for(const part of ship.children){
     if(part.material===blueGlow && part.scale.z>1)part.material=coils;
   }
+  const navigationLights=new T.Group();
+  ship.add(navigationLights);
+  const lampBulb=new T.SphereGeometry(1,10,6);
+  for(const side of [-1,1]){
+    const lamp=new T.Mesh(lampBulb,new T.MeshBasicMaterial({color:new T.Color(side<0?'#ff554e':'#7cf7ab').multiplyScalar(3.1)}));
+    lamp.position.set(side*width*.987,.267,nose+.05);
+    lamp.scale.set(.046,.034,.052);navigationLights.add(lamp);
+  }
+  const horizonWhite=new T.Color(0xc3d8e9);
+  const orbitalFill=new T.DirectionalLight(0xb5d9ff,0);orbitalFill.position.set(4,-7,3);world.add(orbitalFill);
   const plume=new T.ShaderMaterial({
     uniforms:{power:{value:0}},
     vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -2757,8 +3058,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     const contrast = tint.clone().offsetHSL(.092, .13, -.045);
     windowside.color.copy(tint).lerp(new T.Color('#91c9ff'),.69);
     document.documentElement.style.setProperty('--accent', tint.clone().lerp(new T.Color(0xffffff), .36).getStyle());
-    sky.material.uniforms.tint.value.copy(tint);
-    sky.material.uniforms.tint2.value.copy(contrast);
+    bakeNebula(tint,contrast);
     post.uniforms.palette.value.copy(tint);
     rim.color.copy(tint).lerp(new T.Color(0x94b2ff), .34);
     ambient.groundColor.copy(tint).multiplyScalar(.24);
@@ -2840,6 +3140,17 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       tile.geometry.setAttribute('uv',new T.Float32BufferAttribute([u,1,v,1,v,0,u,1,v,0,u,0],2));
     }
   }
+  let sensorRegion='',sensorImage=null;
+  function landingFeed(stop){
+    const biome=(currentMission?.project===stop.id?currentMission:missionFor(stop)).biome;
+    if(sensorRegion!==biome){
+      sensorRegion=biome;sensorImage=null;
+      const img=new Image();img.decoding='async';
+      img.onload=()=>{if(sensorRegion===biome){sensorImage=img;lastStationDraw=-Infinity;}};
+      img.src=new URL('./starship/worlds/'+biome+'.webp',location.href).href;
+    }
+    return sensorImage;
+  }
   function forwardInstrument(kind,title) {
     const [atlas,ctx]=textureCanvas(1024,432);
     const tex=colorTexture(atlas);
@@ -2901,6 +3212,15 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         stroke([[35,304],[566,304]],'#91d4e5');
         for(let j=0;j<28;j++)fill(36+j*19,308,2,j%4===0?12:6,'#64a8bd');
       }
+      if(kind==='science' && stop.id){
+        const preview=landingFeed(stop);
+        if(preview){
+          ctx.save();ctx.globalAlpha=.91;ctx.drawImage(preview,27,85,553,231);ctx.restore();
+          const px=309,py=198;
+          for(const s of [-1,1])for(const r of [-1,1])stroke([[px+s*48,py+r*20],[px+s*48,py+r*34],[px+s*33,py+r*34]],'#ceefdb',2);
+          fill(28,285,551,31,'#102634cc');text('SURFACE TELEMETRY',40,306,16,'#ddf1d9');
+        }
+      }
       const labels=kind==='ops'?['WARP CORE','IMPULSE','EPS LOAD']:kind==='helm'?['HEADING','PERIAPSIS','STABILITY']:['ALBEDO','SPECTRUM','SIGNAL'];
       for(let j=0;j<3;j++){
         const y=105+j*77;text(labels[j],623,y+13,18);
@@ -2939,25 +3259,27 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const [drivePlate,drivePen]=textureCanvas(960,216);
   const driveMap=colorTexture(drivePlate);
   function drivePlot(t){
-    const d=drivePen;
-    d.clearRect(0,0,960,216);
-    const tint=d.createLinearGradient(0,0,0,216);
-    tint.addColorStop(0,'rgba(11,60,92,.42)');tint.addColorStop(1,'rgba(4,35,65,.85)');
-    d.fillStyle=tint;d.fillRect(0,0,960,216);d.lineWidth=2;
-    d.fillStyle='#a8f2ff';d.font='600 25px monospace';d.fillText('DRIVE FIELD',23,41);
-    d.font='18px monospace';d.fillText('IMPULSE',712,40);
-    for(let i=0;i<50;i++){d.fillStyle=i%5?'#477f97':'#a0cdde';d.fillRect(22+i*18,62,2,i%5?4:10);}
-    for(let j=0;j<4;j++){
-      d.beginPath();
-      for(let i=0;i<220;i++){
-        const u=i/219,env=Math.sin(Math.PI*u)**2;
-        const x=22+u*645,y=136+Math.sin(u*34+t*.43+j*.68)*env*(16+5*j)+j*2;
-        if(!i)d.moveTo(x,y);else d.lineTo(x,y);
-      }
-      d.strokeStyle=j===0?'#b7f8ff':j===3?'#78a5f1':'#58b3c7';d.stroke();
+    // The port repeater plots the actual flight plan and colors completed away missions.
+    const d=drivePen,rows=stops.length>20?2:1,columns=Math.ceil(stops.length/rows);
+    d.clearRect(0,0,960,216);const wash=d.createLinearGradient(0,0,0,216);
+    wash.addColorStop(0,'rgba(10,52,78,.58)');wash.addColorStop(1,'rgba(4,33,54,.91)');d.fillStyle=wash;d.fillRect(0,0,960,216);
+    d.font='600 24px monospace';d.fillStyle='#b5eaff';d.fillText('EXPEDITION LOG',23,39);
+    d.font='17px monospace';d.textAlign='right';d.fillText(chartCredits.size+' / '+projects.length+' MISSIONS',930,39);d.textAlign='left';
+    d.strokeStyle='#629aab';d.beginPath();d.moveTo(23,57);d.lineTo(930,57);d.stroke();
+    let last=null;
+    for(let i=0;i<stops.length;i++){
+      const x=44+(i%columns)*860/Math.max(1,columns-1);
+      const y=rows===1?114+18*Math.sin(i*1.6):85+Math.floor(i/columns)*58+7*Math.sin(i*1.6);
+      if(last && i%columns){d.beginPath();d.moveTo(last.x,last.y);d.lineTo(x,y);d.strokeStyle='#76a7af';d.lineWidth=2;d.stroke();}
+      const here=i===Math.max(0,currentIndex);
+      d.fillStyle=here?'#ffe1a5':chartCredits.has(stops[i].id)?'#9ce4bb':'#73acc3';
+      d.beginPath();d.arc(x,y,here?7:4,0,tau);d.fill();
+      if(here){d.strokeStyle='#eac591';d.beginPath();d.arc(x,y,12+.75*Math.sin(t),0,tau);d.stroke();}
+      last={x,y};
     }
-    for(let k=0;k<7;k++){d.fillStyle=k===2?'#eab682':'#5fc8df';d.fillRect(716,85+k*12,75+39*Math.sin(k+.3*t),4);}
-    d.fillStyle='#6599b5';d.fillRect(22,191,903,2);driveMap.needsUpdate=true;
+    const stop=stops[Math.max(0,currentIndex)];
+    d.font='600 18px monospace';d.fillStyle='#b1d7e2';d.fillText(stop.id?stop.title.toUpperCase():'SOL  /  HOMEWORLD',24,197,860);
+    driveMap.needsUpdate=true;
   }
   drivePlot(0);liveStations.push({draw:drivePlot});
   const portGlass=new T.MeshBasicMaterial({map:driveMap,transparent:true,depthWrite:false,side:T.DoubleSide});
@@ -3179,7 +3501,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
 
   function reset() {
-    siteYaw=sitePitch=0;siteZoom=1;
+    site?.overview(stage,true);
     zoomTarget=1;
     yawTarget=0;
     pitchTarget=.095;
@@ -3260,231 +3582,817 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     camera.updateMatrixWorld();
   }
 
-  // The away set is allocated on transport and released on departure.
-  let site=null,siteYaw=0,sitePitch=0,siteZoom=1;
-  function makeLandingSite(){
-    const set=new T.Scene(),lens=new T.PerspectiveCamera(47,1,.06,160);
-    const targets=[],anchors={},rand=random(73);
-    const ink=new T.Color(stops[sceneConfig.selected].colors?.primary||'#ce6fd3');
-    const ground=new T.ShaderMaterial({
-      uniforms:{ink:{value:ink}},side:T.DoubleSide,
-      vertexShader:`varying vec3 p,n;void main(){p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader:`varying vec3 p,n;uniform vec3 ink;
-      float hash(vec2 a){return fract(sin(dot(a,vec2(123.4,345.6)))*43758.5);}
-      void main(){
-        vec3 normal=normalize(n);
-        float light=.24+.76*max(dot(normal,normalize(vec3(-.79,.42,-.37))),0.);
-        float strata=.5+.5*sin(p.y*6.3+.56*sin(p.x*.83)+.2*p.z);
-        float grit=hash(floor(p.xz*75.));
-        vec3 rock=mix(vec3(.094,.047,.109),vec3(.46,.239,.28),strata*.38+grit*.09)*light;
-        float level=p.y*2.5+.1*sin(p.x*.31);
-        float contour=1.-smoothstep(.014,.025+fwidth(level),abs(fract(level+.5)-.5));
-        rock+=ink*contour*(.008+.12*smoothstep(.35,1.55,p.y));
-        float haze=1.-exp(-.012*max(0.,-p.z-5.));
-        gl_FragColor=vec4(mix(rock,vec3(.62,.279,.283),haze),1.);
-      }`
+  let site=null;
+  function makeLandingSite(mission){
+    const set=new T.Scene(),lens=new T.PerspectiveCamera(48,1,.055,290);
+    const rand=random(mission.seed),project=stops[sceneConfig.selected];
+    const region={
+      caldera:{soil:'#945c43',rock:'#845a47',haze:'#b38d79',zenith:'#5286b0',sun:0xffc185,fill:0xb9cce7,floor:'#675951'},
+      harbor:{soil:'#535b60',rock:'#4d555b',haze:'#7596a1',zenith:'#50677a',sun:0xffe1b8,fill:0xb2d6ec,floor:'#57616b'},
+      alpine:{soil:'#8d9ca9',rock:'#596675',haze:'#7389a6',zenith:'#173c63',sun:0xffc6a5,fill:0xa4cef4,floor:'#5b6572'},
+      metro:{soil:'#43464f',rock:'#4f525e',haze:'#858495',zenith:'#2a3854',sun:0xffbe92,fill:0x99b3dc,floor:'#4a505d'}
+    }[mission.biome];
+    const industrial=mission.biome==='harbor'||mission.biome==='metro';
+    const assets=new Set(),shapes=new Set(),materials=new Set();
+    const geometry=g=>(shapes.add(g),g),material=m=>(materials.add(m),m),texture=t=>(assets.add(t),t);
+    const group=(parent=set)=>{const obj=new T.Group();parent.add(obj);return obj;};
+    let released=false,activeStage=stage,localTime=0;
+    set.environment=reflections;set.environmentIntensity=.83;
+    const sun=new T.DirectionalLight(region.sun,mission.biome==='metro'?2.3:3.25);
+    sun.position.set(-13,11,4);sun.target.position.set(0,0,-2);set.add(sun,sun.target);
+    Object.assign(sun.shadow.camera,{left:-15,right:15,top:14,bottom:-14,near:.2,far:49});
+    sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(1024,1024);
+    sun.shadow.bias=-.00030;sun.shadow.normalBias=.021;sun.shadow.autoUpdate=false;sun.shadow.needsUpdate=true;
+    set.add(new T.HemisphereLight(region.fill,region.soil,1.22));
+    const bounce=new T.DirectionalLight(0xc0def6,.85);bounce.position.set(5,3,8);set.add(bounce);
+    const pendingImages=[];
+    function loadDetail(file,ready){
+      const img=new Image();img.decoding='async';pendingImages.push(img);
+      img.onload=()=>{if(!released)ready(surfaceTexture(img));};
+      img.src=new URL('./starship/worlds/'+file,location.href).href;
+    }
+    const std=(color,roughness=.55,metalness=.23)=>material(new T.MeshStandardMaterial({color,roughness,metalness}));
+    const luminous=(color,power=1)=>material(new T.MeshBasicMaterial({color:new T.Color(color).multiplyScalar(power)}));
+    const box=geometry(new T.BoxGeometry(1,1,1)),rounded=geometry(new T.RoundedBoxGeometry(1,1,1,1,.055));
+    const cylinder=geometry(new T.CylinderGeometry(1,1,1,20)),rod=geometry(new T.CylinderGeometry(1,1,1,8));
+    const globe=geometry(new T.SphereGeometry(1,32,18)),planeGeo=geometry(new T.PlaneGeometry(1,1));
+    const graphite=std('#27333a',.44,.63),steel=std('#9ba6a6',.31,.72),ivory=std('#d3cbb9',.44,.33);
+    const rubber=std('#24272a',.83,.02),paint=std('#bf7953',.52,.34),blackGlass=std('#142832',.16,.55);
+    const blue=luminous('#8bdcf0',1.5),amber=luminous('#ffc580',1.65),statusLamp=luminous('#68848a',1.0);
+    const reflector=std('#bec7cb',.31,.63),pavement=std(region.floor,.68,.26);
+    const grit=std(region.rock,.93,.03),stationBlue=std('#445b66',.52,.49);
+    function mesh(geo,mat,x,y,z,w=1,h=1,d=1,parent=set){
+      const part=new T.Mesh(geo,mat);part.position.set(x,y,z);part.scale.set(w,h,d);
+      part.castShadow=!mat.isMeshBasicMaterial;part.receiveShadow=true;parent.add(part);return part;
+    }
+    const block=(m,x,y,z,w,h,d,p)=>mesh(box,m,x,y,z,w,h,d,p);
+    const casePart=(m,x,y,z,w,h,d,p)=>mesh(rounded,m,x,y,z,w,h,d,p);
+    const tube=(m,x,y,z,r,h,p)=>mesh(cylinder,m,x,y,z,r,h,r,p);
+    function strut(p,a,b,r,m){
+      const start=new T.Vector3(...a),end=new T.Vector3(...b),v=end.sub(start);
+      const part=mesh(rod,m,start.x+v.x*.5,start.y+v.y*.5,start.z+v.z*.5,r,v.length(),r,p);
+      part.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());return part;
+    }
+    function surfaceTexture(canvas){return texture(colorTexture(canvas));}
+    function servicePlating(){
+      const [art,c]=textureCanvas(768,768),rng=random(581);
+      c.fillStyle='#a1a29d';c.fillRect(0,0,768,768);
+      const pixels=c.getImageData(0,0,768,768);
+      for(let i=0;i<pixels.data.length;i+=4){
+        const grain=(rng()-.5)*22;pixels.data[i]+=grain;pixels.data[i+1]+=grain;pixels.data[i+2]+=grain;
+      }
+      c.putImageData(pixels,0,0);
+      for(const [x,y,w,h] of [[2,2,497,378],[502,2,264,378],[2,383,244,382],[250,383,516,382]]){
+        c.strokeStyle='#454c50';c.lineWidth=4;c.strokeRect(x,y,w,h);c.strokeStyle='#d0cfc1';c.lineWidth=1;c.strokeRect(x+3,y+3,w-5,h-5);
+        for(const sx of [x+10,x+w-10])for(const sy of [y+10,y+h-10]){
+          c.fillStyle='#626666';c.beginPath();c.arc(sx,sy,3,0,tau);c.fill();c.strokeStyle='#b8b8af';c.stroke();
+        }
+      }
+      for(let i=0;i<420;i++){const x=rng()*768,y=rng()*768;c.fillStyle=rng()>.55?'#e5dfc64d':'#31362c33';c.fillRect(x,y,1+rng()**4*31,.65+rng()*.7);}
+      for(let k=0;k<12;k++){c.fillStyle='#434a4d';c.fillRect(528+k*18,319,9,39);c.fillStyle='#bcbeb6';c.fillRect(529+k*18,318,9,1);}
+      const tex=surfaceTexture(art);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(5,5);return tex;
+    }
+    pavement.map=servicePlating();pavement.bumpMap=pavement.map;pavement.bumpScale=.035;
+    const aprons={caldera:'#bca68b',harbor:'#acb9bd',alpine:'#b5c5d0',metro:'#949cab'};
+    pavement.color.set(aprons[mission.biome]);
+    pavement.roughness=mission.biome==='metro'?.42:.76;
+    pavement.metalness=mission.biome==='caldera'?.035:.32;
+    loadDetail(mission.biome==='caldera'?'bedrock.webp':'deck.webp',tex=>{
+      tex.wrapS=tex.wrapT=T.RepeatWrapping;
+      tex.repeat.set(mission.biome==='caldera'?10:4.4,mission.biome==='caldera'?11:5.0);
+      pavement.map=pavement.bumpMap=tex;pavement.bumpScale=mission.biome==='caldera'?.085:.043;
+      pavement.needsUpdate=true;
+      if(mission.biome==='caldera'){grit.map=tex;grit.color.set('#b7ab96');grit.needsUpdate=true;}
     });
-    const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{time:{value:0}},
+    // Fine variations in the finish catch grazing light independently of the painted panel seams.
+    const [wearCanvas,wc]=textureCanvas(384,384),wearPixels=wc.createImageData(384,384),wearRand=random(1009);
+    for(let i=0;i<wearPixels.data.length;i+=4){
+      const n=Math.floor(157+wearRand()*69);
+      wearPixels.data[i]=wearPixels.data[i+1]=wearPixels.data[i+2]=n;wearPixels.data[i+3]=255;
+    }
+    wc.putImageData(wearPixels,0,0);
+    for(let i=0;i<94;i++){wc.fillStyle='#565a5caa';wc.fillRect(wearRand()*384,wearRand()*384,2+wearRand()**3*43,1);}
+    const finishMap=surfaceTexture(wearCanvas);
+    for(const m of [graphite,ivory,paint,steel,stationBlue,reflector]){m.roughnessMap=finishMap;m.bumpMap=finishMap;m.bumpScale=.0036;}
+    ivory.roughness=.51;graphite.metalness=.57;
+    const uniforms={
+      photo:{value:null},photoMix:{value:0},topColor:{value:new T.Color(region.zenith)},air:{value:new T.Color(region.haze)},
+      soil:{value:new T.Color(region.soil)},crop:{value:0},seed:{value:(mission.seed%499)*.0031}
+    };
+    const projection=`
+      uniform sampler2D photo; uniform float photoMix,crop,seed; uniform vec3 topColor,air,soil;
+      float hash(vec2 p){return fract(sin(dot(p,vec2(27.61,51.27)))*43758.394);}
+      float noise2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
+      vec3 landscape(vec3 dir){
+        vec3 v=normalize(dir);float az=atan(v.x,-v.z),alt=asin(clamp(v.y,-1.,1.));
+        float ridge=.015+.036*sin(az*10.+seed)+.065*noise2(vec2(az*21.,seed));
+        vec3 sky=mix(air,topColor,smoothstep(-.04,.68,alt));
+        float cloud=noise2(vec2(az*6.+alt*8.,alt*20.))*.68+noise2(vec2(az*15.,alt*47.+seed))*.32;
+        sky=mix(sky,air,clamp((cloud-.40)*1.6,0.,.42));sky+=vec3(.57,.31,.12)*pow(max(dot(v,normalize(vec3(-.82,.21,-.41))),0.),29.);
+        vec3 far=mix(sky,mix(soil,air,.42),1.-smoothstep(ridge-.006,ridge+.001,alt));
+        float u=.50+az*.57+crop, blend=(1.-smoothstep(.454,.548,abs(u-.5)))*photoMix;
+        vec2 uv=clamp(vec2(u,.535+tan(clamp(alt,-1.,1.))*1.06),.001,.999);
+        return mix(far,texture2D(photo,uv).rgb*1.12,blend);
+      }`;
+    const sky=mesh(geometry(new T.SphereGeometry(218,48,26)),material(new T.ShaderMaterial({
+      side:T.BackSide,depthWrite:false,uniforms,
       vertexShader:`varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader:`varying vec3 dir;uniform float time;
-        float h(vec2 p){return fract(sin(dot(p,vec2(17.9,81.1)))*34121.);}
-        void main(){vec3 v=normalize(dir);float alt=max(0.,v.y);
-          vec3 c=mix(vec3(.82,.38,.34),vec3(.105,.069,.185),smoothstep(0.,.41,alt));
-          c=mix(c,vec3(.013,.029,.086),smoothstep(.35,.89,alt));
-          vec3 sun=normalize(vec3(-.23,.19,-1.));float d=length(v-sun);
-          c+=vec3(1.75,.86,.36)*(exp(-d*11.)*.40+1.-smoothstep(.027,.030,d));
-          vec2 uv=vec2(atan(v.x,-v.z),asin(v.y)),cell=floor(uv*147.);
-          c+=step(.989,h(cell))*exp(-17.*length(fract(uv*147.)-.5))*smoothstep(.06,.42,alt);
-          float ribbon=alt-.37-.055*sin(uv.x*4.8+.05*time);
-          c+=vec3(.08,.24,.33)*exp(-abs(ribbon)*26.)*(.35+.65*pow(.5+.5*sin(uv.x*135.+time*.13),2.));
-          float cloud=sin(uv.x*11.+alt*24.+2.*sin(uv.x*15.-alt*21.))*.008;
-          float streak=sin((alt+cloud)*360.+2.8*sin(uv.x*11.));
-          c+=vec3(.10,.052,.065)*smoothstep(.44,1.,streak)*exp(-abs(alt-.20)*13.)*(.55+.45*sin(uv.x*28.));
-          gl_FragColor=vec4(c,1.);}`
-    });
-    const dome=new T.Mesh(new T.SphereGeometry(100,48,28),skyMat);set.add(dome);
-    const sunLight=new T.DirectionalLight(0xffcba6,2.5);sunLight.position.set(-9,6,-4);
-    set.add(sunLight,new T.HemisphereLight(0xc4d6ff,0x885b76,1.6));
-    const rimLight=new T.DirectionalLight(0x93ccff,1.5);rimLight.position.set(4,6,7);set.add(rimLight);
-    function height(x,z){
-      const v=noise(x*.12+8,z*.12+18,3);
-      const edge=smooth(2.8,13,Math.hypot(x,z+1));
-      const hills=.42+.66*Math.sin(x*.16+z*.10)+.83*Math.cos(z*.19-x*.13)+v*1.18;
-      const ridge=Math.abs(2*noise(x*.16,z*.14,2)-1);
-      const distant=smooth(10,34,-z)*(1.7+4.3*noise(x*.085,3,z*.05)+3.2*ridge);
-      if(z>1)return -.13+smooth(5,15,Math.abs(x))*edge*hills;
-      return edge*(Math.max(.08,hills)+distant)+edge*.34*noise(x*.8,z*.8,9)-.13;
+      fragmentShader:projection+`varying vec3 dir;void main(){gl_FragColor=vec4(landscape(dir),1.);}`
+    })),0,0,0);sky.castShadow=false;sky.receiveShadow=false;
+    const vista=new Image();vista.decoding='async';
+    vista.onload=()=>{if(released)return;uniforms.photo.value=surfaceTexture(vista);};
+    vista.src=new URL('./starship/worlds/'+mission.biome+'.webp',location.href).href;
+    function elevation(x,z){
+      const edge=smooth(8.0,27,Math.abs(x))+.68*smooth(12,36,-z);
+      return -1.16+edge*(1.5*noise(x*.13,4+mission.seed%32,z*.13)+.43*Math.sin(x*.24+z*.15));
     }
-    const nx=159,nz=119,verts=[],idx=[];
-    for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
-      const x=-48+96*i/nx,z=16-76*j/nz;
-      verts.push(x,height(x,z),z);
-      if(i&&j){const a=j*(nx+1)+i;idx.push(a-nx-2,a-nx-1,a,a-nx-2,a,a-1);}
+    const count=sceneConfig.detail==='low'?48:76,vert=[],indices=[];
+    for(let j=0;j<=count;j++)for(let i=0;i<=count;i++){
+      const x=(i/count-.5)*108,z=24-j/count*110;
+      vert.push(x,elevation(x,z),z);
+      if(i&&j){const n=j*(count+1)+i;indices.push(n-count-2,n-count-1,n,n-count-2,n,n-1);}
     }
-    const terrain=new T.BufferGeometry();terrain.setAttribute('position',new T.Float32BufferAttribute(verts,3));
-    terrain.setIndex(idx);terrain.computeVertexNormals();set.add(new T.Mesh(terrain,ground));
-    const alloy=new T.MeshStandardMaterial({color:0xb0bbc9,metalness:.51,roughness:.33});
-    const dark=new T.MeshStandardMaterial({color:0x1b2d41,metalness:.52,roughness:.39});
-    const enamel=new T.MeshStandardMaterial({color:0xe1cec0,roughness:.5,metalness:.18});
-    const blue=new T.MeshBasicMaterial({color:new T.Color(.10,1.37,2.1)});
-    const amber=new T.MeshBasicMaterial({color:new T.Color(2.1,.77,.28)});
-    const basalt=new T.MeshStandardMaterial({color:0x746074,roughness:.89});
-    const box=new T.RoundedBoxGeometry(1,1,1,1,.046),bar=new T.CylinderGeometry(1,1,1,20),stone=new T.SphereGeometry(1,16,12);
-    const points=stone.attributes.position;
-    for(let i=0;i<points.count;i++){
-      const x=points.getX(i),y=points.getY(i),z=points.getZ(i);
-      const r=.79+.33*noise(5+x*2.8,8+y*2.3,10+z*2.8);
-      points.setXYZ(i,x*r,y*r+.083*x,z*r);
-    }
-    stone.computeVertexNormals();
-    basalt.flatShading=true;
-    function piece(shape,mat,x,y,z,w,h,d,parent=set){
-      const mesh=new T.Mesh(shape,mat);mesh.position.set(x,y,z);mesh.scale.set(w,h,d);parent.add(mesh);return mesh;
-    }
-    function strut(a,b,r,mat,parent){
-      const v=new T.Vector3(...a),u=new T.Vector3(...b),delta=u.clone().sub(v),c=v.add(u).multiplyScalar(.5);
-      const part=piece(bar,mat,c.x,c.y,c.z,r,delta.length(),r,parent);
-      part.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),delta.normalize());return part;
-    }
-    const gravel=new T.InstancedMesh(stone,basalt,180),stamp=new T.Object3D();
-    for(let i=0;i<180;i++){
-      const x=(rand()-.5)*38,z=6-rand()*31,k=.07+rand()**3*.82;
-      if(Math.abs(x)<3.2&&z>-2.6&&z<0.8){stamp.scale.setScalar(0);stamp.updateMatrix();gravel.setMatrixAt(i,stamp.matrix);continue;}
-      stamp.position.set(x,height(x,z),z);stamp.rotation.set(rand()*.4,rand()*6,rand()*.4);
-      stamp.scale.set(k*(1+rand()),k*.67,k*.92);stamp.updateMatrix();gravel.setMatrixAt(i,stamp.matrix);
-    }
-    set.add(gravel);
-    // A ringed companion catches the last light above the eastern ridge.
-    const giant=new T.Group();giant.position.set(5.8,10.1,-38);giant.rotation.z=-.30;set.add(giant);
-    const cloudMat=new T.ShaderMaterial({
-      vertexShader:`varying vec3 n;void main(){n=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader:`varying vec3 n;void main(){vec3 v=normalize(n);float band=v.y+.012*sin(v.x*17.+v.z*5.)+.022*sin(v.x*5.+v.y*16.);
-        float stripes=.5+.5*sin(band*81.+2.*sin(band*30.));
-        vec3 clouds=mix(vec3(.38,.18,.28),vec3(.87,.63,.53),.38+.29*sin(band*19.)+.24*stripes);
-        float day=smoothstep(-.11,.55,dot(v,normalize(vec3(-.87,.35,.17))));
-        gl_FragColor=vec4(mix(vec3(.22,.15,.26),clouds,day),1.);}`
-    });
-    piece(new T.SphereGeometry(1,48,32),cloudMat,0,0,0,1.97,1.91,1.97,giant);
-    const rings=new T.Mesh(new T.RingGeometry(2.32,3.35,100,5),new T.ShaderMaterial({
-      transparent:true,side:T.DoubleSide,depthWrite:false,
-      vertexShader:`varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader:`varying vec2 p;void main(){float r=length(p),line=.5+.5*sin(r*123.);float gap=smoothstep(.014,.035,abs(r-2.91));gl_FragColor=vec4(.74,.55,.64,(.22+.48*line)*gap);}`
-    }));rings.rotation.x=1.27;giant.add(rings);
-    function station(id,x,z){
-      const group=new T.Group();group.position.set(x,height(x,z)+.015,z);group.userData.station=id;set.add(group);targets.push(group);
-      anchors[id]=new T.Vector3(x,2.0,z);return group;
-    }
-    const cameraRig=station('camera',-1.98,-.75),desk=station('report',2.06,-1.1);
-    const [shadowCanvas,shadowPen]=textureCanvas(128,128);
-    const fade=shadowPen.createRadialGradient(64,64,1,64,64,64);
-    fade.addColorStop(0,'rgba(12,5,18,.74)');fade.addColorStop(.52,'rgba(19,11,22,.39)');fade.addColorStop(1,'rgba(27,15,26,0)');
-    shadowPen.fillStyle=fade;shadowPen.fillRect(0,0,128,128);
-    const shade=new T.MeshBasicMaterial({map:colorTexture(shadowCanvas),transparent:true,depthWrite:false});
-    for(const [x,z,w] of [[-1.98,-.75,2.5],[2.06,-1.1,2.8],[-.3,-1.76,1.8]]){
-      const pad=piece(new T.PlaneGeometry(1,1),shade,x,height(x,z)+.009,z,w,w*.77,1);
-      pad.rotation.x=-Math.PI/2;
-    }
-    for(let i=0;i<3;i++){
-      const a=tau*(i/3+.05),x=Math.cos(a),z=Math.sin(a);
-      strut([x*.67,.02,z*.67],[x*.13,1.19,z*.13],.052,alloy,cameraRig);
-      piece(bar,dark,x*.67,.012,z*.67,.135,.067,.135,cameraRig);
-    }
-    piece(bar,dark,0,1.30,0,.155,.32,.155,cameraRig);
-    const head=new T.Group();head.position.y=1.64;head.rotation.y=-.42;cameraRig.add(head);
-    piece(box,enamel,0,0,0,.84,.42,.48,head);
-    piece(box,dark,-.06,.02,.25,.63,.32,.06,head);
-    const optic=piece(bar,dark,-.15,.026,.30,.14,.18,.14,head);optic.rotation.x=Math.PI/2;
-    const coating=piece(bar,blue,-.15,.026,.395,.106,.018,.106,head);coating.rotation.x=Math.PI/2;
-    for(let i=0;i<6;i++)piece(box,dark,.20+i*.032,.02,-.02,.015,.25,.49,head);
-    piece(box,amber,-.31,.24,0,.079,.028,.11,head);
-    // The viewfinder, twin carry rails and sight give the instrument a readable silhouette.
-    piece(box,dark,.10,.25,-.02,.23,.11,.34,head);
-    for(const t of [-.20,.20])strut([-.34,.19,t],[-.28,.33,t],.019,alloy,head);
-    strut([-.28,.33,-.2],[-.28,.33,.2],.021,alloy,head);
-    const lensRim=piece(bar,alloy,-.15,.026,.37,.157,.028,.157,head);lensRim.rotation.x=Math.PI/2;
-    piece(bar,alloy,0,.08,0,.74,.15,.74,desk);piece(box,dark,0,.61,0,.52,1.05,.46,desk);
-    const panel=new T.Group();panel.position.set(0,1.34,0);panel.rotation.x=-.26;desk.add(panel);
-    piece(box,enamel,0,0,0,1.52,.92,.13,panel);piece(box,dark,0,0,.078,1.42,.82,.065,panel);
-    const [art,pen]=textureCanvas(768,384);
-    pen.fillStyle='#082139';pen.fillRect(0,0,768,384);
-    pen.fillStyle='#93f2ff';pen.font='bold 35px monospace';pen.fillText('SURVEY RECORD',38,62);
-    for(let k=0;k<7;k++){pen.fillStyle=k%3?'#408da6':'#d7b4e8';pen.fillRect(40,101+k*30,120+(k*37)%179,8);}
-    for(let k=0;k<12;k++){pen.strokeStyle=k%4?'#875db1':'#b1ccff';pen.lineWidth=2;pen.beginPath();
-      for(let j=0;j<=80;j++){const a=tau*j/80,r=11+k*6+6*Math.sin(5*a+k*.1);const x=543+r*Math.cos(a)*1.8,y=208+r*Math.sin(a);j?pen.lineTo(x,y):pen.moveTo(x,y);}pen.closePath();pen.stroke();}
-    const screenMap=colorTexture(art);
-    piece(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:screenMap}),0,0,.12,1.36,.73,1,panel);
-    piece(box,dark,0,-.47,.22,1.36,.062,.31,panel);
-    for(let row=0;row<2;row++)for(let col=0;col<14;col++)
-      piece(box,col===13?blue:alloy,-.51+col*.075,-.428,.16+row*.09,.057,.012,.052,panel);
-    for(let k=0;k<6;k++)piece(box,k===0?amber:blue,-.51+k*.20,-.43,.105,.12,.018,.043,panel);
-    // A dark fissure crosses the actual rock in the field-camera capture.
-    const specimen=new T.ShaderMaterial({
+    const groundGeo=geometry(new T.BufferGeometry());groundGeo.setAttribute('position',new T.Float32BufferAttribute(vert,3));
+    groundGeo.setIndex(indices);groundGeo.computeVertexNormals();
+    const earth=mesh(groundGeo,material(new T.ShaderMaterial({uniforms,
       vertexShader:`varying vec3 p,n;void main(){p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader:`varying vec3 p,n;void main(){float light=.49+.51*max(0.,dot(normalize(n),normalize(vec3(-.67,.64,.40))));
-        float trace=p.x+.24*p.y+.071*sin(p.z*16.)+.032*sin(p.z*42.);
-        float strata=.5+.5*sin(p.y*51.+p.z*3.+p.x*5.);
-        vec3 c=mix(vec3(.28,.15,.16),vec3(.59,.37,.34),strata*.42+.20);
-        c+=vec3(.16,.087,.049)*exp(-abs(trace-.032)*53.);
-        c*=.23+.77*smoothstep(.012,.036,abs(trace));gl_FragColor=vec4(c*light,1.);}`
-    });
-    const sample=piece(stone,specimen,-.30,.18,-1.76,.92,.52,.58);
-    sample.rotation.y=.25;
-    // The paired rings repeat the locator on the orbital chart.
-    for(const [inner,outer] of [[.105,.117],[.168,.178]]){
-      piece(new T.RingGeometry(inner,outer,42),amber,.38,-.115,-1.7,1,1,1).rotation.x=-Math.PI/2;
+      fragmentShader:projection+`varying vec3 p,n;void main(){
+        float rough=noise2(p.xz*3.)*.54+noise2(p.xz*11.)*.29+noise2(p.xz*32.)*.17;
+        float light=.39+.65*max(dot(normalize(n),normalize(vec3(-.68,.48,.31))),0.);
+        vec3 near=soil*(.42+1.06*rough)*light;
+        vec3 far=landscape(p-cameraPosition);float dist=length(p.xz-vec2(0.,4.));
+        gl_FragColor=vec4(mix(near,far,smoothstep(6.,26.,dist)*(.82+.18*photoMix)),1.);}`
+    })),0,0,0);earth.castShadow=false;
+    const rockGeo=geometry(new T.SphereGeometry(1,10,7)),points=rockGeo.attributes.position;
+    for(let i=0;i<points.count;i++){
+      const x=points.getX(i),y=points.getY(i),z=points.getZ(i),r=.75+.37*noise(x*2+8,y*3+2,z*3+12);
+      points.setXYZ(i,x*r,y*r+.09*x,z*r);
     }
-    strut([.38,0,-1.7],[.38,.69,-1.7],.018,alloy,set);
-    piece(box,amber,.38,.69,-1.7,.18,.105,.035);
-    for(const side of [-1,1]){
-      const x=side*3.9,z=-3.8;
-      piece(bar,alloy,x,height(x,z)+.58,z,.046,1.15,.046);
-      piece(bar,blue,x,height(x,z)+1.18,z,.081,.095,.081);
+    rockGeo.computeVertexNormals();
+    const scatter=sceneConfig.detail==='low'?72:170,rocks=new T.InstancedMesh(rockGeo,grit,scatter),stamp=new T.Object3D();
+    for(let i=0;i<scatter;i++){
+      const side=rand()<.5?-1:1,x=side*(10.65+rand()*13),z=-12+rand()*30,k=.08+.72*rand()**3;
+      stamp.position.set(x,elevation(x,z),z);stamp.scale.set(k*1.2,k*.69,k);
+      stamp.rotation.set(rand()*.4,rand()*tau,rand()*.35);stamp.updateMatrix();rocks.setMatrixAt(i,stamp.matrix);
     }
-    const proj=new T.Vector3();
-    function update(now){
-      const portrait=viewportWidth/viewportHeight<.88;
-      const d=(portrait?Math.max(8.2,6.95*viewportHeight/viewportWidth):7.1)*siteZoom;
-      lens.aspect=viewportWidth/viewportHeight;lens.fov=portrait?46:43;
-      lens.position.set(Math.sin(siteYaw)*d,portrait?2.28:2.03,d*Math.cos(siteYaw));
-      const aimHeight=portrait?(viewportHeight<690?.57:1.46):1.83;
-      lens.lookAt(0,aimHeight+sitePitch,-1.6);
-      lens.updateProjectionMatrix();lens.updateMatrixWorld();skyMat.uniforms.time.value=now;
-      for(const id of Object.keys(anchors)){
-        proj.copy(anchors[id]).project(lens);
-        const el=$('pick-'+id);
-        el.style.left=((proj.x+1)*50)+'%';el.style.top=((1-proj.y)*50)+'%';
+    rocks.receiveShadow=true;set.add(rocks);
+    const camp=group(),district=group(),moving=group(),obstacles=[];
+    // A continuous walkable apron, recessed drains and an exposed understructure.
+    const deck=block(pavement,0,-.24,4.2,21.2,.48,24.0,camp);
+    block(graphite,0,-.58,4.2,20.91,.30,23.7,camp);
+    for(const x of [-9.85,9.85]){
+      for(let z=-6.7;z<=15;z+=2.32){
+        block(graphite,x,.016,z,.41,.025,1.86,camp);
+        for(let k=0;k<7;k++)block(steel,x,.031,z-.79+.25*k,.35,.026,.045,camp);
       }
     }
-    function hit(x,y){
+    const strip=std('#c3aa70',.71,.15);
+    for(let z=-4.8;z<=14.4;z+=2.1){
+      for(const x of [-1.22,1.22])block(strip,x,.010,z,.044,.014,1.38,camp);
+    }
+    function guard(a,b,m=steel){
+      const [x,z]=a,[X,Z]=b,length=Math.hypot(X-x,Z-z),n=Math.ceil(length/2.15);
+      for(let i=0;i<=n;i++){
+        const u=i/n,dx=lerp(x,X,u),dz=lerp(z,Z,u);
+        block(graphite,dx,.07,dz,.19,.14,.19,camp);strut(camp,[dx,.12,dz],[dx,1.02,dz],.042,m);
+      }
+      for(const y of [.54,1.02])strut(camp,[x,y,z],[X,y,Z],.032,m);
+    }
+    guard([-10.45,-7.58],[-6.4,-7.58]);guard([6.4,-7.58],[10.45,-7.58]);
+    for(const side of [-1,1]){guard([side*10.45,-7.58],[side*10.45,2.51]);guard([side*10.45,5.50],[side*10.45,14.9]);}
+    // Cases, pipe joints, tie-downs and cable runs establish scale at eye level.
+    function crate(parent,x,y,z,w=1.16,h=.56,d=.68){
+      casePart(stationBlue,x,y+h*.5,z,w,h,d,parent);
+      casePart(graphite,x,y+h*.91,z,w*1.035,h*.16,d*1.03,parent);
+      for(const side of [-1,1]){
+        block(steel,x+side*w*.31,y+h*.65,z+d*.51,.058,h*.40,.028,parent);
+        block(rubber,x+side*w*.32,y+.023,z,w*.14,.05,d*.89,parent);
+      }
+      block(ivory,x+w*.16,y+h*.39,z+d*.513,w*.22,.058,.014,parent);
+    }
+    for(let i=0;i<5;i++){
+      const x=(i%2?1:-1)*(7.6+rand()*.9),z=-5.1+i*3.4;
+      crate(camp,x,.01,z);if(i===2||i===3)crate(camp,x,.59,z,.94,.39,.54);
+    }
+    const flip=mission.seed%3===0?-1:1;
+    const offset=(rand()-.5)*.9;
+    const locations=[new T.Vector3((-3.05+offset)*flip,0,-2.7+offset*1.8),new T.Vector3((3.22+offset)*flip,0,(industrial?-10.5:-4.85)-offset*2.4)];
+    // Catwalks connect the working apron to the receiver and the district beyond it.
+    const dockX=locations[1].x;
+    block(graphite,dockX,-.23,-11.2,2.48,.46,7.20,camp);
+    block(pavement,dockX,-.066,-11.2,2.41,.136,7.20,camp);
+    block(pavement,dockX,-.10,-15.9,6.24,.20,5.6,camp);
+    for(const z of [-9.1,-13.5,-17.8]){
+      const w=z===-17.8?2.67:1.03;
+      for(const side of [-1,1]){tube(graphite,dockX+side*w,-1.47,z,.119,2.9,camp);}
+      strut(camp,[dockX-w,-.33,z],[dockX+w,-1.50,z],.071,steel);
+    }
+    for(const side of [-1,1]){
+      const x=dockX+side*1.15;
+      for(let z=-8.1;z>=-14.2;z-=1.67){
+        block(steel,x,.31,z,.06,.63,.07,camp);block(amber,x,.64,z,.10,.06,.12,camp);
+      }
+      strut(camp,[x,.55,-8.1],[x,.55,-14.1],.025,steel);
+    }
+    for(let z=-8.3;z>-18;z-=1.25)block(strip,dockX,.015,z,.063,.018,.58,camp);
+    // Two graded service ramps lead into the terrain around the outpost.
+    for(const side of [-1,1]){
+      const ramp=block(pavement,side*12.77,-.54,4.0,4.93,.13,2.64,camp);ramp.rotation.z=-side*.215;
+    }
+    function floorAt(x,z){
+      if(Math.abs(x)<=10.60 && z>=-7.85 && z<=16.25)return .01;
+      if((Math.abs(x-dockX)<=1.24&&z>=-14.85&&z<=-7.7)||(Math.abs(x-dockX)<=3.12&&z>=-18.7&&z<=-13.1))return .01;
+      if(Math.abs(x)<=15.22&&Math.abs(x)>=10.5&&Math.abs(z-4)<1.38)return -.215*(Math.abs(x)-10.5);
+      return elevation(x,z);
+    }
+    const mounts=[],beacons=[];
+    for(const [i,point] of locations.entries()){
+      const g=group();g.position.copy(point);g.userData.station=i===0?'camera':'report';mounts.push(g);
+      casePart(graphite,0,.065,0,i?2.32:2.85,.13,i?1.74:2.3,g);
+      for(const x of [-1,1]){
+        block(strip,x*(i?.93:1.21),.135,0,.039,.014,i?1.50:1.98,g);
+        block(blue,x*(i?.83:1.1),.144,.72,.11,.026,.056,g);
+      }
+      for(let k=0;k<10;k++){
+        const z=.94+k*.35;
+        block(rubber,(i?1:-1)*(.45+.18*Math.sin(k*.43)),.035,z,.088,.064,.38,g);
+      }
+    }
+    const rigGroup=mounts[0],terminal=mounts[1],actuator=group(rigGroup),rotors=[];
+    terminal.rotation.y=-Math.sign(locations[1].x)*.12;
+    const [plateArt,pc]=textureCanvas(512,224);
+    pc.fillStyle='#343e41';pc.fillRect(0,0,512,224);
+    pc.fillStyle='#ddd1ad';pc.fillRect(18,18,476,56);pc.fillStyle='#262c31';pc.font='bold 31px monospace';pc.fillText('FLEET FIELD SYSTEMS',30,58);
+    pc.fillStyle='#dfdbcd';pc.font='20px monospace';pc.fillText('SERVICE   /   '+String(mission.seed).padStart(4,'0'),24,111);
+    for(let j=0;j<56;j++){pc.fillRect(25+j*4.9,137,(j%5)*.55+1,38);}
+    pc.lineWidth=2;pc.strokeStyle='#778384';pc.strokeRect(13,12,485,194);
+    const plateMat=material(new T.MeshBasicMaterial({map:surfaceTexture(plateArt)}));
+    let sampleFocus=new T.Vector3(locations[0].x+.65,.65,locations[0].z+.22);
+    function yoke(parent,y){
+      tube(graphite,0,.24,0,.55,.19,parent);tube(steel,0,.42,0,.35,.27,parent);
+      casePart(stationBlue,0,y*.5+.25,0,.44,y-.32,.46,parent);
+      tube(graphite,0,y,0,.42,.19,parent);
+    }
+    function dish(parent,size){
+      const profile=[[0,0],[.24,.008],[.51,.059],[.76,.14],[1,.252]].map(([r,y])=>new T.Vector2(r*size,y*size));
+      const bowl=geometry(new T.LatheGeometry(profile,48));reflector.side=T.DoubleSide;
+      mesh(bowl,reflector,0,0,0,1,1,1,parent);
+      for(let k=0;k<8;k++){
+        const a=tau*k/8,ex=Math.cos(a)*size,ez=Math.sin(a)*size;
+        strut(parent,[0,-.14,0],[ex,.22*size,ez],.017*size,graphite);
+        if(k%2===0)strut(parent,[ex*.92,.24*size,ez*.92],[0,.72*size,0],.016*size,steel);
+      }
+      tube(graphite,0,.73*size,0,.083*size,.14*size,parent);tube(amber,0,.81*size,0,.061*size,.031*size,parent);
+    }
+    function rack(p,x,z,count=5){
+      casePart(graphite,x,1.02,z,1.21,1.78,.73,p);
+      for(let i=0;i<count;i++){
+        casePart(stationBlue,x,.43+i*.265,z+.37,1.085,.208,.088,p);
+        block(steel,x-.24,.43+i*.265,z+.446,.39,.037,.024,p);
+        block(statusLamp,x+.36,.43+i*.265,z+.431,.087,.041,.036,p);
+      }
+    }
+    if(mission.rig==='scanner'){
+      for(let i=0;i<3;i++){
+        const t=i*tau/3+.43,x=Math.sin(t),z=Math.cos(t);
+        strut(rigGroup,[x*.78,.16,z*.65],[x*.13,1.32,z*.11],.061,steel);
+        strut(rigGroup,[x*.62,.46,z*.52],[x*.24,1.15,z*.18],.079,graphite);
+      }
+      tube(graphite,0,1.37,0,.26,.26,rigGroup);actuator.position.set(0,1.72,0);
+      casePart(ivory,0,0,0,.86,.49,.72,actuator);
+      for(const x of [-.46,.46]){
+        strut(rigGroup,[x*.67,1.29,-.11],[x,1.71,-.06],.069,graphite);
+        const joint=tube(steel,x,1.69,-.045,.13,.12,rigGroup);joint.rotation.z=Math.PI/2;
+      }
+      const topBadge=mesh(planeGeo,plateMat,-.12,.247,-.049,.42,.186,1,actuator);topBadge.rotation.x=-Math.PI/2;
+      for(let k=0;k<7;k++)block(rubber,.29,.251,-.224+k*.052,.17,.015,.019,actuator);
+      strut(actuator,[-.30,.36,-.18],[-.30,.36,.19],.025,steel);
+      strut(actuator,[-.30,.36,.19],[-.30,.246,.19],.025,steel);
+      casePart(graphite,0,-.018,-.405,.58,.42,.15,actuator);
+      casePart(graphite,0,.006,.34,.70,.37,.16,actuator);
+      const badge=mesh(planeGeo,plateMat,.439,-.018,-.03,.44,.19,1,actuator);badge.rotation.y=Math.PI/2;
+      for(const x of [-.32,.32])for(const y of [-.16,.16]){
+        const screw=tube(steel,x,y,.435,.024,.018,actuator);screw.rotation.x=Math.PI/2;
+      }
+      const lensCase=group(actuator);lensCase.position.set(-.13,.015,.44);lensCase.rotation.x=Math.PI/2;
+      for(const [y,r,h,mat] of [[0,.18,.14,steel],[.10,.155,.15,graphite],[.182,.116,.015,blackGlass],[.196,.069,.012,blue]])tube(mat,0,y,0,r,h,lensCase);
+      for(let k=0;k<9;k++)tube(k===8?steel:rubber,0,.07+k*.019,0,.159-.006*Math.cos(k),.012,lensCase);
+      const opticGlass=std('#245063',.095,.68);
+      mesh(globe,opticGlass,0,.236,0,.129,.023,.129,lensCase);
+      mesh(globe,luminous('#97d9ea',.83),-.044,.252,.039,.026,.004,.024,lensCase);
+      for(let i=0;i<8;i++)block(graphite,.3,-.14+.038*i,-.02,.29,.018,.46,actuator);
+      strut(actuator,[-.30,.26,-.18],[-.30,.36,-.18],.021,steel);strut(actuator,[-.30,.36,-.18],[.20,.36,-.18],.021,steel);
+      if(mission.project==='realid'){
+        const [card,cc]=textureCanvas(512,320);
+        cc.fillStyle='#b7c9c3';cc.fillRect(0,0,512,320);cc.fillStyle='#315261';cc.fillRect(0,0,512,63);
+        cc.fillStyle='#e8f3e9';cc.font='bold 28px monospace';cc.fillText('PORT TRAINING SAMPLE',23,43);
+        cc.fillStyle='#32545e';cc.font='bold 64px monospace';cc.fillText('814',27,175);
+        cc.font='23px monospace';cc.fillText('SIMULATED CREDENTIAL',26,244);
+        for(let i=0;i<42;i++)cc.fillRect(266+i*4.2,90,1+(i%3),80);
+        const holder=group(rigGroup);holder.position.set(.91,.38,.64);holder.rotation.x=-1.03;
+        casePart(rubber,0,0,0,.78,.50,.07,holder);mesh(planeGeo,material(new T.MeshBasicMaterial({map:surfaceTexture(card)})),0,0,.04,.73,.455,1,holder);
+        sampleFocus.set(locations[0].x+.91,.40,locations[0].z+.64);
+      }else{
+      const sampleMat=material(new T.ShaderMaterial({
+        vertexShader:`varying vec3 p,n;void main(){p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+        fragmentShader:`varying vec3 p,n;void main(){float t=p.x+.30*p.y+.082*sin(p.z*15.)+.034*sin(p.z*48.);
+          float l=.43+.62*max(0.,dot(normalize(n),normalize(vec3(-.67,.66,.31))));
+          float s=.5+.5*sin(p.y*63.+4.*sin(p.x*4.)+p.z*6.);
+          vec3 c=mix(vec3(.20,.10,.067),vec3(.53,.28,.15),.31+s*.42);
+          c+=vec3(.17,.09,.03)*exp(-abs(t-.034)*51.);gl_FragColor=vec4(c*l*(.14+.86*smoothstep(.012,.044,abs(t))),1.);}`
+      }));
+      loadDetail('bedrock.webp',map=>{
+        map.wrapS=map.wrapT=T.RepeatWrapping;sampleMat.uniforms.relief={value:map};
+        sampleMat.vertexShader=sampleMat.vertexShader.replace('varying vec3 p,n;', 'varying vec2 tex;varying vec3 p,n;').replace('p=position;', 'tex=uv;p=position;');
+        sampleMat.fragmentShader='uniform sampler2D relief;varying vec2 tex;'+sampleMat.fragmentShader.replace('gl_FragColor=vec4(c*l*','gl_FragColor=vec4(mix(c,texture2D(relief,tex*2.).rgb,0.73)*l*');
+        sampleMat.needsUpdate=true;
+      });
+      const p=mesh(rockGeo,sampleMat,.91,.40,.50,.53,.32,.42,rigGroup);p.rotation.y=.28;
+      sampleFocus.set(locations[0].x+.91,.47,locations[0].z+.52);
+      strut(rigGroup,[1.25,.14,.51],[1.25,.78,.51],.012,steel);
+      block(amber,1.25,.78,.51,.16,.09,.022,rigGroup);
+      }
+    }else if(mission.rig==='array'){
+      yoke(rigGroup,1.16);actuator.position.set(0,1.55,0);actuator.rotation.x=.89;dish(actuator,1.10);
+      crate(rigGroup,.94,.15,.54,.64,.42,.56);
+    }else if(mission.rig==='beacon'){
+      yoke(rigGroup,.74);actuator.position.y=1.48;
+      tube(blackGlass,0,0,0,.32,1.28,actuator);
+      for(let k=0;k<7;k++)tube(k%2?steel:statusLamp,0,-.51+k*.168,0,.37,.052,actuator);
+      for(const x of [-.48,.48])strut(rigGroup,[x,.72,0],[x*.70,2.43,0],.046,ivory);
+      tube(steel,0,2.32,0,.47,.09,rigGroup);tube(amber,0,2.43,0,.084,.12,rigGroup);
+    }else if(mission.rig==='drone'){
+      casePart(graphite,0,.28,0,2.18,.25,1.68,rigGroup);actuator.position.y=.84;
+      casePart(ivory,0,0,0,.83,.37,.99,actuator);casePart(blackGlass,0,.09,.38,.52,.24,.32,actuator);
+      for(const x of [-.69,.69])for(const z of [-.63,.63]){
+        strut(actuator,[x*.33,-.02,z*.31],[x,.06,z],.050,graphite);
+        const rotor=group(actuator);rotor.position.set(x,.13,z);rotors.push(rotor);
+        block(steel,0,0,0,.74,.025,.077,rotor);tube(amber,0,.029,0,.060,.05,rotor);
+        strut(actuator,[x*.68,-.09,z*.55],[x*.81,-.39,z*.76],.025,graphite);
+      }
+    }else if(mission.rig==='vault'){
+      rack(rigGroup,0,0);actuator.position.y=1.83;casePart(ivory,0,0,0,1.37,.18,.86,actuator);
+      for(const x of [-.60,.60])block(steel,x,1.08,.41,.072,1.57,.09,rigGroup);
+    }else{
+      casePart(graphite,0,.47,0,1.82,.65,1.13,rigGroup);actuator.position.y=1.46;
+      for(const x of [-.74,.74]){tube(steel,x,1.06,0,.082,1.25,rigGroup);casePart(ivory,x,1.62,0,.26,.19,.84,rigGroup);}
+      casePart(paint,0,0,0,1.7,.25,1.03,actuator);block(blue,0,-.14,.28,1.24,.032,.05,actuator);
+      for(let k=0;k<7;k++){const roller=tube(steel,0,.81,-.55+k*.19,.071,1.14,rigGroup);roller.rotation.z=Math.PI/2;}
+      block(ivory,0,.90,.24,.72,.032,.54,rigGroup);
+    }
+    // The terminal reads the actual project mark and visualizes the local mission state.
+    const [display,pen]=textureCanvas(768,432),displayTex=surfaceTexture(display);
+    const logo=new Image();let branded=false,snapshot=null;
+    if(mission.logo){logo.onload=()=>{if(!released){branded=true;drawTerminal();}};logo.src=address(mission.logo);}
+    function drawTerminal(){
+      const ink=mission.accent,ctx=pen;
+      ctx.fillStyle='#0a1b23';ctx.fillRect(0,0,768,432);
+      ctx.fillStyle='#102c38';ctx.fillRect(14,14,740,64);
+      if(branded){
+        const fit=Math.min(48/logo.naturalWidth,46/logo.naturalHeight);
+        ctx.fillStyle='#e2eced';ctx.fillRect(23,22,52,48);
+        ctx.drawImage(logo,49-logo.naturalWidth*fit/2,46-logo.naturalHeight*fit/2,logo.naturalWidth*fit,logo.naturalHeight*fit);
+      }
+      ctx.fillStyle='#e1f0f0';ctx.font='bold 22px sans-serif';ctx.fillText(project.title,branded?90:28,54,433);
+      ctx.fillStyle=activeStage===2?'#a7f0ca':'#eac690';ctx.font='bold 15px monospace';ctx.textAlign='right';
+      ctx.fillText(['STANDBY','INPUT ACQUIRED','TRANSMITTED'][activeStage],725,53);ctx.textAlign='left';
+      ctx.fillStyle='#a4d3db';ctx.font='15px monospace';ctx.fillText(mission.steps[1].label.toUpperCase(),27,112,610);
+      ctx.strokeStyle='#234354';ctx.lineWidth=1;
+      for(let x=26;x<450;x+=29){ctx.beginPath();ctx.moveTo(x,133);ctx.lineTo(x,353);ctx.stroke();}
+      for(let y=133;y<354;y+=22){ctx.beginPath();ctx.moveTo(26,y);ctx.lineTo(446,y);ctx.stroke();}
+      ctx.save();ctx.beginPath();ctx.rect(26,132,420,222);ctx.clip();
+      if(activeStage && mission.check && !snapshot && (mission.rig==='vault'||mission.rig==='mill')){
+        for(let i=0;i<3;i++){
+          const x=58+i*87,y=155+i*16;ctx.fillStyle='#2b4852';ctx.fillRect(x+5,y+6,167,137);
+          ctx.fillStyle=i===2?'#c3d6cf':'#809ca6';ctx.fillRect(x,y,167,137);
+          ctx.fillStyle='#3e5d65';ctx.fillRect(x+15,y+17,99,8);for(let r=0;r<6;r++)ctx.fillRect(x+15,y+39+r*13,89+(r*13)%49,4);
+        }
+      }else if(mission.rig==='drone'||mission.rig==='beacon'){
+        const path=[[47,312],[123,248],[195,263],[238,199],[321,214],[411,157]];
+        ctx.lineWidth=3;ctx.strokeStyle=ink;ctx.beginPath();
+        for(const [i,[x,y]] of path.entries())i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+        ctx.stroke();for(const [i,[x,y]] of path.entries()){
+          ctx.fillStyle=i<2+activeStage*2?'#cbeda6':'#587d89';ctx.beginPath();ctx.arc(x,y,i===5?9:5,0,tau);ctx.fill();
+        }
+      }else if(snapshot&&activeStage){ctx.drawImage(snapshot,26,132,420,222);}
+      else if(mission.rig==='array'||mission.rig==='beacon'){
+        for(let j=0;j<4;j++){
+          ctx.strokeStyle=j===0?ink:'#467c89';ctx.lineWidth=j===0?4:2;ctx.beginPath();
+          for(let x=0;x<=420;x+=3){
+            const envelope=.13+.87*Math.exp(-Math.pow((x-212)/78,2));
+            const y=235+j*14-Math.sin(x*.051+j+.4*activeStage)*Math.sin(x*.017+4)*envelope*(activeStage?82:35);x?ctx.lineTo(26+x,y):ctx.moveTo(26+x,y);
+          }ctx.stroke();
+        }
+      }else{
+        for(let j=0;j<11;j++){
+          ctx.strokeStyle=j%3===0?ink:'#43727b';ctx.lineWidth=j%3===0?3:2;ctx.beginPath();
+          for(let k=0;k<=100;k++){
+            const a=tau*k/100,r=15+j*9+5*Math.sin(4*a+j*.12)+4*Math.cos(6*a);
+            const x=234+r*1.50*Math.cos(a),y=245+r*.80*Math.sin(a);k?ctx.lineTo(x,y):ctx.moveTo(x,y);
+          }ctx.stroke();
+        }
+      }
+      ctx.restore();
+      for(let i=0;i<2;i++){
+        const y=151+i*94,on=i<activeStage;
+        ctx.fillStyle=on?'#a2efd0':'#748b91';ctx.font='bold 17px monospace';ctx.fillText(on?'●  RECORDED':'○  WAITING',474,y);
+        ctx.fillStyle='#d2e4e4';ctx.font='21px sans-serif';ctx.fillText(mission.steps[i].label,474,y+29,261);
+        ctx.fillStyle=on?ink:'#304c57';ctx.fillRect(474,y+46,on?242:75,4);
+      }
+      ctx.fillStyle='#608d98';ctx.fillRect(26,369,711,1);
+      ctx.font='bold 20px monospace';ctx.fillStyle='#c6edee';ctx.fillText(mission.title.toUpperCase(),28,404,590);
+      ctx.fillStyle=ink;ctx.fillRect(697,387,37,12);
+      if(activeStage===1 && mission.check){ctx.fillStyle='#112c38';ctx.fillRect(24,375,721,45);ctx.fillStyle='#e5ca95';ctx.font='bold 17px monospace';ctx.fillText(mission.check.reading,30,405,704);}
+      displayTex.needsUpdate=true;
+    }
+    drawTerminal();
+    casePart(stationBlue,0,.26,0,1.66,.24,1.12,terminal);
+    casePart(graphite,0,.78,-.15,.57,.94,.52,terminal);
+    for(const x of [-.61,.61]){
+      strut(terminal,[x,.35,.24],[x*.76,1.29,-.24],.060,steel);
+      strut(terminal,[x,.35,-.47],[x*.76,1.29,-.24],.045,graphite);
+    }
+    for(const x of [-.71,.71]){
+      const rail=tube(steel,x,1.02,.35,.031,.65,terminal);rail.rotation.x=Math.PI/2;
+      for(const z of [.07,.61])strut(terminal,[x,.93,z],[x,1.012,z],.034,graphite);
+    }
+    mesh(planeGeo,plateMat,0,.74,.123,.35,.157,1,terminal);
+    const head=group(terminal);head.position.set(0,1.62,-.22);head.rotation.x=-.12;
+    casePart(ivory,0,0,0,1.94,1.15,.25,head);casePart(rubber,0,.005,.129,1.85,1.07,.059,head);
+    mesh(planeGeo,material(new T.MeshBasicMaterial({map:displayTex})),0,.007,.167,1.76,.99,1,head);
+    casePart(graphite,0,1.018,.27,1.61,.13,.67,terminal);
+    for(let row=0;row<3;row++)for(let col=0;col<13;col++){
+      casePart(col===12 && row===0?amber:col%4===0?stationBlue:rubber,-.58+col*.089,1.10,.071+row*.091,.068,.026,.061,terminal);
+    }
+    for(const x of [-.86,.86])for(const y of [-.492,.492]){
+      const screw=tube(steel,x,y,.169,.020,.013,head);screw.rotation.x=Math.PI/2;
+    }
+    for(let i=0;i<8;i++)block(steel,.969,-.36+i*.094,0,.018,.028,.157,head);
+    const [labelArt,lp]=textureCanvas(512,88);
+    lp.fillStyle='#25323b';lp.fillRect(0,0,512,88);lp.fillStyle='#e4c082';lp.fillRect(0,0,12,88);
+    lp.font='bold 34px monospace';lp.fillStyle='#e1e9e8';lp.fillText(mission.steps[0].label.toUpperCase(),26,54,464);
+    mesh(planeGeo,material(new T.MeshBasicMaterial({map:surfaceTexture(labelArt)})),0,.17,1.17,1.11,.19,1,rigGroup);
+    // Distinct infrastructure occupies the middle distance, leaving a clear sightline between stations.
+    function tower(x,z,height,width){
+      const p=group(district);p.position.set(x,elevation(x,z)-.14,z);obstacles.push([x,z,width*.57+.1,width*.57+.1]);
+      for(const a of [-1,1])for(const b of [-1,1]){
+        strut(p,[a*width*.56,0,b*width*.56],[a*width*.36,height,b*width*.36],.084,steel);
+      }
+      const bays=Math.max(2,Math.round(height/2));
+      for(let i=0;i<bays;i++){
+        const floor=i*height/bays,top=(i+1)*height/bays,r=width*(.55-.19*i/bays);
+        for(const s of [-1,1]){
+          strut(p,[-r,floor,s*r],[r,top,s*r],.044,graphite);
+          strut(p,[s*r,floor,-r],[s*r,top,r],.046,steel);
+          strut(p,[-r,floor,s*r],[r,floor,s*r],.053,steel);
+        }
+      }
+      tube(graphite,0,height,0,width*.63,.20,p);
+      tube(statusLamp,0,height+.26,0,.14,.38,p);
+      return p;
+    }
+    function moduleBuilding(x,z,width,depth){
+      const h=2.65,p=group(district);p.position.set(x,elevation(x,z)-.15,z);obstacles.push([x,z,width*.5+.29,depth*.5+.29]);
+      casePart(stationBlue,0,h*.5,0,width,h,depth,p);
+      casePart(ivory,0,h+.04,0,width+.15,.21,depth+.15,p);
+      block(blackGlass,0,h*.67,depth*.508,width*.83,.73,.08,p);
+      for(let q=0;q<8;q++)block(graphite,(q-3.5)*width*.112,h*.67,depth*.524,.088,.84,.09,p);
+      for(const s of [-1,1]){casePart(steel,s*width*.43,h*.47,depth*.529,.17,h*.88,.13,p);block(amber,s*width*.34,h*.91,depth*.532,.30,.060,.04,p);}
+      for(let i=0;i<3;i++)casePart(graphite,(i-1)*1.12,h+.32,0,.76,.40,1.28,p);
+      return p;
+    }
+    const offsets=(rand()-.5)*4;
+    // Each district has a different foreground edge, access lane and working machinery.
+    if(mission.biome==='caldera'){
+      for(const [x,z,r] of [[-7.3,-5.4,1.15],[-6.7,-5.1,.60],[7.8,-6.3,1.30],[8.4,-6.8,.48],[-7.1,6.4,.70]]){
+        const fieldRock=mesh(rockGeo,grit,x,.03,z,r*1.32,r*.64,r,camp);fieldRock.rotation.y=rand()*tau;
+      }
+      for(const side of [-1,1]){
+        casePart(graphite,side*8.5,.17,-5.4,.56,.34,1.64,camp);
+        strut(camp,[side*8.4,.17,-4.8],[side*8.4,2.69,-4.9],.071,ivory);
+        strut(camp,[side*8.4,2.60,-4.9],[side*6.85,2.60,-5.1],.040,steel);
+        const sheet=block(strip,side*7.64,2.32,-5.10,1.4,.50,.036,camp);sheet.rotation.z=side*.055;
+      }
+    }else if(mission.biome==='harbor'){
+      for(const x of [-8.3,8.3]){
+        const winch=group(camp);winch.position.set(x,0,-5.4);
+        casePart(paint,0,.22,0,1.65,.41,1.32,winch);
+        for(const y of [.61,.85,.99])tube(graphite,0,y,0,.59,.13,winch);
+        for(let k=0;k<7;k++)tube(steel,0,.41+k*.076,0,.52,.034,winch);
+        strut(winch,[0,.81,.23],[1.56,.09,1.52],.039,rubber);
+      }
+    }else if(mission.biome==='alpine'){
+      for(const x of [-7.15,8.64]){
+        const sled=group(camp);sled.position.set(x,.01,-4.25);
+        for(const t of [-.53,.53])casePart(steel,t,.12,0,.13,.16,2.19,sled);
+        casePart(stationBlue,0,.36,0,1.32,.30,1.61,sled);
+        for(let k=0;k<3;k++)casePart(ivory,0,.60,-.51+k*.5,1.15,.32,.38,sled);
+        strut(sled,[0,.44,-.78],[0,2.49,-.78],.027,steel);
+        block(amber,0,2.49,-.78,.17,.12,.035,sled);
+      }
+    }else{
+      for(const x of [-7.8,7.8]){
+        block(stationBlue,x,.54,-4.8,2.6,.74,.91,camp);casePart(steel,x,.96,-4.8,2.72,.16,1.06,camp);
+        block(blue,x,.78,-4.32,2.08,.029,.029,camp);
+        strut(camp,[x,.96,-4.8],[x,2.78,-4.8],.061,graphite);
+        casePart(amber,x,2.75,-4.8,.29,.19,.31,camp);
+      }
+    }
+    if(mission.biome==='caldera'){
+      const scaffold=tower(-12.6,-17+offsets,6.1,1.45);dishInYard(scaffold,6.46,1.25);
+      moduleBuilding(15,-12,7.4,4.8);
+      for(let k=0;k<4;k++){
+        const x=11.7+k*1.48,z=-19.2;mesh(globe,steel,x,1.29,z,.76,.49,.76,district);
+        tube(stationBlue,x,.09,z,.76,2.48,district);
+        strut(district,[x,1.36,z],[x,1.76,z],.079,graphite);
+      }
+    }else if(mission.biome==='harbor'){
+      for(const s of [-1,1]){
+        const p=tower(s*(13.8+rand()*2),-18.6+s*2,6.6,1.52);
+        strut(p,[0,6.6,0],[-3.1,8.0,0],.16,paint);strut(p,[0,7.52,0],[-3.1,8.0,0],.079,steel);
+        strut(p,[-2.82,7.91,0],[-2.82,3.30,0],.018,graphite);
+      }
+      moduleBuilding(14,4,7.1,4.3);
+    }else if(mission.biome==='alpine'){
+      for(let k=0;k<3;k++){
+        const p=tower(-13-k*4.1,-15-k*3.6,2.9+k*.36,1.75);
+        dishInYard(p,3.1+k*.36,1.71+k*.13);
+      }
+      moduleBuilding(15,-12,6.48,4.2);
+    }else{
+      for(let i=0;i<4;i++)tower(-20+i*13.9,-24.4,3.72,1.32);
+      block(graphite,0,2.73,-24.4,57,.51,1.31,district);block(steel,0,3.03,-24.4,57,.086,.95,district);
+      moduleBuilding(14.5,-11.2,6.8,4.6);
+    }
+    function dishInYard(p,y,r){const mount=group(p);mount.position.y=y;mount.rotation.set(.84,.20,-.35);dish(mount,r);}
+    // The support yard and hangar give the free-look camera a physical reverse angle.
+    moduleBuilding(-14,9.4,8.6,6.2);moduleBuilding(5,21.2,10,5.2);
+    const gantry=tower(-8.1,13.8,4.1,1.42);
+    strut(gantry,[0,4.0,0],[5.6,4.0,0],.16,steel);strut(gantry,[0,4.98,0],[5.6,4.0,0],.070,graphite);
+    for(const x of [-8.0,8.0]){
+      const z=-6.55;
+      tube(graphite,x,.37,z,.24,.71,camp);tube(steel,x,1.39,z,.087,1.52,camp);
+      casePart(graphite,x,2.17,z,.66,.23,.33,camp);block(amber,x,2.16,z+.17,.55,.085,.03,camp);
+    }
+    const pathLights=[];
+    for(let i=0;i<8;i++){
+      const p=group(camp);p.position.set(lerp(locations[0].x,locations[1].x,i/7),.025,lerp(locations[0].z,locations[1].z,i/7)+1.5+.22*Math.sin(i*.52));
+      mesh(rounded,graphite,0,0,0,.38,.042,.11,p);
+      pathLights.push(mesh(box,luminous('#637177'),0,.028,0,.26,.022,.038,p));
+    }
+    const signal=group(district);signal.position.set(4.6,-.92,-15.5);
+    tube(steel,0,1.68,0,.095,3.3,signal);tube(graphite,0,3.1,0,.29,.37,signal);
+    for(let i=0;i<3;i++)beacons.push(tube(statusLamp,0,3.39+i*.17,0,.20-.032*i,.070,signal));
+    const flyby=group(moving);
+    casePart(stationBlue,0,0,0,.80,.34,2.48,flyby);casePart(blackGlass,0,.14,-.46,.62,.26,.88,flyby);
+    casePart(ivory,0,-.01,.12,2.67,.082,.67,flyby);
+    for(const x of [-1.08,1.08]){
+      casePart(graphite,x,-.02,.18,.30,.24,1.42,flyby);block(blue,x,-.02,.91,.17,.08,.04,flyby);
+    }
+    // A projected scan physically connects the optical head to the sample.
+    const beamLine=geometry(new T.BufferGeometry());
+    const sourcePos=new T.Vector3(),beamPoints=new Float32Array(6);
+    beamLine.setAttribute('position',new T.Float32BufferAttribute(beamPoints,3));
+    const scanLine=new T.Line(beamLine,material(new T.LineBasicMaterial({color:0x8dfef3,transparent:true,opacity:.61})));
+    scanLine.frustumCulled=false;set.add(scanLine);
+    const dustCount=sceneConfig.detail==='low'?50:138,dustData=new Float32Array(dustCount*3);
+    for(let i=0;i<dustData.length;i+=3){dustData[i]=(rand()-.5)*38;dustData[i+1]=rand()*12;dustData[i+2]=(rand()-.5)*38;}
+    const dustGeo=geometry(new T.BufferGeometry());dustGeo.setAttribute('position',new T.Float32BufferAttribute(dustData,3));
+    const rain=mission.biome==='harbor'||mission.biome==='metro',snow=mission.biome==='alpine';
+    const dustMat=material(new T.ShaderMaterial({
+      uniforms:{time:{value:0},wind:{value:rain?1:snow?.33:.14},tone:{value:new T.Color(rain?'#a5c4d0':snow?'#e1edf5':'#cfb58a')},rain:{value:rain?1:0}},
+      vertexShader:`uniform float time,wind,rain;void main(){vec3 p=position;
+        p.x=mod(p.x+19.+time*wind*.74,38.)-19.;p.y=mod(p.y-time*wind*3.2,12.);
+        vec4 v=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;
+        gl_PointSize=clamp((rain>.5?60.:21.)/max(2.,-v.z),1.,rain>.5?9.:4.);}`,
+      fragmentShader:`uniform vec3 tone;uniform float rain;void main(){vec2 p=gl_PointCoord-.5;
+        float a=rain>.5?1.-smoothstep(.02,.12,abs(p.x-p.y*.19)):1.-smoothstep(.09,.47,length(p));
+        gl_FragColor=vec4(tone,a*(rain>.5?.21:.31));}`,
+      transparent:true,depthWrite:false
+    }));
+    const motes=new T.Points(dustGeo,dustMat);motes.frustumCulled=false;set.add(motes);
+    const pulse=material(new T.MeshBasicMaterial({color:new T.Color('#7cfff4').multiplyScalar(1.7),transparent:true,opacity:.25,depthWrite:false,side:T.DoubleSide}));
+    const wave=mesh(geometry(new T.RingGeometry(.963,1.0,64)),pulse,0,0,0);wave.rotation.x=-Math.PI/2;wave.castShadow=false;
+    // Batch rigid parts inside their own articulation so the raycast and moving pieces stay aligned.
+    function batch(parent){
+      for(const child of [...parent.children])if(child.isGroup)batch(child);
+      const bins=new Map();
+      for(const child of parent.children){
+        if(!child.isMesh||child.isInstancedMesh)continue;
+        const key=child.geometry.uuid+child.material.uuid;
+        if(!bins.has(key))bins.set(key,[]);
+        bins.get(key).push(child);
+      }
+      for(const parts of bins.values()){
+        if(parts.length<3)continue;
+        const first=parts[0],instances=new T.InstancedMesh(first.geometry,first.material,parts.length);
+        instances.castShadow=first.castShadow;instances.receiveShadow=true;
+        parts.forEach((part,i)=>{part.updateMatrix();instances.setMatrixAt(i,part.matrix);parent.remove(part);});
+        parent.add(instances);
+      }
+    }
+    function flattenStatic(root){
+      root.updateWorldMatrix(true,true);
+      const parts=[];root.traverse(obj=>{if(obj.isMesh)parts.push(obj);});
+      for(const part of parts)if(part.parent!==root)root.attach(part);
+      batch(root);
+    }
+    flattenStatic(camp);flattenStatic(district);
+    for(const node of [rigGroup,terminal,flyby])batch(node);
+    function setStage(value){
+      activeStage=value;drawTerminal();sun.shadow.needsUpdate=true;
+      statusLamp.color.set(value===2?'#88e6bd':value?'#f0c88f':'#65838b').multiplyScalar(value?1.62:1);
+      pathLights.forEach((lamp,i)=>lamp.material.color.set(value===2?'#79e6c0':value===1&&i<4?'#88cde4':'#59666b').multiplyScalar(value?1.32:1));
+    }
+    setStage(activeStage);
+    const keys=new Set(),eye=new T.Vector3(),goal=new T.Vector3(),startEye=new T.Vector3();
+    const targetAim=new T.Vector3(),focusDir=new T.Vector3(),groundHit=new T.Vector3();
+    const stationAnchors=locations.map((p,i)=>new T.Vector3(p.x,i===1?2.43:mission.rig==='beacon'?2.68:2.34,p.z));
+    const labelButtons=[$('pick-camera'),$('pick-report')],projected=new T.Vector3();
+    let yaw=0,pitch=0,fromYaw=0,fromPitch=0,toYaw=0,toPitch=0,trip=1,tripLength=.94,tripStarted=0,zoom=1;
+    let viewpoint='overview',lastSize='',lastBearing=-1,dirtyShadow=0,lastFrameTime=null;
+    function aimAt(point){
+      focusDir.copy(point).sub(goal).normalize();
+      toYaw=Math.atan2(focusDir.x,-focusDir.z);toPitch=Math.asin(clamp(focusDir.y,-1,1));
+    }
+    function travel(instant=false){
+      startEye.copy(eye);tripStarted=performance.now();
+      tripLength=clamp(.45+startEye.distanceTo(goal)*.048,.52,1.26);fromYaw=yaw;fromPitch=pitch;trip=instant||motion.matches?1:0;
+      if(trip===1){eye.copy(goal);yaw=toYaw;pitch=toPitch;}
+    }
+    function overview(value=activeStage,instant=false){
+      if(value!==activeStage)setStage(value);
+      viewpoint='overview';const narrow=viewportWidth/viewportHeight<.89;
+      const z=narrow?Math.min(22,Math.max(10.1,7.8*viewportHeight/viewportWidth)):8.55;
+      goal.set(0,narrow?2.47:2.15,z);
+      targetAim.set(0,narrow&&viewportHeight<690?-.19:1.58,-3.35);
+      aimAt(targetAim);travel(instant);
+    }
+    function action(index,value){
+      if(value!==activeStage)setStage(value);
+      viewpoint='station'+index;const p=locations[index];
+      const phone=viewportWidth/viewportHeight<.89;
+      goal.set(p.x+(index?-1.02:1.36),phone?1.95:1.83,p.z+(phone?5.30:3.72));
+      targetAim.set(p.x,phone?.91:1.37,p.z);aimAt(targetAim);travel();
+    }
+    function look(dx,dy){
+      if(trip<1){trip=1;goal.copy(eye);}
+      viewpoint='manual';yaw-=dx*.0032;pitch=clamp(pitch+dy*.0027,-.70,.72);toYaw=yaw;toPitch=pitch;
+      $('field-overview').hidden=false;
+    }
+    function walk(x,z){
+      x=clamp(x,-35,35);z=clamp(z,-32.5,27);
+      if(obstacles.some(([cx,cz,w,d])=>Math.abs(x-cx)<w&&Math.abs(z-cz)<d))return false;
+      if(Math.abs(floorAt(x,z)-floorAt(eye.x,eye.z))>.55)return false;
+      for(const p of locations){
+        if(Math.abs(x-p.x)<1.52&&Math.abs(z-p.z)<1.33)return false;
+      }
+      goal.set(x,1.71+floorAt(x,z),z);return true;
+    }
+    function ray(x,y){
       const rect=canvas.getBoundingClientRect();
-      pointer.set(2*(x-rect.left)/rect.width-1,1-2*(y-rect.top)/rect.height);
-      raycaster.setFromCamera(pointer,lens);
-      let obj=raycaster.intersectObjects(targets,true)[0]?.object;
+      pointer.set((x-rect.left)/rect.width*2-1,1-(y-rect.top)/rect.height*2);raycaster.setFromCamera(pointer,lens);
+    }
+    function hit(x,y){
+      ray(x,y);let obj=raycaster.intersectObjects(mounts,true)[0]?.object;
       while(obj&&!obj.userData.station)obj=obj.parent;
       return obj?.userData.station;
+    }
+    function walkTo(x,y){
+      ray(x,y);const r=raycaster.ray;if(r.direction.y>-.035)return;
+      groundHit.copy(r.origin).addScaledVector(r.direction,-r.origin.y/r.direction.y);
+      const h=floorAt(groundHit.x,groundHit.z);
+      groundHit.copy(r.origin).addScaledVector(r.direction,(h-r.origin.y)/r.direction.y);
+      // Move along the visible line in short segments, stopping at the first obstacle or drop.
+      const dx=groundHit.x-eye.x,dz=groundHit.z-eye.z,len=Math.hypot(dx,dz);
+      if(len<.22)return;
+      let reached=false;
+      for(let d=.20;d<=Math.min(len,16)+.19;d+=.20){
+        const u=Math.min(d/len,1),x=eye.x+dx*u,z=eye.z+dz*u;
+        if(Math.abs(x)>35||z< -32.5||z>27||!walk(x,z))break;reached=true;
+      }
+      if(!reached)return;
+      viewpoint='walking';toYaw=yaw;toPitch=pitch;travel();$('field-overview').hidden=false;
+    }
+    function moveKeys(dt){
+      const forward=Number(keys.has('w'))-Number(keys.has('s')),right=Number(keys.has('d'))-Number(keys.has('a'));
+      if(!forward&&!right)return;
+      const step=dt*4.05/(Math.hypot(forward,right)||1),s=Math.sin(yaw),c=Math.cos(yaw);
+      if(walk(eye.x+(s*forward+c*right)*step,eye.z+(-c*forward+s*right)*step)){
+        trip=1;eye.copy(goal);viewpoint='manual';$('field-overview').hidden=false;
+      }
+    }
+    const mapView=$('map-diagram'),mapCtx=mapView.getContext('2d');
+    const [chart,cp]=textureCanvas(mapView.width,mapView.height),mw=chart.width,mh=chart.height;
+    const scale=2.62,mx=x=>mw*.5+x*scale,my=z=>mh*.49+(z+1)*scale;
+    cp.fillStyle='#10242bea';cp.fillRect(0,0,mw,mh);
+    cp.strokeStyle='#668e952c';cp.lineWidth=1;cp.beginPath();
+    for(let a=-40;a<=40;a+=5){cp.moveTo(mx(a),0);cp.lineTo(mx(a),mh);cp.moveTo(0,my(a));cp.lineTo(mw,my(a));}cp.stroke();
+    cp.fillStyle='#4e606262';
+    for(const [x,z,w,d] of obstacles)cp.fillRect(mx(x-w),my(z-d),w*2*scale,d*2*scale);
+    cp.strokeStyle='#c3d0c6ba';cp.strokeRect(mx(-10.6),my(-7.8),21.2*scale,24*scale);
+    cp.strokeRect(mx(dockX-1.21),my(-14.8),2.42*scale,7*scale);
+    cp.strokeRect(mx(dockX-3.12),my(-18.7),6.24*scale,5.60*scale);
+    cp.fillStyle='#dce5df';cp.font='600 14px monospace';cp.fillText('N',9,19);
+    cp.fillRect(10,148,26,2);cp.fillText('10 m',42,153);
+    let nextMap=0;
+    function plotMap(){
+      mapCtx.clearRect(0,0,mw,mh);mapCtx.drawImage(chart,0,0);
+      for(const [i,p] of locations.entries()){
+        const x=mx(p.x),y=my(p.z);mapCtx.fillStyle=i<activeStage?'#9fe4ad':'#f0bb78';
+        mapCtx.beginPath();mapCtx.arc(x,y,4.2,0,tau);mapCtx.fill();
+        mapCtx.font='bold 12px monospace';mapCtx.fillText(String(i+1),x+(i?6:-12),y-6);
+      }
+      mapCtx.save();mapCtx.translate(mx(eye.x),my(eye.z));mapCtx.rotate(yaw);
+      mapCtx.fillStyle='#c5ebf92e';mapCtx.beginPath();mapCtx.moveTo(0,0);mapCtx.arc(0,0,26,-2.19,-.95);mapCtx.fill();
+      mapCtx.fillStyle='#d6f4ff';mapCtx.beginPath();mapCtx.moveTo(0,-7);mapCtx.lineTo(4.5,4.7);mapCtx.lineTo(0,2.6);mapCtx.lineTo(-4.5,4.7);mapCtx.closePath();mapCtx.fill();mapCtx.restore();
+    }
+
+    function update(now,stampMs){
+      const dt=lastFrameTime===null?0:Math.min(.12,(stampMs-lastFrameTime)*.001);lastFrameTime=stampMs;
+      const size=viewportWidth+'/'+viewportHeight;
+      if(lastSize!==size){lastSize=size;if(viewpoint==='overview')overview(activeStage,true);}
+      if(trip<1){
+        trip=motion.matches?1:clamp((stampMs-tripStarted)/(tripLength*1000),0,1);
+        const ease=trip*trip*(3-2*trip);
+        eye.lerpVectors(startEye,goal,ease);
+        yaw=fromYaw+Math.atan2(Math.sin(toYaw-fromYaw),Math.cos(toYaw-fromYaw))*ease;
+        pitch=lerp(fromPitch,toPitch,ease);
+      }
+      moveKeys(dt);
+      lens.aspect=viewportWidth/viewportHeight;lens.fov=(lens.aspect<.89?50:47)*zoom;
+      lens.position.copy(eye);lens.rotation.order='YXZ';lens.rotation.set(pitch,-yaw,0,'YXZ');
+      lens.updateProjectionMatrix();lens.updateMatrixWorld();sky.position.copy(eye);
+      if(uniforms.photo.value)uniforms.photoMix.value=1;
+      const narrow=lens.aspect<.89;uniforms.crop.value=narrow?(mission.biome==='alpine'?-.095:.085):0;
+      const bearing=((Math.round(yaw*180/Math.PI)%360)+360)%360;
+      if(bearing!==lastBearing){
+        lastBearing=bearing;$('bearing-value').textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(bearing/45)%8]+'  ·  '+String(bearing).padStart(3,'0')+'°';
+      }
+      if(stampMs>=nextMap){plotMap();nextMap=stampMs+100;}
+      if(!motion.matches)localTime+=dt;
+      const t=localTime,awake=activeStage>0;dustMat.uniforms.time.value=t;
+      scanLine.visible=mission.rig==='scanner'&&awake;
+      if(mission.rig==='scanner'){
+        actuator.rotation.set(awake?.66:.025,awake?.92+.06*Math.sin(t*.68):-.25,0,'YXZ');
+        if(scanLine.visible){
+          actuator.localToWorld(sourcePos.set(-.13,.015,.69));
+          const pos=beamLine.attributes.position;
+          pos.setXYZ(0,sourcePos.x,sourcePos.y,sourcePos.z);
+          pos.setXYZ(1,sampleFocus.x+.09*Math.sin(t*1.4),sampleFocus.y+.10,sampleFocus.z);
+          pos.needsUpdate=true;
+        }
+      }
+      if(mission.rig==='array'){actuator.rotation.x=awake?1.02:.66;actuator.rotation.z=awake?-.47:-.09;}
+      if(mission.rig==='drone'){actuator.position.y=awake?1.45+Math.sin(t*1.8)*.081:.84;rotors.forEach((r,i)=>r.rotation.y=t*(i%2?1:-1)*(awake?17:.2));}
+      if(mission.rig==='beacon')actuator.rotation.y=awake?t*.48:0;
+      if(mission.rig==='vault')actuator.position.y=awake?2.06:1.83;
+      if(mission.rig==='mill')actuator.position.y=awake?1.16+.16*(.5+.5*Math.cos(t*2.6)):1.46;
+      const q=(t*.033+mission.seed%19*.047)%1;
+      flyby.position.set(lerp(-37,38,q),mission.biome==='metro'?3.43:6.3+.84*Math.sin(q*6),mission.biome==='metro'?-24.4:-25.4-6*q);
+      flyby.rotation.set(0,-1.55+(industrial?0:.16),industrial?0:.13*Math.sin(q*tau));
+      wave.visible=awake;const source=activeStage===2?signal.position:locations[0];
+      wave.position.set(source.x,activeStage===2?2.58:.20,source.z);
+      const phase=motion.matches?.37:(t*.39)%1;wave.scale.setScalar((activeStage===2?2.6:1.27)*(.25+phase));pulse.opacity=(1-phase)*.33;
+      sun.castShadow=quality.shadow;
+      if(quality.shadow && (dirtyShadow-=dt)<=0){sun.shadow.needsUpdate=true;dirtyShadow=motion.matches?999:.27;}
+      for(let i=0;i<labelButtons.length;i++){
+        const button=labelButtons[i];projected.copy(stationAnchors[i]).project(lens);
+        // The mission action stays within reach even when a prop is behind the player.
+        const on=projected.z>0&&projected.z<1&&Math.abs(projected.x)<1.02&&Math.abs(projected.y)<.85;
+        button.style.visibility=on?'':'hidden';
+        if(on){const margin=62;button.style.left=clamp((projected.x+1)*.5*viewportWidth,margin,viewportWidth-margin)+'px';button.style.top=((1-projected.y)*50)+'%';}
+      }
     }
     let photo='';
     function capture(){
       if(photo)return photo;
-      const w=288,h=144,rt=new T.WebGLRenderTarget(w,h);
-      rt.texture.colorSpace=T.SRGBColorSpace;
-      const camera=new T.PerspectiveCamera(39,w/h,.03,120);
-      camera.position.set(.41,1.13,-.02);camera.lookAt(-.22,.39,-1.78);
-      const before=gl.getRenderTarget();
+      const w=288,h=144,rt=new T.WebGLRenderTarget(w,h);rt.texture.colorSpace=T.SRGBColorSpace;
+      const camera=new T.PerspectiveCamera(37,2,.024,260);
+      camera.position.copy(sampleFocus).add(new T.Vector3(.54,.63,1.08));camera.lookAt(sampleFocus);
+      const prior=gl.getRenderTarget();
       try{
         gl.setRenderTarget(rt);gl.render(set,camera);
         const data=new Uint8Array(w*h*4);gl.readRenderTargetPixels(rt,0,0,w,h,data);
-        const [frame,ctx]=textureCanvas(w,h),pixels=ctx.createImageData(w,h);
-        for(let row=0;row<h;row++)pixels.data.set(data.subarray((h-1-row)*w*4,(h-row)*w*4),row*w*4);
-        ctx.putImageData(pixels,0,0);photo=frame.toDataURL('image/jpeg',.82);return photo;
-      }finally{gl.setRenderTarget(before);rt.dispose();}
+        const [frame,c]=textureCanvas(w,h),pixels=c.createImageData(w,h);
+        for(let row=0;row<h;row++)pixels.data.set(data.subarray((h-row-1)*w*4,(h-row)*w*4),row*w*4);
+        c.putImageData(pixels,0,0);snapshot=frame;drawTerminal();photo=frame.toDataURL('image/jpeg',.85);return photo;
+      }finally{gl.setRenderTarget(prior);rt.dispose();}
     }
     function dispose(){
-      const shapes=new Set(),mats=new Set();
-      set.traverse(obj=>{if(obj.geometry)shapes.add(obj.geometry);if(obj.material)mats.add(obj.material);if(obj.isInstancedMesh)obj.dispose();});
-      for(const g of shapes)g.dispose();for(const m of mats){m.map?.dispose();m.dispose();}
+      released=true;vista.onload=logo.onload=null;for(const image of pendingImages)image.onload=null;keys.clear();
+      for(const button of labelButtons){button.style.visibility='';button.style.left='';button.style.top='';}
+      set.traverse(obj=>{if(obj.isInstancedMesh)obj.dispose();});
+      sun.shadow.dispose();for(const asset of assets)asset.dispose();for(const m of materials)m.dispose();for(const g of shapes)g.dispose();
     }
-    return {set,lens,update,hit,capture,dispose};
+    overview(stage,true);
+    // The saved checkpoint stores the observation, not an image blob. Reconstruct its
+    // deterministic field capture when a scanner mission is reopened halfway through.
+    if(stage>0 && mission.rig==='scanner'){
+      requestAnimationFrame(()=>{if(!released && !photo && activeStage>0)capture();});
+    }
+    return {set,lens,update,hit,capture,dispose,action,overview,look,walkTo,keys,
+      zoom(factor){zoom=clamp(zoom*factor,.78,1.17);},key:mission.key};
   }
 
   function setSceneView(next) {
@@ -3492,13 +4400,13 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     if(next==='flight' && last==='intro') rememberExterior();
     activeView=next;
     canvas.dataset.camera=next==='surface'?'surface':next==='bridge'?'bridge':'exterior';
-    if(site && next!=='surface'){site.dispose();site=null;}
+    if(site && (next!=='surface'||site.key!==currentMission?.key)){site.dispose();site=null;}
     document.body.classList.remove('surface-text-mode');
     stateStarted=performance.now();
     flightKeys.clear();
     if(next==='surface'){
-      cockpitVisible=false;siteYaw=sitePitch=0;siteZoom=1;
-      if(running && !site)try{site=makeLandingSite();}catch(error){console.warn('Survey scene unavailable.',error);}
+      cockpitVisible=false;
+      if(running && !site)try{site=makeLandingSite(currentMission);}catch(error){console.warn('Survey scene unavailable.',error);}
       document.body.classList.toggle('surface-text-mode',!site);
       return;
     }
@@ -3523,7 +4431,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
 
   function zoom(factor) {
-    if(activeView==='surface'){siteZoom=clamp(siteZoom*factor,.91,1.1);return;}
+    if(activeView==='surface'){site?.zoom(factor);return;}
     zoomTarget=activeView==='intro'
       ? clamp(zoomTarget*factor,.62,1.7) : clamp(zoomTarget*factor,.83,1.18);
   }
@@ -3573,6 +4481,10 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     orbitView.visible=!launch;
     ship.visible=launch||inFlight;
 
+    const overLimb=inFlight?smooth(.56,.88,progress):0;
+    orbitalFill.intensity=.96*overLimb;
+    if(overLimb && currentPlanet)orbitalFill.color.copy(currentPlanet.atmosphere.atmosphereColor).lerp(horizonWhite,.56);
+    navigationLights.visible=reduce||idle%2.35<.20;
     collector.uniforms.spin.value=idle*2.7;
     heroPlanet.surface.rotation.y=2.52+idle*.018;
     moon.surface.rotation.y=.32+idle*.023;
@@ -3692,13 +4604,13 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   function render(now) {
     if (!running) return;
     requestAnimationFrame(render);
-    const dt = Math.min(.05, (now-lastFrame)/1000);
+    const dt=clamp((now-lastFrame)/1000,0,.05);
     lastFrame = now;
     if (!motion.matches) elapsed += dt;
     const landed=activeView==='surface';
     if(landed){
       if(!site)return;
-      site.update(elapsed);post.uniforms.shutter.value=post.uniforms.flash.value=0;
+      site.update(elapsed,now);post.uniforms.shutter.value=post.uniforms.flash.value=0;
     }else updateFlight(now,dt);
 
     plane.material = post;
@@ -3739,7 +4651,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     return raycaster.intersectObject(currentPlanet.surface, false).length > 0;
   }
   function orbit(deltaX, deltaY) {
-    if(activeView==='surface'){siteYaw=clamp(siteYaw-deltaX*.002,-.22,.22);sitePitch=clamp(sitePitch+deltaY*.0015,-.23,.23);return;}
+    if(activeView==='surface'){site?.look(deltaX,deltaY);return;}
     if (activeView==='bridge') {
       lastLook=performance.now();
       roomGoalYaw=clamp(roomGoalYaw+deltaX*.002,-.16,.16);
@@ -3791,6 +4703,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     if (event.type === 'pointerup' && !drag && contacts.size === 1) {
       const station=activeView==='surface'&&site?.hit(event.clientX,event.clientY);
       if(station)selectStation(station);
+      else if(activeView==='surface')site?.walkTo(event.clientX,event.clientY);
       else if(hitPlanet(event.clientX,event.clientY)) {
         centerHead();
         $('stop-reading').focus({preventScroll:true});
@@ -3811,13 +4724,16 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }, { passive: false });
   document.addEventListener('keydown',event => {
     const key = event.key.toLowerCase();
+    if(activeView==='surface' && ['w','a','s','d'].includes(key) && $('settings').hidden && !event.altKey && !event.ctrlKey && !event.metaKey && !event.target.matches?.('input, select, textarea, [contenteditable]')){
+      event.preventDefault();site?.keys.add(key);return;
+    }
     if (activeView !== 'flight' || !steeringKeys[key] || !$('settings').hidden || event.altKey ||
       event.metaKey || event.ctrlKey || event.target.matches?.('input, select, textarea, [contenteditable]')) return;
     event.preventDefault();
     flightKeys.add(key);
   });
-  document.addEventListener('keyup',event => flightKeys.delete(event.key.toLowerCase()));
-  window.addEventListener('blur',() => flightKeys.clear());
+  document.addEventListener('keyup',event=>{flightKeys.delete(event.key.toLowerCase());site?.keys.delete(event.key.toLowerCase());});
+  window.addEventListener('blur',()=>{flightKeys.clear();site?.keys.clear();});
   canvas.addEventListener('keydown',event => {
     if (activeView === 'flight' && steeringKeys[event.key.toLowerCase()]) return;
     const actions = {
@@ -3839,7 +4755,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     running = true;
     if (scene) scene.available = true;
     showFallback(false);
-    resize();
+    nebulaPalette=String();palette();resize();
     setSceneView(view);
     requestAnimationFrame(render);
   });
@@ -3849,7 +4765,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   palette();
   setSceneView(view);
   requestAnimationFrame(render);
-  return { available:true,samplePhoto:()=>site?.capture(),setView:setSceneView, resize, palette, zoom, reset };
+  return { available:true,samplePhoto:()=>site?.capture(),surfaceAction:(i,n)=>site?.action(i,n),surfaceOverview:n=>site?.overview(n),setView:setSceneView, resize, palette, zoom, reset };
 }
 
 function showFallback(show = true) {
@@ -3889,13 +4805,14 @@ try {
   console.warn('Starship viewport could not initialize.', error);
 }
 
-window.startStarshipTour=()=>travelTo(0);
-if(pilotIndex<0)$('try-landing').hidden=true;
-if(location.hash==='#landing-party'&&!window.starshipStartRequested)startLanding();
-window.addEventListener('hashchange',()=>{if(location.hash==='#landing-party')startLanding();});
+window.startStarshipTour=()=>{if(!startAt(journal.at))travelTo(0);};
+updateLaunch();markRoute();
+if(!stops[1])$('try-landing').hidden=true;
+if(!window.starshipStartRequested)startAt(missionRoute());
+window.addEventListener('hashchange',()=>{const route=missionRoute();if(route)startAt(route);else if(!location.hash && view!=='intro')returnToLaunch();});
 if (window.starshipStartRequested) {
   $('engage').removeAttribute('aria-busy');
-  $('engage-label').textContent='Start résumé tour';
+  updateLaunch();
   window.startStarshipTour();
 }
 </script>

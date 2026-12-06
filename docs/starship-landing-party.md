@@ -1,33 +1,74 @@
-# Landing-party plan for the starship résumé
+# The Atlas Expedition
 
-The InspectMind pilot is playable. Choose **Beam down** on its bridge record, or open the survey site directly. Both stations and the return trip are available from the arrival point. [Visit the landing site](https://bdesbrisay.github.io/starship.html#landing-party)
+Each project on Bryce’s starship résumé is a campaign chapter. Read the role and links on the bridge, beam directly to the surface, operate the first instrument, then use its reading at the second terminal. A successful transmission adds the project to the captain’s log. The navigator lets visitors skip a mission or return to an earlier world at any time. [Play the campaign](https://bdesbrisay.github.io/starship.html)
 
-## First mission — InspectMind.AI
+The field controls support two ways to travel. Selecting a station or the current objective moves the camera there automatically. Visitors can also walk with WASD, drag to look, tap visible ground to move, and use **Overview** to return to the arrival view. The map shows the player and both stations. Reduced motion makes assisted approaches and transport instantaneous.
 
-Use InspectMind as the first playable landing. Its work already has a spatial sequence. An inspector collects field photos and notes, combines the evidence, and produces a report. A surface survey site can make that sequence tangible.
+## Add a job
 
-| Moment | What the visitor does | What they learn |
-| --- | --- | --- |
-| Orbital briefing | Read the role on the bridge. Choose **Beam down** beside the project links. | What InspectMind does and Bryce’s role on the project. |
-| Transport | Follow a short dissolve from the console glass to a marked survey station on the surface. | The landing site belongs to the same contour-lined world visible from orbit. |
-| Field station | Select a survey camera. Examine a clearly labeled demonstration photo and field note. | Camera integration and offline support helped inspectors collect evidence on site. |
-| Report station | Select the report console to bring the two observations together. | The product turns field evidence into reports and supports real-time collaboration. |
-| Debrief | Open the project or app links, beam back to the bridge, or continue to the next world. | Where to see the work firsthand. |
+Add a record with a unique, permanent `id` to [PROJECTS.js](../PROJECTS.js). Its array position sets the chapter order. The bridge uses its title, description, role, dates, image and links. A two-station survey using that record appears automatically, including for projects with no logo. The hosted site reads the files directly.
 
-Keep the first site small enough to understand from the arrival point. Let visitors choose the two stations in either order. The project links and return control stay available throughout. Label demonstration evidence as such, and use approved project media when available.
+To author a particular mission, add a matching key to [starship/missions.json](../starship/missions.json). For example, a project with the ID `weather-lab` could use this entry. Replace the example debrief with verified résumé facts before publishing.
 
-## Implementation sequence
+```json
+{
+  "weather-lab": {
+    "title": "The midnight observation",
+    "biome": "alpine",
+    "rig": "array",
+    "seed": 312,
+    "brief": "Acquire the weather buoy and send its reading to the coast.",
+    "steps": [
+      {
+        "label": "Buoy receiver",
+        "action": "Acquire the buoy",
+        "result": "The receiver has a lock on the north buoy."
+      },
+      {
+        "label": "Weather desk",
+        "action": "Route the reading",
+        "result": "The desk files the reading with the coastal station."
+      }
+    ],
+    "check": {
+      "reading": "Source · north buoy",
+      "prompt": "Which source belongs on the report?",
+      "options": ["North buoy", "East pier"],
+      "answer": 0,
+      "hint": "Use the transmitter name on the receiver."
+    },
+    "debrief": "Describe what you actually built for this project.",
+    "variants": [
+      {
+        "id": "coastal-shift",
+        "title": "Coastal shift",
+        "biome": "harbor",
+        "seed": 37,
+        "brief": "Pick up the north buoy from the harbor exchange."
+      }
+    ]
+  }
+}
+```
 
-1. **Build one round trip.** Add a surface state for InspectMind and a small site definition keyed by its stable project ID. The current stop owns the identity, role, dates, logo and links from `PROJECTS.js`. The site definition owns the landing coordinates, authored station copy and optional media. Keep other worlds on their existing orbit route.
-2. **Connect orbit to the ground.** Pick a visible landmark on the survey world. Match its palette, contour spacing and local sun direction in the surface scene. The transporter effect provides a natural handoff from planet-scale geometry to a human-scale set. Under reduced motion, switch immediately and move focus to the site heading.
-3. **Make the evidence explorable.** Light and frame both stations from the arrival pad. Support tapping the objects, selecting their labeled controls by keyboard, and reading or scrolling their content on a phone. Use actual work details from the résumé. Give each station one clear purpose.
-4. **Preserve the route.** Beam back restores the same stop, reading position and focused control. Continuing runs the usual departure to the next destination, with one progress increment. Handle Escape, cancelled transport, repeated taps, direct stop selection and graphics loss through the same tour state.
-5. **Expand after playing the pilot.** Try Ready.net next, with a relay tower and subscriber terminal to explain the platform and its client experiences. Give each subsequent world a site only when its project record supports a distinct story.
+## Configure the assignment
 
-## Acceptance for the pilot
+| Field | Effect |
+| --- | --- |
+| `biome` | `caldera`, `harbor`, `alpine`, or `metro`. Selects the panorama, light, weather, ground finish and surrounding infrastructure. |
+| `rig` | `scanner`, `array`, `mill`, `drone`, `beacon`, or `vault`. Selects the physical source instrument and its response. The second station carries the project’s mark and mission readout. |
+| `seed` | A repeatable numeric seed for layout and scenery. The project ID supplies a seed when omitted. |
+| `steps` | Two instruments in order. Visitors can inspect either one and always reach the project links. |
+| `check` | Optional decision at the second station. The zero-based `answer` identifies the correct response. A wrong answer shows the hint and keeps the acquired reading. Omit it for a two-action mission. |
+| `variants` | Alternatives inherit the base assignment. Supply only fields that differ. A variant’s `steps` and `check` each replace the entire base field. Set `check` to `null` to remove the decision. |
+| `revision` | Defaults to 1. Increase it when replacing a mission’s objectives and you want a fresh progress record. |
 
-- Start at the homeworld, jump to InspectMind, visit both stations, follow a real project link, return to the same bridge record and continue to the next stop.
-- Complete that trip with touch and keyboard. At 320 CSS pixels wide, keep the record, project links and return control reachable.
-- Skip or interrupt transport at either end. Verify that the destination, progress and input focus agree after every transition.
-- Compare an exterior approach, the orbital briefing and the arrival pad side by side. The same landmark, project accent and lighting direction should identify the world in all three.
-- Keep surface assets off the launch path. Load the pilot set on demand, reuse the existing rendering modes, and release its textures and geometries on departure. If the surface cannot load, leave the complete bridge record available.
+A link such as `starship.html#mission=ready&variant=polar-handoff` opens that assignment. Use `#orbit=ready` for its bridge briefing. The original `#landing-party` link opens InspectMind’s ridge survey. [Play the polar handoff](https://bdesbrisay.github.io/starship.html#mission=ready&variant=polar-handoff)
+
+## Progress and assets
+
+The captain’s log is local to the visitor’s browser. It remembers the last stop and the number of objectives completed per project, variant and revision. Completing two versions of one project earns one campaign credit. Replay lets visitors repeat an assignment while keeping the completed log.
+
+The four distant landscapes and two close material maps are compressed WebP assets in [starship/worlds](../starship/worlds). The ship, bridge, terrain, equipment, map, weather and camera paths are generated or rendered in the browser. The panoramic feed is requested for the selected world. Its 3D equipment and close materials are created on landing and released on departure. The text mission and project links also work without WebGL.
+
+Run `node starship/check.mjs` to validate the catalog. When distributing a standalone copy after editing the job or mission data, run `node starship/check.mjs --sync-offline` to refresh its embedded records. Include the `starship/worlds` directory beside the page for the photographic landscapes.
