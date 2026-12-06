@@ -18,16 +18,20 @@
       }
     ],
     "debrief": "At Fulcrum, Bryce works across the stack on agentic document pipelines, chat-driven workflows and orchestration.",
-    "check": {
-      "reading": "Packet type · existing policy, renewal due",
-      "prompt": "Which queue handles this packet?",
-      "options": [
-        "Renewals",
-        "New applications"
-      ],
-      "answer": 0,
-      "hint": "This policy already exists. Route the packet to the renewal workflow."
-    }
+    "record": {
+      "lead": "I build document pipelines and chat workflows for insurance teams.",
+      "notes": [
+        {
+          "title": "Document pipelines",
+          "text": "I work on the agents that turn insurance documents into structured data for policy operations."
+        },
+        {
+          "title": "Workflow orchestration",
+          "text": "My work spans the chat interface and the platform that coordinates the steps behind each workflow."
+        }
+      ]
+    },
+    "reading": "Packet type · existing policy, renewal due"
   },
   "greenline": {
     "title": "The closing signal",
@@ -48,16 +52,20 @@
       }
     ],
     "debrief": "Bryce founded greenline.trading and built its rules-based investing platform from the interface to the trading API.",
-    "check": {
-      "reading": "Close · 102   |   Prior close · 98   |   Threshold · 100",
-      "prompt": "Which simulated rule fired at the close?",
-      "options": [
-        "Crossed below",
-        "Crossed above"
-      ],
-      "answer": 1,
-      "hint": "The close moved from below 100 to above it."
-    }
+    "record": {
+      "lead": "I founded and built a platform that turns investing rules into automated trades.",
+      "notes": [
+        {
+          "title": "Designing the product",
+          "text": "I designed and built greenline.trading end to end, including the interface for working with rules-based strategies."
+        },
+        {
+          "title": "Connecting the market",
+          "text": "I connected the product to trading APIs so a strategy could watch the market and execute its rules."
+        }
+      ]
+    },
+    "reading": "Close · 102   |   Prior close · 98   |   Threshold · 100"
   },
   "inspectmind": {
     "title": "Fault line",
@@ -97,28 +105,23 @@
             "result": "The inspection arrives at the harbor console with the capture and field note together."
           }
         ],
-        "check": {
-          "reading": "Offline observation · seawall fracture   |   Sync queue · 1",
-          "prompt": "Choose the record to sync after the storm.",
-          "options": [
-            "Seawall inspection",
-            "Traffic count"
-          ],
-          "answer": 0,
-          "hint": "The cached observation belongs to the seawall inspection."
-        }
+        "reading": "Offline observation · seawall fracture   |   Sync queue · 1"
       }
     ],
-    "check": {
-      "reading": "Optical scan · a continuous break runs through the sample",
-      "prompt": "Classify the finding for the report.",
-      "options": [
-        "Surface stain",
-        "Fracture"
-      ],
-      "answer": 1,
-      "hint": "The line cuts through the material. A stain would lie on the surface."
-    }
+    "record": {
+      "lead": "I shipped offline photo capture, markup, and reporting tools for field inspectors.",
+      "notes": [
+        {
+          "title": "Offline capture",
+          "text": "I shipped camera functionality and offline support so inspectors could collect evidence on site."
+        },
+        {
+          "title": "Collaborative reports",
+          "text": "I shipped markup tools, real-time collaboration, and AI-generated reports to help teams turn field evidence into a finished inspection."
+        }
+      ]
+    },
+    "reading": "Optical scan · a continuous break runs through the sample"
   },
   "ready": {
     "title": "First light",
@@ -158,28 +161,23 @@
             "result": "The mobile subscriber session transfers to the camp’s new uplink."
           }
         ],
-        "check": {
-          "reading": "Polar handoff · mobile subscriber   |   carrier P-12",
-          "prompt": "Which link should inherit the subscriber session?",
-          "options": [
-            "Harbor E-07",
-            "Polar P-12"
-          ],
-          "answer": 1,
-          "hint": "The polar array acquired P-12 for this handoff."
-        }
+        "reading": "Polar handoff · mobile subscriber   |   carrier P-12"
       }
     ],
-    "check": {
-      "reading": "Exchange · HARBOR EAST   |   Port 07 locked",
-      "prompt": "Which subscriber circuit has carrier?",
-      "options": [
-        "East · 07",
-        "West · 12"
-      ],
-      "answer": 0,
-      "hint": "The east receiver has a lock on port 07."
-    }
+    "record": {
+      "lead": "I led frontend development for an ISP operations platform and built the subscriber portal for web and mobile.",
+      "notes": [
+        {
+          "title": "Subscriber portal",
+          "text": "I built the web and mobile portal where subscribers manage their internet subscriptions. It sat alongside the operations tools I built for internet providers."
+        },
+        {
+          "title": "Developer tools",
+          "text": "Over four years I helped teams work across a large frontend codebase. I led the shared React component library and established frontend guidelines across repositories."
+        }
+      ]
+    },
+    "reading": "Exchange · HARBOR EAST   |   Port 07 locked"
   },
   "blazebuddies": {
     "title": "Open channel",
@@ -200,16 +198,20 @@
       }
     ],
     "debrief": "For Howlix, Bryce designed the brand and interface and built the encrypted streaming client with his own vanilla JavaScript SPA framework.",
-    "check": {
-      "reading": "Handshake · Camp East ↔ Camp West   |   Peers 2",
-      "prompt": "Open the channel for the paired endpoints.",
-      "options": [
-        "Public broadcast",
-        "Private peer link"
-      ],
-      "answer": 1,
-      "hint": "The handshake identifies the two camps that requested a private connection."
-    }
+    "record": {
+      "lead": "I designed Howlix and built its encrypted video client with a JavaScript framework I wrote.",
+      "notes": [
+        {
+          "title": "Streaming client",
+          "text": "I wrote a single-page app framework in vanilla JavaScript, HTML, and CSS to build and style the frontend for encrypted streams and group calls."
+        },
+        {
+          "title": "Visual identity",
+          "text": "I designed the Howlix logo and the interface for its peer-to-peer video product, from the visual language to the user experience."
+        }
+      ]
+    },
+    "reading": "Handshake · Camp East ↔ Camp West   |   Peers 2"
   },
   "donedingo": {
     "title": "The shift ledger",
@@ -230,16 +232,20 @@
       }
     ],
     "debrief": "Bryce built Donedingo, an OKR and KPI planner, with React, Firebase Auth and Firestore. He wrote unit tests for its database operations.",
-    "check": {
-      "reading": "Objective · clear the dock   |   Target · unload 12 crates",
-      "prompt": "Which entry is a measurable key result?",
-      "options": [
-        "Unloading is important",
-        "12 crates unloaded"
-      ],
-      "answer": 1,
-      "hint": "A measurable key result has a number the next shift can check."
-    }
+    "record": {
+      "lead": "I built a private project planner around objectives, key results, and measurable progress.",
+      "notes": [
+        {
+          "title": "Planning interface",
+          "text": "For a University of Colorado Boulder course, I built an OKR and KPI planner with a React interface styled using CSS Modules."
+        },
+        {
+          "title": "Data reliability",
+          "text": "I used Firebase Auth for accounts and Firestore for data and storage. I wrote unit tests for every database query and mutation."
+        }
+      ]
+    },
+    "reading": "Objective · clear the dock   |   Target · unload 12 crates"
   },
   "soapely": {
     "title": "Tidewater dispatch",
@@ -260,16 +266,20 @@
       }
     ],
     "debrief": "For Soapely, Bryce designed the logo, graphics and user experience and built the React frontend and its Apollo and GraphQL data layer.",
-    "check": {
-      "reading": "Customer beacon · pier C / berth 04",
-      "prompt": "Choose the destination for the wash unit.",
-      "options": [
-        "Pier C · 04",
-        "Pier A · 09"
-      ],
-      "answer": 0,
-      "hint": "The customer beacon is on pier C at berth 04."
-    }
+    "record": {
+      "lead": "I designed the identity and built the React frontend for an on-demand car detailing service.",
+      "notes": [
+        {
+          "title": "Booking experience",
+          "text": "I designed the logo, graphics, interface, and user experience for a service that brought car detailing to customers’ driveways."
+        },
+        {
+          "title": "Frontend architecture",
+          "text": "I built the entire frontend in React with CSS Modules, and connected the interface to its data through Apollo and GraphQL."
+        }
+      ]
+    },
+    "reading": "Customer beacon · pier C / berth 04"
   },
   "appearix": {
     "title": "After the lights",
@@ -290,16 +300,20 @@
       }
     ],
     "debrief": "At Appearix, Bryce led frontend development, designed the branding and shipped the React Native app to both mobile stores.",
-    "check": {
-      "reading": "Venue beacon · East Market   |   Event · night assembly",
-      "prompt": "Publish the event under its detected venue.",
-      "options": [
-        "North Concourse",
-        "East Market"
-      ],
-      "answer": 1,
-      "hint": "The venue beacon is transmitting from East Market."
-    }
+    "record": {
+      "lead": "I built the web interface and shipped the React Native app for a local events platform.",
+      "notes": [
+        {
+          "title": "Mobile release",
+          "text": "I built a React Native events app and shipped it to both the iOS App Store and Google Play."
+        },
+        {
+          "title": "Design and discovery",
+          "text": "I designed the logos, refined the wireframes, and built the React web interface. I also worked with CU Boulder administrators and clubs on event outreach."
+        }
+      ]
+    },
+    "reading": "Venue beacon · East Market   |   Event · night assembly"
   },
   "presearch": {
     "title": "The cold index",
@@ -320,16 +334,20 @@
       }
     ],
     "debrief": "Bryce built the Presearch frontend and an Electron browser and search prototype. His work also included the alternate Dsearch experience.",
-    "check": {
-      "reading": "Query · ice shelf   |   Channel · alternate index",
-      "prompt": "Which result channel did the crew request?",
-      "options": [
-        "Primary index",
-        "Alternate index"
-      ],
-      "answer": 1,
-      "hint": "The query packet names the alternate index."
-    }
+    "record": {
+      "lead": "I built the frontend for a decentralized search engine and prototyped a desktop browser.",
+      "notes": [
+        {
+          "title": "Search interface",
+          "text": "I built the search frontend using the Bing API, Socket.io, React, GraphQL, and Apollo. The project also included an alternative results experience called Dsearch."
+        },
+        {
+          "title": "Desktop browser",
+          "text": "I built a combined browser and search-engine prototype in Electron, using vanilla JavaScript, HTML, and CSS."
+        }
+      ]
+    },
+    "reading": "Query · ice shelf   |   Channel · alternate index"
   },
   "magnifyprogress": {
     "title": "Assembly point",
@@ -350,16 +368,20 @@
       }
     ],
     "debrief": "At Magnify.Progress, Bryce helped build React Native components, connected the client to GraphQL and contributed to the web and mobile UX.",
-    "check": {
-      "reading": "Meeting point · ferry square   |   Scope · harbor district",
-      "prompt": "Choose the audience for this local action.",
-      "options": [
-        "Harbor district",
-        "Polar research camps"
-      ],
-      "answer": 0,
-      "hint": "The meeting is at ferry square in the harbor district."
-    }
+    "record": {
+      "lead": "I worked on the web and mobile experiences for a social network focused on local politics.",
+      "notes": [
+        {
+          "title": "Mobile app",
+          "text": "I helped develop React components and assemble the React Native app for iOS and Android."
+        },
+        {
+          "title": "Product design",
+          "text": "I helped shape the user experience, interface, and overall design of the website and mobile app for civic participation."
+        }
+      ]
+    },
+    "reading": "Meeting point · ferry square   |   Scope · harbor district"
   },
   "realid": {
     "title": "Port of entry",
@@ -380,16 +402,20 @@
       }
     ],
     "debrief": "For Real Identities, Bryce remodeled the interface and built the website using HTML, CSS, JavaScript and PHP.",
-    "check": {
-      "reading": "Training credential · printed number 814   |   readback 841",
-      "prompt": "Compare the fields before logging the check.",
-      "options": [
-        "Fields match",
-        "Flag mismatch"
-      ],
-      "answer": 1,
-      "hint": "The final two digits occur in a different order."
-    }
+    "record": {
+      "lead": "I redesigned the interface and built the website for an identity verification service.",
+      "notes": [
+        {
+          "title": "Interface design",
+          "text": "I remodeled the user interface for a service that helps vendors check the integrity of an ID card."
+        },
+        {
+          "title": "Building the site",
+          "text": "I assembled the website from scratch using HTML, CSS, JavaScript, and PHP, and designed the interface with search visibility in mind."
+        }
+      ]
+    },
+    "reading": "Training credential · printed number 814   |   readback 841"
   },
   "harvix": {
     "title": "The ember archive",
@@ -410,15 +436,19 @@
       }
     ],
     "debrief": "Bryce founded Harvix, built its student search frontend, and recruited an international team while developing education and data partnerships.",
-    "check": {
-      "reading": "Question · local surface temperature   |   Available · probe log, event calendar",
-      "prompt": "Choose a source for the student research brief.",
-      "options": [
-        "Probe log",
-        "Event calendar"
-      ],
-      "answer": 0,
-      "hint": "The probe log contains the instrument readings."
-    }
+    "record": {
+      "lead": "I founded a student research engine, built its search frontend, and recruited an international team.",
+      "notes": [
+        {
+          "title": "Student search",
+          "text": "I developed the frontend for a research engine designed to put relevant data in front of students immediately."
+        },
+        {
+          "title": "Building the team",
+          "text": "I recruited an international team and developed partnerships with WolframAlpha, Seattle Public Schools, and Reddit."
+        }
+      ]
+    },
+    "reading": "Question · local surface temperature   |   Available · probe log, event calendar"
   }
 }

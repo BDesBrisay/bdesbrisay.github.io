@@ -22,6 +22,15 @@ function checkRecord(spec,where){
       for(const field of ['label','action','result'])if(typeof step?.[field]!=='string'||!step[field].trim())errors.push(where+' step '+(i+1)+' needs '+field);
     }
   }
+  if(spec.reading!==undefined && typeof spec.reading!=='string')errors.push(where+' needs a text reading');
+  if(spec.record!==undefined){
+    const record=spec.record;
+    if(typeof record?.lead!=='string'||!record.lead.trim())errors.push(where+' needs a résumé lead');
+    if(!Array.isArray(record?.notes)||record.notes.length!==2||
+      !record.notes.every(note=>[note?.title,note?.text].every(v=>typeof v==='string'&&v.trim()))){
+      errors.push(where+' needs two field notes, each with a title and text');
+    }
+  }
   const check=spec.check;
   if(check!=null && (typeof check.prompt!=='string'||typeof check.reading!=='string'||!Array.isArray(check.options)||
     check.options.length!==2||!check.options.every(o=>typeof o==='string'&&o.trim())||![0,1].includes(check.answer))){
