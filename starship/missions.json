@@ -1,0 +1,424 @@
+{
+  "fulcrum": {
+    "title": "The policy foundry",
+    "biome": "caldera",
+    "rig": "mill",
+    "seed": 17,
+    "brief": "A policy packet has arrived at the foundry. Pull the fields off the intake line and send the case to its next workflow.",
+    "steps": [
+      {
+        "label": "Intake press",
+        "action": "Read the packet",
+        "result": "The intake press extracts the carrier, policy number and renewal date from the simulated packet."
+      },
+      {
+        "label": "Dispatch terminal",
+        "action": "Route the case",
+        "result": "The dispatch terminal sends the structured case to the renewal queue."
+      }
+    ],
+    "debrief": "At Fulcrum, Bryce works across the stack on agentic document pipelines, chat-driven workflows and orchestration.",
+    "check": {
+      "reading": "Packet type · existing policy, renewal due",
+      "prompt": "Which queue handles this packet?",
+      "options": [
+        "Renewals",
+        "New applications"
+      ],
+      "answer": 0,
+      "hint": "This policy already exists. Route the packet to the renewal workflow."
+    }
+  },
+  "greenline": {
+    "title": "The closing signal",
+    "biome": "alpine",
+    "rig": "array",
+    "seed": 64,
+    "brief": "The exchange is quiet. Tune the receiver to a simulated market feed and see which rule fires at the close.",
+    "steps": [
+      {
+        "label": "Market receiver",
+        "action": "Tune the feed",
+        "result": "A simulated close crosses the threshold. The receiver tags the event for the rule engine."
+      },
+      {
+        "label": "Strategy console",
+        "action": "Run the rule",
+        "result": "The rule engine records the signal and a simulated order in its event log."
+      }
+    ],
+    "debrief": "Bryce founded greenline.trading and built its rules-based investing platform from the interface to the trading API.",
+    "check": {
+      "reading": "Close · 102   |   Prior close · 98   |   Threshold · 100",
+      "prompt": "Which simulated rule fired at the close?",
+      "options": [
+        "Crossed below",
+        "Crossed above"
+      ],
+      "answer": 1,
+      "hint": "The close moved from below 100 to above it."
+    }
+  },
+  "inspectmind": {
+    "title": "Fault line",
+    "biome": "caldera",
+    "rig": "scanner",
+    "seed": 73,
+    "brief": "A survey crew found a fracture below the arch. Capture it in the field and transmit an inspection report from the ridge.",
+    "steps": [
+      {
+        "label": "Field camera",
+        "action": "Capture the fracture",
+        "result": "The field camera saves an image of the marked fracture to the local survey record."
+      },
+      {
+        "label": "Report console",
+        "action": "Transmit the report",
+        "result": "The console pairs the field capture with the inspection note and transmits the demonstration report."
+      }
+    ],
+    "debrief": "At InspectMind.AI, Bryce shipped camera capture, offline support, markup tools, AI-generated reports and real-time collaboration.",
+    "variants": [
+      {
+        "id": "storm-watch",
+        "title": "Storm watch",
+        "biome": "harbor",
+        "seed": 209,
+        "brief": "After a storm, a cracked sample from the seawall needs documenting. Take an offline field capture and deliver it to the harbor team.",
+        "steps": [
+          {
+            "label": "Field camera",
+            "action": "Capture the seawall sample",
+            "result": "The field camera stores the marked seawall sample in its offline record."
+          },
+          {
+            "label": "Report console",
+            "action": "Sync the inspection",
+            "result": "The inspection arrives at the harbor console with the capture and field note together."
+          }
+        ],
+        "check": {
+          "reading": "Offline observation · seawall fracture   |   Sync queue · 1",
+          "prompt": "Choose the record to sync after the storm.",
+          "options": [
+            "Seawall inspection",
+            "Traffic count"
+          ],
+          "answer": 0,
+          "hint": "The cached observation belongs to the seawall inspection."
+        }
+      }
+    ],
+    "check": {
+      "reading": "Optical scan · a continuous break runs through the sample",
+      "prompt": "Classify the finding for the report.",
+      "options": [
+        "Surface stain",
+        "Fracture"
+      ],
+      "answer": 1,
+      "hint": "The line cuts through the material. A stain would lie on the surface."
+    }
+  },
+  "ready": {
+    "title": "First light",
+    "biome": "harbor",
+    "rig": "array",
+    "seed": 48,
+    "brief": "The harbor’s fiber landing is live. Align the relay and bring the first subscriber terminal online across the inlet.",
+    "steps": [
+      {
+        "label": "Coastal relay",
+        "action": "Align the relay",
+        "result": "The array locks onto the coastal repeater. Its carrier reaches the harbor exchange."
+      },
+      {
+        "label": "Subscriber terminal",
+        "action": "Connect the subscriber",
+        "result": "A subscriber session opens. The harbor exchange confirms the link."
+      }
+    ],
+    "debrief": "At Ready.net, Bryce led frontend work on the ISP operations platform and built the web and mobile subscriber portal.",
+    "variants": [
+      {
+        "id": "polar-handoff",
+        "title": "Polar handoff",
+        "biome": "alpine",
+        "seed": 124,
+        "brief": "A remote research camp is changing uplinks. Acquire its carrier and hand the connection to the subscriber terminal.",
+        "steps": [
+          {
+            "label": "Uplink array",
+            "action": "Acquire the carrier",
+            "result": "The polar array acquires a stable carrier from the camp."
+          },
+          {
+            "label": "Subscriber terminal",
+            "action": "Hand off the session",
+            "result": "The mobile subscriber session transfers to the camp’s new uplink."
+          }
+        ],
+        "check": {
+          "reading": "Polar handoff · mobile subscriber   |   carrier P-12",
+          "prompt": "Which link should inherit the subscriber session?",
+          "options": [
+            "Harbor E-07",
+            "Polar P-12"
+          ],
+          "answer": 1,
+          "hint": "The polar array acquired P-12 for this handoff."
+        }
+      }
+    ],
+    "check": {
+      "reading": "Exchange · HARBOR EAST   |   Port 07 locked",
+      "prompt": "Which subscriber circuit has carrier?",
+      "options": [
+        "East · 07",
+        "West · 12"
+      ],
+      "answer": 0,
+      "hint": "The east receiver has a lock on port 07."
+    }
+  },
+  "blazebuddies": {
+    "title": "Open channel",
+    "biome": "alpine",
+    "rig": "beacon",
+    "seed": 188,
+    "brief": "Two polar camps need a private video link. Pair their beacons and open a live channel before the next shift.",
+    "steps": [
+      {
+        "label": "Peer beacon",
+        "action": "Pair the beacons",
+        "result": "The two simulated peers exchange connection signals. Both beacons acknowledge the pairing."
+      },
+      {
+        "label": "Channel monitor",
+        "action": "Open the channel",
+        "result": "The monitor receives its first video signal through the peer-to-peer link."
+      }
+    ],
+    "debrief": "For Howlix, Bryce designed the brand and interface and built the encrypted streaming client with his own vanilla JavaScript SPA framework.",
+    "check": {
+      "reading": "Handshake · Camp East ↔ Camp West   |   Peers 2",
+      "prompt": "Open the channel for the paired endpoints.",
+      "options": [
+        "Public broadcast",
+        "Private peer link"
+      ],
+      "answer": 1,
+      "hint": "The handshake identifies the two camps that requested a private connection."
+    }
+  },
+  "donedingo": {
+    "title": "The shift ledger",
+    "biome": "metro",
+    "rig": "vault",
+    "seed": 92,
+    "brief": "The dock crew has a goal for the next shift. File the objective and attach a measurable result to its board.",
+    "steps": [
+      {
+        "label": "Goal archive",
+        "action": "File the objective",
+        "result": "The archive registers a private shift objective and gives it a place on the board."
+      },
+      {
+        "label": "Planning board",
+        "action": "Log a key result",
+        "result": "The board links one measurable result to the objective and saves the shift plan."
+      }
+    ],
+    "debrief": "Bryce built Donedingo, an OKR and KPI planner, with React, Firebase Auth and Firestore. He wrote unit tests for its database operations.",
+    "check": {
+      "reading": "Objective · clear the dock   |   Target · unload 12 crates",
+      "prompt": "Which entry is a measurable key result?",
+      "options": [
+        "Unloading is important",
+        "12 crates unloaded"
+      ],
+      "answer": 1,
+      "hint": "A measurable key result has a number the next shift can check."
+    }
+  },
+  "soapely": {
+    "title": "Tidewater dispatch",
+    "biome": "harbor",
+    "rig": "drone",
+    "seed": 123,
+    "brief": "A service request came in from the waterfront. Locate the customer and dispatch a mobile wash unit to the quay.",
+    "steps": [
+      {
+        "label": "Dispatch drone",
+        "action": "Locate the pickup",
+        "result": "The scout locates the marked berth and relays the service position."
+      },
+      {
+        "label": "Booking terminal",
+        "action": "Dispatch the unit",
+        "result": "The dispatch board assigns a mobile unit to the waterfront booking."
+      }
+    ],
+    "debrief": "For Soapely, Bryce designed the logo, graphics and user experience and built the React frontend and its Apollo and GraphQL data layer.",
+    "check": {
+      "reading": "Customer beacon · pier C / berth 04",
+      "prompt": "Choose the destination for the wash unit.",
+      "options": [
+        "Pier C · 04",
+        "Pier A · 09"
+      ],
+      "answer": 0,
+      "hint": "The customer beacon is on pier C at berth 04."
+    }
+  },
+  "appearix": {
+    "title": "After the lights",
+    "biome": "metro",
+    "rig": "beacon",
+    "seed": 36,
+    "brief": "Tonight’s event is missing from the district guide. Activate the venue beacon and publish its listing to nearby crews.",
+    "steps": [
+      {
+        "label": "Venue beacon",
+        "action": "Mark the venue",
+        "result": "The beacon fixes the event location on the district map."
+      },
+      {
+        "label": "Events terminal",
+        "action": "Publish the event",
+        "result": "The listing appears on the local event feed with its venue attached."
+      }
+    ],
+    "debrief": "At Appearix, Bryce led frontend development, designed the branding and shipped the React Native app to both mobile stores.",
+    "check": {
+      "reading": "Venue beacon · East Market   |   Event · night assembly",
+      "prompt": "Publish the event under its detected venue.",
+      "options": [
+        "North Concourse",
+        "East Market"
+      ],
+      "answer": 1,
+      "hint": "The venue beacon is transmitting from East Market."
+    }
+  },
+  "presearch": {
+    "title": "The cold index",
+    "biome": "alpine",
+    "rig": "array",
+    "seed": 145,
+    "brief": "A search request has reached the polar array. Retrieve a result set and send it to the expedition browser.",
+    "steps": [
+      {
+        "label": "Index receiver",
+        "action": "Query the index",
+        "result": "The receiver collects a simulated result set for the expedition query."
+      },
+      {
+        "label": "Search terminal",
+        "action": "Open the results",
+        "result": "The terminal displays a ranked response and an alternate result channel."
+      }
+    ],
+    "debrief": "Bryce built the Presearch frontend and an Electron browser and search prototype. His work also included the alternate Dsearch experience.",
+    "check": {
+      "reading": "Query · ice shelf   |   Channel · alternate index",
+      "prompt": "Which result channel did the crew request?",
+      "options": [
+        "Primary index",
+        "Alternate index"
+      ],
+      "answer": 1,
+      "hint": "The query packet names the alternate index."
+    }
+  },
+  "magnifyprogress": {
+    "title": "Assembly point",
+    "biome": "harbor",
+    "rig": "beacon",
+    "seed": 208,
+    "brief": "A waterfront neighborhood is organizing a meeting. Register its local action and relay the invitation across the district.",
+    "steps": [
+      {
+        "label": "Assembly beacon",
+        "action": "Register the action",
+        "result": "The beacon records the location of the public assembly."
+      },
+      {
+        "label": "Community console",
+        "action": "Relay the invitation",
+        "result": "The local action is published to the district feed. The meeting point is lit."
+      }
+    ],
+    "debrief": "At Magnify.Progress, Bryce helped build React Native components, connected the client to GraphQL and contributed to the web and mobile UX.",
+    "check": {
+      "reading": "Meeting point · ferry square   |   Scope · harbor district",
+      "prompt": "Choose the audience for this local action.",
+      "options": [
+        "Harbor district",
+        "Polar research camps"
+      ],
+      "answer": 0,
+      "hint": "The meeting is at ferry square in the harbor district."
+    }
+  },
+  "realid": {
+    "title": "Port of entry",
+    "biome": "metro",
+    "rig": "scanner",
+    "seed": 266,
+    "brief": "The port has issued a training credential. Scan its markings and log the verification at the entry desk.",
+    "steps": [
+      {
+        "label": "Credential reader",
+        "action": "Scan the credential",
+        "result": "The optical reader captures the training credential and compares its printed fields."
+      },
+      {
+        "label": "Entry desk",
+        "action": "Log the verification",
+        "result": "The entry desk records the result of the simulated credential check."
+      }
+    ],
+    "debrief": "For Real Identities, Bryce remodeled the interface and built the website using HTML, CSS, JavaScript and PHP.",
+    "check": {
+      "reading": "Training credential · printed number 814   |   readback 841",
+      "prompt": "Compare the fields before logging the check.",
+      "options": [
+        "Fields match",
+        "Flag mismatch"
+      ],
+      "answer": 1,
+      "hint": "The final two digits occur in a different order."
+    }
+  },
+  "harvix": {
+    "title": "The ember archive",
+    "biome": "caldera",
+    "rig": "vault",
+    "seed": 308,
+    "brief": "A research crew needs an answer before departure. Recover a reference from the archive and assemble a briefing for the students.",
+    "steps": [
+      {
+        "label": "Reference archive",
+        "action": "Recover the source",
+        "result": "The archive indexes a source for the crew’s research question."
+      },
+      {
+        "label": "Research terminal",
+        "action": "Assemble the briefing",
+        "result": "The terminal places the reference alongside a direct answer in the research brief."
+      }
+    ],
+    "debrief": "Bryce founded Harvix, built its student search frontend, and recruited an international team while developing education and data partnerships.",
+    "check": {
+      "reading": "Question · local surface temperature   |   Available · probe log, event calendar",
+      "prompt": "Choose a source for the student research brief.",
+      "options": [
+        "Probe log",
+        "Event calendar"
+      ],
+      "answer": 0,
+      "hint": "The probe log contains the instrument readings."
+    }
+  }
+}
