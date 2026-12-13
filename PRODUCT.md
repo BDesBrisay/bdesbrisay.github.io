@@ -34,6 +34,27 @@ No build step and no framework. Edit content in `PROFILE.js` / `PROJECTS.js`, no
 
 _Generated from the flows by `builtwright check`. Edit the flows, not this section._
 
-No flows yet.
+```
+home  Open the resume
+projects  Browse vibe projects
+```
+
+### `home`: Open the resume
+
+A visitor lands on the home page and sees who Bryce is, his links and the work timeline.
+
+- the page renders in standards mode, not quirks mode
+- the hero shows the name and tagline
+- no stray text sits before the page content
+- the work timeline lists past jobs
+- no placeholder copy is visible in the timeline
+- the Vibe Projects link goes to the projects page
+- no script errors on load
+
+### `projects`: Browse vibe projects
+
+From the home page a visitor opens the Vibe Projects showcase.
+
+- the projects page opens and has a heading
 
 <!-- builtwright:behavior:end -->
