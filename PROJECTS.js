@@ -26,7 +26,7 @@ const PROJECTS = [
     position: "Senior Software Engineer",
     dates: "2025 - Present",
     description:
-      "Fulcrum builds AI-powered workflows for insurance agencies — automating document processing, data extraction, and policy operations end to end. I work across the stack on agentic document pipelines, chat-driven workflows, and the platform that orchestrates them. (Placeholder description — replace with the real one.)",
+      "Fulcrum builds AI-powered workflows for insurance agencies — automating document processing, data extraction, and policy operations end to end. I work across the stack on agentic document pipelines, chat-driven workflows, and the platform that orchestrates them.",
     tags: [
       { title: "TypeScript", type: "Language" },
       { title: "React.js", type: "Technology" },
@@ -54,7 +54,7 @@ const PROJECTS = [
     position: "Founder",
     dates: "2024",
     description:
-      "greenline.trading is an automated stock investing platform — rules-based strategies that watch the market and execute for you. I designed and built the product end to end. (Placeholder description — replace with the real one.)",
+      "greenline.trading is an automated stock investing platform — rules-based strategies that watch the market and execute for you. I designed and built the product end to end.",
     tags: [
       { title: "TypeScript", type: "Language" },
       { title: "React.js", type: "Technology" },

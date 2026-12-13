@@ -21,6 +21,9 @@ export default defineFlow({
     await check("the work timeline lists past jobs", async () => {
       expect(await page.locator("main h2").count()).toBeGreaterThan(3);
     });
+    await check("no placeholder copy is visible in the timeline", async () => {
+      await expect(page.locator("main")).not.toContainText(/placeholder/i);
+    });
     await check("the Vibe Projects link goes to the projects page", async () => {
       await expect(page.locator("a.side-projects")).toHaveAttribute("href", "./projects/");
     });
