@@ -1,1 +1,11 @@
 theme: jekyll-theme-cayman
+exclude:
+  - node_modules
+  - package.json
+  - package-lock.json
+  - builtwright.config.ts
+  - flows
+  - worklog
+  - PRODUCT.md
+  - ROADMAP.md
+  - tests
