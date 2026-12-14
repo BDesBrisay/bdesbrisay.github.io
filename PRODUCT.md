@@ -16,7 +16,7 @@ Visitors only. No accounts.
 
 ## Architecture
 
-Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the page, styles and particle canvas script inline; content comes from `PROFILE.js` and `PROJECTS.js`. `projects/` is a separate static page. Pushing to `master` deploys.
+Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the page, styles and particle canvas script inline; content comes from `PROFILE.js` and `PROJECTS.js`. `projects/` is a separate static page. The standalone `starship.html` résumé reads the same projects and adds field notes from `starship/missions.json`. Its star chart derives routes from project tags and founder roles. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
 
 ## Run it locally
 
@@ -37,6 +37,9 @@ _Generated from the flows by `builtwright check`. Edit the flows, not this secti
 ```
 home  Open the resume
 projects  Browse vibe projects
+starship  Explore the résumé by project
+starship-flight  Bank toward a field note
+starship-phone  Browse a short route on a phone
 ```
 
 ### `home`: Open the resume
@@ -56,5 +59,37 @@ A visitor lands on the home page and sees who Bryce is, his links and the work t
 From the home page a visitor opens the Vibe Projects showcase.
 
 - the projects page opens and has a heading
+
+### `starship`: Explore the résumé by project
+
+A visitor uses the star chart to find mobile work, reads a project immediately and follows the same route through the bridge and landing site.
+
+_Slow._
+
+- the launch screen offers the guided tour and project chart
+- the mobile route contains the four projects with mobile experience
+- Ready.net previews the subscriber portal and opens a shareable chart selection
+- the bridge opens at the second mobile project with the full résumé available
+- dismissing another course keeps the chosen field note and the original route
+- a link to a specific field note restores that story on the bridge
+- the next matching project stays selected after reload
+
+### `starship-flight`: Bank toward a field note
+
+Flying from a chart preview lets the visitor steer into a specific story or tap its name, then read it on the bridge.
+
+- the shared link selects Ready.net and offers a flight
+- banking right selects Developer tools in warp
+- the selected story appears on the bridge with the full entry one click away
+- tapping the left signal opens the mobile release story at Appearix
+
+### `starship-phone`: Browse a short route on a phone
+
+A reader on a narrow screen chooses founder experience, visits the last project and returns to the complete tour.
+
+- the founder chart keeps both the first and last ventures in reach
+- Harvix finishes the five-project founder route
+- the closing screen credits only the founder project opened
+- revisiting the résumé starts at the bio with the entire career log
 
 <!-- builtwright:behavior:end -->

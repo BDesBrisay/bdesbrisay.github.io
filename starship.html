@@ -591,6 +591,148 @@
   #next-short {display:none}
   @media(max-width:720px){#next-short{display:inline}#next-name{display:none}.bridge-notes{gap:5px 6px;margin-top:10px}.bridge-notes button{min-height:27px;font-size:.76rem}}
   @media(max-height:530px) and (orientation:landscape){.bridge-notes{margin-top:4px}.bridge-notes button{min-height:23px;font-size:.68rem}}
+  /* The star chart shares the flight renderer. Project names and controls stay native. */
+  body:has(#atlas[open]) :is(.bar, main, .veil) {visibility:hidden}
+  #atlas {position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;
+    padding:max(4vh,env(safe-area-inset-top)) 5vw max(4vh,env(safe-area-inset-bottom));overflow:hidden;
+    background:linear-gradient(90deg,#030d1d3d 0%,#04101d0a 54%,#04101d45 98%);border:none;color:#f0f7ff;
+    grid-template-columns:minmax(0,1fr) minmax(285px,29vw);grid-template-rows:auto auto 1fr;column-gap:4vw}
+  #atlas::backdrop {background:none}
+  #atlas[open] {display:grid}
+  .atlas-head {display:flex;grid-column:1/-1;align-items:center;justify-content:space-between}
+  .atlas-kicker {font:620 .72rem/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;margin:0;color:#a9dce9}
+  #atlas-title {font:600 clamp(1.85rem,3vw,3.65rem)/1.15 var(--sans);letter-spacing:-.052em;margin:3px 0 0}
+  #close-chart,.atlas-paging button {display:inline-flex;align-items:center;gap:9px;justify-content:center;border:1px solid #c0def443;border-radius:4px;
+    font:600 .9rem/1 var(--sans);color:#e5f4ff;background:#0617299c;min-height:40px;padding:6px 13px}
+  #close-chart span {font:400 1.3rem/1 var(--sans)}
+  .atlas-courses {display:flex;gap:clamp(13px,2.3vw,38px);align-items:stretch;border-bottom:1px solid #a6d8de36;margin-top:clamp(12px,2.7vh,30px)}
+  .atlas-courses button {padding:8px 0 11px;background:none;border:0;color:#b3cad8;white-space:nowrap;position:relative;font:590 clamp(.86rem,1.1vw,1.04rem)/1.4 var(--sans)}
+  .atlas-courses button::after {content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#a4f1f9;box-shadow:0 0 14px #76d4ea88;
+    transform:scaleX(0);transform-origin:left;transition:transform .22s ease-out}
+  .atlas-courses button[aria-pressed=true]::after {transform:scaleX(1)}
+  .atlas-courses button[aria-pressed=true],.atlas-courses button:hover {color:white}
+  #chart-space {min-width:0;min-height:0;grid-row:3;position:relative}
+  #chart-worlds,#chart-lines {position:absolute;inset:0;width:100%;height:100%}
+  #chart-lines {pointer-events:none}
+  .chart-world {position:absolute;transform:translate(-50%,-50%);width:var(--disc);height:var(--disc);min-width:36px;min-height:36px;
+    border:none;background:transparent;border-radius:50%;padding:0;color:#c5d9e5;touch-action:manipulation}
+  .chart-world::before {content:'';position:absolute;inset:-8%;border-radius:50%;border:1px solid transparent;transition:border-color .22s,box-shadow .22s}
+  .chart-world[aria-pressed=true]::before {border-color:#ccf9ff;box-shadow:0 0 20px #92def74a,inset 0 0 10px #aeebff29}
+  .chart-world:hover::before {border-color:#b9eaf68c}
+  .chart-world span {position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);text-align:center;
+    font:580 clamp(.78rem,1.04vw,1.06rem)/1.25 var(--sans);letter-spacing:-.015em;text-shadow:0 1px 6px #020b1c,0 0 8px #000;white-space:nowrap;
+    padding:2px 3px;max-width:var(--label-width);text-overflow:ellipsis;overflow:hidden}
+  .chart-world[data-opened=true] span::before {content:'✓';color:#a1edce;margin-right:4px}
+  .chart-world[aria-pressed=true] span {color:#fff;font-weight:720}
+  .scene-unavailable .chart-world {background:radial-gradient(circle at 24% 25%,#e0f9ff,var(--planet-color) 34%,#0b1628 74%);box-shadow:0 0 16px #b2edff36}
+  .atlas-paging {position:absolute;bottom:1px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:12px;font:580 .7rem/1.3 var(--mono)}
+  .atlas-paging button {min-height:28px;padding:0 11px}
+  .atlas-paging button:disabled {opacity:.45;cursor:default}
+  .atlas-preview {grid-column:2;grid-row:2/4;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:0;
+    padding-bottom:3vh;text-shadow:0 2px 8px #030b13}
+  #chart-horizon {width:100%;height:min(23vh,17vw);min-height:35px;position:relative;pointer-events:none}
+  .atlas-data {max-width:100%;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7191a4 transparent}
+  #chart-name {font:630 clamp(2rem,3vw,3.65rem)/1.07 var(--sans);letter-spacing:-.055em;margin:9px 0 7px;overflow-wrap:anywhere}
+  #chart-role {font:590 clamp(.94rem,1.17vw,1.14rem)/1.35 var(--sans);margin:0;color:#e2edf6}
+  #chart-dates {font:.8rem/1.35 var(--mono);color:#b0c4d4;margin:6px 0 0}
+  #chart-excerpt {font:460 clamp(1rem,1.3vw,1.34rem)/1.5 var(--sans);letter-spacing:-.012em;color:#d7e7f2;max-width:36ch;margin:18px 0 0;text-wrap:pretty}
+  .atlas-actions {display:flex;align-items:center;gap:18px;margin-top:clamp(14px,3.4vh,35px)}
+  .atlas-actions button {font:650 .95rem/1.2 var(--sans);min-height:43px;border:0;background:transparent;padding:0 2px}
+  #chart-fly {display:flex;align-items:center;gap:20px;background:#c2f0fc;color:#082236;padding:10px 17px;border-radius:3px;box-shadow:0 0 18px #91c6ec20}
+  #chart-fly:hover {background:#effcff}
+  #chart-read {text-decoration:underline;text-underline-offset:5px;text-decoration-color:#93c1ce}
+  #chart-read:hover {color:#ace7fa}
+  #open-chart {background:transparent;color:#e0edf6;border:none;padding:4px;display:inline-flex;align-items:center;gap:9px;min-height:38px;font:620 .9rem/1.1 var(--sans)}
+  .chart-icon {display:inline-block;width:21px;height:21px;border-radius:50%;border:1px solid #acddedb8;position:relative;transform:rotate(-32deg);flex:none}
+  .chart-icon::before,.chart-icon::after {content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%}
+  .chart-icon::before {width:26px;height:7px;border:1px solid #bbe8fd}
+  .chart-icon::after {width:5px;height:5px;background:#b5eaf7;box-shadow:0 0 6px #91e6ff}
+  #open-chart:hover .chart-icon {box-shadow:0 0 12px #bceeff70}
+  #open-chart:disabled {opacity:.4;cursor:default}
+  .flight-deck .route-location {flex:0 1 auto;max-width:36vw}
+  .flight-deck .route-actions {margin-left:auto}
+  .route-location select {min-width:0;width:100%}
+  #ship-tag {pointer-events:none}
+  #ship-tag #try-landing {color:#dbedfa;text-decoration:none;pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:34px;border-bottom:1px solid #9bcfdd4d}
+  #ship-tag #try-landing:hover {color:#fff;border-color:#a3ddf3}
+  #ship-tag .route-signature {margin-right:auto}
+  .hero #start-chart {gap:10px}
+  .scene-unavailable #chart-horizon {display:none}
+  @media(max-width:960px) {
+    #atlas {padding-left:3.5vw;padding-right:3.5vw;column-gap:3vw}
+    .chart-world span {font-size:.76rem}
+    .atlas-courses {gap:17px}
+    .atlas-actions {gap:10px}
+  }
+  @media(max-width:760px),(max-aspect-ratio:1/1) {
+    #atlas {padding:max(16px,env(safe-area-inset-top)) 4vw max(14px,env(safe-area-inset-bottom));grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) auto}
+    .atlas-kicker {font-size:.63rem}
+    #atlas-title {font-size:1.68rem}
+    #close-chart {min-height:36px;padding:6px 10px}
+    .atlas-courses {margin-top:6px;justify-content:flex-start;gap:clamp(14px,5.2vw,30px)}
+    .atlas-courses button {font-size:.85rem;padding:7px 0}
+    #chart-horizon {display:none}
+    .atlas-preview {grid-column:1;grid-row:4;border-top:1px solid #92d3ee40;padding:11px 0 0;height:min(35vh,235px);justify-content:flex-start}
+    .atlas-data {width:100%}
+    #chart-name {font-size:1.53rem;margin:3px 0 4px}
+    #chart-role {font-size:.82rem}
+    #chart-dates {font-size:.69rem;margin-top:3px}
+    #chart-excerpt {font-size:.93rem;margin-top:7px;line-height:1.35;max-width:55ch}
+    .atlas-actions {margin-top:11px;gap:21px}
+    .atlas-actions button {min-height:37px;font-size:.86rem}
+    #chart-fly {padding:8px 13px}
+    .chart-world span {font-size:clamp(.67rem,2.9vw,.85rem);top:calc(100% + 6px)}
+    .flight-deck .route-location {flex:1;max-width:none}
+    .flight-deck .route-location label {font-size:.58rem;letter-spacing:.02em}
+    .flight-deck .route-location select {font-size:.83rem}
+    #open-chart {font-size:0;gap:0;min-width:34px;justify-content:center}
+    #ship-tag .route-signature i,#ship-tag .route-signature strong {display:none}
+  }
+  @media(max-height:700px) and (orientation:portrait) {
+    .atlas-head .atlas-kicker {display:none}
+    #atlas {padding-top:9px;padding-bottom:9px}
+    .atlas-preview {max-height:34vh;padding-top:6px}
+    #chart-name {font-size:1.24rem}
+    #chart-role {font-size:.75rem}
+    #chart-dates {font-size:.65rem}
+    #chart-excerpt {font-size:.84rem;line-height:1.25;margin-top:4px}
+    .atlas-actions {margin-top:6px}
+  }
+  @media(max-height:510px) and (orientation:landscape) {
+    #atlas {display:grid;grid-template-columns:1fr minmax(228px,34vw);grid-template-rows:auto auto 1fr;padding:8px 3vw 5px}
+    #atlas:not([open]) {display:none}
+    .atlas-head .atlas-kicker,#chart-horizon {display:none}
+    #atlas-title {font-size:1.32rem}
+    .atlas-courses {margin:0;gap:12px}
+    .atlas-courses button {padding:5px 0;font-size:.76rem}
+    .atlas-preview {grid-column:2;grid-row:2/4;height:auto;max-height:none;border:0;padding:0;justify-content:center}
+    #chart-status,#chart-dates {font-size:.61rem}
+    #chart-role {font-size:.74rem}
+    #chart-name {font-size:1.28rem}
+    #chart-excerpt {font-size:.84rem;line-height:1.35;margin-top:7px}
+    .atlas-actions {margin-top:8px}
+    .atlas-actions button {font-size:.8rem;min-height:32px}
+    #chart-fly {padding:7px 8px;gap:10px}
+    .chart-world span {font-size:.67rem;top:calc(100% + 4px)}
+    #ship-tag {display:none}
+  }
+
+  #signal-pick {position:absolute;top:max(13vh,77px);left:50%;transform:translateX(-50%);width:min(590px,87vw);text-align:center;
+    animation:acquire .38s ease-out both;pointer-events:none}
+  #signal-pick>div {display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,42px)}
+  #signal-instruction {margin:0 0 9px;font:640 .72rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:#d4f7ff;text-shadow:0 1px 4px #041222}
+  #signal-pick button {pointer-events:auto;display:flex;justify-content:center;align-items:center;gap:12px;min-height:42px;
+    max-width:48%;border:1px solid #a1d5e181;color:#e2f5ff;background:#071e32c9;padding:7px 15px;border-radius:4px;font:610 .93rem/1.25 var(--sans);transition:background .2s,border-color .2s}
+  #signal-pick button i {display:block;width:9px;height:9px;flex:none;border-left:2px solid #ade7f9;border-bottom:2px solid #ade7f9;transform:rotate(45deg)}
+  #signal-pick #signal-right i {transform:rotate(225deg)}
+  #signal-pick button[aria-pressed=true] {background:#b2eff1;color:#072d39;border-color:#d6fff9;box-shadow:0 0 24px #8df2f35e}
+  #signal-pick button[aria-pressed=true] i {border-color:#07333a}
+  @keyframes acquire {from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}
+  @media(max-width:640px){#signal-pick {top:max(12vh,66px);width:94vw}#signal-pick button {font-size:.82rem;gap:8px;padding:6px 10px}#signal-instruction {font-size:.61rem}}
+  @media(max-height:510px) and (orientation:landscape){
+    #signal-pick {top:46px;left:auto;right:3vw;width:42vw;transform:none}#signal-pick button {min-height:32px;padding:4px 8px;font-size:.74rem;gap:7px}
+    #signal-instruction {font-size:.6rem}#flight-excerpt {max-width:42vw}#steer-hint{display:none}
+  }
 </style>
 </head>
 <body data-view="intro">
@@ -639,6 +781,40 @@
   </div>
 </header>
 
+<dialog id="atlas" aria-labelledby="atlas-title">
+  <header class="atlas-head">
+    <div>
+      <p class="atlas-kicker">The Atlas Expedition</p>
+      <h2 id="atlas-title">Career star chart</h2>
+    </div>
+    <button id="close-chart" type="button" aria-label="Close star chart">Close <span aria-hidden="true">×</span></button>
+  </header>
+  <nav class="atlas-courses" aria-label="Choose a project route"></nav>
+  <section id="chart-space" aria-label="Project planets">
+    <canvas id="chart-lines" aria-hidden="true"></canvas>
+    <div id="chart-worlds" role="group" aria-label="Choose a project"></div>
+    <div class="atlas-paging" hidden>
+      <button id="chart-earlier" type="button" aria-label="Previous chart page">←</button>
+      <span id="chart-page"></span>
+      <button id="chart-later" type="button" aria-label="Next chart page">→</button>
+    </div>
+  </section>
+  <article class="atlas-preview" aria-labelledby="chart-name">
+    <div id="chart-horizon" aria-hidden="true"></div>
+    <div class="atlas-data" aria-live="polite" aria-atomic="true">
+      <div class="atlas-kicker" id="chart-status"></div>
+      <h3 id="chart-name"></h3>
+      <p id="chart-role"></p>
+      <p id="chart-dates"></p>
+      <p id="chart-excerpt"></p>
+    </div>
+    <div class="atlas-actions">
+      <button id="chart-fly" type="button">Fly to project <span aria-hidden="true">↗</span></button>
+      <button id="chart-read" type="button">Read now</button>
+    </div>
+  </article>
+</dialog>
+
 <main>
   <section class="hero" id="intro" aria-labelledby="intro-title">
     <p class="eyebrow" id="intro-eyebrow">The Atlas Expedition · Interactive résumé</p>
@@ -648,14 +824,14 @@
     <div class="actions">
       <a id="closing-contact" class="primary" hidden>Get in touch ↗</a>
       <a class="primary" href="./simple.html" id="engage" data-portfolio-link><span class="spark" aria-hidden="true">✦</span> <span id="engage-label">Tour my résumé</span></a>
-      <a class="pill launch" id="try-landing" href="#landing-party">Fly a field mission</a>
+      <button class="pill launch" type="button" id="start-chart"><span class="chart-icon" aria-hidden="true"></span>Explore projects</button>
       <a class="pill launch" href="./simple.html" data-portfolio-link>Printable résumé</a>
     </div>
     <p id="campaign-saved" hidden></p>
   </section>
 
-  <div class="ship-tag caption" id="ship-tag" aria-hidden="true">
-    <div class="route-signature"><strong>Homeworld</strong><i></i><span id="route-length"></span></div><span class="registry">Galaxy class · NCC-1701-D</span>
+  <div class="ship-tag caption" id="ship-tag">
+    <div class="route-signature"><strong>Homeworld</strong><i></i><span id="route-length"></span></div><a id="try-landing" href="#landing-party">Fly a field mission ↗</a>
   </div>
 
   <button type="button" id="face-forward" hidden>Face forward ↗</button>
@@ -705,13 +881,21 @@
   <div id="transporter" aria-hidden="true"></div>
   <footer class="flight-deck" id="flight-deck" hidden>
     <div class="route-meter"><progress id="route-progress" aria-label="Résumé tour progress"></progress></div>
-    <div class="route-location"><label for="route-stop">Career log <span id="route-count"></span></label><select id="route-stop" aria-label="Jump to stop"></select></div>
+    <div class="route-location"><label for="route-stop"><b id="route-label">Career log</b> <span id="route-count"></span></label><select id="route-stop" aria-label="Jump to stop"></select></div>
+    <button type="button" id="open-chart" aria-label="Star chart" aria-haspopup="dialog"><span class="chart-icon" aria-hidden="true"></span>Star chart</button>
     <div class="route-actions"><button id="previous-stop" aria-label="Previous world" type="button">Previous</button><button id="next-stop" type="button"><span id="next-name">Next project</span><span id="next-short">Next →</span></button></div>
   </footer>
   <div class="scan-aperture" aria-hidden="true">
     <div class="surface-scan" id="surface-scan" hidden><i></i><i></i><i></i><i></i><span></span></div>
   </div>
   <aside class="flight-instruments" id="phase" aria-label="Flight controls" hidden>
+    <section id="signal-pick" aria-label="Choose a field note for arrival" hidden>
+      <p id="signal-instruction">Bank or tap to pick a field note</p>
+      <div>
+        <button id="signal-left" type="button" aria-pressed="false"><i aria-hidden="true"></i><span></span></button>
+        <button id="signal-right" type="button" aria-pressed="false"><span></span><i aria-hidden="true"></i></button>
+      </div>
+    </section>
     <div class="flight-status">
       <p id="course-order"></p>
       <h2 id="flight-title"></h2>
@@ -727,10 +911,17 @@
 
 <!-- The embedded data lets the downloaded file display the tour on its own. The hosted page uses PROJECTS.js. -->
 <script id="mission-data" type="application/json">{"fulcrum":{"title":"The policy foundry","biome":"caldera","rig":"mill","seed":17,"brief":"A policy packet has arrived at the foundry. Pull the fields off the intake line and send the case to its next workflow.","steps":[{"label":"Intake press","action":"Read the packet","result":"The intake press extracts the carrier, policy number and renewal date from the simulated packet."},{"label":"Dispatch terminal","action":"Route the case","result":"The dispatch terminal sends the structured case to the renewal queue."}],"debrief":"At Fulcrum, Bryce works across the stack on agentic document pipelines, chat-driven workflows and orchestration.","record":{"lead":"I build document pipelines and chat workflows for insurance teams.","notes":[{"title":"Document pipelines","text":"I work on the agents that turn insurance documents into structured data for policy operations."},{"title":"Workflow orchestration","text":"My work spans the chat interface and the platform that coordinates the steps behind each workflow."}]},"reading":"Packet type · existing policy, renewal due"},"greenline":{"title":"The closing signal","biome":"alpine","rig":"array","seed":64,"brief":"The exchange is quiet. Tune the receiver to a simulated market feed and see which rule fires at the close.","steps":[{"label":"Market receiver","action":"Tune the feed","result":"A simulated close crosses the threshold. The receiver tags the event for the rule engine."},{"label":"Strategy console","action":"Run the rule","result":"The rule engine records the signal and a simulated order in its event log."}],"debrief":"Bryce founded greenline.trading and built its rules-based investing platform from the interface to the trading API.","record":{"lead":"I founded and built a platform that turns investing rules into automated trades.","notes":[{"title":"Designing the product","text":"I designed and built greenline.trading end to end, including the interface for working with rules-based strategies."},{"title":"Connecting the market","text":"I connected the product to trading APIs so a strategy could watch the market and execute its rules."}]},"reading":"Close · 102   |   Prior close · 98   |   Threshold · 100"},"inspectmind":{"title":"Fault line","biome":"caldera","rig":"scanner","seed":73,"brief":"A survey crew found a fracture below the arch. Capture it in the field and transmit an inspection report from the ridge.","steps":[{"label":"Field camera","action":"Capture the fracture","result":"The field camera saves an image of the marked fracture to the local survey record."},{"label":"Report console","action":"Transmit the report","result":"The console pairs the field capture with the inspection note and transmits the demonstration report."}],"debrief":"At InspectMind.AI, Bryce shipped camera capture, offline support, markup tools, AI-generated reports and real-time collaboration.","variants":[{"id":"storm-watch","title":"Storm watch","biome":"harbor","seed":209,"brief":"After a storm, a cracked sample from the seawall needs documenting. Take an offline field capture and deliver it to the harbor team.","steps":[{"label":"Field camera","action":"Capture the seawall sample","result":"The field camera stores the marked seawall sample in its offline record."},{"label":"Report console","action":"Sync the inspection","result":"The inspection arrives at the harbor console with the capture and field note together."}],"reading":"Offline observation · seawall fracture   |   Sync queue · 1"}],"record":{"lead":"I shipped offline photo capture, markup, and reporting tools for field inspectors.","notes":[{"title":"Offline capture","text":"I shipped camera functionality and offline support so inspectors could collect evidence on site."},{"title":"Collaborative reports","text":"I shipped markup tools, real-time collaboration, and AI-generated reports to help teams turn field evidence into a finished inspection."}]},"reading":"Optical scan · a continuous break runs through the sample"},"ready":{"title":"First light","biome":"harbor","rig":"array","seed":48,"brief":"The harbor’s fiber landing is live. Align the relay and bring the first subscriber terminal online across the inlet.","steps":[{"label":"Coastal relay","action":"Align the relay","result":"The array locks onto the coastal repeater. Its carrier reaches the harbor exchange."},{"label":"Subscriber terminal","action":"Connect the subscriber","result":"A subscriber session opens. The harbor exchange confirms the link."}],"debrief":"At Ready.net, Bryce led frontend work on the ISP operations platform and built the web and mobile subscriber portal.","variants":[{"id":"polar-handoff","title":"Polar handoff","biome":"alpine","seed":124,"brief":"A remote research camp is changing uplinks. Acquire its carrier and hand the connection to the subscriber terminal.","steps":[{"label":"Uplink array","action":"Acquire the carrier","result":"The polar array acquires a stable carrier from the camp."},{"label":"Subscriber terminal","action":"Hand off the session","result":"The mobile subscriber session transfers to the camp’s new uplink."}],"reading":"Polar handoff · mobile subscriber   |   carrier P-12"}],"record":{"lead":"I led frontend development for an ISP operations platform and built the subscriber portal for web and mobile.","notes":[{"title":"Subscriber portal","text":"I built the web and mobile portal where subscribers manage their internet subscriptions. It sat alongside the operations tools I built for internet providers."},{"title":"Developer tools","text":"Over four years I helped teams work across a large frontend codebase. I led the shared React component library and established frontend guidelines across repositories."}]},"reading":"Exchange · HARBOR EAST   |   Port 07 locked"},"blazebuddies":{"title":"Open channel","biome":"alpine","rig":"beacon","seed":188,"brief":"Two polar camps need a private video link. Pair their beacons and open a live channel before the next shift.","steps":[{"label":"Peer beacon","action":"Pair the beacons","result":"The two simulated peers exchange connection signals. Both beacons acknowledge the pairing."},{"label":"Channel monitor","action":"Open the channel","result":"The monitor receives its first video signal through the peer-to-peer link."}],"debrief":"For Howlix, Bryce designed the brand and interface and built the encrypted streaming client with his own vanilla JavaScript SPA framework.","record":{"lead":"I designed Howlix and built its encrypted video client with a JavaScript framework I wrote.","notes":[{"title":"Streaming client","text":"I wrote a single-page app framework in vanilla JavaScript, HTML, and CSS to build and style the frontend for encrypted streams and group calls."},{"title":"Visual identity","text":"I designed the Howlix logo and the interface for its peer-to-peer video product, from the visual language to the user experience."}]},"reading":"Handshake · Camp East ↔ Camp West   |   Peers 2"},"donedingo":{"title":"The shift ledger","biome":"metro","rig":"vault","seed":92,"brief":"The dock crew has a goal for the next shift. File the objective and attach a measurable result to its board.","steps":[{"label":"Goal archive","action":"File the objective","result":"The archive registers a private shift objective and gives it a place on the board."},{"label":"Planning board","action":"Log a key result","result":"The board links one measurable result to the objective and saves the shift plan."}],"debrief":"Bryce built Donedingo, an OKR and KPI planner, with React, Firebase Auth and Firestore. He wrote unit tests for its database operations.","record":{"lead":"I built a private project planner around objectives, key results, and measurable progress.","notes":[{"title":"Planning interface","text":"For a University of Colorado Boulder course, I built an OKR and KPI planner with a React interface styled using CSS Modules."},{"title":"Data reliability","text":"I used Firebase Auth for accounts and Firestore for data and storage. I wrote unit tests for every database query and mutation."}]},"reading":"Objective · clear the dock   |   Target · unload 12 crates"},"soapely":{"title":"Tidewater dispatch","biome":"harbor","rig":"drone","seed":123,"brief":"A service request came in from the waterfront. Locate the customer and dispatch a mobile wash unit to the quay.","steps":[{"label":"Dispatch drone","action":"Locate the pickup","result":"The scout locates the marked berth and relays the service position."},{"label":"Booking terminal","action":"Dispatch the unit","result":"The dispatch board assigns a mobile unit to the waterfront booking."}],"debrief":"For Soapely, Bryce designed the logo, graphics and user experience and built the React frontend and its Apollo and GraphQL data layer.","record":{"lead":"I designed the identity and built the React frontend for an on-demand car detailing service.","notes":[{"title":"Booking experience","text":"I designed the logo, graphics, interface, and user experience for a service that brought car detailing to customers’ driveways."},{"title":"Frontend architecture","text":"I built the entire frontend in React with CSS Modules, and connected the interface to its data through Apollo and GraphQL."}]},"reading":"Customer beacon · pier C / berth 04"},"appearix":{"title":"After the lights","biome":"metro","rig":"beacon","seed":36,"brief":"Tonight’s event is missing from the district guide. Activate the venue beacon and publish its listing to nearby crews.","steps":[{"label":"Venue beacon","action":"Mark the venue","result":"The beacon fixes the event location on the district map."},{"label":"Events terminal","action":"Publish the event","result":"The listing appears on the local event feed with its venue attached."}],"debrief":"At Appearix, Bryce led frontend development, designed the branding and shipped the React Native app to both mobile stores.","record":{"lead":"I built the web interface and shipped the React Native app for a local events platform.","notes":[{"title":"Mobile release","text":"I built a React Native events app and shipped it to both the iOS App Store and Google Play."},{"title":"Design and discovery","text":"I designed the logos, refined the wireframes, and built the React web interface. I also worked with CU Boulder administrators and clubs on event outreach."}]},"reading":"Venue beacon · East Market   |   Event · night assembly"},"presearch":{"title":"The cold index","biome":"alpine","rig":"array","seed":145,"brief":"A search request has reached the polar array. Retrieve a result set and send it to the expedition browser.","steps":[{"label":"Index receiver","action":"Query the index","result":"The receiver collects a simulated result set for the expedition query."},{"label":"Search terminal","action":"Open the results","result":"The terminal displays a ranked response and an alternate result channel."}],"debrief":"Bryce built the Presearch frontend and an Electron browser and search prototype. His work also included the alternate Dsearch experience.","record":{"lead":"I built the frontend for a decentralized search engine and prototyped a desktop browser.","notes":[{"title":"Search interface","text":"I built the search frontend using the Bing API, Socket.io, React, GraphQL, and Apollo. The project also included an alternative results experience called Dsearch."},{"title":"Desktop browser","text":"I built a combined browser and search-engine prototype in Electron, using vanilla JavaScript, HTML, and CSS."}]},"reading":"Query · ice shelf   |   Channel · alternate index"},"magnifyprogress":{"title":"Assembly point","biome":"harbor","rig":"beacon","seed":208,"brief":"A waterfront neighborhood is organizing a meeting. Register its local action and relay the invitation across the district.","steps":[{"label":"Assembly beacon","action":"Register the action","result":"The beacon records the location of the public assembly."},{"label":"Community console","action":"Relay the invitation","result":"The local action is published to the district feed. The meeting point is lit."}],"debrief":"At Magnify.Progress, Bryce helped build React Native components, connected the client to GraphQL and contributed to the web and mobile UX.","record":{"lead":"I worked on the web and mobile experiences for a social network focused on local politics.","notes":[{"title":"Mobile app","text":"I helped develop React components and assemble the React Native app for iOS and Android."},{"title":"Product design","text":"I helped shape the user experience, interface, and overall design of the website and mobile app for civic participation."}]},"reading":"Meeting point · ferry square   |   Scope · harbor district"},"realid":{"title":"Port of entry","biome":"metro","rig":"scanner","seed":266,"brief":"The port has issued a training credential. Scan its markings and log the verification at the entry desk.","steps":[{"label":"Credential reader","action":"Scan the credential","result":"The optical reader captures the training credential and compares its printed fields."},{"label":"Entry desk","action":"Log the verification","result":"The entry desk records the result of the simulated credential check."}],"debrief":"For Real Identities, Bryce remodeled the interface and built the website using HTML, CSS, JavaScript and PHP.","record":{"lead":"I redesigned the interface and built the website for an identity verification service.","notes":[{"title":"Interface design","text":"I remodeled the user interface for a service that helps vendors check the integrity of an ID card."},{"title":"Building the site","text":"I assembled the website from scratch using HTML, CSS, JavaScript, and PHP, and designed the interface with search visibility in mind."}]},"reading":"Training credential · printed number 814   |   readback 841"},"harvix":{"title":"The ember archive","biome":"caldera","rig":"vault","seed":308,"brief":"A research crew needs an answer before departure. Recover a reference from the archive and assemble a briefing for the students.","steps":[{"label":"Reference archive","action":"Recover the source","result":"The archive indexes a source for the crew’s research question."},{"label":"Research terminal","action":"Assemble the briefing","result":"The terminal places the reference alongside a direct answer in the research brief."}],"debrief":"Bryce founded Harvix, built its student search frontend, and recruited an international team while developing education and data partnerships.","record":{"lead":"I founded a student research engine, built its search frontend, and recruited an international team.","notes":[{"title":"Student search","text":"I developed the frontend for a research engine designed to put relevant data in front of students immediately."},{"title":"Building the team","text":"I recruited an international team and developed partnerships with WolframAlpha, Seattle Public Schools, and Reddit."}]},"reading":"Question · local surface temperature   |   Available · probe log, event calendar"}}</script>
-<script id="resume-data" type="application/json">[{"id":"fulcrum","title":"Fulcrum","position":"Senior Software Engineer","dates":"2025 - Present","description":"Fulcrum builds AI-powered workflows for insurance agencies — automating document processing, data extraction, and policy operations end to end. I work across the stack on agentic document pipelines, chat-driven workflows, and the platform that orchestrates them. (Placeholder description — replace with the real one.)","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"AI Agents","type":"Technology"},{"title":"Temporal","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://withfulcrum.com"}],"colors":{"background":"#f5a623","primary":"#f5a623"}},{"id":"greenline","title":"greenline.trading","position":"Founder","dates":"2024","description":"greenline.trading is an automated stock investing platform — rules-based strategies that watch the market and execute for you. I designed and built the product end to end. (Placeholder description — replace with the real one.)","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Trading APIs","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://greenline.trading"}],"colors":{"background":"#22c55e","primary":"#22c55e"}},{"id":"inspectmind","image":"./images/inspectmind.png","title":"InspectMind.AI","position":"Senior Software Engineer","dates":"October 2024 - Present","description":"InspectMind is a Y-Combinator AI-powered platform that transforms photos and notes taken on-site into comprehensive, customized reports. As a Senior Software Engineer, I lead various projects and have successfully shipped numerous features, including camera functionality, real-time collaboration, markup tools, AI-generated reports, user authentication, push notifications, offline support, and more.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"DynamoDB","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"React Native","type":"Technology"},{"title":"React Native Web","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"AWS","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"}],"links":[{"label":"Website","link":"https://www.inspectmind.ai"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/inspectmind-ai/id6475725008"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.inspectmindapp&hl=en_US"}],"colors":{"background":"#ce6fd3","primary":"#ce6fd3"}},{"id":"ready","image":"./images/ready.svg","title":"Ready.net","position":"Fullstack Engineer, Platform Frontend Lead","dates":"June 2020 - June 2024","description":"Ready is a Y-Combinator (S20) funded platform specializing in providing internet services to internet service providers. As the Lead Frontend Engineer I built out the entire frontend clients for an enterprise BSS/OSS solution for ISPs, a subscriber facing subscription management portal (both web & mobile app). Built and maintained a large codebase over the span of 4 years. Led various teams and product design efforts for the frontend. Spearheaded the development of developer experience focused tools and libraries such as the shared React.js component library and the creation of frontend guidelines and standard shared across numerous repos.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Apollo","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"Jest","type":"Technology"},{"title":"GCP","type":"Technology"},{"title":"Jenkins","type":"Technology"},{"title":"Node.js","type":"Technology"}],"links":[{"label":"Website","link":"https://ready.net"}],"colors":{"background":"#706FD3","primary":"#706FD3"}},{"id":"blazebuddies","image":"./images/blazebuddies.png","imageStyle":"margin-left: -12px;","title":"Howlix","position":"Founder, Frontend Developer & Designer","dates":"January 2020 - June 2020","description":"Howlix enables peer-to-peer, fully encrypted live streams and group video chats. I put together and styled the frontend client with a homemade single-page-application (SPA) framework using vanilla JavaScript, HTML, & CSS. I designed the logo as well as the overall UI and UX of the site.","tags":[{"title":"Socket.io","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"Peer.js","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://howlix.com"}],"colors":{"background":"#4a90e2","primary":"#e7596a"}},{"id":"donedingo","image":"./images/donedingo.png","imageStyle":"margin-left: -12px;","title":"Donedingo","position":"Founder","dates":"October 2019 - December 2019","description":"Donedingo is your private personal project planner based off of OKR and KPI techniques. This was a project for CSCI 3010 at the Univeristy of Colorado, Boulder during the semester of fall 2019. I built this project with a React.js frontend, CSS Modules for style, Firebase Auth for user accounts, Firebase Firestore for the database and storage, and custom unit tests for all database queries and mutations.","tags":[{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Firebase Auth","type":"Technology"},{"title":"Firebase Firestore","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://donedingo.herokuapp.com"}],"colors":{"background":"#302b63","primary":"#ffaf7b"}},{"id":"soapely","image":"./images/soapely.png","title":"Soapely","position":"Software Developer Consultant","dates":"July 2019 - October 2019","description":"Soapely brings car washes and detailing to your driveway in 30 minutes or less. I desgined the logo, graphics, UI, & UX of the site and built the entire frontend in React.js & CSS Modules with a data layer of Apollo + GraphQL.","tags":[{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"UI/UX","type":"SKill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Firebase Auth","type":"Technology"}],"links":[{"label":"Website","link":"https://soapelyapp.com"}],"colors":{"background":"#58b8bf","primary":"#58b8bf"}},{"id":"appearix","image":"./images/appearix.png","title":"Appearix","position":"Founder, VP Engineering","dates":"December 2018 - January 2020","description":"Appearix is a single place to discover, create, and share events. I designed the logos, modified wireframes, styled the client, and built out the entire frontend interface in React.js, Apollo/GraphQL, CSS Modules. I also built out an entire app using React Native that was deployed to both the iOS app store and the Google Play store. Worked on event outreach with the administration at University of Colorado, Boulder and various clubs there too.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://appearix.com"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/appearix/id1474876873"}],"colors":{"background":"#4a90e2","primary":"#4a90e2"}},{"id":"presearch","image":"./images/presearch.png","title":"Presearch","position":"Software Developer Consultant","dates":"October 2017 - December 2018","description":"Presearch is an open, decentralized search engine that rewards community members with PRE, Presearch's cryptocurrency token, for their use of the engine. I built an entire frontend for this search engine using the bing API, Socket.io, React.js, CSS Modules, GraphQL, & Apollo. I also setup and built out a browser + search engine prototype in Electron and vanilla Javascript, HTML, and CSS. There is also a version with alternative results called Dsearch.com.","tags":[{"title":"Electron","type":"Technology"},{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://engine.presearch.org"},{"label":"Dsearch.com","link":"https://dsearch.com"}],"colors":{"background":"#127fff","primary":"#127fff"}},{"id":"magnifyprogress","image":"./images/magnifyprogress.png","title":"Magnify.Progress","position":"Frontend Engineer","dates":"July 2017 - July 2018","description":"Magnify Progress is a political social network that allows you to take action today and make a difference in your local politics. Assisted in front-end development of React.js components and assembly of React Native iOS/Android app. Facilitated UX/UI and overall design of website and mobile app.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://www.magnifyprogress.com/"},{"label":"iOS App Store","link":"https://itunes.apple.com/us/app/magnify-progress/id1345672005"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.magnifyprogress"}],"colors":{"background":"#6090c9","primary":"#847aa0"}},{"id":"realid","image":"./images/realid.png","title":"Real Identities","position":"Freelance Web Developer","dates":"August 2016 - February 2017","description":"Real Identities help vendors check and verify the integrity of an ID card. Remodeled the user interface and assembled entire website from scratch. Used HTML, CSS, Javascript, and PHP in both design and development of website. Created SEO focused design and interface.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"PHP","type":"Language"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"SEO","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://realidentities.com"}],"colors":{"background":"#628ba1","primary":"#628ba1"}},{"id":"harvix","title":"\u003ch1 style=\"color: white;\">Har\u003cspan style=\"color: red;\">vix\u003c/span>\u003c/h1>","position":"Founder, Web Developer","dates":"January 2011 - August 2015","description":"Harvix is a research engine designed to provide students with relevant data upfront. I developed the front-end aspects for a new web search engine for students. I recruited and collaborated successfully with an international team while acquiring partnerships with WolframAlpha, Seattle Public Schools, and Reddit. Organized meetings with Sequoia Union High School District about widespread implementation.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"Web Application","type":"Skill"},{"title":"Recruiting","type":"Skill"},{"title":"Marketing","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"}],"links":[{"label":"Website","link":"https://harvix.com"}],"colors":{"background":"#000000","primary":"#ff0000"}}]</script>
+<script id="resume-data" type="application/json">[{"id":"fulcrum","title":"Fulcrum","position":"Senior Software Engineer","dates":"2025 - Present","description":"Fulcrum builds AI-powered workflows for insurance agencies — automating document processing, data extraction, and policy operations end to end. I work across the stack on agentic document pipelines, chat-driven workflows, and the platform that orchestrates them.","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"AI Agents","type":"Technology"},{"title":"Temporal","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://withfulcrum.com"}],"colors":{"background":"#f5a623","primary":"#f5a623"}},{"id":"greenline","title":"greenline.trading","position":"Founder","dates":"2024","description":"greenline.trading is an automated stock investing platform — rules-based strategies that watch the market and execute for you. I designed and built the product end to end.","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Trading APIs","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://greenline.trading"}],"colors":{"background":"#22c55e","primary":"#22c55e"}},{"id":"inspectmind","image":"./images/inspectmind.png","title":"InspectMind.AI","position":"Senior Software Engineer","dates":"October 2024 - Present","description":"InspectMind is a Y-Combinator AI-powered platform that transforms photos and notes taken on-site into comprehensive, customized reports. As a Senior Software Engineer, I lead various projects and have successfully shipped numerous features, including camera functionality, real-time collaboration, markup tools, AI-generated reports, user authentication, push notifications, offline support, and more.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"DynamoDB","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"React Native","type":"Technology"},{"title":"React Native Web","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"AWS","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"}],"links":[{"label":"Website","link":"https://www.inspectmind.ai"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/inspectmind-ai/id6475725008"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.inspectmindapp&hl=en_US"}],"colors":{"background":"#ce6fd3","primary":"#ce6fd3"}},{"id":"ready","image":"./images/ready.svg","title":"Ready.net","position":"Fullstack Engineer, Platform Frontend Lead","dates":"June 2020 - June 2024","description":"Ready is a Y-Combinator (S20) funded platform specializing in providing internet services to internet service providers. As the Lead Frontend Engineer I built out the entire frontend clients for an enterprise BSS/OSS solution for ISPs, a subscriber facing subscription management portal (both web & mobile app). Built and maintained a large codebase over the span of 4 years. Led various teams and product design efforts for the frontend. Spearheaded the development of developer experience focused tools and libraries such as the shared React.js component library and the creation of frontend guidelines and standard shared across numerous repos.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Apollo","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"Jest","type":"Technology"},{"title":"GCP","type":"Technology"},{"title":"Jenkins","type":"Technology"},{"title":"Node.js","type":"Technology"}],"links":[{"label":"Website","link":"https://ready.net"}],"colors":{"background":"#706FD3","primary":"#706FD3"}},{"id":"blazebuddies","image":"./images/blazebuddies.png","imageStyle":"margin-left: -12px;","title":"Howlix","position":"Founder, Frontend Developer & Designer","dates":"January 2020 - June 2020","description":"Howlix enables peer-to-peer, fully encrypted live streams and group video chats. I put together and styled the frontend client with a homemade single-page-application (SPA) framework using vanilla JavaScript, HTML, & CSS. I designed the logo as well as the overall UI and UX of the site.","tags":[{"title":"Socket.io","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"Peer.js","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://howlix.com"}],"colors":{"background":"#4a90e2","primary":"#e7596a"}},{"id":"donedingo","image":"./images/donedingo.png","imageStyle":"margin-left: -12px;","title":"Donedingo","position":"Founder","dates":"October 2019 - December 2019","description":"Donedingo is your private personal project planner based off of OKR and KPI techniques. This was a project for CSCI 3010 at the Univeristy of Colorado, Boulder during the semester of fall 2019. I built this project with a React.js frontend, CSS Modules for style, Firebase Auth for user accounts, Firebase Firestore for the database and storage, and custom unit tests for all database queries and mutations.","tags":[{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Firebase Auth","type":"Technology"},{"title":"Firebase Firestore","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://donedingo.herokuapp.com"}],"colors":{"background":"#302b63","primary":"#ffaf7b"}},{"id":"soapely","image":"./images/soapely.png","title":"Soapely","position":"Software Developer Consultant","dates":"July 2019 - October 2019","description":"Soapely brings car washes and detailing to your driveway in 30 minutes or less. I desgined the logo, graphics, UI, & UX of the site and built the entire frontend in React.js & CSS Modules with a data layer of Apollo + GraphQL.","tags":[{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"UI/UX","type":"SKill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Firebase Auth","type":"Technology"}],"links":[{"label":"Website","link":"https://soapelyapp.com"}],"colors":{"background":"#58b8bf","primary":"#58b8bf"}},{"id":"appearix","image":"./images/appearix.png","title":"Appearix","position":"Founder, VP Engineering","dates":"December 2018 - January 2020","description":"Appearix is a single place to discover, create, and share events. I designed the logos, modified wireframes, styled the client, and built out the entire frontend interface in React.js, Apollo/GraphQL, CSS Modules. I also built out an entire app using React Native that was deployed to both the iOS app store and the Google Play store. Worked on event outreach with the administration at University of Colorado, Boulder and various clubs there too.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://appearix.com"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/appearix/id1474876873"}],"colors":{"background":"#4a90e2","primary":"#4a90e2"}},{"id":"presearch","image":"./images/presearch.png","title":"Presearch","position":"Software Developer Consultant","dates":"October 2017 - December 2018","description":"Presearch is an open, decentralized search engine that rewards community members with PRE, Presearch's cryptocurrency token, for their use of the engine. I built an entire frontend for this search engine using the bing API, Socket.io, React.js, CSS Modules, GraphQL, & Apollo. I also setup and built out a browser + search engine prototype in Electron and vanilla Javascript, HTML, and CSS. There is also a version with alternative results called Dsearch.com.","tags":[{"title":"Electron","type":"Technology"},{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://engine.presearch.org"},{"label":"Dsearch.com","link":"https://dsearch.com"}],"colors":{"background":"#127fff","primary":"#127fff"}},{"id":"magnifyprogress","image":"./images/magnifyprogress.png","title":"Magnify.Progress","position":"Frontend Engineer","dates":"July 2017 - July 2018","description":"Magnify Progress is a political social network that allows you to take action today and make a difference in your local politics. Assisted in front-end development of React.js components and assembly of React Native iOS/Android app. Facilitated UX/UI and overall design of website and mobile app.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://www.magnifyprogress.com/"},{"label":"iOS App Store","link":"https://itunes.apple.com/us/app/magnify-progress/id1345672005"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.magnifyprogress"}],"colors":{"background":"#6090c9","primary":"#847aa0"}},{"id":"realid","image":"./images/realid.png","title":"Real Identities","position":"Freelance Web Developer","dates":"August 2016 - February 2017","description":"Real Identities help vendors check and verify the integrity of an ID card. Remodeled the user interface and assembled entire website from scratch. Used HTML, CSS, Javascript, and PHP in both design and development of website. Created SEO focused design and interface.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"PHP","type":"Language"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"SEO","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://realidentities.com"}],"colors":{"background":"#628ba1","primary":"#628ba1"}},{"id":"harvix","title":"\u003ch1 style=\"color: white;\">Har\u003cspan style=\"color: red;\">vix\u003c/span>\u003c/h1>","position":"Founder, Web Developer","dates":"January 2011 - August 2015","description":"Harvix is a research engine designed to provide students with relevant data upfront. I developed the front-end aspects for a new web search engine for students. I recruited and collaborated successfully with an international team while acquiring partnerships with WolframAlpha, Seattle Public Schools, and Reddit. Organized meetings with Sequoia Union High School District about widespread implementation.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"Web Application","type":"Skill"},{"title":"Recruiting","type":"Skill"},{"title":"Marketing","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"}],"links":[{"label":"Website","link":"https://harvix.com"}],"colors":{"background":"#000000","primary":"#ff0000"}}]</script>
 <script>
 if ('noModule' in HTMLScriptElement.prototype) {
   const launchLink=document.getElementById('engage');
+  const chartLink=document.getElementById('start-chart');
+  chartLink.addEventListener('click',()=>{
+    if(window.openStarshipChart){window.openStarshipChart();return;}
+    window.starshipStartRequested='chart';
+    chartLink.setAttribute('aria-busy','true');
+    chartLink.lastChild.textContent='Opening chart…';
+  });
   launchLink.addEventListener('click',event=>{
     if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
@@ -842,25 +1033,29 @@ function destinationFor(stop) {
   return destinations[stop.id] || ['ocean','Expedition world','Surface survey','contours'];
 }
 
+let bridgeNote=0; // Zero is the overview. Shared links number the two notes from one.
 function showLog(index) {
+  bridgeNote=0;
   const stop = stops[index];
   const bio = index === 0;
   updateBridgeMission(index);
   const title = $('stop-title');
   const logo = $('stop-image');
   const content = $('stop-body');
-  $('stop-type').textContent=bio?'Captain’s log':'Career log  /  '+String(index).padStart(2,'0');
   updateRoute(index,false);
   title.textContent = stop.title;
   $('stop-position').textContent = stop.position || '';
   $('stop-dates').textContent = stop.dates || '';
   const image=stop.image || (stop.id==='harvix'?'./images/harvix.png':'');
-  logo.hidden=!image;
+  logo.hidden=true;
   logo.alt='';
   $('world-name').textContent=bio?'Sol · Earth':destinationFor(stop)[1];
   $('mission-screen').style.setProperty('--world-ink',stop.colors?.primary || '#6ee5ff');
   logo.classList.toggle('portrait', bio);
-  if (image) logo.src=address(image);
+  if (image) {
+    logo.src=address(image);
+    if(logo.complete && logo.naturalWidth)logo.hidden=false;
+  }
   else logo.removeAttribute('src');
   const record=bio?null:missionFor(stop,variantFor(stop));
   const lead=bio?stop.description:record.lead;
@@ -924,6 +1119,7 @@ function showLog(index) {
       button.addEventListener('click',()=>{
         const selected=button.getAttribute('aria-pressed')==='true'?-1:i;
         showBridgeNote(lead,notes,selected);
+        checkpoint('bridge');writeRoute('bridge');
       });
       topics.append(button);
     }
@@ -938,6 +1134,7 @@ function showLog(index) {
 const missionScreen=$('mission-screen');
 const reading=$('stop-reading'),more=$('read-more');
 function showBridgeNote(lead,notes,index){
+  bridgeNote=notes?.[index]?index+1:0;
   const message=$('bridge-lead');
   reading.querySelectorAll('.bridge-notes button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   message.textContent=notes?.[index]?.text||lead;reading.scrollTop=0;
@@ -966,6 +1163,241 @@ more.addEventListener('click',()=>{
   revealText(opening?details:lead);
 });
 const biomes=['caldera','harbor','alpine','metro'], rigs=['scanner','array','beacon','drone','vault','mill'];
+// Routes follow the order and tags in PROJECTS.js. The bridge and the chart use the same indices.
+const allStops=projects.map((_,i)=>i+1);
+const routes=[
+  {id:'all',label:'All projects',indices:allStops},
+  {id:'mobile',label:'Mobile',indices:allStops.filter(i=>stops[i].tags?.some(t=>/^(React Native|iOS|Android|Mobile Application)$/i.test(t.title)))},
+  {id:'full-stack',label:'Full stack',indices:allStops.filter(i=>{
+    const tags=stops[i].tags?.map(t=>t.title.toLowerCase())||[];
+    return tags.includes('frontend') && tags.includes('backend');
+  })},
+  {id:'founder',label:'Founder',indices:allStops.filter(i=>/founder/i.test(stops[i].position))}
+].filter(route=>route.indices.length || route.id==='all');
+const routeFor=id=>routes.find(r=>r.id===id)||routes[0];
+let itinerary=routes[0];
+function adjacentStop(index,step){
+  if(!index)return step>0?itinerary.indices[0]:undefined;
+  const position=itinerary.indices.indexOf(index)+step;
+  return position<0?0:itinerary.indices[position];
+}
+function routePosition(index){
+  return itinerary.indices.indexOf(index)+1;
+}
+function useRoute(route,index){
+  itinerary=index && !route.indices.includes(index)?routes[0]:route;
+  for(const option of $('route-stop').options){
+    option.hidden=option.value!=='0' && !itinerary.indices.includes(Number(option.value));
+  }
+}
+
+const atlas=$('atlas'),worlds=$('chart-worlds'),courseBar=atlas.querySelector('.atlas-courses');
+const space=$('chart-space'),paging=atlas.querySelector('.atlas-paging'),lines=$('chart-lines');
+let chartCourse=routes[0],chartIndex=1,chartPage=0,chartSlots=[],chartLayout=null;
+let chartPreviousHash='',chartFrame=0;
+const chartButtons=new Map();
+for(const course of routes){
+  const button=document.createElement('button');
+  button.type='button';button.textContent=course.label;button.dataset.course=course.id;
+  button.addEventListener('click',()=>{
+    if(chartCourse===course)return;
+    chooseCourse(course,chartIndex);soundscape.cue('input');
+  });
+  courseBar.append(button);
+}
+function chartAddress(){
+  const params=new URLSearchParams({chart:chartCourse.id,project:stops[chartIndex].id});
+  try{history.replaceState(history.state,'','#'+params);}catch{}
+}
+function chooseCourse(course,preferred){
+  chartCourse=course;
+  chartIndex=course.indices.includes(preferred)?preferred:course.indices[0];
+  for(const button of courseBar.children)button.setAttribute('aria-pressed',String(button.dataset.course===course.id));
+  layoutChart();previewWorld(chartIndex);
+}
+function previewWorld(index){
+  chartIndex=index;
+  const stop=stops[index],position=chartCourse.indices.indexOf(index);
+  const total=chartCourse.indices.length;
+  const visited=journal.opened.includes(stop.id);
+  for(const [id,button] of chartButtons){
+    button.tabIndex=id===index?0:-1;
+    button.setAttribute('aria-pressed',String(id===index));
+  }
+  $('chart-status').textContent=(chartCourse.id==='all'?'Project':chartCourse.label)+'  '+String(position+1).padStart(2,'0')+' / '+total+(visited?'   ·   Visited':'');
+  $('chart-name').textContent=stop.title;
+  $('chart-role').textContent=stop.position||'';
+  $('chart-dates').textContent=stop.dates||'';
+  $('chart-excerpt').textContent=recordLead(stop);
+  const data=atlas.querySelector('.atlas-data');
+  data.scrollTop=0;
+  data.getAnimations().forEach(animation=>animation.cancel());
+  revealText(data);
+  const canFly=scene?.available && !motion.matches && index!==sceneConfig.selected;
+  $('chart-fly').hidden=!canFly;
+  $('chart-read').textContent=canFly?'Read now':'Read project →';
+  scene?.previewChart?.(index);
+  chartAddress();
+  if(motion.matches)drawCourse(0);
+}
+
+function layoutChart(){
+  if(!atlas.open)return;
+  const rect=space.getBoundingClientRect(),horizon=$('chart-horizon').getBoundingClientRect();
+  const width=rect.width,height=rect.height,route=chartCourse.indices;
+  const columns=width<500?3:4;
+  const rows=Math.max(1,Math.min(columns===3?4:3,Math.floor(height/76)));
+  const capacity=rows*columns;
+  const pages=Math.ceil(route.length/capacity);
+  chartPage=Math.floor(route.indexOf(chartIndex)/capacity);
+  const visible=route.slice(chartPage*capacity,(chartPage+1)*capacity);
+  paging.hidden=pages===1;
+  $('chart-earlier').disabled=chartPage===0;
+  $('chart-later').disabled=chartPage===pages-1;
+  $('chart-page').textContent=(chartPage+1)+' / '+pages;
+  const usable=height-(pages>1?34:0);
+  const across=visible.length>1 && visible.length<5 && usable>width*.52?2:Math.min(columns,visible.length);
+  const down=Math.ceil(visible.length/across);
+  const column=width/across,row=usable/down;
+  const ratio=Math.min(2,devicePixelRatio||1);
+  lines.width=Math.round(width*ratio);lines.height=Math.round(height*ratio);
+  lines.getContext('2d').setTransform(ratio,0,0,ratio,0,0);
+  chartLayout={rect,horizon,capacity,width,height:usable};
+  const previousFocus=document.activeElement?.dataset.world;
+  chartButtons.clear();worlds.replaceChildren();
+  chartSlots=visible.map((index,n)=>{
+    const r=Math.floor(n/across),c=n%across;
+    const count=Math.min(across,visible.length-r*across);
+    const x=column*((across-count)/2+(r%2?count-1-c:c)+.5);
+    const swing=Math.min(row*.105,21)*Math.min(1,Math.max(0,(row-70)/54));
+    const y=row*(r+.5)+swing*Math.sin(n*2.39-.4)-Math.min(12,row*.1);
+    const diameter=Math.max(29,Math.min(column*.50,row*.48,104))*(.83+.17*Math.sin(index*1.14)**2);
+    const stop=stops[index],button=document.createElement('button');
+    button.type='button';button.dataset.world=stop.id;button.className='chart-world';
+    button.tabIndex=index===chartIndex?0:-1;
+    button.setAttribute('aria-pressed',String(index===chartIndex));
+    button.dataset.opened=String(journal.opened.includes(stop.id));
+    button.setAttribute('aria-label',stop.title);
+    button.style.left=x+'px';button.style.top=y+'px';
+    button.style.setProperty('--disc',diameter+'px');
+    button.style.setProperty('--label-width',(column-3)+'px');
+    button.style.setProperty('--planet-color',stop.colors?.primary||'#a691ee');
+    const name=document.createElement('span');name.textContent=stop.title;button.append(name);
+    button.addEventListener('click',()=>{
+      if(chartIndex!==index)previewWorld(index);
+      soundscape.cue('input');
+    });
+    chartButtons.set(index,button);worlds.append(button);
+    if(previousFocus===stop.id && index===chartIndex)button.focus({preventScroll:true});
+    return {x,y,radius:diameter/2,index};
+  });
+  scene?.placeChart?.(chartSlots,chartLayout);
+  drawCourse(0);
+}
+function drawCourse(time){
+  if(!chartLayout || !atlas.open)return;
+  const {width,height}=chartLayout,ctx=lines.getContext('2d');
+  ctx.clearRect(0,0,width,lines.clientHeight);
+  const phase=motion.matches?0:time*.00019;
+  ctx.lineWidth=1;
+  for(let i=0;i<chartSlots.length;i++){
+    const a=chartSlots[i],b=chartSlots[i+1];
+    if(a.index===chartIndex){
+      ctx.save();ctx.translate(a.x,a.y);ctx.rotate(phase);
+      ctx.strokeStyle='#aeefffaa';
+      for(let j=0;j<4;j++){
+        ctx.beginPath();ctx.arc(0,0,a.radius+7,j*Math.PI/2-.21,j*Math.PI/2+.21);ctx.stroke();
+      }
+      ctx.restore();
+    }
+    if(!b)continue;
+    const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy);
+    const start=(a.radius+9)/length,end=1-(b.radius+9)/length;
+    if(end<=start)continue;
+    const bend=Math.min(20,length*.105)*(i%2?-1:1);
+    const along=t=>[a.x+dx*t-4*t*(1-t)*bend*dy/length,a.y+dy*t+4*t*(1-t)*bend*dx/length];
+    const active=a.index===chartIndex||b.index===chartIndex;
+    ctx.strokeStyle=active?'#9adeffae':'#b1cbec51';ctx.beginPath();
+    for(let k=0;k<=24;k++)ctx.lineTo(...along(lerp(start,end,k/24)));
+    ctx.stroke();
+    const pos=along(lerp(start,end,(phase*1.45+i*.31)%1));
+    ctx.fillStyle=active?'#d3fcff':'#a1c3e3';ctx.beginPath();ctx.arc(...pos,active?2.3:1.3,0,tau);ctx.fill();
+  }
+}
+function animateChart(time){
+  if(!atlas.open)return;
+  drawCourse(time);
+  if(!motion.matches)chartFrame=requestAnimationFrame(animateChart);
+}
+function openChart(course=itinerary,index=sceneConfig.selected){
+  if(!allStops.length || view==='flight')return;
+  if(!atlas.open){
+    chartPreviousHash=location.hash.startsWith('#chart=')?'':location.hash;
+    toggleSettings(false);
+    atlas.showModal();
+    scene?.chartTransition?.();
+    chartFrame=requestAnimationFrame(animateChart);
+  }
+  chooseCourse(course,index);
+  if(!atlas.contains(document.activeElement) || document.activeElement===$('close-chart'))chartButtons.get(chartIndex)?.focus({preventScroll:true});
+}
+function closeChart(restore=true){
+  if(!atlas.open)return;
+  if(restore)scene?.chartTransition?.();
+  cancelAnimationFrame(chartFrame);atlas.close();
+  if(restore){
+    try{history.replaceState(history.state,'',location.pathname+location.search+chartPreviousHash);}catch{}
+  }
+}
+function followChart(direct){
+  closeChart(false);
+  useRoute(chartCourse,chartIndex);
+  if(sceneConfig.selected===chartIndex){
+    updateRoute(chartIndex,false);
+    if(view==='surface')beamUp();
+    else {scene?.chartTransition();scene?.faceForward();checkpoint(view);writeRoute(view);}
+    return;
+  }
+  travelTo(chartIndex,{direct});
+}
+function pageChart(direction){
+  const index=chartCourse.indices[(chartPage+direction)*chartLayout.capacity];
+  if(!index)return;
+  chartIndex=index;layoutChart();previewWorld(index);chartButtons.get(index).focus({preventScroll:true});
+}
+$('chart-earlier').addEventListener('click',()=>pageChart(-1));
+$('chart-later').addEventListener('click',()=>pageChart(1));
+$('chart-fly').addEventListener('click',()=>followChart(false));
+$('chart-read').addEventListener('click',()=>followChart(true));
+$('close-chart').addEventListener('click',()=>closeChart());
+atlas.addEventListener('cancel',event=>{event.preventDefault();closeChart();});
+worlds.addEventListener('focusin',event=>{
+  const id=event.target.dataset.world;
+  const index=stops.findIndex(s=>s.id===id);
+  if(index>0 && chartIndex!==index)previewWorld(index);
+});
+worlds.addEventListener('keydown',event=>{
+  const direction={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[event.key];
+  if(!direction)return;
+  event.preventDefault();
+  const current=chartSlots.find(s=>s.index===chartIndex);
+  let closest=null,best=Infinity;
+  for(const slot of chartSlots){
+    const dx=slot.x-current.x,dy=slot.y-current.y;
+    const along=dx*direction[0]+dy*direction[1];
+    const across=Math.abs(dx*direction[1]-dy*direction[0]);
+    if(along>across && along+across<best){closest=slot.index;best=along+across;}
+  }
+  if(closest){previewWorld(closest);chartButtons.get(closest).focus({preventScroll:true});}
+});
+$('open-chart').addEventListener('click',()=>openChart());
+new ResizeObserver(layoutChart).observe(space);
+motion.addEventListener('change',()=>{
+  cancelAnimationFrame(chartFrame);
+  if(atlas.open){previewWorld(chartIndex);animateChart(0);}
+});
+
+
 const journalKey='enterprise.campaign.v1';
 let journal=readJournal(),currentMission=null,stage=0,selectedStation=-1;
 let savedReading=0,beamFocus=false,choosing=false,feedback='',noteIndex=0,bringNoteBack=false;
@@ -1040,22 +1472,24 @@ function checkpoint(next,award=false){
     journal.runs[currentMission.key]=Math.max(earned(currentMission),stage);
     if(stage===2 && currentMission.notes)journal.notes[currentMission.key]=noteIndex;
   }
-  journal.at={id:stop.id||'',variant,view:next};
+  journal.at={id:stop.id||'',variant,view:next,course:itinerary.id};
+  if(next==='bridge' && bridgeNote)journal.at.note=bridgeNote;
   try{localStorage.setItem(journalKey,JSON.stringify(journal));}catch{}
 }
 const openingCopy=$('intro-copy').textContent,openingEyebrow=$('intro-eyebrow').textContent;
 function updateLaunch(){
   const cursor=journal.at,stop=cursor?.id&&stops.find(s=>s.id===cursor.id);
-  const opened=projects.filter(p=>journal.opened.includes(p.id)).length;
+  const opened=itinerary.indices.filter(i=>journal.opened.includes(stops[i].id)).length;
   $('engage-label').textContent=tourEnded?'Revisit my résumé':stop?'Continue my résumé':'Tour my résumé';
   $('campaign-saved').hidden=!tourEnded&&!stop;
   $('closing-contact').hidden=!tourEnded;
   $('try-landing').hidden=tourEnded || !stops[1];
+  $('start-chart').hidden=!stops[1];
   $('engage').className=tourEnded?'pill launch':'primary';
   $('intro-eyebrow').textContent=tourEnded?'The Atlas Expedition · End of tour':openingEyebrow;
   $('intro-copy').textContent=tourEnded?'Thanks for reading. If you’d like to talk about a role or a project, I’d love to hear from you.':openingCopy;
   $('closing-contact').href=address(profile.links.find(l=>l.label==='Contact me').link);
-  if(tourEnded || stop)$('campaign-saved').textContent=(tourEnded?'Captain’s log':stop.title)+' · '+opened+' / '+projects.length+' project entries opened';
+  if(tourEnded || stop)$('campaign-saved').textContent=(tourEnded?(itinerary.id==='all'?'Captain’s log':itinerary.label+' route'):stop.title)+' · '+opened+' / '+itinerary.indices.length+' project entries opened';
 }
 const chartCredits=new Set();
 function markRoute(){
@@ -1074,17 +1508,21 @@ function updateBridgeMission(index){
 function missionRoute(){
   const p=new URLSearchParams(location.hash.slice(1));
   if(location.hash==='#landing-party')return {id:'inspectmind',variant:'main',view:'surface'};
+  if(p.has('chart'))return {view:'chart',course:p.get('chart'),id:p.get('project')};
   const id=p.get('mission')||p.get('orbit');
-  return id?{id,variant:p.get('variant')||'main',view:p.has('mission')?'surface':'bridge'}:null;
+  return id?{id,course:p.get('course'),note:Number(p.get('note')),variant:p.get('variant')||'main',view:p.has('mission')?'surface':'bridge'}:null;
 }
 function writeRoute(next){
   if(!['bridge','intro','surface'].includes(next))return;
   const id=stops[sceneConfig.selected]?.id;
   const p=new URLSearchParams();
+  if(next==='bridge' && !id && itinerary.id!=='all')p.set('orbit','bio');
+  if(next!=='intro' && itinerary.id!=='all')p.set('course',itinerary.id);
   if(id && next!=='intro'){
     p.set(next==='surface'?'mission':'orbit',id);
     const variant=variantFor(stops[sceneConfig.selected]);
     if(variant!=='main')p.set('variant',variant);
+    if(next==='bridge' && bridgeNote)p.set('note',bridgeNote);
   }
   try{history.replaceState(history.state,'',location.pathname+location.search+(p.size?'#'+p:''));}catch{}
 }
@@ -1102,7 +1540,7 @@ function refreshField(){
   const waiting=selectedStation>stage,done=stage===2;
   const notes=m.notes,readingNote=Boolean(notes && done);
   const nextNote=notes?.[1-noteIndex];
-  $('surface-project').textContent=stop.title+'  /  '+String(sceneConfig.selected).padStart(2,'0');
+  $('surface-project').textContent=stop.title+'  /  '+String(routePosition(sceneConfig.selected)).padStart(2,'0');
   $('field-state').textContent=readingNote?'Field note '+(noteIndex+1)+' of 2':choosing?(notes?'Reading acquired':'Operator input'):done?'Mission complete':'Away mission';
   $('field-state').classList.toggle('logged',done);
   $('site-heading').textContent=readingNote?notes[noteIndex].title:m.title;
@@ -1187,11 +1625,20 @@ function beamUp(){
   if(!scene?.available){$('beam-down').focus({preventScroll:true});beamFocus=false;}
 }
 function startAt(route){
-  const index=route&&stops.findIndex(s=>s.id===route.id);
-  if(!Number.isInteger(index)||index<1)return false;
+  if(!route)return false;
+  const index=route.id==='bio' && route.view==='bridge'?0:stops.findIndex(s=>s.id===route.id);
+  if(route.view==='chart'){
+    if(view==='flight')finishLeg?.();
+    openChart(routeFor(route.course),index);return true;
+  }
+  if(index<0 || (!index && route.view!=='bridge'))return false;
+  useRoute(routeFor(route.course),index);
   clearTimeout(launchTimer);finishLeg=null;targetStop=-1;
-  sceneConfig.selected=index;currentMission=missionFor(stops[index],route.variant);savedReading=0;
+  sceneConfig.selected=index;currentMission=index?missionFor(stops[index],route.variant):null;savedReading=0;
   showLog(index);markRoute();
+  if(route.view==='bridge' && currentMission?.notes && [1,2].includes(route.note)){
+    showBridgeNote(currentMission.lead,currentMission.notes,route.note-1);
+  }
   if(route.view==='surface')openSite(currentMission.variant);
   else {setView('bridge');focusFlightLog();}
   return true;
@@ -1200,6 +1647,7 @@ $('beam-down').addEventListener('click',beamDown);
 $('try-landing').addEventListener('click',event=>{
   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
+  useRoute(routes[0],0);
   const featured=stops.findIndex(s=>s.id==='inspectmind');
   travelTo(featured>0?featured:1,{land:true});
 });
@@ -1262,17 +1710,34 @@ function makeSoundscape(){
 }
 const soundscape=makeSoundscape();
 
-let finishLeg=null;
+let finishLeg=null,flightNotes=null,signalChoice=-1;
+const signalButtons=[$('signal-left'),$('signal-right')];
+function pickSignal(index){
+  if(view!=='flight' || !flightNotes || signalChoice===index)return;
+  signalChoice=index;
+  signalButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  $('signal-instruction').textContent='Field note selected for arrival';
+  $('announcement').textContent=flightNotes[index].title+' selected for arrival';
+  soundscape.cue('input');
+}
+signalButtons.forEach((button,index)=>button.addEventListener('click',()=>{
+  pickSignal(index);
+  scene?.bankTo(index===0?-1:1);
+}));
 $('skip-flight').addEventListener('click',()=>finishLeg?.());
 function updateRoute(index,traveling) {
-  $('route-count').textContent=index?String(index).padStart(2,'0')+' / '+projects.length:'Bio';
-  $('route-progress').max=Math.max(1,projects.length);
-  $('route-progress').value=index;
+  const label=itinerary.id==='all'?'Career log':itinerary.label;
+  if(!traveling)$('stop-type').textContent=index?label+'  /  '+String(routePosition(index)).padStart(2,'0'):'Captain’s log';
+  $('route-label').textContent=label;
+  $('route-count').textContent=index?String(routePosition(index)).padStart(2,'0')+' / '+itinerary.indices.length:'Bio';
+  $('route-progress').max=Math.max(1,itinerary.indices.length);
+  $('route-progress').value=routePosition(index);
+  $('open-chart').disabled=traveling || !projects.length;
   $('route-stop').value=index;
   $('route-stop').disabled=traveling;
   $('previous-stop').disabled=traveling || index===0;
   $('next-stop').disabled=traveling;
-  const next=stops[index+1];
+  const next=stops[adjacentStop(index,1)];
   $('next-short').textContent=next?'Next →':'Finish tour';
   $('next-name').textContent=next?'Next · '+next.title+' →':'Finish tour';
   $('next-stop').setAttribute('aria-label',next?'Next project, '+next.title:'Finish tour');
@@ -1301,11 +1766,15 @@ function focusFlightLog() {
 
 function travelTo(index,{direct=false,land=false}={}) {
   if (!stops[index] || view === 'flight' || sceneConfig.selected === index) return;
+  const record=index?missionFor(stops[index],variantFor(stops[index])):null;
+  signalChoice=-1;
+  flightNotes=land?null:record?.notes;
   const arrive = () => {
     clearTimeout(launchTimer);
     finishLeg=null;
     sceneConfig.selected = index;
     showLog(index);
+    if(flightNotes && signalChoice>=0)showBridgeNote(record.lead,flightNotes,signalChoice);
     if(land){openSite();return;}
     setView('bridge');
     focusFlightLog();
@@ -1315,9 +1784,17 @@ function travelTo(index,{direct=false,land=false}={}) {
   updateRoute(index,true);
   flightDuration=view==='intro'?5300:4600;
   const destination = index ? stops[index].title : 'Homeworld';
-  $('course-order').textContent=index?'En route  /  '+String(index).padStart(2,'0')+' of '+projects.length:'En route  /  Sol';
+  $('course-order').textContent=index?'En route  /  '+String(routePosition(index)).padStart(2,'0')+' of '+itinerary.indices.length:'En route  /  Sol';
   $('flight-title').textContent=index?destination:profile.title;
-  $('flight-excerpt').textContent=index?missionFor(stops[index],variantFor(stops[index])).lead:profile.description;
+  $('flight-excerpt').textContent=record?.lead||profile.description;
+  $('signal-pick').hidden=!flightNotes;
+  if(flightNotes){
+    $('signal-instruction').textContent='Bank or tap to pick a field note';
+    signalButtons.forEach((button,i)=>{
+      button.setAttribute('aria-pressed','false');
+      button.querySelector('span').textContent=flightNotes[i].title;
+    });
+  }
   $('skip-flight').textContent=land?'Land now →':'Read now →';
   $('phase-text').textContent = 'Departing for ' + destination;
   $('steer-hint').hidden = false;
@@ -1344,12 +1821,14 @@ function returnToLaunch(finished=false) {
 
 $('face-forward').addEventListener('click',()=>scene?.faceForward());
 $('back').addEventListener('click',()=>view==='surface'?beamUp():returnToLaunch());
-$('previous-stop').addEventListener('click', () => travelTo(sceneConfig.selected - 1));
+$('previous-stop').addEventListener('click', () => travelTo(adjacentStop(sceneConfig.selected,-1)));
 $('next-stop').addEventListener('click', () => {
-  if (sceneConfig.selected === stops.length - 1) returnToLaunch(true);
-  else travelTo(sceneConfig.selected + 1);
+  const next=adjacentStop(sceneConfig.selected,1);
+  if(next===undefined)returnToLaunch(true);
+  else travelTo(next);
 });
 $('route-stop').addEventListener('change', event => travelTo(Number(event.target.value),{direct:true}));
+$('stop-image').addEventListener('load', event => { event.target.hidden = !event.target.naturalWidth; });
 $('stop-image').addEventListener('error', event => { event.target.hidden = true; });
 
 function toggleSettings(open, restore = false) {
@@ -1363,7 +1842,7 @@ document.addEventListener('pointerdown', event => {
   if (!$('settings').hidden && !event.target.closest('.toolbar-buttons')) toggleSettings(false);
 });
 document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
+  if (event.key !== 'Escape' || atlas.open) return;
   if (!$('settings').hidden) toggleSettings(false, true);
   else if(view==='surface')beamUp();
   else if (view !== 'intro') returnToLaunch();
@@ -1923,6 +2402,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
 
   // Produce the next visible world's texture off the animation thread.
   let terrainWorker, warmPixels, requestedMap='';
+  const recentMaps=new Map();
   try {
     const code=[
       'const tau=Math.PI*2,clamp='+clamp+',lerp='+lerp+',smooth='+smooth+';',
@@ -1939,21 +2419,35 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     ].join('\n');
     const workerURL=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
     try { terrainWorker=new Worker(workerURL); } finally { URL.revokeObjectURL(workerURL); }
-    terrainWorker.onmessage=({data})=>{ if (data.key===requestedMap) warmPixels=data; };
+    terrainWorker.onmessage=({data})=>{
+      invalidate();
+      if(data.key==='clouds'){warmPixels=data;return;}
+      recentMaps.set(data.key,data.bytes);
+      if(recentMaps.size>4)recentMaps.delete(recentMaps.keys().next().value);
+      const surface=currentPlanet?.surface;
+      if(!surface || surface.userData.awaitingMap!==data.key)return;
+      const map=surface.material.uniforms.surfaceMap;
+      const low=map.value;
+      map.value=mapFromPixels(data.bytes);
+      low.dispose();
+      delete surface.userData.awaitingMap;
+    };
     terrainWorker.onerror=()=>{ terrainWorker.terminate(); terrainWorker=null; };
     terrainWorker.postMessage({lattice});
   } catch { terrainWorker=null; }
 
-  function planetTexture(kind, seed, tint) {
-    const [image, context] = textureCanvas(1024, 512);
-    const { width, height } = image;
-    const pixels = context.createImageData(width, height);
-    const data = pixels.data;
-    if (warmPixels?.key===kind+seed+tint) {
-      data.set(warmPixels.bytes);
-      warmPixels=null;
-    } else paintPlanet(kind,seed,channels(tint),data,width,height);
-    context.putImageData(pixels, 0, 0);
+  function mapFromPixels(bytes){
+    const [image,context]=textureCanvas(1024,512);
+    context.putImageData(new ImageData(bytes,1024,512),0,0);
+    return colorTexture(image);
+  }
+  function planetTexture(kind,seed,tint,size=1024){
+    const cached=recentMaps.get(kind+seed+tint);
+    if(size===1024 && cached)return mapFromPixels(cached);
+    const [image,context]=textureCanvas(size,size/2);
+    const pixels=context.createImageData(size,size/2);
+    paintPlanet(kind,seed,channels(tint),pixels.data,size,size/2);
+    context.putImageData(pixels,0,0);
     return colorTexture(image);
   }
 
@@ -2007,10 +2501,13 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     gasAtlas=map;
   }
   const atmospheres = new Set();
-  function makePlanet({radius,kind,seed,color,tint,rings,theme}) {
+  const smallSphere=new T.SphereGeometry(1,36,24);
+  function makePlanet({radius,kind,seed,color,tint,rings,theme,miniature=false,progressive=false}) {
+    const shell=miniature?smallSphere:sphere;
     const group = new T.Group();
-    const map = kind === 'earth' && earthImage ? colorTexture(earthImage) : kind==='bands' && gasAtlas && seed===14 ? colorTexture(gasAtlas) : planetTexture(kind === 'earth' ? 'ocean' : kind,seed,tint);
-    const surface = new T.Mesh(sphere, terrainMaterial(kind,map,color,theme,seed));
+    const map = kind === 'earth' && earthImage ? colorTexture(earthImage) : kind==='bands' && gasAtlas && seed===14 ? colorTexture(gasAtlas) : planetTexture(kind === 'earth' ? 'ocean' : kind,seed,tint,miniature?144:progressive?256:1024);
+    const surface = new T.Mesh(shell, terrainMaterial(kind,map,color,theme,seed));
+    if(miniature)surface.material.uniforms.sunlight.value=new T.Vector3(-.92,.55,.30).normalize();
     surface.scale.setScalar(radius);
     surface.castShadow = true;
     group.add(surface);
@@ -2019,7 +2516,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     if (rings) group.add(planetaryRings(radius));
 
     const atmosphereColor = new T.Color(color);
-    const haze = new T.Mesh(sphere, new T.ShaderMaterial({
+    const haze = new T.Mesh(shell, new T.ShaderMaterial({
       uniforms: {
         color: { value: atmosphereColor.clone() }, sunlight: { value: lightDirection },
         strength: { value: kind === 'earth' ? 1 : kind === 'bands' ? .56 : .73 }
@@ -2073,13 +2570,112 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     return {kind,color};
   }
 
+  // The flight renderer projects the chart onto the same pixel grid as the native controls.
+  // Miniatures reuse the terrain and atmospheric shaders, with smaller surface maps.
+  let chartScene,chartLens,chartHero,chartHeroRing,chartTimer=0,chartUnits=1;
+  const miniatures=new Map();
+  let previewMap=null,previewKey='';
+  function chartTransition(){
+    if(!running)return;
+    invalidate();
+    dissolveDuration=captureDeparture()?300:0;
+    dissolveStarted=0;
+    flightKeys.clear();site?.keys.clear();
+  }
+  function initChart(){
+    chartScene=new T.Scene();
+    chartLens=new T.PerspectiveCamera(45,1,.1,260);
+    const skyDome=new T.Mesh(sky.geometry,sky.material);
+    const deepStars=new T.Points(stars.geometry,stars.material);
+    skyDome.rotation.set(-.11,.52,-.24);
+    deepStars.rotation.set(-.11,.52,-.24);
+    chartScene.add(skyDome,deepStars);
+    const sunlight=new T.DirectionalLight(0xfff3df,3.1);
+    sunlight.position.set(-8,4,6);
+    chartScene.add(sunlight,new T.HemisphereLight(0xa5d8ff,0x595685,.96));
+    chartHero=new T.Group();
+    chartScene.add(chartHero);
+    chartHeroRing=planetaryRings(1);
+    chartHeroRing.rotation.set(1.27,.12,.17);
+  }
+  function placeChart(slots,layout){
+    if(!running)return;
+    if(!chartScene)initChart();
+    const {rect,horizon}=layout;
+    const w=viewportWidth,h=viewportHeight;
+    chartLens.aspect=w/h;chartLens.updateProjectionMatrix();
+    chartUnits=60*Math.tan(chartLens.fov*Math.PI/360)/h;
+    const active=new Set(slots.map(slot=>slot.index));
+    for(const [index,item] of miniatures){
+      if(active.has(index))continue;
+      chartScene.remove(item.group);
+      atmospheres.delete(item.atmosphere);
+      item.surface.material.uniforms.surfaceMap.value.dispose();
+      item.surface.material.dispose();item.atmosphere.haze.material.dispose();
+      miniatures.delete(index);
+    }
+    for(const slot of slots){
+      const {index,x,y,radius}=slot;
+      let item=miniatures.get(index);
+      if(!item){
+        const {kind,color}=worldStyle(index);
+        item=makePlanet({radius:1,kind,seed:4+index*17,color,tint:color,theme:destinationFor(stops[index]),miniature:true});
+        item.group.rotation.z=.32*Math.sin(index*.87);
+        miniatures.set(index,item);chartScene.add(item.group);
+      }
+      item.group.position.set((rect.left+x-w/2)*chartUnits,(h/2-rect.top-y)*chartUnits,-30);
+      item.group.scale.setScalar(radius*chartUnits);
+    }
+    chartHero.visible=horizon.height>44;
+    chartHero.position.set((horizon.left+horizon.width*.48-w/2)*chartUnits,(h/2-horizon.top-horizon.height*.45)*chartUnits,-30);
+    chartHero.userData.radius=Math.min(horizon.height*.41,horizon.width*.225)*chartUnits;
+    previewChart(chartIndex);
+  }
+  function previewChart(index){
+    const selected=miniatures.get(index);
+    if(!selected || !chartHero)return;
+    invalidate();
+    chartHero.clear();
+    const globe=new T.Mesh(sphere,selected.surface.material);
+    const haze=new T.Mesh(sphere,selected.atmosphere.haze.material);
+    haze.scale.setScalar(1.013);
+    chartHero.add(globe,haze,chartHeroRing);
+    chartHero.rotation.z=.18+.14*Math.sin(index);
+    const {kind,color}=worldStyle(index),key=kind+(4+index*17)+color;
+    if(previewKey!==key){
+      previewMap?.dispose();
+      previewMap=null;previewKey=key;
+      chartTimer=performance.now();
+    }
+    warmStop(index);
+  }
+  function renderChart(now){
+    const rotation=motion.matches?0:elapsed*.085;
+    for(const [id,item] of miniatures)item.surface.rotation.y=.32+id*.27+rotation;
+    const focus=miniatures.get(chartIndex);
+    if(chartHero.visible && focus){
+      chartHero.children[0].rotation.y=focus.surface.rotation.y;
+      const zoom=motion.matches?1:.91+.09*smooth(0,380,now-chartTimer);
+      chartHero.scale.setScalar(chartHero.userData.radius*zoom);
+    }
+    post.uniforms.flash.value=0;
+    // Share one detailed map between the enlarged globe and its chart marker.
+    // The remaining markers keep their tiny textures even after a long visit.
+    const map=chartHero.visible && focus?.surface.material.uniforms.surfaceMap;
+    if(map && !previewMap && recentMaps.has(previewKey))previewMap=mapFromPixels(recentMaps.get(previewKey));
+    const thumbnail=map?.value;
+    if(map && previewMap)map.value=previewMap;
+    gl.render(chartScene,chartLens);
+    if(map)map.value=thumbnail;
+  }
+
+
   function warmStop(index) {
     if (!terrainWorker || !stops[index] || index===currentIndex || (index===0 && (cloudImage || earthCloudMap))) return;
     const {kind,color}=worldStyle(index);
     const seed=4+index*17, key=index?kind+seed+color:'clouds';
-    if (requestedMap===key) return;
+    if (requestedMap===key || recentMaps.has(key)) return;
     requestedMap=key;
-    warmPixels=null;
     terrainWorker.postMessage({key,kind,seed,tint:channels(color)});
   }
   // Raise short linked stations just above the surface. Their outer envelope
@@ -2124,7 +2720,11 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       });
     }
     const {kind,color}=worldStyle(index);
-    currentPlanet = makePlanet({ radius: 2.37, kind, seed: 4 + index*17, color, tint: index ? color : null, rings:false,theme:index?destinationFor(stops[index]):null });
+    const seed=4+index*17,mapKey=kind+seed+color;
+    const progressive=Boolean(index && terrainWorker && !recentMaps.has(mapKey));
+    if(progressive)warmStop(index);
+    currentPlanet=makePlanet({radius:2.37,kind,seed,color,tint:index?color:null,rings:false,theme:index?destinationFor(stops[index]):null,progressive});
+    if(progressive)currentPlanet.surface.userData.awaitingMap=mapKey;
     if(stops[index]?.id){
       const normal=new T.Vector3(-.76,.26,.59).normalize();
       const marker=new T.Group();
@@ -3223,6 +3823,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
 
   function resize() {
+    invalidate();
     viewportWidth = Math.max(1, $('viewport').clientWidth);
     viewportHeight = Math.max(1, $('viewport').clientHeight);
     compact = matchMedia('(max-width: 640px), (orientation: portrait) and (max-width: 850px)').matches;
@@ -3278,7 +3879,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     w: [0,1], arrowup: [0,1], s: [0,-1], arrowdown: [0,-1]
   };
   let helmX = 0, helmY = 0, helmGoalX = 0, helmGoalY = 0;
-  let flightBeat = -1;
+  let flightBeat = -1,laneBank=0;
   const flightOverlay = $('phase');
   const flightLabel = $('phase-text');
   const scanner = $('surface-scan');
@@ -3765,8 +4366,9 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     camera.position.copy(destination).add(eyeOffset);
     camera.up.copy(up);
     aim.copy(course).addScaledVector(tangent,.27+.47*burn).addScaledVector(up,.03-.42*capture);
+    aim.addScaledVector(right,-sx*(compact?.115:.31)*burn*(1-capture));
     camera.lookAt(aim);
-    const bank=-headingSign*.48*Math.sin(Math.PI*smooth(.53,.97,p))+sx*.23;
+    const bank=-headingSign*.48*Math.sin(Math.PI*smooth(.53,.97,p))+sx*.46;
     pose.position.copy(course);pose.up.copy(up);pose.lookAt(ahead.copy(course).add(tangent));
     pose.rotateZ(bank);pose.rotateX(-sy*.085);
     ship.position.copy(course);ship.quaternion.copy(pose.quaternion);ship.scale.setScalar(hullScale);
@@ -4639,6 +5241,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
 
   function setSceneView(next) {
+    invalidate();
     const last=activeView;
     const captured=captureDeparture();
     // The first painted frame starts the dissolve, including on a cold landing.
@@ -4660,14 +5263,14 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     if (next==='bridge') {
       if(last==='surface')stateStarted-=750;
       preparePlanet(sceneConfig.selected);
-      warmStop(sceneConfig.selected+1);
+      warmStop(adjacentStop(sceneConfig.selected,1));
       centerHead();roomYaw=roomPitch=seatVelocity=0;
       if (last!=='flight') reset();
     } else if (next==='flight') {
       if(last==='surface' && sceneConfig.selected>=0)preparePlanet(sceneConfig.selected);
-      flightBeat=-1;
+      flightBeat=-1;laneBank=0;
       warmStop(targetStop);
-      helmGoalX=helmGoalY=0;
+      helmX=helmY=helmGoalX=helmGoalY=0;
       zoomTarget=1;
       if (last==='intro') reset();
     } else {
@@ -4683,6 +5286,9 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       ? clamp(zoomTarget*factor,.62,1.7) : clamp(zoomTarget*factor,.83,1.18);
   }
 
+  function bankTo(direction){
+    helmGoalX=direction;
+  }
   function steer(x,y) {
     helmGoalX=clamp(helmGoalX+x,-1,1);
     helmGoalY=clamp(helmGoalY+y,-1,1);
@@ -4716,7 +5322,9 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
     helmX=lerp(helmX,helmGoalX,ease);
     helmY=lerp(helmY,helmGoalY,ease);
-    const controlX=helmX*steerBlend;
+    const signalSide=inFlight && flightNotes && signalChoice>=0?signalChoice*2-1:0;
+    laneBank=lerp(laneBank,signalSide,1-Math.exp(-dt*4.5));
+    const controlX=clamp(helmX+laneBank*.48,-1,1)*steerBlend;
     const controlY=helmY*steerBlend;
 
     cockpitVisible=!launch&&!inFlight;
@@ -4839,7 +5447,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
     post.uniforms.flash.value=Math.pow(warpAmount,6)*.049;
     if (inFlight) {
-      $('route-progress').value=lerp(Math.max(0,sceneConfig.selected),targetStop,progress);
+      $('route-progress').value=lerp(routePosition(sceneConfig.selected),routePosition(targetStop),progress);
       const beat=progress<transfer?0:progress<.34?1:progress<.57?2:progress<.90?3:4;
       if (beat!==flightBeat) {
         flightBeat=beat;
@@ -4851,22 +5459,39 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
   }
 
+  // A still scene needs another paint after input, a texture arriving or a
+  // layout change. Leave time for the browser to scroll and select résumé text.
+  let paintsDue=2,lastStillPaint=-Infinity;
+  function invalidate(){paintsDue=2;}
+  for(const type of ['click','change','wheel','keydown','pointerdown','pointerup','hashchange']){
+    window.addEventListener(type,invalidate,{passive:true,capture:true});
+  }
+  motion.addEventListener('change',invalidate);
+  canvas.addEventListener('pointermove',()=>{if(contacts.size)invalidate();});
   function render(now) {
     if (!running) return;
     requestAnimationFrame(render);
+    if(motion.matches && activeView!=='flight'){
+      if(!paintsDue && !site?.keys.size && !contacts.size && now-lastStillPaint<1000)return;
+      if(paintsDue)paintsDue--;
+      lastStillPaint=now;
+    }
     const dt=clamp((now-lastFrame)/1000,0,.05);
     lastFrame = now;
     if (!motion.matches) elapsed += dt;
     const landed=activeView==='surface';
-    if(landed){
-      if(!site)return;
-      site.update(elapsed,now);post.uniforms.flash.value=0;
-    }else updateFlight(now,dt);
+    if(!atlas.open){
+      if(landed){
+        if(!site)return;
+        site.update(elapsed,now);post.uniforms.flash.value=0;
+      }else updateFlight(now,dt);
+    }
 
     plane.material = post;
     gl.setRenderTarget(target);
-    gl.render(landed?site.set:world,landed?site.lens:camera);
-    if (!landed && cockpitVisible) {
+    if(atlas.open)renderChart(now);
+    else gl.render(landed?site.set:world,landed?site.lens:camera);
+    if (!atlas.open && !landed && cockpitVisible) {
       gl.autoClear=false;
       gl.clearDepth();
       gl.render(bridgeWorld,bridgeCamera);
@@ -4914,6 +5539,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
     if (activeView==='flight') {
       steer(deltaX*.009,-deltaY*.009);
+      if(Math.abs(helmGoalX)>.30)pickSignal(helmGoalX<0?0:1);
       return;
     }
     yawTarget -= deltaX*.0066;
@@ -4977,6 +5603,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     zoom(Math.exp(clamp(event.deltaY*magnitude,-160,160)*.0014));
   }, { passive: false });
   document.addEventListener('keydown',event => {
+    if(atlas.open)return;
     const key = event.key.toLowerCase();
     if(activeView==='surface' && ['w','a','s','d'].includes(key) && $('settings').hidden && !event.altKey && !event.ctrlKey && !event.metaKey && !event.target.matches?.('input, select, textarea, [contenteditable]')){
       event.preventDefault();site?.keys.add(key);return;
@@ -4984,6 +5611,8 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     if (activeView !== 'flight' || !steeringKeys[key] || !$('settings').hidden || event.altKey ||
       event.metaKey || event.ctrlKey || event.target.matches?.('input, select, textarea, [contenteditable]')) return;
     event.preventDefault();
+    const direction=steeringKeys[key][0];
+    if(direction)pickSignal(direction<0?0:1);
     flightKeys.add(key);
   });
   document.addEventListener('keyup',event=>{flightKeys.delete(event.key.toLowerCase());site?.keys.delete(event.key.toLowerCase());});
@@ -5011,6 +5640,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     showFallback(false);
     nebulaPalette=String();palette();resize();
     setSceneView(view);
+    if(atlas.open){layoutChart();previewWorld(chartIndex);}
     requestAnimationFrame(render);
   });
 
@@ -5019,11 +5649,12 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   palette();
   setSceneView(view);
   requestAnimationFrame(render);
-  return { available:true,faceForward,samplePhoto:()=>site?.capture(),surfaceAction:(i,n)=>site?.action(i,n),surfaceOverview:n=>site?.overview(n),setView:setSceneView, resize, palette, zoom, reset };
+  return { available:true,bankTo,faceForward,previewChart,placeChart,chartTransition,samplePhoto:()=>site?.capture(),surfaceAction:(i,n)=>site?.action(i,n),surfaceOverview:n=>site?.overview(n),setView:setSceneView, resize, palette, zoom, reset };
 }
 
 function showFallback(show = true) {
   if(show && view==='flight') finishLeg?.();
+  if(show && atlas.open)$('chart-fly').hidden=true;
   if(show && scene && view==='surface')beamUp();
   missionScreen.hidden=view!=='bridge';
   missionScreen.style.opacity='1';missionScreen.style.visibility='';
@@ -5060,18 +5691,28 @@ try {
   console.warn('Starship viewport could not initialize.', error);
 }
 
+window.openStarshipChart=()=>openChart(routes[0]);
 window.startStarshipTour=()=>{
   const resume=!tourEnded && journal.at;
   tourEnded=false;
-  if(!startAt(resume))travelTo(0,{direct:true});
+  if(!startAt(resume)){useRoute(routes[0],0);travelTo(0,{direct:true});}
 };
+useRoute(routeFor(journal.at?.course),0);
 updateLaunch();markRoute();
 if(!window.starshipStartRequested)startAt(missionRoute());
-window.addEventListener('hashchange',()=>{const route=missionRoute();if(route)startAt(route);else if(!location.hash && view!=='intro')returnToLaunch();});
+window.addEventListener('hashchange',()=>{
+  const route=missionRoute();
+  if(atlas.open && route?.view!=='chart')closeChart(false);
+  if(route)startAt(route);
+  else if(!location.hash && view!=='intro')returnToLaunch();
+});
 if (window.starshipStartRequested) {
   $('engage').removeAttribute('aria-busy');
+  $('start-chart').removeAttribute('aria-busy');
+  $('start-chart').lastChild.textContent='Explore projects';
   updateLaunch();
-  window.startStarshipTour();
+  if(window.starshipStartRequested==='chart')window.openStarshipChart();
+  else window.startStarshipTour();
 }
 </script>
 <!-- Earth surface imagery by NASA Earth Observatory; Blue Marble texture distributed with the Three.js examples. -->
