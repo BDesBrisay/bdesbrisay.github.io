@@ -776,6 +776,104 @@
     #wash-progress{margin-top:3px}
   }
 
+  /* One ground-level objective. Locations use the same units as the camera. */
+  #assignment {position:fixed;inset:0;z-index:4;touch-action:none;user-select:none;-webkit-user-select:none;color:white}
+  #scene-tools {position:absolute;inset:0;touch-action:none;--unit:min(13.51vw,15.5vh)}
+  #scene-tools > button {position:absolute;left:calc(50% + var(--x)*var(--unit));top:calc(42% - var(--y)*var(--unit));transform:translate(-50%,-50%);padding:0;touch-action:none}
+  #scene-tools .aim {width:max(54px,calc(var(--size)*var(--unit)));height:max(54px,calc(var(--size)*var(--unit)));border:0;background:none;display:grid;place-items:center}
+  .aim::before {content:"";width:65%;height:65%;background:linear-gradient(#fff,#fff) 0 0,linear-gradient(#fff,#fff) 0 0,linear-gradient(#fff,#fff) 100% 0,linear-gradient(#fff,#fff) 100% 0,linear-gradient(#fff,#fff) 0 100%,linear-gradient(#fff,#fff) 0 100%,linear-gradient(#fff,#fff) 100% 100%,linear-gradient(#fff,#fff) 100% 100%;background-repeat:no-repeat;background-size:17% 2px,2px 17%;filter:drop-shadow(0 1px 3px #021621);transition:transform .2s}
+  .aim:hover::before,.aim:focus-visible::before {transform:scale(.88);filter:drop-shadow(0 0 5px cyan)}
+  .aim i {position:absolute;bottom:0;transform:translateY(60%);padding:4px 9px;font:650 .78rem var(--mono);border-radius:4px;background:#04152bec;color:white;white-space:nowrap}
+  #job-bar {position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:2vw;background:linear-gradient(transparent,#030e1eeb 50%,#020915);padding:9vh 5vw max(5vh,env(safe-area-inset-bottom),20px);pointer-events:none}
+  .job-copy {text-shadow:0 2px 6px #030c18;max-width:64ch}
+  .job-tag {font:700 clamp(.72rem,1vw,.92rem)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#92f0ff}
+  #job-title {font:680 clamp(1.65rem,3.25vw,3.45rem)/1.09 var(--sans);letter-spacing:-.042em;margin:7px 0;outline:none;text-wrap:balance}
+  #job-hint {font:520 clamp(.98rem,1.32vw,1.23rem)/1.35 var(--sans);margin:0;text-wrap:pretty}
+  #job-actions,#wrap-actions {display:flex;gap:10px;pointer-events:auto;flex-shrink:0}
+  #job-actions:empty {display:none}
+  #wrap-actions {position:fixed;bottom:max(4.5vh,env(safe-area-inset-bottom),16px);left:50%;transform:translateX(-50%);z-index:6;justify-content:center;width:max-content;max-width:95vw}
+  #job-actions button,#wrap-actions button,.check-row {padding:13px clamp(14px,1.66vw,27px);border:1px solid #9edbfc96;background:#10253aee;color:#f5fbff;border-radius:9px;min-height:48px;font:670 clamp(.97rem,1.28vw,1.18rem)/1.22 var(--sans);touch-action:manipulation;box-shadow:0 4px 15px #02071966}
+  #job-actions button:last-child,#wrap-actions #onward {background:#b0f7ff;color:#041c2a;border-color:white}
+  #job-actions button:hover,#wrap-actions button:hover,.check-row:hover {filter:brightness(1.17)}
+  #job-actions button:active,#wrap-actions button:active {transform:translateY(2px)}
+  #wash-ending {padding-bottom:calc(max(4.5vh,env(safe-area-inset-bottom),16px) + 70px);pointer-events:none}
+  #wash-line {font-size:clamp(1.34rem,2.38vw,2.48rem);max-width:39ch}
+  #wash-tip {text-transform:none;letter-spacing:.02em;white-space:nowrap}
+  #wash-job[data-outcome=won] #wash-tip {background:#093931de;color:#93ffcd}
+  #wash-job[data-outcome] #wash-field {pointer-events:none}
+  body[data-washing] {overscroll-behavior:none;-webkit-touch-callout:none}
+  body[data-washing] .bar .brand {visibility:hidden;width:0;min-width:0;padding:0}
+  #job-count {position:fixed;z-index:6;left:4vw;top:max(20px,env(safe-area-inset-top));background:#051629da;border:1px solid #8cdcf649;border-radius:6px;padding:9px 12px;pointer-events:none}
+  #job-count span {display:block;font:700 .8rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#ebfaff}
+  #job-count div {display:flex;gap:3px;margin-top:6px}
+  #job-count i {height:4px;flex:1;background:#547086;border-radius:2px;min-width:0}
+  #job-count div {width:clamp(65px,18vw,132px)}
+  #job-count .earned {background:#80fbd3}
+  #job-count .here {background:#ffc776;box-shadow:0 0 6px #f5a728aa}
+  #job-count .here.earned {background:#93fff7;box-shadow:0 0 9px #23e9cfaa}
+  @media(max-width:570px),(max-height:540px){
+    #job-count {padding:8px;top:max(12px,env(safe-area-inset-top))}
+    #job-count span {font-size:.68rem;letter-spacing:.025em}
+    #job-count div {gap:2px}
+    #job-count i {min-width:0}
+  }
+  @media(max-height:440px){#job-count{top:max(6px,env(safe-area-inset-top))}}
+  @media(max-width:355px){
+    #job-count i {min-width:0}
+    #job-count span {font-size:.59rem}
+    #wrap-actions {gap:7px}
+    #wrap-actions button {font-size:.84rem;padding-inline:8px;white-space:nowrap}
+    #wrap-actions #again {font-size:0}
+    #wrap-actions #again:before {content:"↻";font-size:1.38rem;min-width:28px;display:block}
+    #job-bar {gap:11px}
+    #job-bar .job-tag {font-size:.62rem}
+  }
+  #wash-field {overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  .check-row {display:flex;align-items:center;gap:12px;width:min(82vw,355px);text-align:left;min-height:44px;justify-content:flex-start;background:#081b30f7;border-color:#688697}
+  #scene-tools .check-row {padding:8px 16px;top:calc(42% - var(--y)*clamp(50px,var(--unit),66px))}
+  #scene-tools .aim:active::before {background-color:#49ecff55}
+  @media(max-height:420px) {
+    #scene-tools .check-row {top:calc(42% - var(--y)*45px)}
+    #scene-tools .task-parent {top:calc(42% - 72px)}
+  }
+  .check-row::before {content:"";width:21px;height:21px;border-radius:5px;border:1px solid #98daee;display:grid;place-items:center}
+  .check-row[aria-pressed=true] {text-decoration:line-through;color:#95ffd8}
+  .check-row[aria-pressed=true]::before {content:"✓";background:#95ffd8;color:#081625}
+  .task-parent {position:absolute;left:50%;top:calc(42% - 1.84*clamp(50px,var(--unit),66px));transform:translate(-50%,-50%);font:700 .89rem var(--mono);white-space:nowrap;color:white;background:#10253aee;padding:9px 13px;border-radius:6px}
+  .ticket {position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:min(310px,80vw);border-radius:15px;padding:20px;background:#fff8ed;color:#0d1630;box-shadow:0 9px 50px #0009;display:grid;gap:9px;font:600 .96rem var(--sans);border-top:6px solid #ec5378}
+  .ticket strong {font:760 1.78rem var(--sans);letter-spacing:-.04em;border-top:1px dashed #8396a4;padding-top:12px}
+  .ticket img {width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-right:10px}
+  .ticket:after {content:"";height:24px;background:repeating-linear-gradient(90deg,#092039 0 1px,transparent 1px 3px,#092039 3px 7px,transparent 7px 9px,#092039 9px 11px,transparent 11px 16px)}
+  .clue {position:absolute;left:50%;top:calc(42% + 1.93*var(--unit));transform:translate(-50%,-50%);white-space:nowrap;margin:0;background:#051428e8;color:#fff7de;border:1px solid #ffda9066;border-radius:6px;padding:7px 13px;font:650 clamp(.84rem,1.6vw,1.25rem) var(--mono)}
+  #assignment:not(.no-stage) .sr-only-target {display:none}
+  .no-stage {background:linear-gradient(#0c1735a1,#0c1735b0),var(--field-photo) center/cover}
+  #assignment.no-stage button.aim i {display:block;bottom:50%;transform:translateY(50%);font-size:.87rem}
+  .no-stage .aim::before {opacity:.16}
+  @media (max-width:850px) and (min-height:510px),(max-aspect-ratio:1/1) {
+    #job-bar {display:grid;gap:16px;padding:7vh 5vw max(4vh,env(safe-area-inset-bottom),20px);align-content:end;justify-content:stretch}
+    #job-actions button {flex:1;padding:11px 8px}
+    #job-actions {gap:7px}
+    #job-title {font-size:clamp(1.42rem,6.3vw,2rem)}
+    #job-hint {font-size:clamp(.89rem,3.98vw,1.06rem)}
+    #wrap-actions button {padding:11px 11px;font-size:.91rem;white-space:nowrap}
+    #wash-line {font-size:clamp(1.2rem,5.38vw,1.8rem)}
+    #wash-tip {margin-left:5px}
+  }
+  @media(max-height:540px){
+    .job-tag {font-size:.66rem}
+    #job-bar {padding:6vh 4vw max(9px,env(safe-area-inset-bottom));gap:10px}
+    #job-title {margin:3px 0;font-size:clamp(1.08rem,2.74vw,1.37rem)}
+    #job-hint {font-size:.84rem}
+    #job-actions button,#wrap-actions button {min-height:42px;font-size:.87rem;padding:8px 11px}
+    #wash-ending {padding:5vh 4vw 68px}
+    #wrap-actions {bottom:max(10px,env(safe-area-inset-bottom))}
+    #wash-line {font-size:1.08rem;max-width:50ch;margin-top:5px}
+    #wash-tip {font-size:.72rem}
+    #scene-tools .check-row {min-height:38px;font-size:.85rem;padding:5px 12px;width:min(52vw,290px)}
+    .ticket {padding:12px;gap:6px}.ticket strong{font-size:1.22rem;padding-top:5px}.ticket:after{height:10px}
+    .task-parent {font-size:.74rem;padding:6px 9px}
+    .clue {padding:4px 9px;font-size:.77rem}
+  }
 </style>
 </head>
 <body data-view="intro">
@@ -874,7 +972,7 @@
   </section>
 
   <div class="ship-tag caption" id="ship-tag">
-    <div class="route-signature"><strong>Homeworld</strong><i></i><span id="route-length"></span></div><a id="try-landing" href="#landing-party">Fly a field mission ↗</a>
+    <div class="route-signature"><strong>Homeworld</strong><i></i><span id="route-length"></span></div><a id="try-landing" href="#mission=fulcrum">Play missions ↗</a>
   </div>
 
   <button type="button" id="face-forward" hidden>Face forward ↗</button>
@@ -896,6 +994,24 @@
       </div>
     </article>
   </section>
+  <div id="job-count" hidden>
+    <span></span><div aria-hidden="true"></div>
+  </div>
+  <section id="assignment" aria-labelledby="job-title" hidden>
+    <div id="scene-tools"></div>
+    <div id="job-bar">
+      <div class="job-copy">
+        <div class="job-tag" id="job-tag"></div>
+        <h2 id="job-title" tabindex="-1"></h2>
+        <p id="job-hint" role="status"></p>
+      </div>
+      <div id="job-actions"></div>
+    </div>
+  </section>
+  <div id="wrap-actions" hidden>
+    <button id="again" type="button">↻ Replay</button>
+    <button id="onward" type="button"></button>
+  </div>
   <section id="wash-job" hidden aria-labelledby="wash-title">
     <div id="wash-field" tabindex="0" role="group" aria-label="Car wash. Drag or tap the car, or hold Space to spray. Escape skips the job.">
       <canvas id="wash-flat" hidden aria-hidden="true" width="1024" height="512"></canvas>
@@ -970,7 +1086,7 @@
 </main>
 
 <!-- The embedded data lets the downloaded file display the tour on its own. The hosted page uses PROJECTS.js. -->
-<script id="mission-data" type="application/json">{"fulcrum":{"title":"The policy foundry","biome":"caldera","rig":"mill","seed":17,"brief":"A policy packet has arrived at the foundry. Pull the fields off the intake line and send the case to its next workflow.","steps":[{"label":"Intake press","action":"Read the packet","result":"The intake press extracts the carrier, policy number and renewal date from the simulated packet."},{"label":"Dispatch terminal","action":"Route the case","result":"The dispatch terminal sends the structured case to the renewal queue."}],"debrief":"At Fulcrum, Bryce works across the stack on agentic document pipelines, chat-driven workflows and orchestration.","record":{"lead":"I build document pipelines and chat workflows for insurance teams.","notes":[{"title":"Document pipelines","text":"I work on the agents that turn insurance documents into structured data for policy operations."},{"title":"Workflow orchestration","text":"My work spans the chat interface and the platform that coordinates the steps behind each workflow."}]},"reading":"Packet type · existing policy, renewal due"},"greenline":{"title":"The closing signal","biome":"alpine","rig":"array","seed":64,"brief":"The exchange is quiet. Tune the receiver to a simulated market feed and see which rule fires at the close.","steps":[{"label":"Market receiver","action":"Tune the feed","result":"A simulated close crosses the threshold. The receiver tags the event for the rule engine."},{"label":"Strategy console","action":"Run the rule","result":"The rule engine records the signal and a simulated order in its event log."}],"debrief":"Bryce founded greenline.trading and built its rules-based investing platform from the interface to the trading API.","record":{"lead":"I founded and built a platform that turns investing rules into automated trades.","notes":[{"title":"Designing the product","text":"I designed and built greenline.trading end to end, including the interface for working with rules-based strategies."},{"title":"Connecting the market","text":"I connected the product to trading APIs so a strategy could watch the market and execute its rules."}]},"reading":"Close · 102   |   Prior close · 98   |   Threshold · 100"},"inspectmind":{"title":"Fault line","biome":"caldera","rig":"scanner","seed":73,"brief":"A survey crew found a fracture below the arch. Capture it in the field and transmit an inspection report from the ridge.","steps":[{"label":"Field camera","action":"Capture the fracture","result":"The field camera saves an image of the marked fracture to the local survey record."},{"label":"Report console","action":"Transmit the report","result":"The console pairs the field capture with the inspection note and transmits the demonstration report."}],"debrief":"At InspectMind.AI, Bryce shipped camera capture, offline support, markup tools, AI-generated reports and real-time collaboration.","variants":[{"id":"storm-watch","title":"Storm watch","biome":"harbor","seed":209,"brief":"After a storm, a cracked sample from the seawall needs documenting. Take an offline field capture and deliver it to the harbor team.","steps":[{"label":"Field camera","action":"Capture the seawall sample","result":"The field camera stores the marked seawall sample in its offline record."},{"label":"Report console","action":"Sync the inspection","result":"The inspection arrives at the harbor console with the capture and field note together."}],"reading":"Offline observation · seawall fracture   |   Sync queue · 1"}],"record":{"lead":"I shipped offline photo capture, markup, and reporting tools for field inspectors.","notes":[{"title":"Offline capture","text":"I shipped camera functionality and offline support so inspectors could collect evidence on site."},{"title":"Collaborative reports","text":"I shipped markup tools, real-time collaboration, and AI-generated reports to help teams turn field evidence into a finished inspection."}]},"reading":"Optical scan · a continuous break runs through the sample"},"ready":{"title":"First light","biome":"harbor","rig":"array","seed":48,"brief":"The harbor’s fiber landing is live. Align the relay and bring the first subscriber terminal online across the inlet.","steps":[{"label":"Coastal relay","action":"Align the relay","result":"The array locks onto the coastal repeater. Its carrier reaches the harbor exchange."},{"label":"Subscriber terminal","action":"Connect the subscriber","result":"A subscriber session opens. The harbor exchange confirms the link."}],"debrief":"At Ready.net, Bryce led frontend work on the ISP operations platform and built the web and mobile subscriber portal.","variants":[{"id":"polar-handoff","title":"Polar handoff","biome":"alpine","seed":124,"brief":"A remote research camp is changing uplinks. Acquire its carrier and hand the connection to the subscriber terminal.","steps":[{"label":"Uplink array","action":"Acquire the carrier","result":"The polar array acquires a stable carrier from the camp."},{"label":"Subscriber terminal","action":"Hand off the session","result":"The mobile subscriber session transfers to the camp’s new uplink."}],"reading":"Polar handoff · mobile subscriber   |   carrier P-12"}],"record":{"lead":"I led frontend development for an ISP operations platform and built the subscriber portal for web and mobile.","notes":[{"title":"Subscriber portal","text":"I built the web and mobile portal where subscribers manage their internet subscriptions. It sat alongside the operations tools I built for internet providers."},{"title":"Developer tools","text":"Over four years I helped teams work across a large frontend codebase. I led the shared React component library and established frontend guidelines across repositories."}]},"reading":"Exchange · HARBOR EAST   |   Port 07 locked"},"blazebuddies":{"title":"Open channel","biome":"alpine","rig":"beacon","seed":188,"brief":"Two polar camps need a private video link. Pair their beacons and open a live channel before the next shift.","steps":[{"label":"Peer beacon","action":"Pair the beacons","result":"The two simulated peers exchange connection signals. Both beacons acknowledge the pairing."},{"label":"Channel monitor","action":"Open the channel","result":"The monitor receives its first video signal through the peer-to-peer link."}],"debrief":"For Howlix, Bryce designed the brand and interface and built the encrypted streaming client with his own vanilla JavaScript SPA framework.","record":{"lead":"I designed Howlix and built its encrypted video client with a JavaScript framework I wrote.","notes":[{"title":"Streaming client","text":"I wrote a single-page app framework in vanilla JavaScript, HTML, and CSS to build and style the frontend for encrypted streams and group calls."},{"title":"Visual identity","text":"I designed the Howlix logo and the interface for its peer-to-peer video product, from the visual language to the user experience."}]},"reading":"Handshake · Camp East ↔ Camp West   |   Peers 2"},"donedingo":{"title":"The shift ledger","biome":"metro","rig":"vault","seed":92,"brief":"The dock crew has a goal for the next shift. File the objective and attach a measurable result to its board.","steps":[{"label":"Goal archive","action":"File the objective","result":"The archive registers a private shift objective and gives it a place on the board."},{"label":"Planning board","action":"Log a key result","result":"The board links one measurable result to the objective and saves the shift plan."}],"debrief":"Bryce built Donedingo, an OKR and KPI planner, with React, Firebase Auth and Firestore. He wrote unit tests for its database operations.","record":{"lead":"I built a private project planner around objectives, key results, and measurable progress.","notes":[{"title":"Planning interface","text":"For a University of Colorado Boulder course, I built an OKR and KPI planner with a React interface styled using CSS Modules."},{"title":"Data reliability","text":"I used Firebase Auth for accounts and Firestore for data and storage. I wrote unit tests for every database query and mutation."}]},"reading":"Objective · clear the dock   |   Target · unload 12 crates"},"soapely":{"title":"Last wash of the night","activity":"wash","biome":"metro","seed":123,"brief":"Wash Pip’s car","customer":"Pip","endings":{"clean":{"line":"Wait. My car is blue?!","receipt":"+$20 tip"},"partial":{"line":"Great. Now I own a dirty car with a clean spot.","receipt":"No tip"},"left":{"line":"This service sucks. Even the dirt stayed.","receipt":"No tip"}},"debrief":"For Soapely, Bryce designed the logo, graphics and user experience and built the React frontend and its Apollo and GraphQL data layer.","record":{"lead":"I designed the identity and built the React frontend for an on-demand car detailing service.","notes":[{"title":"Booking experience","text":"I designed the logo, graphics, interface, and user experience for a service that brought car detailing to customers’ driveways."},{"title":"Frontend architecture","text":"I built the entire frontend in React with CSS Modules, and connected the interface to its data through Apollo and GraphQL."}]}},"appearix":{"title":"After the lights","biome":"metro","rig":"beacon","seed":36,"brief":"Tonight’s event is missing from the district guide. Activate the venue beacon and publish its listing to nearby crews.","steps":[{"label":"Venue beacon","action":"Mark the venue","result":"The beacon fixes the event location on the district map."},{"label":"Events terminal","action":"Publish the event","result":"The listing appears on the local event feed with its venue attached."}],"debrief":"At Appearix, Bryce led frontend development, designed the branding and shipped the React Native app to both mobile stores.","record":{"lead":"I built the web interface and shipped the React Native app for a local events platform.","notes":[{"title":"Mobile release","text":"I built a React Native events app and shipped it to both the iOS App Store and Google Play."},{"title":"Design and discovery","text":"I designed the logos, refined the wireframes, and built the React web interface. I also worked with CU Boulder administrators and clubs on event outreach."}]},"reading":"Venue beacon · East Market   |   Event · night assembly"},"presearch":{"title":"The cold index","biome":"alpine","rig":"array","seed":145,"brief":"A search request has reached the polar array. Retrieve a result set and send it to the expedition browser.","steps":[{"label":"Index receiver","action":"Query the index","result":"The receiver collects a simulated result set for the expedition query."},{"label":"Search terminal","action":"Open the results","result":"The terminal displays a ranked response and an alternate result channel."}],"debrief":"Bryce built the Presearch frontend and an Electron browser and search prototype. His work also included the alternate Dsearch experience.","record":{"lead":"I built the frontend for a decentralized search engine and prototyped a desktop browser.","notes":[{"title":"Search interface","text":"I built the search frontend using the Bing API, Socket.io, React, GraphQL, and Apollo. The project also included an alternative results experience called Dsearch."},{"title":"Desktop browser","text":"I built a combined browser and search-engine prototype in Electron, using vanilla JavaScript, HTML, and CSS."}]},"reading":"Query · ice shelf   |   Channel · alternate index"},"magnifyprogress":{"title":"Assembly point","biome":"harbor","rig":"beacon","seed":208,"brief":"A waterfront neighborhood is organizing a meeting. Register its local action and relay the invitation across the district.","steps":[{"label":"Assembly beacon","action":"Register the action","result":"The beacon records the location of the public assembly."},{"label":"Community console","action":"Relay the invitation","result":"The local action is published to the district feed. The meeting point is lit."}],"debrief":"At Magnify.Progress, Bryce helped build React Native components, connected the client to GraphQL and contributed to the web and mobile UX.","record":{"lead":"I worked on the web and mobile experiences for a social network focused on local politics.","notes":[{"title":"Mobile app","text":"I helped develop React components and assemble the React Native app for iOS and Android."},{"title":"Product design","text":"I helped shape the user experience, interface, and overall design of the website and mobile app for civic participation."}]},"reading":"Meeting point · ferry square   |   Scope · harbor district"},"realid":{"title":"Port of entry","biome":"metro","rig":"scanner","seed":266,"brief":"The port has issued a training credential. Scan its markings and log the verification at the entry desk.","steps":[{"label":"Credential reader","action":"Scan the credential","result":"The optical reader captures the training credential and compares its printed fields."},{"label":"Entry desk","action":"Log the verification","result":"The entry desk records the result of the simulated credential check."}],"debrief":"For Real Identities, Bryce remodeled the interface and built the website using HTML, CSS, JavaScript and PHP.","record":{"lead":"I redesigned the interface and built the website for an identity verification service.","notes":[{"title":"Interface design","text":"I remodeled the user interface for a service that helps vendors check the integrity of an ID card."},{"title":"Building the site","text":"I assembled the website from scratch using HTML, CSS, JavaScript, and PHP, and designed the interface with search visibility in mind."}]},"reading":"Training credential · printed number 814   |   readback 841"},"harvix":{"title":"The ember archive","biome":"caldera","rig":"vault","seed":308,"brief":"A research crew needs an answer before departure. Recover a reference from the archive and assemble a briefing for the students.","steps":[{"label":"Reference archive","action":"Recover the source","result":"The archive indexes a source for the crew’s research question."},{"label":"Research terminal","action":"Assemble the briefing","result":"The terminal places the reference alongside a direct answer in the research brief."}],"debrief":"Bryce founded Harvix, built its student search frontend, and recruited an international team while developing education and data partnerships.","record":{"lead":"I founded a student research engine, built its search frontend, and recruited an international team.","notes":[{"title":"Student search","text":"I developed the frontend for a research engine designed to put relevant data in front of students immediately."},{"title":"Building the team","text":"I recruited an international team and developed partnerships with WolframAlpha, Seattle Public Schools, and Reddit."}]},"reading":"Question · local surface temperature   |   Available · probe log, event calendar"}}</script>
+<script id="mission-data" type="application/json">{"fulcrum":{"title":"The breakfast incident","biome":"caldera","seed":17,"brief":"Route the diner’s claim","debrief":"At Fulcrum, Bryce works across the stack on agentic document pipelines, chat-driven workflows and orchestration.","record":{"lead":"I build document pipelines and chat workflows for insurance teams.","notes":[{"title":"Document pipelines","text":"I work on the agents that turn insurance documents into structured data for policy operations."},{"title":"Workflow orchestration","text":"My work spans the chat interface and the platform that coordinates the steps behind each workflow."}]},"activity":"claim","action":"File a claim","hint":"A satellite hit the roof. Pick the matching clause.","customer":"Diner owner","endings":{"win":{"receipt":"Claim filed","line":"Good. Now who covers the emotional damage to my waffles?"},"left":{"receipt":"Claim pending","line":"Sure. I’ll just put “skylight” on the menu."}}},"greenline":{"title":"Midnight market","biome":"metro","seed":64,"brief":"Buy the dip","debrief":"Bryce founded greenline.trading and built its rules-based investing platform from the interface to the trading API.","record":{"lead":"I founded and built a platform that turns investing rules into automated trades.","notes":[{"title":"Designing the product","text":"I designed and built greenline.trading end to end, including the interface for working with rules-based strategies."},{"title":"Connecting the market","text":"I connected the product to trading APIs so a strategy could watch the market and execute its rules."}]},"activity":"dip","action":"Buy the dip","hint":"Tap Buy at the lowest price. You have 12 demo credits.","customer":"Chip vendor","endings":{"win":{"receipt":"Perfect dip","line":"The whole bowl?! Somebody unplug that algorithm."},"fair":{"receipt":"Nice trade","line":"Several chips. That’s a diversified portfolio."},"high":{"receipt":"Bought high","line":"I’ll let you smell the guac."},"left":{"receipt":"No trade","line":"Still waiting? I ate your position."}}},"inspectmind":{"title":"Under the span","biome":"harbor","seed":73,"brief":"Photograph the crack","debrief":"At InspectMind.AI, Bryce shipped camera capture, offline support, markup tools, AI-generated reports and real-time collaboration.","variants":[{"id":"storm-watch","title":"Storm watch","biome":"harbor","seed":209,"brief":"After a storm, a cracked sample from the seawall needs documenting. Take an offline field capture and deliver it to the harbor team.","steps":[{"label":"Field camera","action":"Capture the seawall sample","result":"The field camera stores the marked seawall sample in its offline record."},{"label":"Report console","action":"Sync the inspection","result":"The inspection arrives at the harbor console with the capture and field note together."}],"reading":"Offline observation · seawall fracture   |   Sync queue · 1"}],"record":{"lead":"I shipped offline photo capture, markup, and reporting tools for field inspectors.","notes":[{"title":"Offline capture","text":"I shipped camera functionality and offline support so inspectors could collect evidence on site."},{"title":"Collaborative reports","text":"I shipped markup tools, real-time collaboration, and AI-generated reports to help teams turn field evidence into a finished inspection."}]},"activity":"camera","action":"Take a photo","hint":"Tap the fracture under the bridge. No signal out here.","customer":"Site inspector","endings":{"win":{"receipt":"Saved offline","line":"That pigeon’s in every photo. Put him on payroll."},"left":{"receipt":"No evidence","line":"Fine. I’ll draw it from memory. How many legs did it have?"}}},"ready":{"title":"Home for the holidays","biome":"alpine","seed":48,"brief":"Get the cabin online","debrief":"At Ready.net, Bryce led frontend work on the ISP operations platform and built the web and mobile subscriber portal.","variants":[{"id":"polar-handoff","title":"Polar handoff","biome":"alpine","seed":124,"brief":"A remote research camp is changing uplinks. Acquire its carrier and hand the connection to the subscriber terminal.","steps":[{"label":"Uplink array","action":"Acquire the carrier","result":"The polar array acquires a stable carrier from the camp."},{"label":"Subscriber terminal","action":"Hand off the session","result":"The mobile subscriber session transfers to the camp’s new uplink."}],"reading":"Polar handoff · mobile subscriber   |   carrier P-12"}],"record":{"lead":"I led frontend development for an ISP operations platform and built the subscriber portal for web and mobile.","notes":[{"title":"Subscriber portal","text":"I built the web and mobile portal where subscribers manage their internet subscriptions. It sat alongside the operations tools I built for internet providers."},{"title":"Developer tools","text":"Over four years I helped teams work across a large frontend codebase. I led the shared React component library and established frontend guidelines across repositories."}]},"activity":"tower","action":"Climb the tower","hint":"Swipe up the ladder or tap Climb. The family call starts soon.","customer":"Grandma","endings":{"win":{"receipt":"Wi-Fi online","line":"I can see all twelve of you! Which button makes you smaller?"},"left":{"receipt":"Still offline","line":"I’ll mail you a screenshot of Christmas."},"partial":{"receipt":"No dish","line":"Lovely view up there. Wish you could send a photo."}}},"blazebuddies":{"title":"Long distance","biome":"alpine","seed":188,"brief":"Connect the two callers","debrief":"For Howlix, Bryce designed the brand and interface and built the encrypted streaming client with his own vanilla JavaScript SPA framework.","record":{"lead":"I designed Howlix and built its encrypted video client with a JavaScript framework I wrote.","notes":[{"title":"Streaming client","text":"I wrote a single-page app framework in vanilla JavaScript, HTML, and CSS to build and style the frontend for encrypted streams and group calls."},{"title":"Visual identity","text":"I designed the Howlix logo and the interface for its peer-to-peer video product, from the visual language to the user experience."}]},"activity":"call","action":"Connect a call","hint":"Drag between the headsets or tap Connect. No relay server.","customer":"Caller 02","endings":{"win":{"receipt":"Peer to peer","line":"Can you mute? I can hear you through the wall."},"left":{"receipt":"Call declined","line":"Great. I’ll go knock."}}},"donedingo":{"title":"One small launch","biome":"caldera","seed":92,"brief":"Clear the launch checklist","debrief":"Bryce built Donedingo, an OKR and KPI planner, with React, Firebase Auth and Firestore. He wrote unit tests for its database operations.","record":{"lead":"I built a private project planner around objectives, key results, and measurable progress.","notes":[{"title":"Planning interface","text":"For a University of Colorado Boulder course, I built an OKR and KPI planner with a React interface styled using CSS Modules."},{"title":"Data reliability","text":"I used Firebase Auth for accounts and Firestore for data and storage. I wrote unit tests for every database query and mutation."}]},"activity":"tasks","action":"Clear the list","hint":"Check all three tasks to launch the rocket.","customer":"Mission control","endings":{"win":{"receipt":"Goal complete","line":"The confetti was supposed to go inside the rocket."},"left":{"receipt":"Launch delayed","line":"Meeting scheduled to discuss scheduling the launch."},"partial":{"receipt":"Launch delayed","line":"I’ve made a follow-up task to finish the first task."}}},"soapely":{"title":"Last wash of the night","activity":"wash","biome":"metro","seed":123,"brief":"Wash Pip’s car","customer":"Pip","endings":{"clean":{"line":"Wait. My car is blue?!","receipt":"+$20 tip"},"partial":{"line":"Perfect. I’ll just park with the clean side facing the house.","receipt":"No tip"},"left":{"line":"This service sucks. The dirt just left me a five-star review.","receipt":"No tip"}},"debrief":"For Soapely, Bryce designed the logo, graphics and user experience and built the React frontend and its Apollo and GraphQL data layer.","record":{"lead":"I designed the identity and built the React frontend for an on-demand car detailing service.","notes":[{"title":"Booking experience","text":"I designed the logo, graphics, interface, and user experience for a service that brought car detailing to customers’ driveways."},{"title":"Frontend architecture","text":"I built the entire frontend in React with CSS Modules, and connected the interface to its data through Apollo and GraphQL."}]}},"appearix":{"title":"After hours","biome":"metro","seed":36,"brief":"Scan the gig poster","debrief":"At Appearix, Bryce led frontend development, designed the branding and shipped the React Native app to both mobile stores.","record":{"lead":"I built the web interface and shipped the React Native app for a local events platform.","notes":[{"title":"Mobile release","text":"I built a React Native events app and shipped it to both the iOS App Store and Google Play."},{"title":"Design and discovery","text":"I designed the logos, refined the wireframes, and built the React web interface. I also worked with CU Boulder administrators and clubs on event outreach."}]},"activity":"flyer","action":"Find a show","hint":"Tap the poster for Lunar Disco to open Appearix.","customer":"Rae · invited","endings":{"win":{"receipt":"On the calendar","line":"You said a quiet night in. This is a volcano."},"left":{"receipt":"No tickets","line":"Guess I’ll just Shazam the bass through my ceiling."},"partial":{"receipt":"Invite unsent","line":"So we’re “going” in the group chat sense."}}},"presearch":{"title":"Shiny search","biome":"harbor","seed":145,"brief":"Find three shiny objects","debrief":"Bryce built the Presearch frontend and an Electron browser and search prototype. His work also included the alternate Dsearch experience.","record":{"lead":"I built the frontend for a decentralized search engine and prototyped a desktop browser.","notes":[{"title":"Search interface","text":"I built the search frontend using the Bing API, Socket.io, React, GraphQL, and Apollo. The project also included an alternative results experience called Dsearch."},{"title":"Desktop browser","text":"I built a combined browser and search-engine prototype in Electron, using vanilla JavaScript, HTML, and CSS."}]},"activity":"crow","action":"Find the loot","hint":"Tap the key, ring and spoon. Your crow will fetch them.","customer":"Crow handler","endings":{"win":{"receipt":"+1 PRE · demo","line":"One token for you. Three open investigations for the bird."},"left":{"receipt":"Empty nest","line":"You searched for “nothing.” Incredible accuracy."},"partial":{"receipt":"Search paused","line":"He’s already listed those on the bird market."}}},"magnifyprogress":{"title":"City hall","biome":"harbor","seed":208,"brief":"Vote on Bill 404","debrief":"At Magnify.Progress, Bryce helped build React Native components, connected the client to GraphQL and contributed to the web and mobile UX.","record":{"lead":"I worked on the web and mobile experiences for a social network focused on local politics.","notes":[{"title":"Mobile app","text":"I helped develop React components and assemble the React Native app for iOS and Android."},{"title":"Product design","text":"I helped shape the user experience, interface, and overall design of the website and mobile app for civic participation."}]},"activity":"vote","action":"Cast a vote","hint":"Should meetings longer than five minutes become emails?","customer":"Council chair","endings":{"win":{"receipt":"Passed · 51–50","line":"Motion carried. I’ll email the rest of this sentence."},"no":{"receipt":"Rejected · 50–51","line":"Wonderful. Slide one of four hundred and twelve."},"left":{"receipt":"Abstained","line":"We’ll circle back. Every Tuesday. Forever."}}},"realid":{"title":"Club Eclipse","biome":"metro","seed":266,"brief":"Spot the fake pass","debrief":"For Real Identities, Bryce remodeled the interface and built the website using HTML, CSS, JavaScript and PHP.","record":{"lead":"I redesigned the interface and built the website for an identity verification service.","notes":[{"title":"Interface design","text":"I remodeled the user interface for a service that helps vendors check the integrity of an ID card."},{"title":"Building the site","text":"I assembled the website from scratch using HTML, CSS, JavaScript, and PHP, and designed the interface with search visibility in mind."}]},"activity":"door","action":"Work the door","hint":"Compare each guest’s eyes with their pass. One is fake.","customer":"Club manager","endings":{"win":{"receipt":"All clear","line":"Excellent. The last guy let in a vending machine."},"miss":{"receipt":"Shift over","line":"The fake got in. He’s requesting the robot dance."},"wrong":{"receipt":"Shift over","line":"You bounced the DJ. Enjoy the sound of ice."},"left":{"receipt":"Door unstaffed","line":"Great. Now the line is inside."}}},"harvix":{"title":"Midnight research","biome":"alpine","seed":308,"brief":"Read the lunar inscription","debrief":"Bryce founded Harvix, built its student search frontend, and recruited an international team while developing education and data partnerships.","record":{"lead":"I founded a student research engine, built its search frontend, and recruited an international team.","notes":[{"title":"Student search","text":"I developed the frontend for a research engine designed to put relevant data in front of students immediately."},{"title":"Building the team","text":"I recruited an international team and developed partnerships with WolframAlpha, Seattle Public Schools, and Reddit."}]},"activity":"moon","action":"Use the telescope","hint":"Tap the marked crater to zoom in through the telescope.","customer":"Professor Luna","endings":{"win":{"receipt":"Source verified","line":"“Made on Earth.” Well, there goes my thesis."},"left":{"receipt":"No citation","line":"I can’t accept “trust me, it’s up there” as a source."}}}}</script>
 <script id="resume-data" type="application/json">[{"id":"fulcrum","title":"Fulcrum","position":"Senior Software Engineer","dates":"2025 - Present","description":"Fulcrum builds AI-powered workflows for insurance agencies — automating document processing, data extraction, and policy operations end to end. I work across the stack on agentic document pipelines, chat-driven workflows, and the platform that orchestrates them.","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"AI Agents","type":"Technology"},{"title":"Temporal","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://withfulcrum.com"}],"colors":{"background":"#f5a623","primary":"#f5a623"}},{"id":"greenline","title":"greenline.trading","position":"Founder","dates":"2024","description":"greenline.trading is an automated stock investing platform — rules-based strategies that watch the market and execute for you. I designed and built the product end to end.","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Trading APIs","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://greenline.trading"}],"colors":{"background":"#22c55e","primary":"#22c55e"}},{"id":"inspectmind","image":"./images/inspectmind.png","title":"InspectMind.AI","position":"Senior Software Engineer","dates":"October 2024 - Present","description":"InspectMind is a Y-Combinator AI-powered platform that transforms photos and notes taken on-site into comprehensive, customized reports. As a Senior Software Engineer, I lead various projects and have successfully shipped numerous features, including camera functionality, real-time collaboration, markup tools, AI-generated reports, user authentication, push notifications, offline support, and more.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"DynamoDB","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"React Native","type":"Technology"},{"title":"React Native Web","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"AWS","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"}],"links":[{"label":"Website","link":"https://www.inspectmind.ai"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/inspectmind-ai/id6475725008"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.inspectmindapp&hl=en_US"}],"colors":{"background":"#ce6fd3","primary":"#ce6fd3"}},{"id":"ready","image":"./images/ready.svg","title":"Ready.net","position":"Fullstack Engineer, Platform Frontend Lead","dates":"June 2020 - June 2024","description":"Ready is a Y-Combinator (S20) funded platform specializing in providing internet services to internet service providers. As the Lead Frontend Engineer I built out the entire frontend clients for an enterprise BSS/OSS solution for ISPs, a subscriber facing subscription management portal (both web & mobile app). Built and maintained a large codebase over the span of 4 years. Led various teams and product design efforts for the frontend. Spearheaded the development of developer experience focused tools and libraries such as the shared React.js component library and the creation of frontend guidelines and standard shared across numerous repos.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Apollo","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"Jest","type":"Technology"},{"title":"GCP","type":"Technology"},{"title":"Jenkins","type":"Technology"},{"title":"Node.js","type":"Technology"}],"links":[{"label":"Website","link":"https://ready.net"}],"colors":{"background":"#706FD3","primary":"#706FD3"}},{"id":"blazebuddies","image":"./images/blazebuddies.png","imageStyle":"margin-left: -12px;","title":"Howlix","position":"Founder, Frontend Developer & Designer","dates":"January 2020 - June 2020","description":"Howlix enables peer-to-peer, fully encrypted live streams and group video chats. I put together and styled the frontend client with a homemade single-page-application (SPA) framework using vanilla JavaScript, HTML, & CSS. I designed the logo as well as the overall UI and UX of the site.","tags":[{"title":"Socket.io","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"Peer.js","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://howlix.com"}],"colors":{"background":"#4a90e2","primary":"#e7596a"}},{"id":"donedingo","image":"./images/donedingo.png","imageStyle":"margin-left: -12px;","title":"Donedingo","position":"Founder","dates":"October 2019 - December 2019","description":"Donedingo is your private personal project planner based off of OKR and KPI techniques. This was a project for CSCI 3010 at the Univeristy of Colorado, Boulder during the semester of fall 2019. I built this project with a React.js frontend, CSS Modules for style, Firebase Auth for user accounts, Firebase Firestore for the database and storage, and custom unit tests for all database queries and mutations.","tags":[{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Firebase Auth","type":"Technology"},{"title":"Firebase Firestore","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://donedingo.herokuapp.com"}],"colors":{"background":"#302b63","primary":"#ffaf7b"}},{"id":"soapely","image":"./images/soapely.png","title":"Soapely","position":"Software Developer Consultant","dates":"July 2019 - October 2019","description":"Soapely brings car washes and detailing to your driveway in 30 minutes or less. I desgined the logo, graphics, UI, & UX of the site and built the entire frontend in React.js & CSS Modules with a data layer of Apollo + GraphQL.","tags":[{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"UI/UX","type":"SKill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Firebase Auth","type":"Technology"}],"links":[{"label":"Website","link":"https://soapelyapp.com"}],"colors":{"background":"#58b8bf","primary":"#58b8bf"}},{"id":"appearix","image":"./images/appearix.png","title":"Appearix","position":"Founder, VP Engineering","dates":"December 2018 - January 2020","description":"Appearix is a single place to discover, create, and share events. I designed the logos, modified wireframes, styled the client, and built out the entire frontend interface in React.js, Apollo/GraphQL, CSS Modules. I also built out an entire app using React Native that was deployed to both the iOS app store and the Google Play store. Worked on event outreach with the administration at University of Colorado, Boulder and various clubs there too.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://appearix.com"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/appearix/id1474876873"}],"colors":{"background":"#4a90e2","primary":"#4a90e2"}},{"id":"presearch","image":"./images/presearch.png","title":"Presearch","position":"Software Developer Consultant","dates":"October 2017 - December 2018","description":"Presearch is an open, decentralized search engine that rewards community members with PRE, Presearch's cryptocurrency token, for their use of the engine. I built an entire frontend for this search engine using the bing API, Socket.io, React.js, CSS Modules, GraphQL, & Apollo. I also setup and built out a browser + search engine prototype in Electron and vanilla Javascript, HTML, and CSS. There is also a version with alternative results called Dsearch.com.","tags":[{"title":"Electron","type":"Technology"},{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://engine.presearch.org"},{"label":"Dsearch.com","link":"https://dsearch.com"}],"colors":{"background":"#127fff","primary":"#127fff"}},{"id":"magnifyprogress","image":"./images/magnifyprogress.png","title":"Magnify.Progress","position":"Frontend Engineer","dates":"July 2017 - July 2018","description":"Magnify Progress is a political social network that allows you to take action today and make a difference in your local politics. Assisted in front-end development of React.js components and assembly of React Native iOS/Android app. Facilitated UX/UI and overall design of website and mobile app.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://www.magnifyprogress.com/"},{"label":"iOS App Store","link":"https://itunes.apple.com/us/app/magnify-progress/id1345672005"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.magnifyprogress"}],"colors":{"background":"#6090c9","primary":"#847aa0"}},{"id":"realid","image":"./images/realid.png","title":"Real Identities","position":"Freelance Web Developer","dates":"August 2016 - February 2017","description":"Real Identities help vendors check and verify the integrity of an ID card. Remodeled the user interface and assembled entire website from scratch. Used HTML, CSS, Javascript, and PHP in both design and development of website. Created SEO focused design and interface.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"PHP","type":"Language"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"SEO","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://realidentities.com"}],"colors":{"background":"#628ba1","primary":"#628ba1"}},{"id":"harvix","title":"\u003ch1 style=\"color: white;\">Har\u003cspan style=\"color: red;\">vix\u003c/span>\u003c/h1>","position":"Founder, Web Developer","dates":"January 2011 - August 2015","description":"Harvix is a research engine designed to provide students with relevant data upfront. I developed the front-end aspects for a new web search engine for students. I recruited and collaborated successfully with an international team while acquiring partnerships with WolframAlpha, Seattle Public Schools, and Reddit. Organized meetings with Sequoia Union High School District about widespread implementation.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"Web Application","type":"Skill"},{"title":"Recruiting","type":"Skill"},{"title":"Marketing","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"}],"links":[{"label":"Website","link":"https://harvix.com"}],"colors":{"background":"#000000","primary":"#ff0000"}}]</script>
 <script>
 if ('noModule' in HTMLScriptElement.prototype) {
@@ -1504,7 +1620,8 @@ function missionFor(stop,variantId='main'){
   const steps=defaults.map((fallback,i)=>Object.fromEntries(Object.entries(fallback).map(([key,text])=>[key,
     typeof spec.steps?.[i]?.[key]==='string' && spec.steps[i][key].trim() || text])));
   return {
-    activity:spec.activity==='wash' && ['clean','left','partial'].every(k=>spec.endings?.[k]?.line)?'wash':'survey',
+    hint:spec.hint,action:spec.action,
+    activity:variation?.steps?'survey':activities.includes(spec.activity)&&spec.endings?.left?spec.activity:spec.activity==='wash' && ['clean','left','partial'].every(k=>spec.endings?.[k]?.line)?'wash':'survey',
     customer:spec.customer,endings:spec.endings,
     project:stop.id,variant,key:[stop.id,variant,String(spec.revision||1)].map(encodeURIComponent).join(':'),
     title:spec.title||stop.title+' field survey',seed:Number.isFinite(spec.seed)?spec.seed:hash,
@@ -1547,12 +1664,13 @@ function updateLaunch(){
   $('campaign-saved').hidden=!tourEnded&&!stop;
   $('closing-contact').hidden=!tourEnded;
   $('try-landing').hidden=tourEnded || !stops[1];
+  if(stops[1])$('try-landing').href='#mission='+encodeURIComponent(stops[1].id);
   $('start-chart').hidden=!stops[1];
   $('engage').className=tourEnded?'pill launch':'primary';
   $('intro-eyebrow').textContent=tourEnded?'The Atlas Expedition · End of tour':openingEyebrow;
   $('intro-copy').textContent=tourEnded?'Thanks for reading. If you’d like to talk about a role or a project, I’d love to hear from you.':openingCopy;
   $('closing-contact').href=address(profile.links.find(l=>l.label==='Contact me').link);
-  if(tourEnded || stop)$('campaign-saved').textContent=(tourEnded?(itinerary.id==='all'?'Captain’s log':itinerary.label+' route'):stop.title)+' · '+opened+' / '+itinerary.indices.length+' project entries opened';
+  if(tourEnded || stop)$('campaign-saved').textContent=(tourEnded?(itinerary.id==='all'?'Captain’s log':itinerary.label+' route'):stop.title)+' · '+opened+' / '+itinerary.indices.length+' project entries opened'+(tourEnded?' · '+itinerary.indices.filter(i=>projectComplete(stops[i])).length+' jobs complete':'');
 }
 const chartCredits=new Set();
 function markRoute(){
@@ -1566,7 +1684,7 @@ function updateBridgeMission(index){
   if(bio){brief.textContent='';return;}
   const mission=missionFor(stop,variantFor(stop)),progress=earned(mission);
   brief.textContent=(progress===2?'Mission logged · ':'')+mission.title;
-  $('beam-down').textContent=mission.activity==='wash'?(progress===2?'Wash again':'Wash the car'):progress===1?'Resume mission':'Beam down';
+  $('beam-down').textContent=mission.activity==='wash'?(progress===2?'Wash again':'Wash the car'):mission.action&&mission.activity!=='survey'?(progress===2?'Replay mission':mission.action):progress===1?'Resume mission':'Beam down';
 }
 function missionRoute(){
   const p=new URLSearchParams(location.hash.slice(1));
@@ -1692,7 +1810,7 @@ function createWash(mission){
   }
   const grid=document.createElement('canvas');grid.width=68;grid.height=34;
   const stencil=grid.getContext('2d'),spots=[];
-  let count=0,started=false,activeId=null,previous=null,timer=0,assist=0,assistFrame=0;
+  let count=0,started=false,activeId=null,previous=null,finger=false,assist=0,assistFrame=0;
   let changed=true,drawFallback=null;
   const game={mission,dirt,stencil,percentage:0,ending:null,departed:0,aim:{x:.52,y:.5},down:false,
     dirty(){const old=changed;changed=false;return old;},
@@ -1723,28 +1841,25 @@ function createWash(mission){
       game.ending=type;game.departed=performance.now();
       if(success){
         brush.clearRect(0,0,896,448);changed=true;drawFallback?.();
-        stage=2;checkpoint('surface',true);markRoute();soundscape.cue('logged');
       }
-      washJob.dataset.outcome=type;
-      $('wash-task').hidden=true;$('wash-ending').hidden=false;
-      $('wash-speaker').textContent=mission.customer+' · Customer';
-      $('wash-line').textContent='“'+end.line+'”';$('wash-tip').textContent=end.receipt;
-      $('back').textContent='Beam up now';$('back').focus({preventScroll:true});
-      // Commit only the completed job. Every outcome can be interrupted.
-      timer=setTimeout(()=>{if(wash===game && view==='surface')beamUp();},type==='partial'?3400:2900);
+      conclude(game,type,success);
     },
-    dispose(){clearTimeout(timer);release();delete washJob.dataset.outcome;delete document.body.dataset.washing;},
+    dispose(){release();delete washJob.dataset.outcome;delete document.body.dataset.washing;},
     press(e){
       if(game.ending||e.button!==0||activeId!==null)return;
       washField.focus({preventScroll:true});washField.setPointerCapture(e.pointerId);
-      activeId=e.pointerId;game.down=true;soundscape.bed();game.move(e);
+      finger=e.pointerType==='touch';activeId=e.pointerId;game.down=true;soundscape.bed();game.move(e);
     },
     move(e){
       if(game.ending || e.pointerId!==activeId)return;
       const w=washField.clientWidth,h=washField.clientHeight,span=Math.min(w,1.44*h);
-      sweep(.5+(e.clientX-w*.5)/span,.5+2*(e.clientY-h*.5)/span);
+      const y=.5+2*(e.clientY-h*.5)/span;
+      sweep(.5+(e.clientX-w*.5)/span,finger&&y>-.05&&y<1.1?.52+(y-.52)*.76:y);
     },
-    release(e){if(!e||e.pointerId===activeId)release();},
+    release(e){
+      if(e?.type==='pointerup' && finger && activeId===e.pointerId)game.move(e);
+      if(!e||e.pointerId===activeId)release();
+    },
     assist(){
       if(assistFrame||activeId!==null||game.ending)return;
       game.down=true;soundscape.bed();
@@ -1765,7 +1880,7 @@ function createWash(mission){
     activeId=null;
   }
   function sweep(x,y){
-    const radius=.083;
+    const radius=finger?.118:.083;
     const last=previous||{x,y};
     const steps=Math.max(1,Math.ceil(Math.hypot(x-last.x,(y-last.y)*.5)/.018));
     for(let i=1;i<=steps;i++){
@@ -1787,11 +1902,16 @@ function createWash(mission){
     // Leave the narrow edges and trim to the final rinse.
     const percent=Math.min(100,Math.floor(100*count/Math.max(1,spots.length*.84)));
     if(percent!==game.percentage){
+      if(finger&&percent>=75&&percent<100){
+        const rest=spots.filter(p=>!p.clean),x=rest.reduce((s,p)=>s+p.x,0)/rest.length;
+        $('wash-hint').firstChild.data=x<.36?'Rinse the back wheel':x>.65?'Rinse the front wheel':'Sweep across the car once more';
+      }
       game.percentage=percent;$('wash-progress').value=percent;$('wash-percent').textContent=percent+'%';
       if(percent===100)game.finish(true);
     }
   }
   $('wash-tag').textContent=stops[sceneConfig.selected].title+'  /  '+mission.title;
+  $('wash-hint').firstChild.data='Drag across the dirt';
   $('wash-title').textContent=mission.brief;$('wash-flat').hidden=true;
   $('wash-ending').hidden=true;$('wash-task').hidden=false;
   $('wash-progress').value=0;$('wash-percent').textContent='0%';
@@ -1806,7 +1926,200 @@ washField.addEventListener('blur',()=>wash?.release());
 window.addEventListener('blur',()=>wash?.release());
 
 
+// Shared ground controls. The camera is fixed while aiming so the same
+// world coordinate works for pointer, keyboard and screen-reader controls.
+let episode=null;
+const activities=['claim','dip','camera','tower','call','tasks','flyer','crow','vote','door','moon'];
+const toolsLayer=$('scene-tools'),actions=$('job-actions'),assignment=$('assignment');
+const unit=()=>Math.min(innerWidth/7.4,innerHeight/6.45);
+function updateJobCount(){
+  const panel=$('job-count'),count=itinerary.indices.filter(i=>chartCredits.has(stops[i].id)).length;
+  panel.firstElementChild.textContent=count+' / '+itinerary.indices.length+' jobs';
+  panel.lastElementChild.replaceChildren(...itinerary.indices.map(i=>{
+    const pip=document.createElement('i');
+    if(i===sceneConfig.selected)pip.classList.add('here');
+    if(chartCredits.has(stops[i].id))pip.classList.add('earned');
+    return pip;
+  }));
+}
+function conclude(job,ending,success,receipt){
+  const result=job.mission.endings[ending]||job.mission.endings.left;
+  if(success){
+    stage=2;checkpoint('surface',true);markRoute();soundscape.cue('logged');
+  }
+  updateJobCount();assignment.hidden=true;washJob.hidden=false;
+  washJob.dataset.outcome=job===wash?ending:success?'won':'left';
+  $('wash-task').hidden=true;$('wash-ending').hidden=false;
+  $('wash-speaker').textContent=job.mission.customer;
+  $('wash-line').textContent='“'+result.line+'”';$('wash-tip').textContent=receipt||result.receipt;
+  $('back').textContent='View project';
+  const next=stops[adjacentStop(sceneConfig.selected,1)];
+  $('onward').textContent=next?'Next · '+next.title+' →':'Finish tour →';
+  $('wrap-actions').hidden=false;
+  if(!motion.matches)$('wash-ending').animate([{opacity:.2,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:290,easing:'ease-out'});
+  $('onward').focus({preventScroll:true});
+}
+$('onward').onclick=()=>{if(view==='surface'){soundscape.cue('beam');advanceTour()}};
+$('again').onclick=()=>{if(view==='surface')openSite(currentMission.variant)};
+function beginEpisode(m){
+  const kind=m.activity,start=performance.now();
+  const job={mission:m,kind,step:0,selected:[],changed:start,began:start,ending:'',departed:0,done:false,choice:'',flat:false};
+  const guests=['Pip','Iris','Bix'],fake=Math.floor(Math.random()*3);
+  const eyes=[2,1,3];
+  job.guest=()=>{const i=Math.min(2,job.step);return {name:guests[i],eyes:eyes[i],pass:i===fake?eyes[(i+1)%3]:eyes[i]}};
+  let timer=0,origin=null;
+  const title=$('job-title'),hint=$('job-hint');
+  const tag=$('job-tag'),stop=stops[sceneConfig.selected];
+  const progress=text=>tag.textContent=stop.title+'  /  '+text;
+  progress(m.title);title.textContent=m.brief;hint.textContent=m.hint;
+  assignment.classList.remove('no-stage');
+  job.dispose=()=>{clearInterval(timer);toolsLayer.replaceChildren();actions.replaceChildren();toolsLayer.onpointermove=toolsLayer.onpointerdown=toolsLayer.onpointerup=toolsLayer.onpointercancel=null;delete assignment.dataset.kind;};
+  assignment.dataset.kind=kind;toolsLayer.removeAttribute('aria-label');
+  job.finish=(outcome='left',success=false,receipt)=>{
+    if(job.ending)return;
+    job.ending=outcome;job.done=success;job.departed=performance.now();
+    clearInterval(timer);conclude(job,outcome,success,receipt);
+  };
+  job.skip=()=>job.finish(job.step&&m.endings.partial?'partial':'left');
+  job.price=now=>{
+    const t=(Math.max(0,now-job.began)/5200)%1;
+    return {t,cost:+(1+5*(.5+.5*Math.cos(2*Math.PI*t))).toFixed(2)};
+  };
+  function button(parent,text,fn,cls){
+    const el=document.createElement('button');el.type='button';el.textContent=text;
+    if(cls)el.className=cls;
+    el.onclick=()=>{if(episode===job&&!job.ending)fn(el);};
+    parent.append(el);return el;
+  }
+  function action(label,fn){return button(actions,label,fn)}
+  function target(label,x,y,size,fn,visible=false){
+    const b=button(toolsLayer,'',fn,'aim');
+    b.ariaLabel=label;
+    b.style.cssText='--x:'+x+';--y:'+y+';--size:'+size;
+    const name=document.createElement('i');name.textContent=label;if(!visible)name.className='sr-only-target';
+    b.append(name);return b;
+  }
+  function info(text,cls='clue'){
+    const el=document.createElement('div');el.className=cls;el.textContent=text;toolsLayer.append(el);return el;
+  }
+  function flash(){
+    if(!motion.matches)toolsLayer.animate([{background:'#efffffca'},{background:'transparent'}],{duration:370});
+  }
+  function advance(){
+    job.changed=performance.now();job.step++;soundscape.cue('sample');
+    toolsLayer.replaceChildren();actions.replaceChildren();build();
+    (toolsLayer.querySelector('button')||actions.querySelector('button'))?.focus({preventScroll:true});
+  }
+  function solve(text){job.choice=text;job.finish('win',true)}
+  function build(){
+    switch(kind){
+      case 'claim':
+        action('Flood',()=>{hint.textContent='No water damage here. What fell out of orbit?';job.choice='retry';});
+        action('Falling objects',()=>solve('claim'));break;
+      case 'dip': {
+        const buy=action('Buy',()=>{
+          const {t,cost}=job.quote;job.t=t;
+          const n=Math.max(2,Math.min(12,Math.floor(12/cost)));job.quantity=n;job.cost=cost;
+          const result=n>=9?'win':n>=4?'fair':'high';
+          job.finish(result,true,n+' chips · '+cost.toFixed(2)+' each');
+        });
+        buy.ariaLabel='Buy chips';
+        job.tick=now=>{job.quote=job.price(now);buy.textContent='Buy · '+job.quote.cost.toFixed(2)};job.tick(performance.now());break;
+      }
+      case 'camera':target('Photograph crack',.5,.06,2.36,()=>{flash();solve('snap')});break;
+      case 'tower':
+        if(!job.step)action('Climb ↑',advance);
+        else {
+          title.textContent='Mount the dish';hint.textContent='Tap the mount to connect the cabin.';
+          target('Install dish',0,.34,2.1,()=>solve('dish'));
+        }
+        break;
+      case 'call':action('Connect',()=>solve('call'));break;
+      case 'tasks':{
+        const parent=info('Launch rocket   ·   0 / 3','task-parent');
+        ['Seal the hatch','Fuel the engines','Pack the confetti'].forEach((text,i)=>{
+          const b=button(toolsLayer,text,el=>{
+            if(job.selected.includes(i))return;
+            job.selected.push(i);el.setAttribute('aria-pressed','true');
+            job.step++;job.changed=performance.now();
+            parent.textContent='Launch rocket   ·   '+job.step+' / 3';
+            soundscape.cue('sample');
+            if(job.step===3){parent.textContent='✓ Launch rocket   ·   3 / 3';job.finish('win',true,'✓ Launch rocket · 3/3')}
+          },'check-row');b.setAttribute('aria-pressed','false');
+          b.style.cssText='--x:0;--y:'+(1-i)*.99;
+        });break;
+      }
+      case 'flyer':
+        if(!job.step)target('Scan Lunar Disco',0,0,2.85,()=>{flash();advance()});
+        else {
+          title.textContent='Make a night of it';hint.textContent='Save the show and invite Rae in the demo app.';
+          const ticket=info('','ticket');
+          const logo=new Image();logo.src=m.logo;logo.alt='';
+          const brand=document.createElement('span');brand.append(logo,'Appearix');
+          const name=document.createElement('strong');name.textContent='Lunar Disco';
+          ticket.append(brand,name,'Sat · 9 PM   /   Caldera Stage');
+          action('Save & invite Rae',()=>solve('invite'));
+        }break;
+      case 'crow':
+        ['Key','Ring','Spoon'].forEach((name,i)=>{
+          target(name,(i-1)*2.15,-.35,1.72,el=>{
+            if(job.selected.includes(i))return;
+            job.selected.push(i);job.changed=performance.now();job.step++;el.hidden=true;progress(job.step+' / 3 collected');
+            soundscape.cue('sample');
+            if(job.step===3)job.finish('win',true);
+            else toolsLayer.querySelector('button:not([hidden])')?.focus({preventScroll:true});
+          });
+        });break;
+      case 'vote':
+        action('Vote no',()=>job.finish('no',true));action('Vote yes',()=>solve('yes'));break;
+      case 'door':{
+        const g=job.guest();toolsLayer.setAttribute('aria-label','Guest with '+g.eyes+' eyes');progress('Guest '+(job.step+1)+' / 3');
+        info(g.name+'’s pass  ·  '+g.pass+(g.pass===1?' eye':' eyes'));
+        const decide=block=>{
+          const good=block===(g.eyes!==g.pass);
+          job.selected.push(good?'ok':block?'wrong':'miss');
+          if(job.step<2){advance();hint.textContent=(good?'Correct. ':block?'That pass matched. ':'That was the fake! ')+(job.flat?'Guest has '+job.guest().eyes+' eyes.':'Compare the next guest’s eyes.');}
+          else {
+            const error=job.selected.find(v=>v!=='ok');
+            job.finish(error||'win',!error,job.selected.filter(v=>v==='ok').length+' / 3 correct');
+          }
+        };
+        action('Turn away',()=>decide(true));action('Let in',()=>decide(false));break;
+      }
+      case 'moon':
+        if(!job.step)target('Zoom in',.59,.36,1.35,advance);
+        else {title.textContent='Zoom in on the plaque';hint.textContent='One more tap to read the engraving.';target('Read plaque',0,0,2.24,()=>solve('moon'))}
+        break;
+    }
+  }
+  toolsLayer.replaceChildren();actions.replaceChildren();build();
+  toolsLayer.onpointerdown=e=>{
+    if((kind!=='call'&&kind!=='tower')||job.step||origin)return;
+    origin=[e.clientX,e.clientY,e.pointerId];toolsLayer.setPointerCapture(e.pointerId);
+  };
+  toolsLayer.onpointermove=e=>{
+    if(origin?.[2]!==e.pointerId||job.ending||job.step)return;
+    if(kind==='tower')job.pull=clamp((origin[1]-e.clientY)/(unit()*1.6),0,1);
+    else job.patch=[origin[0],origin[1],e.clientX,e.clientY];
+  };
+  toolsLayer.onpointercancel=()=>{origin=null;job.pull=0;job.patch=null};
+  toolsLayer.onpointerup=e=>{
+    if(origin?.[2]!==e.pointerId)return;
+    const [x,y]=origin;origin=null;job.patch=null;
+    if(job.ending||job.step)return;
+    if(kind==='tower'){if(y-e.clientY>unit()*.9)advance();else job.pull=0;}
+    if(kind==='call'&&(x-innerWidth/2)*(e.clientX-innerWidth/2)<0&&Math.abs(e.clientX-x)>unit()*1.95)solve('call');
+  };
+  job.fallback=()=>{
+    job.flat=true;assignment.classList.add('no-stage');
+    if(kind==='dip')timer=setInterval(()=>job.tick(performance.now()),50);
+    if(kind==='door')hint.textContent='Guest has '+job.guest().eyes+' eyes. Compare with the pass.';
+  };
+  return job;
+}
+
 function leaveSite(){
+  if(episode&&!episode.ending){episode.skip();return;}
   if(wash&&!wash.ending){wash.finish();return;}
   beamUp();
 }
@@ -1815,8 +2128,15 @@ function openSite(variant='main'){
   if(!stop?.id)return;
   currentMission=missionFor(stop,variant);stage=earned(currentMission);selectedStation=-1;beamFocus=false;choosing=false;feedback='';
   wash?.dispose();wash=null;
+  episode?.dispose();episode=null;bringNoteBack=false;
+  if(activities.includes(currentMission.activity)){
+    stage=0;episode=beginEpisode(currentMission);
+    transport('surface');
+    if(!scene?.available||document.body.classList.contains('surface-text-mode'))episode.fallback();
+    $('job-title').focus({preventScroll:true});return;
+  }
   if(currentMission.activity==='wash'){
-    noteIndex=0;stage=0;bringNoteBack=true;
+    noteIndex=0;stage=0;bringNoteBack=false;
     wash=createWash(currentMission);
     transport('surface');
     if(!scene?.available||document.body.classList.contains('surface-text-mode'))wash.fallback();
@@ -1838,7 +2158,7 @@ function beamDown(){
 }
 function beamUp(){
   if(view!=='surface')return;
-  if(bringNoteBack && currentMission.notes && (wash||stage===2)){
+  if(bringNoteBack && currentMission.notes && stage===2){
     showLog(sceneConfig.selected);
     showBridgeNote(currentMission.lead,currentMission.notes,noteIndex);
     savedReading=0;
@@ -1870,8 +2190,7 @@ $('try-landing').addEventListener('click',event=>{
   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
   useRoute(routes[0],0);
-  const featured=stops.findIndex(s=>s.id==='inspectmind');
-  travelTo(featured>0?featured:1,{land:true});
+  travelTo(1,{land:true});
 });
 $('mission-variant').addEventListener('change',e=>openSite(e.target.value));
 for(const el of document.querySelectorAll('[data-site-station]'))el.addEventListener('click',()=>selectStation(el.dataset.siteStation));
@@ -1986,9 +2305,15 @@ function updateRoute(index,traveling) {
 
 function setView(next) {
   if(next!=='surface' && wash){wash.dispose();wash=null;}
+  if(next!=='surface'&&episode){episode.dispose();episode=null;}
+  $('wrap-actions').hidden=true;assignment.hidden=!episode;
+  $('job-count').hidden=!(wash||episode);
+  if(wash||episode)updateJobCount();
   washJob.hidden=!wash;
-  document.body.toggleAttribute('data-washing',!!wash);
-  $('flight-deck').hidden=next==='intro'||!!wash;
+  washField.hidden=!wash;
+  if(!wash)delete washJob.dataset.outcome;
+  document.body.toggleAttribute('data-washing',!!(episode||wash));
+  $('flight-deck').hidden=next==='intro'||!!wash||!!episode;
   missionScreen.hidden=next!=='bridge' || Boolean(scene?.available);
   view = document.body.dataset.view = next;
   $('intro').hidden = $('ship-tag').hidden = next !== 'intro';
@@ -1996,8 +2321,8 @@ function setView(next) {
   $('surface-scan').hidden = next !== 'bridge' || !scene?.available;
   $('back').hidden=next==='intro';$('face-forward').hidden=true;
   $('back').textContent=next==='surface'?'Beam up':next==='flight'?'Exit flight':'Exit tour';
-  $('landing').hidden=next!=='surface'||!!wash;
-  if(wash)$('back').textContent='Skip job';
+  $('landing').hidden=next!=='surface'||!!wash||!!episode;
+  if(wash||episode)$('back').textContent='Skip job';
   if(next!=='surface'){$('sample-photo').removeAttribute('src');$('sample-photo').hidden=true;}
   if(next==='surface')document.body.style.setProperty('--field-photo','url("./starship/worlds/'+currentMission.biome+'.webp")');
   scene?.setView(next);checkpoint(next);writeRoute(next);soundscape.bed();
@@ -2063,11 +2388,12 @@ function returnToLaunch(finished=false) {
 $('face-forward').addEventListener('click',()=>scene?.faceForward());
 $('back').addEventListener('click',()=>view==='surface'?leaveSite():returnToLaunch());
 $('previous-stop').addEventListener('click', () => travelTo(adjacentStop(sceneConfig.selected,-1)));
-$('next-stop').addEventListener('click', () => {
+function advanceTour(){
   const next=adjacentStop(sceneConfig.selected,1);
   if(next===undefined)returnToLaunch(true);
   else travelTo(next);
-});
+}
+$('next-stop').addEventListener('click',advanceTour);
 $('route-stop').addEventListener('change', event => travelTo(Number(event.target.value),{direct:true}));
 $('stop-image').addEventListener('load', event => { event.target.hidden = !event.target.naturalWidth; });
 $('stop-image').addEventListener('error', event => { event.target.hidden = true; });
@@ -4784,11 +5110,11 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     for(const m of [graphite,ivory,paint,steel,stationBlue,reflector]){m.roughnessMap=finishMap;m.bumpMap=finishMap;m.bumpScale=.0036;}
     ivory.roughness=.51;graphite.metalness=.57;
     const uniforms={
-      photo:{value:null},photoMix:{value:0},topColor:{value:new T.Color(region.zenith)},air:{value:new T.Color(region.haze)},
+      fixedStage:{value:false},photo:{value:null},photoMix:{value:0},topColor:{value:new T.Color(region.zenith)},air:{value:new T.Color(region.haze)},
       soil:{value:new T.Color(region.soil)},crop:{value:0},seed:{value:(mission.seed%499)*.0031}
     };
     const projection=`
-      uniform sampler2D photo; uniform float photoMix,crop,seed; uniform vec3 topColor,air,soil;
+      uniform bool fixedStage; uniform sampler2D photo; uniform float photoMix,crop,seed; uniform vec3 topColor,air,soil;
       float hash(vec2 p){return fract(sin(dot(p,vec2(27.61,51.27)))*43758.394);}
       float noise2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
       vec3 landscape(vec3 dir){
@@ -4799,7 +5125,9 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         sky=mix(sky,air,clamp((cloud-.40)*1.6,0.,.42));sky+=vec3(.57,.31,.12)*pow(max(dot(v,normalize(vec3(-.82,.21,-.41))),0.),29.);
         vec3 far=mix(sky,mix(soil,air,.42),1.-smoothstep(ridge-.006,ridge+.001,alt));
         float u=.50+az*.57+crop, blend=(1.-smoothstep(.454,.548,abs(u-.5)))*photoMix;
-        vec2 uv=clamp(vec2(u,.535+tan(clamp(alt,-1.,1.))*1.06),.001,.999);
+        float vy=tan(clamp(alt,-1.,1.));
+        if(fixedStage)vy=.414*tanh(vy*2.55);
+        vec2 uv=clamp(vec2(u,.535+vy*1.06),.001,.999);
         return mix(far,texture2D(photo,uv).rgb*1.12,blend);
       }`;
     const sky=mesh(geometry(new T.SphereGeometry(218,48,26)),material(new T.ShaderMaterial({
@@ -4813,6 +5141,535 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     // Keep the work plane fixed while washing. At wrap, the camera can move
     // freely and the dirt stays attached to the bodywork in world coordinates.
     if(wash && mission.activity==='wash')return makeWashBay(wash);
+    if(episode)return buildEpisode(episode);
+    // A single three-dimensional stage is resident at a time. Fixed coordinates
+    // keep gesture targets lined up in portrait, landscape and all post effects.
+    function buildEpisode(job){
+      const {kind}=job,keys=new Set(),backdrop=group(),actors=group();
+      const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
+      const pink=luminous('#ff486c',1.85),lime=luminous('#70ffd4',1.6),gold=std('#ffb524',.24,.62);
+      const red=std('#e74124',.38,.36),indigo=std('#2059bd',.35,.4),cream=std('#fff4da',.42,.19);
+      const night=std('#101b2c',.48,.32),dark=luminous('#081226'),snow=luminous('#e3f8ff',1.36);
+      const soft=geometry(new T.RoundedBoxGeometry(1,1,1,3,.19));
+      const bead=geometry(new T.SphereGeometry(1,14,10));
+      const ball=(m,x,y,z,r,p=backdrop)=>mesh(bead,m,x,y,z,r,r,r,p);
+      const pod=(m,x,y,z,w,h,d,p=backdrop)=>mesh(soft,m,x,y,z,w,h,d,p);
+      const bar=(m,x,y,z,w,h,d,p=backdrop)=>block(m,x,y,z,w,h,d,p);
+      const pole=(p,m,x,y,z,r,h)=>tube(m,x,y,z,r,h,p);
+      const circle=geometry(new T.RingGeometry(.96,1.04,56));
+      const ring=(m,x,y,z,r,p=backdrop)=>mesh(circle,m,x,y,z,r,r,r,p);
+      function at(p,x,y,z){const a=group(p);a.position.set(x,y,z);return a;}
+      function canvasPanel(p,x,y,z,w,h,draw,res=512){
+        const [img,c]=textureCanvas(res,Math.round(res*h/w)),tex=surfaceTexture(img);
+        const mat=material(new T.MeshBasicMaterial({map:tex}));
+        const panel=mesh(planeGeo,mat,x,y,z,w,h,1,p);
+        function paint(){draw(c,img.width,img.height);tex.needsUpdate=true}
+        paint();return {panel,tex,paint};
+      }
+      function type(c,text,x,y,size,ink,width=900){
+        c.font='900 '+size+'px system-ui';c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';c.fillText(text,x,y,width);
+      }
+      function sign(p,x,y,z,w,h,text,ink='#affffb',bg='#102236'){
+        return canvasPanel(p,x,y,z,w,h,(c,W,H)=>{
+          c.fillStyle=bg;c.fillRect(0,0,W,H);
+          c.strokeStyle=ink;c.lineWidth=3;c.strokeRect(6,6,W-12,H-12);
+          type(c,text,W*.5,H*.49,H*.65,ink,W*.88);
+        }).panel;
+      }
+      function beam(m,x,y,z,w,h,r=0,p=backdrop){const a=bar(m,x,y,z,w,h,.055,p);a.rotation.z=r;return a;}
+      function spark(x,y,z,color,strength=4){
+        const l=new T.PointLight(color,strength,7);l.position.set(x,y,z);set.add(l);return l;
+      }
+      const rim=new T.DirectionalLight(0x8cdfff,3.6);rim.position.set(2,4,-6);set.add(rim);
+      set.environmentIntensity=1.07;sun.position.set(-6,7,6);sun.intensity=3.1;
+      const [haloImg,hc]=textureCanvas(96,96),gradient=hc.createRadialGradient(48,48,0,48,48,48);
+      gradient.addColorStop(0,'#ffffff98');gradient.addColorStop(.23,'#ffffff35');gradient.addColorStop(1,'#ffffff00');
+      hc.fillStyle=gradient;hc.fillRect(0,0,96,96);const hazeTex=surfaceTexture(haloImg);
+      function halo(p,x,y,z,r,color){
+        const a=new T.Mesh(planeGeo,material(new T.MeshBasicMaterial({map:hazeTex,color,transparent:true,depthWrite:false,blending:T.AdditiveBlending})));
+        a.scale.set(r,r,1);a.position.set(x,y,z);p.add(a);return a;
+      }
+      function deck(y=-1.7){
+        pavement.roughness=.38;bar(pavement,0,y-.14,0,44,.27,32);
+        for(let s of [-1,1]){
+          bar(steel,0,y+.13,-3,36,.26,.2);bar(graphite,0,y+.74,-3,34,.064,.07);
+          bar(blue,0,y+.71,-2.95,34,.018,.019);
+          for(let i=0;i<12;i++)bar(graphite,s*(1.2+i*1.85),y+.36,-3,.08,.75,.08);
+          for(let n=0;n<8;n++)bar(amber,s*(.45+n*.92),y+.005,2.1,.64,.01,.038);
+        }
+      }
+      function truss(x,y,z,h,w,p=backdrop){
+        for(const s of [-1,1]){
+          bar(steel,x+s*w/2,y,z,.092,h,.1,p);
+          for(let k=0;k+1<=h;k++)strut(p,[x+s*w/2,y-h/2+k,z],[x-s*w/2,y-h/2+k+1,z],.036,graphite);
+        }
+      }
+      // Local characters have articulated eyes, ear cups, jackets and a lighted core.
+      function local(p,x,y,z,coat,n=2,phones=false){
+        const a=at(p,x,y,z),head=at(a,0,.3,0);
+        pod(coat,0,-.68,-.03,1.15,.94,.84,a);pod(blackGlass,0,-.64,.36,.65,.37,.19,a);
+        for(let i=-1;i<=1;i++)bar(i===0?amber:blue,i*.15,-.66,.46,.08,.18,.02,a);
+        pole(a,steel,0,-.22,0,.3,.26);
+        pod(cream,0,0,0,1.63,1.24,1.21,head);pod(night,0,0,.295,1.53,1.06,.79,head);
+        pod(dark,0,0,.547,1.43,.95,.3,head);
+        for(let s of [-1,1]){
+          pod(coat,s*.697,-.63,0,.28,.74,.44,a).rotation.z=s*.23;
+          ball(graphite,s*.8,-1,.02,.19,a);
+          pod(phones?gold:coat,s*.846,0,0,.27,.6,.57,head);
+          pod(steel,s*.87,0,.235,.12,.47,.16,head);
+          if(phones)bar(night,s*.83,.34,0,.15,.72,.29,head);
+        }
+        if(phones){pod(blackGlass,0,.69,0,1.77,.19,.32,head);strut(head,[.89,-.16,.13],[.4,-.43,.84],.036,steel);
+          pod(rubber,.35,-.43,.84,.22,.14,.17,head);}
+        else {strut(head,[.47,.49,0],[.65,.97,0],.036,steel);ball(amber,.65,.97,0,.105,head);halo(head,.65,.97,.05,.49,'#ffa142')}
+        for(let i=0;i<n;i++)pod(lime,(i-(n-1)/2)*.4,.078,.716,.166,.334,.072,head);
+        bar(blue,0,-.235,.714,.29,.053,.073,head);
+        batch(a);return {a,head};
+      }
+      function bird(p,x,y,z,black=false){
+        const a=at(p,x,y,z),feather=black?night:ivory;
+        mesh(globe,feather,0,0,0,.43,.41,.59,a);
+        mesh(globe,black?graphite:steel,.03,.34,.31,.337,.356,.354,a);
+        for(let s of [-1,1]){
+          ball(rubber,s*.18,.39,.597,.081,a);ball(snow,s*.194,.417,.662,.023,a);
+          mesh(bead,black?blackGlass:stationBlue,s*.32,0,-.06,.15,.32,.48,a);
+          pod(paint,s*.144,-.37,.09,.11,.091,.37,a);
+        }
+        mesh(geometry(new T.CylinderGeometry(0,.108,.38,8)),gold,.023,.288,.775,1,1,1,a).rotation.x=Math.PI/2;
+        pod(feather,0,.07,-.56,.36,.09,.57,a).rotation.x=.34;batch(a);return a;
+      }
+      function particles(confetti=false){
+        const nodes=[];
+        for(const mat of confetti?[pink,lime,blue,amber,snow]:[snow]){
+          const n=confetti?29:225;
+          const inst=new T.InstancedMesh(confetti?box:bead,mat,n);inst.frustumCulled=false;set.add(inst);
+          nodes.push([inst,Array.from({length:n},()=>[rand(),rand(),rand(),rand()])]);
+        }
+        const dummy=new T.Object3D();
+        return (t,done)=>{
+          for(const [inst,coords] of nodes){
+            inst.visible=!confetti||done;
+            if(!inst.visible)continue;
+            coords.forEach(([a,b,c,d],i)=>{
+              dummy.position.set((a-.5)*15+.35*Math.sin(t+16*c),5.3-11*((b+t*(confetti?.36:.09)*(.65+d))%1),c*10-6);
+              dummy.rotation.set(t*5+a*8,t*3+c*8,t*3);if(confetti)dummy.scale.set(.063,.17,.022);else dummy.scale.setScalar(.008+d*.016);
+              dummy.updateMatrix();inst.setMatrixAt(i,dummy.matrix);
+            });inst.instanceMatrix.needsUpdate=true;
+          }
+        };
+      }
+      const cut={x:0,y:0,z:0};let animate=()=>{};
+      const billboard=kind==='claim'||kind==='flyer'||kind==='door'||kind==='dip';
+      if(billboard)for(const s of [-1,1]){
+        truss(s*4.55,.3,-3,9,.47);
+        bar(s===1?pink:blue,s*4.3,.45,-2.92,.041,8,.04);
+        halo(backdrop,s*4.3,1,-2.89,1.8,s===1?'#ff255c':'#39ceff');
+      }
+      if(kind==='claim'){
+        deck(-2);
+        // A broken roof, spinning solar wings and a still-open diner.
+        const building=at(backdrop,0,-.96,-1.65);
+        bar(cream,0,0,0,7,2,2.26,building);
+        for(let i=-3;i<=3;i++){
+          bar(blackGlass,i*.927,0,1.15,.82,1.47,.06,building);
+          bar(amber,i*.927,.51,1.2,.69,.053,.05,building);
+          bar(red,i*.927,-.4,1.36,.68,.44,.1,building);
+        }
+        for(const s of [-1,1]){
+          pod(red,s*2.37,1,.1,3,.37,2.6,building);
+          bar(pink,s*2.37,1.08,1.41,3,.038,.04,building);
+          bar(amber,s*2.37,.94,1.41,3,.038,.04,building);
+        }
+        for(let i=0;i<13;i++)bar(steel,rand()*2-1,.2,rand()-.96,.18,.28+rand()*.77,.2).rotation.z=rand()*2-1;
+        sign(backdrop,-2.28,.727,-.98,2.45,.81,'DINER','#ffecbc','#b9232b').rotation.z=.084;
+        const sat=at(actors,.47,.86,.04);sat.rotation.z=-.54;
+        pole(sat,gold,0,0,0,.55,1.52);
+        for(const y of [-.7,-.4,.5,.66])pole(sat,steel,0,y,0,.57,.087);
+        for(const s of [-1,1]){
+          bar(steel,s*1.27,0,0,1.9,.135,.11,sat);
+          bar(indigo,s*1.64,0,0,1.83,1.06,.11,sat);
+          for(let j=-2;j<=2;j++)bar(steel,s*1.64+j*.443,0,.068,.032,1.07,.024,sat);
+          for(let j=-2;j<=2;j++)bar(steel,s*1.64,j*.26,.068,1.81,.024,.024,sat);
+        }
+        const beacon=at(sat,0,.922,0);
+        pod(cream,0,0,0,1.02,.17,.7,beacon);ball(pink,.4,.171,0,.11,beacon);halo(beacon,.4,.19,.1,.72,'#fd4466');
+        const vendor=local(actors,-1.84,-.57,1.37,red);vendor.a.scale.setScalar(.84);
+        const paid=sign(actors,.8,-.5,1.64,2.55,.842,'COVERED','#9affc5');paid.rotation.z=.16;
+        animate=(t,a,out,win)=>{beacon.rotation.y=t*3.4;vendor.head.rotation.z=win?.12:-.23+.05*Math.sin(t*2);
+          vendor.a.rotation.y=win?.1:.58;paid.visible=win;const pop=1+.42*Math.exp(-8*out);paid.scale.set(2.55*pop,.84*pop,1);cut.z=a*.83;};
+      }
+      if(kind==='dip'){
+        deck();
+        const cabinet=at(backdrop,0,.34,-.21);
+        pod(night,0,0,0,6.52,3.66,.51,cabinet);
+        for(let s of [-1,1]){
+          bar(lime,s*3.12,0,.23,.045,3.19,.06,cabinet);
+          bar(steel,s*2,-1.99,-.12,.3,1.23,.41,cabinet);
+        }
+        let quoted=job.price(job.began),last=0;
+        const display=canvasPanel(cabinet,0,.05,.28,5.94,3.12,(c,w,h)=>{
+          c.fillStyle='#081826';c.fillRect(0,0,w,h);
+          type(c,'CHIP / CR',139,56,39,'#fcce62');type(c,quoted.cost.toFixed(2),w-137,54,63,'#b2fff2');
+          for(let i=0;i<7;i++){c.fillStyle='#214453';c.fillRect(45,120+i*43,w-90,2)}
+          const X=t=>48+t*(w-96),Y=t=>120+(1-Math.cos(t*Math.PI*2))*129;
+          c.lineJoin='round';c.lineWidth=9;
+          for(const pass of [false,true]){
+            c.strokeStyle=pass?'#62fdd0':'#3e707d';c.beginPath();
+            for(let j=0;j<=160;j++){const t=j/160*(pass?quoted.t:1);c.lineTo(X(t),Y(t))}
+            c.stroke();
+          }
+          c.fillStyle='#fdf9b9';c.beginPath();c.arc(X(quoted.t),Y(quoted.t),17,0,7);c.fill();
+          type(c,'DIP',w*.5,h-72,32,'#fff2b3');
+        },896);
+        display.tex.generateMipmaps=false;display.tex.minFilter=T.LinearFilter;
+        const bowl=at(actors,0,-1.26,1);
+        mesh(geometry(new T.CylinderGeometry(1.184,.68,.59,32)),red,0,0,0,1,1,1,bowl);
+        pole(bowl,cream,0,.285,0,1.205,.092);pole(bowl,paint,0,.343,0,1.1,.043);
+        const chips=[];
+        for(let i=0;i<12;i++){
+          const a=i*2.4,r=i<7?.71:.35;
+          const chip=mesh(geometry(new T.CylinderGeometry(.423,.42,.08,3)),gold,Math.cos(a)*r,.53+i*.046,Math.sin(a)*r,1,1,1,bowl);
+          chip.rotation.set(1.33,a,.32);chips.push(chip);
+        }
+        sign(bowl,0,-.02,1.07,1.29,.29,'CHIPS','#941516','#fff4cb');
+        animate=(t,a,out,win,now)=>{
+          if(!job.ending&&now-last>46){
+            job.tick(now);quoted=job.quote;display.paint();last=now;
+          }
+          bowl.position.y=-1.48+.79*a;bowl.rotation.y=.14*Math.sin(t*2);
+          chips.forEach((chip,i)=>{chip.visible=win&&i<job.quantity;chip.position.y=.54+i*.041+4*(1-smooth(i*.035,.42+i*.035,out))});
+          cut.z=a*1.34;
+        };
+      }
+      if(kind==='camera'){
+        // The fracture is cut into a rough concrete beam. Rivets, pipes and
+        // the opposite abutment frame the inspection, with the harbor below.
+        for(const x of [-5.9,5.9]){
+          bar(grit,x,-3.55,-2,1.51,10.5,3.1);
+          for(let i=0;i<6;i++)bar(graphite,x,-i*1.13,-.41,1.52,.041,.12);
+        }
+        for(let i=0;i<6;i++){
+          const z=-i*2.3;
+          bar(grit,0,1.29,z,32,.64,1.87);bar(steel,0,1,z+.955,32,.096,.13);
+          bar(grit,0,0,z,32,1.93,.88);
+          bar(graphite,0,-.98,z,32,.122,1.18);
+        }
+        for(const s of [-1,1]){
+          const x=s*3.16;
+          bar(steel,x,0,.48,.63,1.95,.11);
+          for(const i of [-1,1])for(let j=-2;j<=2;j++)ball(graphite,x+i*.189,j*.36,.55,.064);
+        }
+        for(const y of [1.27,1.58])strut(backdrop,[-16,y,1.05],[16,y,1.05],.107,paint);
+        for(let i=-8;i<9;i++)bar(steel,i*1.47,1.45,1.07,.083,.699,.312);
+        canvasPanel(backdrop,0,0,.45,6.19,1.912,(c,w,h)=>{
+          c.fillStyle='#9e9993';c.fillRect(0,0,w,h);c.globalAlpha=.68;c.drawImage(finishes.wear,0,0,w,h);c.globalAlpha=1;
+          for(let j=0;j<86;j++){c.fillStyle='rgba(58,44,38,'+rand()*.12+')';c.fillRect(rand()*w,0,rand()*20,h*rand())}
+          c.lineJoin='round';
+          const crack=(x,y,n,dx,dy,r)=>{
+            c.beginPath();c.moveTo(x,y);
+            for(let i=0;i<n;i++){x+=dx+(rand()-.5)*27;y+=dy+(rand()-.5)*13;c.lineTo(x,y)}
+            for(const [color,l] of [['#756659',r*2.3],['#211d22',r]]){c.lineWidth=l;c.strokeStyle=color;c.stroke()}
+          };
+          crack(w*.627,-4,32,-3.8,10.3,7);crack(w*.582,132,16,-9,4.8,3);crack(w*.57,157,12,6.6,6,2);
+        },1024);
+        sign(backdrop,-1.87,.25,.475,1.06,.47,'B–17','#18252d','#efbf64');
+        for(let i=-5;i<=5;i++) {
+          const x=i*2;
+          bar(grit,x,2.444,-1.81,2.02,.24,6.48);
+          bar(graphite,x,2.08,-1.81,.32,.67,6.38);
+          bar(steel,x,1.782,-1.81,.52,.07,6.38);
+        }
+        const pigeon=bird(actors,0,0,0);
+        const mark=ring(lime,.48,.05,.557,.823,actors);mark.scale.y=.935;
+        const rail=at(backdrop,0,-2.48,1);
+        bar(paint,0,0,0,26,.126,.11,rail);for(let i=-4;i<=4;i++)bar(rubber,i*1.91,-1,0,.104,2,.09,rail);
+        animate=(t,a,out,win)=>{
+          pigeon.position.set(-1.49+.28*a,-4.24+3.45*a,2.03);pigeon.rotation.y=.46;pigeon.rotation.z=.2+Math.sin(t*5)*.073;
+          mark.visible=win;cut.z=a*1.37;
+        };
+      }
+      if(kind==='tower'){
+        const snowing=particles(),post=at(actors,0,0,0);
+        truss(0,-5,-.3,13,2.39,post);
+        for(let s of [-1,1]){
+          bar(red,s*.654,-4.38,.04,.104,10.59,.13,post);
+          bar(steel,s*1.29,-4,-.35,.12,11,.131,post);
+          ball(pink,s*1.29,1.6,-.35,.102,post);halo(post,s*1.29,1.6,-.3,.84,'#f92741');
+        }
+        for(let i=0;i<22;i++)bar(steel,0,.73-.482*i,.11,1.3,.12,.13,post);
+        const mount=group(post);bar(night,0,.27,.06,1.18,.94,.23,mount);ring(amber,0,.34,.213,.32,mount);
+        const dish=at(actors,0,.37,.32);
+        const ceramic=std('#e7f5ff',.54,.15);ceramic.side=T.DoubleSide;
+        mesh(geometry(new T.SphereGeometry(1.03,40,22,0,tau,0,Math.PI*.485)),ceramic,0,0,0,1,.36,1,dish).rotation.x=-Math.PI/2;
+        ring(steel,0,0,0,1.03,dish);strut(dish,[0,-.94,0],[0,0,.79],.064,graphite);ball(blue,0,0,.749,.154,dish);
+        const home=at(actors,3.19,-1.39,-3.7),lights=group(home);
+        bar(paint,0,0,0,3.5,2.7,2.3,home);
+        for(let i=-5;i<=5;i++)bar(rubber,0,i*.25,1.14,3.45,.023,.074,home);
+        for(let s of [-1,1]){
+          bar(cream,s*.961,1.6,0,2.42,.32,2.88,home).rotation.z=-s*.483;
+          for(let i=0;i<9;i++)ball([pink,blue,amber,lime][i%4],s*(.11+i*.227),1.9-i*.121,1.4,.085,lights);
+          bar(amber,s*.93,.18,1.19,.78,.87,.045,home);
+          bar(steel,s*.93,.18,1.24,.05,.9,.08,home);
+        }
+        bar(night,0,-.43,1.22,.69,1.89,.17,home);
+        const wifi=at(home,0,2.58,1);
+        for(let i=0;i<3;i++)mesh(geometry(new T.RingGeometry(.36+.35*i,.51+.35*i,42,1,0,1.76)),lime,0,0,0,1,1,1,wifi).rotation.z=.69;
+        ball(lime,0,0,0,.122,wifi);
+        const video=at(actors,2.92,-.24,-.16);
+        pod(graphite,0,0,0,2.45,1.95,.19,video);bar(dark,0,0,.1,2.28,1.78,.03,video);
+        const granny=local(video,0,-.1,.32,red,2,true);granny.a.scale.setScalar(.64);
+        sign(video,0,-.77,.87,1.96,.31,'● LIVE  /  GRAN','#affff4');
+        mesh(globe,cream,0,-2.81,0,3.91,1.57,3.92,home);mesh(globe,grit,0,-4.97,0,3.87,3.5,3.81,home);batch(post);batch(home);
+        animate=(t,a,out,win,now)=>{
+          let climb=lerp((job.pull||0)*.86,1,job.step?smooth(0,.64,(now-job.changed)/1000):0);if(motion.matches)climb=+!!job.step;
+          post.position.y=4.15*(1-climb);home.position.y=-1.52-4.15*(1-climb);
+          mount.visible=!win;dish.visible=video.visible=wifi.visible=lights.visible=win;
+          dish.rotation.set(-.37,.63*a,.21);dish.position.z=.88+2*(1-smooth(0,.55,out));
+          cut.x=win?a*1.47:0;video.scale.setScalar(.001+a*.999);granny.head.rotation.z=.13*Math.sin(t*6);snowing(t);
+        };
+      }
+      if(kind==='call'){
+        deck();
+        const rooms=[];
+        for(let s of [-1,1]){
+          const booth=at(actors,1.71*s,0,0);
+          pod(night,0,0,-.85,3.25,3.58,.67,booth);
+          bar(s<0?indigo:red,0,0,-.59,2.97,3.33,.32,booth);
+          for(let j=-4;j<=4;j++)bar(s<0?blue:amber,0,j*.33,-.415,2.75,.024,.03,booth);
+          sign(booth,0,1.42,-.32,2.03,.34,s<0?'01   /   PIP':'02   /   PIX');
+          const caller=local(booth,0,-.23,.12,s<0?indigo:red,2,true);
+          const desk=pod(graphite,0,-1.39,.41,3.21,.48,1.34,booth);
+          bar(s<0?blue:amber,0,-1.21,1.1,2.89,.031,.022,booth);
+          rooms.push({booth,caller,s});
+        }
+        const wall=at(actors,0,0,0);
+        bar(steel,0,0,0,.19,5.5,3.63,wall);bar(amber,0,0,1.83,.071,5.48,.026,wall);
+        const line=at(actors,0,-.74,1.88);
+        const patch=bar(lime,0,0,2.46,1,.043,.04,actors);
+        for(let i=0;i<17;i++)bar(lime,(i-8)*.097,0,0,.046,.2+.26*Math.cos(i)**2,.025,line);
+        animate=(t,a,out,win)=>{
+          patch.visible=!!job.patch;
+          if(job.patch){
+            const [x,y,u,v]=job.patch,scale=(11-2.46)/11/unit();
+            patch.position.x=(x+u-innerWidth)*.5*scale;patch.position.y=(innerHeight*.42-(y+v)*.5)*scale;
+            patch.scale.x=Math.hypot(u-x,v-y)*scale;patch.rotation.z=Math.atan2(y-v,u-x);
+          }
+          wall.position.y=a*16;line.visible=win;line.scale.y=1+.49*Math.sin(t*15);
+          rooms.forEach(({caller,s,booth})=>{
+            caller.head.rotation.z=.085*Math.sin(2*t+s);caller.a.rotation.y=-s*(.15+a*.97);
+            booth.position.x=s*(1.71-a*.245);
+          });cut.z=a*1.16;
+        };
+      }
+      if(kind==='tasks'){
+        deck();
+        for(let s of [-1,1]){
+          truss(s*2.92,.15,-.6,6,.81);
+          for(let j=0;j<4;j++)bar(j%2?red:cream,s*2.96,j-1,-.52,.74,.444,.3);
+          bar(amber,s*2.53,1,-.48,.055,5,.055);
+          halo(backdrop,s*2.51,.79,-.47,1.5,'#ffc148');
+        }
+        const rocket=at(actors,0,.17,-.86);rocket.scale.setScalar(.87);
+        pole(rocket,cream,0,0,0,.735,2.93);
+        mesh(geometry(new T.CylinderGeometry(0,.74,1.36,32)),red,0,2.14,0,1,1,1,rocket);
+        pole(rocket,red,0,-1.18,0,.77,.38);pole(rocket,graphite,0,-1.57,0,.51,.36);
+        ring(graphite,0,.644,.709,.372,rocket);ball(blackGlass,0,.644,.528,.396,rocket);
+        for(const s of [-1,1])pod(red,s*.877,-1.07,0,.42,1.02,.4,rocket).rotation.z=.35*s;
+        const flame=at(rocket,0,-1.61,0);
+        mesh(geometry(new T.CylinderGeometry(0,.42,2.61,20)),amber,0,-1.36,0,1,1,1,flame).rotation.x=Math.PI;
+        halo(flame,0,-.68,0,3,'#ff7d34');
+        const rain=particles(true);
+        animate=(t,a,out,win)=>{
+          rain(t,win);flame.visible=win;flame.scale.y=.8+.2*Math.sin(36*t);
+          rocket.position.y=win?.13+smooth(.23,2.25,out)*5.88:.18;cut.y=win?3.76*smooth(.4,2.3,out):0;
+          cut.z=-a*1.98;
+        };
+      }
+      if(kind==='flyer'){
+        deck(-2.07);
+        bar(steel,0,0,-.51,9.35,4.91,.27);
+        bar(graphite,0,0,-.31,9,4.61,.14);
+        bar(amber,0,2.31,-.128,9.35,.041,.04);
+        const inks=['#eda958','#b9ff54','#ff557a','#66e4ff','#e1acff'];
+        const names=['JET JAZZ','NEON RUN','LUNAR DISCO','NIGHT SWIM','ORBIT CLUB'];
+        const posters=[];
+        for(let i=0;i<5;i++){
+          const x=(i-2)*2.294;
+          const p=at(actors,x,(i%2)*.28-.15,i===2?.023:-.08);p.rotation.z=i===2?.04:(i%2?.102:-.112);
+          const accent=inks[i];
+          canvasPanel(p,0,0,0,2.35,3.47,(c,w,h)=>{
+            c.fillStyle=accent;c.fillRect(0,0,w,h);c.fillStyle='#141125';c.fillRect(15,15,w-30,h-30);
+            type(c,'A P P E A R I X    /    0'+(i+1),w/2,49,26,accent);
+            c.save();c.translate(255,313);c.rotate(-.39);
+            for(let j=0;j<15;j++){
+              c.beginPath();c.ellipse(0,0,181,16+j*11,0,0,tau);c.strokeStyle=j%2?'#fbebb7':accent;c.lineWidth=4;c.stroke();
+            }
+            c.fillStyle=accent;c.beginPath();c.arc(0,0,89,0,tau);c.fill();
+            c.fillStyle='#171532';c.beginPath();c.arc(32,-26,76,0,tau);c.fill();c.restore();
+            type(c,names[i].split(' ')[0],255,531,94,'#fff9df',456);
+            type(c,names[i].split(' ')[1],255,625,96,accent,456);
+            type(c,'SAT   21:00    ★    CALDERA',255,707,27,'#fff8ec');
+          });posters.push(p);
+        }
+        const scanner=bar(lime,0,0,.086,2.35,.032,.021,actors);
+        const mark=sign(actors,0,0,.69,3.63,.81,'✓  YOU + RAE','#18212f','#baff93');mark.rotation.z=.17;
+        animate=(t,a,out,win)=>{scanner.visible=!job.step&&!job.ending&&!motion.matches;scanner.position.y=1.5*Math.sin(t*3);mark.visible=win;cut.z=a*1.12;posters[2].position.z=.023+.035*Math.sin(2*t);};
+      }
+      if(kind==='crow'){
+        deck(-1.65);
+        const crow=bird(actors,0,.83,0,true);
+        const loot=[];
+        for(let i=0;i<3;i++){
+          const x=(i-1)*2.15;
+          const box=at(backdrop,x,-1.41,.11);
+          pod(night,0,0,0,1.78,.75,1.58,box);bar(steel,0,.32,0,1.82,.079,1.58,box);
+          bar(blue,0,.27,.811,1.76,.031,.042,box);
+          const item=at(actors,x,-.35,0);
+          if(i===0){
+            mesh(geometry(new T.RingGeometry(.175,.327,32)),gold,-.31,0,0,1,1,1,item);
+            pod(gold,.22,0,0,.77,.118,.135,item);
+            for(let j=0;j<2;j++)bar(gold,.3+j*.2,-.105,0,.095,.19,.146,item);
+          }else if(i===1){
+            mesh(geometry(new T.RingGeometry(.245,.397,32)),gold,0,-.09,0,1,1,1,item);
+            mesh(geometry(new T.SphereGeometry(.216,5,3)),blue,0,.33,0,1,1,1,item);
+          }else{
+            pod(steel,.19,0,0,.89,.136,.122,item);
+            mesh(globe,cream,-.31,0,0,.312,.215,.133,item);
+          }
+          halo(item,0,0,-.3,1.41,'#ffef93');loot.push(item);
+        }
+        const coin=at(actors,0,0,1);
+        pole(coin,gold,0,0,0,.71,.158).rotation.x=Math.PI/2;
+        ring(amber,0,0,.08,.634,coin);sign(coin,0,0,.09,.89,.42,'PRE','#372104','#ffd267');
+        halo(coin,0,0,-.34,2.7,'#ffd43d');
+        animate=(t,a,out,win,now)=>{
+          const i=job.selected.at(-1)??1,age=(now-job.changed)/1000;
+          const dive=job.step&&!motion.matches?Math.sin(Math.PI*clamp(age/.57,0,1)):0;
+          crow.position.set((i-1)*2.15*dive-1.1*a,.844+.07*Math.sin(3*t)-.946*dive-.75*a,.06+.45*a);
+          crow.rotation.y=-.45+.31*Math.sin(2*t);crow.rotation.x=.68*dive;
+          loot.forEach((p,i)=>{p.rotation.z=.29*Math.sin(t*1.8+i)+.27;p.visible=!job.selected.includes(i)});
+          coin.visible=win;coin.position.set(.45,.2+Math.sin(3*t)*.057,.91);coin.rotation.y=.56*Math.sin(t*4);cut.z=1.39*a;
+        };
+      }
+      if(kind==='vote'){
+        deck(-2);
+        for(const s of [-1,1])for(let i=0;i<6;i++){
+          const x=s*(3.12+i*2.38);
+          pole(backdrop,cream,x,.1,-2,.46,5.31);
+          for(const y of [-1.6,2.43])pole(backdrop,gold,x,y,-2,.61,.23);
+          bar(indigo,x+s*1.07,.45,-2,.96,3.65,.1);
+          ring(amber,x+s*1.07,.57,-1.93,.37);
+        }
+        bar(ivory,0,2.97,-2,37,.58,2.9);
+        const chair=local(actors,0,.44,0,indigo);
+        pod(blackGlass,0,-1.13,.9,2.77,1.61,1.23);
+        for(let i=-6;i<=6;i++)bar(paint,i*.201,-1.16,1.56,.16,1.37,.11);
+        ring(amber,0,-.97,1.66,.375);
+        bar(steel,0,-.34,.95,3.04,.119,1.46);
+        sign(backdrop,0,-.947,1.7,1.6,.424,'BILL 404','#ffdb88');
+        for(const s of [-1,1]){
+          strut(backdrop,[-1.06*s,-.3,1],[-.728*s,.04,.88],.026,rubber);
+          ball(graphite,-.72*s,.045,.883,.094);
+        }
+        const tally=at(actors,0,0,0);
+        const yes=sign(tally,0,1.82,0,3.15,.6,'YES   51 : 50','#86ffd6');
+        const no=sign(tally,0,1.82,0,3.15,.6,'NO   51 : 50','#ffbda4');
+        animate=(t,a,out,win)=>{
+          yes.visible=job.ending==='win';no.visible=job.ending==='no';
+          chair.head.rotation.y=.307*Math.sin(t*1.52);chair.head.rotation.x=.13*Math.sin(t*7)*(win?1:.27);
+          cut.z=a*.9;
+        };
+      }
+      if(kind==='door'){
+        deck(-2);
+        spark(-2,1.65,1.66,0xff2560,10);
+        for(const s of [-1,1]){
+          for(let i=0;i<5;i++){
+            const p=at(backdrop,0,0,-1-i*1.88);
+            bar(i%2?blue:pink,s*2.33,0,0,.077,5.04,.087,p);
+            bar(i%2?blue:pink,s*1.21,2.36,0,2.39,.087,.093,p);
+          }
+          for(let j=0;j<4;j++){
+            const x=s*(1.91+j*.884);
+            pole(backdrop,gold,x,-1.29,1.43,.075,1.68);ball(gold,x,-.48,1.43,.151);
+            if(j<3)for(let n=0;n<8;n++)strut(backdrop, [x+s*.11*n,-.56-.26*Math.sin(n*Math.PI/8),1.43],
+              [x+s*.11*(n+1),-.56-.26*Math.sin((n+1)*Math.PI/8),1.43],.053,red);
+          }
+        }
+        sign(backdrop,0,2.012,-1.3,3.18,.55,'E C L I P S E','#ffbfd3');
+        const row=[red,indigo,gold].map((m,i)=>local(actors,0,0,0,m,[2,1,3][i]));
+        animate=(t,a,out,win,now)=>{
+          const entry=job.step&&!motion.matches?smooth(0,.3,(now-job.changed)*.001):1;
+          row.forEach(({a:p,head},i)=>{
+            const j=i-job.step;p.visible=j>=0;
+            p.position.set(j===0?.47*(1-entry):j===1?1.68:-1.68,j===0?.012:-.21,j===0?.81-1.39*(1-entry):-3-j*1.21);
+            p.scale.setScalar(j===0?1.21:.9);
+            head.rotation.y=Math.sin(t*1.75+i)*.145;head.rotation.z=a*(win?.3:-.23);
+            p.rotation.y=j===0?0:j===1?-.52:.52;
+          });
+          cut.z=.95*a;
+        };
+      }
+      if(kind==='moon'){
+        // An actual spherical relief map, seen through the observatory optics.
+        const globeStage=at(actors,0,0,0);
+        const [map,c]=textureCanvas(1536,768);c.fillStyle='#adafae';c.fillRect(0,0,1536,768);
+        for(let j=0;j<4600;j++){
+          const x=rand()*1536,y=rand()*768,r=1.1+rand()**8*38;
+          const g=c.createLinearGradient(x-r,y-r,x+r,y+r);g.addColorStop(0,'#434858');g.addColorStop(.6,'#a3a4a1');g.addColorStop(1,'#f4f1e6');
+          c.fillStyle=g;c.globalAlpha=.21+rand()*.44;c.beginPath();c.ellipse(x,y,1.3*r,r,0,0,tau);c.fill();
+        }
+        c.globalAlpha=.22;c.drawImage(finishes.wear,0,0,1536,768);
+        const moonTex=surfaceTexture(map);
+        const rock=material(new T.MeshStandardMaterial({map:moonTex,bumpMap:moonTex,bumpScale:.088,roughness:.89}));
+        mesh(geometry(new T.SphereGeometry(1.95,72,48)),rock,0,0,0,1,1,1,globeStage);
+        const site=at(globeStage,.489,.296,1.878);site.rotation.y=.25;site.rotation.x=-.16;
+        const message=sign(site,0,0,.016,.647,.25,'MADE ON EARTH','#162538','#ffe3a2');
+        ring(amber,0,0,.017,.356,site);
+        sun.position.set(-11,3,2);sun.intensity=4.49;
+        const scope=at(actors,0,0,2.5);
+        mesh(geometry(new T.RingGeometry(2.04,28,72)),dark,0,0,0,1,1,1,scope);
+        for(let i=0;i<60;i++){
+          const a=tau*i/60;beam(i%5?blue:amber,1.901*Math.cos(a),1.901*Math.sin(a),0,.016,i%5?.057:.128,a+Math.PI*.5,scope);
+        }
+        ring(graphite,0,0,0,2.044,scope);batch(scope);
+        const stars=at(actors,0,0,-6);bar(dark,0,0,-1.5,64,64,.04,stars);
+        for(let i=0;i<680;i++)ball(i%4?blue:snow,(rand()-.5)*32,(rand()-.5)*30,0,rand()**3*.021+.005,stars);
+        batch(stars);
+        animate=(t,a,out,win,now)=>{
+          const zoom=job.step?(motion.matches?1:smooth(0,.75,(now-job.changed)/1000)):0;
+          const scale=1+1.18*zoom+(win?3.17*a:0);
+          globeStage.position.set(-.489*zoom*scale,-.296*zoom*scale,-1.878*(scale-1));
+          globeStage.scale.setScalar(scale);message.visible=!!zoom;
+          scope.position.z=2.55;
+        };
+      }
+      flattenStatic(backdrop);
+      uniforms.fixedStage.value=true;
+      let last=performance.now(),shadowStamp=0;
+      function update(elapsed,now){
+        const dt=clamp((now-last)/1000,0,.12);last=now;
+        const out=job.ending?(motion.matches?3:Math.max(0,(now-job.departed)/1000)):0;
+        const a=smooth(.04,1.32,out);
+        animate(motion.matches?0:elapsed,a,out,job.done,now);
+        const w=viewportWidth,h=viewportHeight;
+        lens.position.set(cut.x,cut.y,11-cut.z);
+        lens.aspect=w/h;lens.fov=T.MathUtils.radToDeg(2*Math.atan(h/(22*Math.min(w/7.4,h/6.45))));
+        lens.updateProjectionMatrix();lens.projectionMatrix.elements[9]=-.16;
+        lens.projectionMatrixInverse.copy(lens.projectionMatrix).invert();lens.updateMatrixWorld();
+        sky.position.copy(lens.position);
+        if(uniforms.photo.value)uniforms.photoMix.value=motion.matches?1:Math.min(1,uniforms.photoMix.value+dt*4.1);
+        sun.castShadow=quality.shadow&&kind!=='moon';
+        if(now-shadowStamp>160 && (out>0&&out<2.5||job.changed>shadowStamp)){sun.shadow.needsUpdate=true;shadowStamp=now;}
+      }
+      function dispose(){
+        released=true;vista.onload=null;for(const image of pendingImages)image.onload=null;
+        set.traverse(obj=>{if(obj.isInstancedMesh)obj.dispose()});
+        sun.shadow.dispose();for(const item of [...assets,...materials,...shapes])item.dispose();
+      }
+      return {set,lens,update,keys,dispose,key:mission.key,overview(){},look(){},zoom(){},hit(){return false},walkTo(){}};
+    }
+
     function makeWashBay(job){
       const keys=new Set(),car=group(),yard=group(),V=(...xyz)=>new T.Vector3(...xyz);
       const home=V(4.65,2.12,7.65),focus=V(0,.75,0),range=home.distanceTo(focus);
@@ -5904,7 +6761,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     activeView=next;refocusGlass=false;
     canvas.classList.remove('targeting','dragging');
     canvas.dataset.camera=next==='surface'?'surface':next==='bridge'?'bridge':'exterior';
-    if(site && (next!=='surface'||site.key!==currentMission?.key||wash)){site.dispose();site=null;}
+    if(site && (next!=='surface'||site.key!==currentMission?.key||episode||wash)){site.dispose();site=null;}
     document.body.classList.remove('surface-text-mode');
     stateStarted=performance.now();
     flightKeys.clear();
@@ -6124,7 +6981,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     if (!running) return;
     requestAnimationFrame(render);
     if(motion.matches && activeView!=='flight'){
-      if(!paintsDue && !wash?.down && !site?.keys.size && !contacts.size && now-lastStillPaint<1000)return;
+      if(!paintsDue && episode?.kind!=='dip' && !wash?.down && !site?.keys.size && !contacts.size && now-lastStillPaint<1000)return;
       if(paintsDue)paintsDue--;
       lastStillPaint=now;
     }
@@ -6257,7 +7114,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   document.addEventListener('keydown',event => {
     if(atlas.open)return;
     const key = event.key.toLowerCase();
-    if(activeView==='surface' && !wash && ['w','a','s','d'].includes(key) && $('settings').hidden && !event.altKey && !event.ctrlKey && !event.metaKey && !event.target.matches?.('input, select, textarea, [contenteditable]')){
+    if(activeView==='surface' && !wash && !episode && ['w','a','s','d'].includes(key) && $('settings').hidden && !event.altKey && !event.ctrlKey && !event.metaKey && !event.target.matches?.('input, select, textarea, [contenteditable]')){
       event.preventDefault();site?.keys.add(key);return;
     }
     if (activeView !== 'flight' || !steeringKeys[key] || !$('settings').hidden || event.altKey ||

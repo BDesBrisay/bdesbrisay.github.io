@@ -35,19 +35,26 @@ export default defineFlow({
       await page.getByRole("button", { name: "Full résumé entry" }).click();
       await expect(page.locator("#entry-details")).toContainText("component library");
     });
-    await page.getByRole("button", { name: "Beam down" }).click();
-    await page.locator("#site-action").click();
+    await page.getByRole("button", { name: "Back to brief" }).click();
     await page.getByRole("button", { name: "Developer tools" }).click();
+    await page.getByRole("button", { name: "Climb the tower" }).click();
+    await page.getByRole("button", { name: "Climb ↑" }).click();
+    await page.getByRole("button", { name: "Install dish" }).click();
+    await check("the dish starts the family call with direct access to the next mobile project", async () => {
+      await expect(page.locator("#wash-tip")).toHaveText("Wi-Fi online");
+      await expect(page.locator("#onward")).toContainText("Appearix");
+      await expect(page.locator("#mission-screen")).toBeHidden();
+    });
+    await page.getByRole("button", { name: "View project" }).click();
     await page.getByRole("button", { name: "Star chart" }).click();
     await page.getByRole("button", { name: "Founder", exact: true }).click();
     await page.keyboard.press("Escape");
     await check("dismissing another course keeps the chosen field note and the original route", async () => {
-      await expect(page.locator("#site-heading")).toHaveText("Developer tools");
-      await expect(page.locator("#surface-note")).toContainText("shared React component library");
-      await expect(page.locator("#surface-project")).toHaveText("Ready.net / 02");
+      await expect(page.locator(".bridge-notes [aria-pressed=true]")).toHaveText("Developer tools");
+      await expect(page.locator("#bridge-lead")).toContainText("shared React component library");
+      await expect(page.locator("#stop-type")).toHaveText("Mobile / 02");
       await expect(page.locator("#route-label")).toHaveText("Mobile");
     });
-    await page.getByRole("button", { name: "Beam up", exact: true }).click();
     await expect(page).toHaveURL(/#course=mobile&orbit=ready&note=2$/);
     await page.reload();
     await check("a link to a specific field note restores that story on the bridge", async () => {

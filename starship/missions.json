@@ -1,22 +1,9 @@
 {
   "fulcrum": {
-    "title": "The policy foundry",
+    "title": "The breakfast incident",
     "biome": "caldera",
-    "rig": "mill",
     "seed": 17,
-    "brief": "A policy packet has arrived at the foundry. Pull the fields off the intake line and send the case to its next workflow.",
-    "steps": [
-      {
-        "label": "Intake press",
-        "action": "Read the packet",
-        "result": "The intake press extracts the carrier, policy number and renewal date from the simulated packet."
-      },
-      {
-        "label": "Dispatch terminal",
-        "action": "Route the case",
-        "result": "The dispatch terminal sends the structured case to the renewal queue."
-      }
-    ],
+    "brief": "Route the diner’s claim",
     "debrief": "At Fulcrum, Bryce works across the stack on agentic document pipelines, chat-driven workflows and orchestration.",
     "record": {
       "lead": "I build document pipelines and chat workflows for insurance teams.",
@@ -31,26 +18,26 @@
         }
       ]
     },
-    "reading": "Packet type · existing policy, renewal due"
+    "activity": "claim",
+    "action": "File a claim",
+    "hint": "A satellite hit the roof. Pick the matching clause.",
+    "customer": "Diner owner",
+    "endings": {
+      "win": {
+        "receipt": "Claim filed",
+        "line": "Good. Now who covers the emotional damage to my waffles?"
+      },
+      "left": {
+        "receipt": "Claim pending",
+        "line": "Sure. I’ll just put “skylight” on the menu."
+      }
+    }
   },
   "greenline": {
-    "title": "The closing signal",
-    "biome": "alpine",
-    "rig": "array",
+    "title": "Midnight market",
+    "biome": "metro",
     "seed": 64,
-    "brief": "The exchange is quiet. Tune the receiver to a simulated market feed and see which rule fires at the close.",
-    "steps": [
-      {
-        "label": "Market receiver",
-        "action": "Tune the feed",
-        "result": "A simulated close crosses the threshold. The receiver tags the event for the rule engine."
-      },
-      {
-        "label": "Strategy console",
-        "action": "Run the rule",
-        "result": "The rule engine records the signal and a simulated order in its event log."
-      }
-    ],
+    "brief": "Buy the dip",
     "debrief": "Bryce founded greenline.trading and built its rules-based investing platform from the interface to the trading API.",
     "record": {
       "lead": "I founded and built a platform that turns investing rules into automated trades.",
@@ -65,26 +52,34 @@
         }
       ]
     },
-    "reading": "Close · 102   |   Prior close · 98   |   Threshold · 100"
+    "activity": "dip",
+    "action": "Buy the dip",
+    "hint": "Tap Buy at the lowest price. You have 12 demo credits.",
+    "customer": "Chip vendor",
+    "endings": {
+      "win": {
+        "receipt": "Perfect dip",
+        "line": "The whole bowl?! Somebody unplug that algorithm."
+      },
+      "fair": {
+        "receipt": "Nice trade",
+        "line": "Several chips. That’s a diversified portfolio."
+      },
+      "high": {
+        "receipt": "Bought high",
+        "line": "I’ll let you smell the guac."
+      },
+      "left": {
+        "receipt": "No trade",
+        "line": "Still waiting? I ate your position."
+      }
+    }
   },
   "inspectmind": {
-    "title": "Fault line",
-    "biome": "caldera",
-    "rig": "scanner",
+    "title": "Under the span",
+    "biome": "harbor",
     "seed": 73,
-    "brief": "A survey crew found a fracture below the arch. Capture it in the field and transmit an inspection report from the ridge.",
-    "steps": [
-      {
-        "label": "Field camera",
-        "action": "Capture the fracture",
-        "result": "The field camera saves an image of the marked fracture to the local survey record."
-      },
-      {
-        "label": "Report console",
-        "action": "Transmit the report",
-        "result": "The console pairs the field capture with the inspection note and transmits the demonstration report."
-      }
-    ],
+    "brief": "Photograph the crack",
     "debrief": "At InspectMind.AI, Bryce shipped camera capture, offline support, markup tools, AI-generated reports and real-time collaboration.",
     "variants": [
       {
@@ -121,26 +116,26 @@
         }
       ]
     },
-    "reading": "Optical scan · a continuous break runs through the sample"
+    "activity": "camera",
+    "action": "Take a photo",
+    "hint": "Tap the fracture under the bridge. No signal out here.",
+    "customer": "Site inspector",
+    "endings": {
+      "win": {
+        "receipt": "Saved offline",
+        "line": "That pigeon’s in every photo. Put him on payroll."
+      },
+      "left": {
+        "receipt": "No evidence",
+        "line": "Fine. I’ll draw it from memory. How many legs did it have?"
+      }
+    }
   },
   "ready": {
-    "title": "First light",
-    "biome": "harbor",
-    "rig": "array",
+    "title": "Home for the holidays",
+    "biome": "alpine",
     "seed": 48,
-    "brief": "The harbor’s fiber landing is live. Align the relay and bring the first subscriber terminal online across the inlet.",
-    "steps": [
-      {
-        "label": "Coastal relay",
-        "action": "Align the relay",
-        "result": "The array locks onto the coastal repeater. Its carrier reaches the harbor exchange."
-      },
-      {
-        "label": "Subscriber terminal",
-        "action": "Connect the subscriber",
-        "result": "A subscriber session opens. The harbor exchange confirms the link."
-      }
-    ],
+    "brief": "Get the cabin online",
     "debrief": "At Ready.net, Bryce led frontend work on the ISP operations platform and built the web and mobile subscriber portal.",
     "variants": [
       {
@@ -177,26 +172,30 @@
         }
       ]
     },
-    "reading": "Exchange · HARBOR EAST   |   Port 07 locked"
+    "activity": "tower",
+    "action": "Climb the tower",
+    "hint": "Swipe up the ladder or tap Climb. The family call starts soon.",
+    "customer": "Grandma",
+    "endings": {
+      "win": {
+        "receipt": "Wi-Fi online",
+        "line": "I can see all twelve of you! Which button makes you smaller?"
+      },
+      "left": {
+        "receipt": "Still offline",
+        "line": "I’ll mail you a screenshot of Christmas."
+      },
+      "partial": {
+        "receipt": "No dish",
+        "line": "Lovely view up there. Wish you could send a photo."
+      }
+    }
   },
   "blazebuddies": {
-    "title": "Open channel",
+    "title": "Long distance",
     "biome": "alpine",
-    "rig": "beacon",
     "seed": 188,
-    "brief": "Two polar camps need a private video link. Pair their beacons and open a live channel before the next shift.",
-    "steps": [
-      {
-        "label": "Peer beacon",
-        "action": "Pair the beacons",
-        "result": "The two simulated peers exchange connection signals. Both beacons acknowledge the pairing."
-      },
-      {
-        "label": "Channel monitor",
-        "action": "Open the channel",
-        "result": "The monitor receives its first video signal through the peer-to-peer link."
-      }
-    ],
+    "brief": "Connect the two callers",
     "debrief": "For Howlix, Bryce designed the brand and interface and built the encrypted streaming client with his own vanilla JavaScript SPA framework.",
     "record": {
       "lead": "I designed Howlix and built its encrypted video client with a JavaScript framework I wrote.",
@@ -211,26 +210,26 @@
         }
       ]
     },
-    "reading": "Handshake · Camp East ↔ Camp West   |   Peers 2"
+    "activity": "call",
+    "action": "Connect a call",
+    "hint": "Drag between the headsets or tap Connect. No relay server.",
+    "customer": "Caller 02",
+    "endings": {
+      "win": {
+        "receipt": "Peer to peer",
+        "line": "Can you mute? I can hear you through the wall."
+      },
+      "left": {
+        "receipt": "Call declined",
+        "line": "Great. I’ll go knock."
+      }
+    }
   },
   "donedingo": {
-    "title": "The shift ledger",
-    "biome": "metro",
-    "rig": "vault",
+    "title": "One small launch",
+    "biome": "caldera",
     "seed": 92,
-    "brief": "The dock crew has a goal for the next shift. File the objective and attach a measurable result to its board.",
-    "steps": [
-      {
-        "label": "Goal archive",
-        "action": "File the objective",
-        "result": "The archive registers a private shift objective and gives it a place on the board."
-      },
-      {
-        "label": "Planning board",
-        "action": "Log a key result",
-        "result": "The board links one measurable result to the objective and saves the shift plan."
-      }
-    ],
+    "brief": "Clear the launch checklist",
     "debrief": "Bryce built Donedingo, an OKR and KPI planner, with React, Firebase Auth and Firestore. He wrote unit tests for its database operations.",
     "record": {
       "lead": "I built a private project planner around objectives, key results, and measurable progress.",
@@ -245,7 +244,24 @@
         }
       ]
     },
-    "reading": "Objective · clear the dock   |   Target · unload 12 crates"
+    "activity": "tasks",
+    "action": "Clear the list",
+    "hint": "Check all three tasks to launch the rocket.",
+    "customer": "Mission control",
+    "endings": {
+      "win": {
+        "receipt": "Goal complete",
+        "line": "The confetti was supposed to go inside the rocket."
+      },
+      "left": {
+        "receipt": "Launch delayed",
+        "line": "Meeting scheduled to discuss scheduling the launch."
+      },
+      "partial": {
+        "receipt": "Launch delayed",
+        "line": "I’ve made a follow-up task to finish the first task."
+      }
+    }
   },
   "soapely": {
     "title": "Last wash of the night",
@@ -255,9 +271,18 @@
     "brief": "Wash Pip’s car",
     "customer": "Pip",
     "endings": {
-      "clean": { "line": "Wait. My car is blue?!", "receipt": "+$20 tip" },
-      "partial": { "line": "Great. Now I own a dirty car with a clean spot.", "receipt": "No tip" },
-      "left": { "line": "This service sucks. Even the dirt stayed.", "receipt": "No tip" }
+      "clean": {
+        "line": "Wait. My car is blue?!",
+        "receipt": "+$20 tip"
+      },
+      "partial": {
+        "line": "Perfect. I’ll just park with the clean side facing the house.",
+        "receipt": "No tip"
+      },
+      "left": {
+        "line": "This service sucks. The dirt just left me a five-star review.",
+        "receipt": "No tip"
+      }
     },
     "debrief": "For Soapely, Bryce designed the logo, graphics and user experience and built the React frontend and its Apollo and GraphQL data layer.",
     "record": {
@@ -275,23 +300,10 @@
     }
   },
   "appearix": {
-    "title": "After the lights",
+    "title": "After hours",
     "biome": "metro",
-    "rig": "beacon",
     "seed": 36,
-    "brief": "Tonight’s event is missing from the district guide. Activate the venue beacon and publish its listing to nearby crews.",
-    "steps": [
-      {
-        "label": "Venue beacon",
-        "action": "Mark the venue",
-        "result": "The beacon fixes the event location on the district map."
-      },
-      {
-        "label": "Events terminal",
-        "action": "Publish the event",
-        "result": "The listing appears on the local event feed with its venue attached."
-      }
-    ],
+    "brief": "Scan the gig poster",
     "debrief": "At Appearix, Bryce led frontend development, designed the branding and shipped the React Native app to both mobile stores.",
     "record": {
       "lead": "I built the web interface and shipped the React Native app for a local events platform.",
@@ -306,26 +318,30 @@
         }
       ]
     },
-    "reading": "Venue beacon · East Market   |   Event · night assembly"
+    "activity": "flyer",
+    "action": "Find a show",
+    "hint": "Tap the poster for Lunar Disco to open Appearix.",
+    "customer": "Rae · invited",
+    "endings": {
+      "win": {
+        "receipt": "On the calendar",
+        "line": "You said a quiet night in. This is a volcano."
+      },
+      "left": {
+        "receipt": "No tickets",
+        "line": "Guess I’ll just Shazam the bass through my ceiling."
+      },
+      "partial": {
+        "receipt": "Invite unsent",
+        "line": "So we’re “going” in the group chat sense."
+      }
+    }
   },
   "presearch": {
-    "title": "The cold index",
-    "biome": "alpine",
-    "rig": "array",
+    "title": "Shiny search",
+    "biome": "harbor",
     "seed": 145,
-    "brief": "A search request has reached the polar array. Retrieve a result set and send it to the expedition browser.",
-    "steps": [
-      {
-        "label": "Index receiver",
-        "action": "Query the index",
-        "result": "The receiver collects a simulated result set for the expedition query."
-      },
-      {
-        "label": "Search terminal",
-        "action": "Open the results",
-        "result": "The terminal displays a ranked response and an alternate result channel."
-      }
-    ],
+    "brief": "Find three shiny objects",
     "debrief": "Bryce built the Presearch frontend and an Electron browser and search prototype. His work also included the alternate Dsearch experience.",
     "record": {
       "lead": "I built the frontend for a decentralized search engine and prototyped a desktop browser.",
@@ -340,26 +356,30 @@
         }
       ]
     },
-    "reading": "Query · ice shelf   |   Channel · alternate index"
+    "activity": "crow",
+    "action": "Find the loot",
+    "hint": "Tap the key, ring and spoon. Your crow will fetch them.",
+    "customer": "Crow handler",
+    "endings": {
+      "win": {
+        "receipt": "+1 PRE · demo",
+        "line": "One token for you. Three open investigations for the bird."
+      },
+      "left": {
+        "receipt": "Empty nest",
+        "line": "You searched for “nothing.” Incredible accuracy."
+      },
+      "partial": {
+        "receipt": "Search paused",
+        "line": "He’s already listed those on the bird market."
+      }
+    }
   },
   "magnifyprogress": {
-    "title": "Assembly point",
+    "title": "City hall",
     "biome": "harbor",
-    "rig": "beacon",
     "seed": 208,
-    "brief": "A waterfront neighborhood is organizing a meeting. Register its local action and relay the invitation across the district.",
-    "steps": [
-      {
-        "label": "Assembly beacon",
-        "action": "Register the action",
-        "result": "The beacon records the location of the public assembly."
-      },
-      {
-        "label": "Community console",
-        "action": "Relay the invitation",
-        "result": "The local action is published to the district feed. The meeting point is lit."
-      }
-    ],
+    "brief": "Vote on Bill 404",
     "debrief": "At Magnify.Progress, Bryce helped build React Native components, connected the client to GraphQL and contributed to the web and mobile UX.",
     "record": {
       "lead": "I worked on the web and mobile experiences for a social network focused on local politics.",
@@ -374,26 +394,30 @@
         }
       ]
     },
-    "reading": "Meeting point · ferry square   |   Scope · harbor district"
+    "activity": "vote",
+    "action": "Cast a vote",
+    "hint": "Should meetings longer than five minutes become emails?",
+    "customer": "Council chair",
+    "endings": {
+      "win": {
+        "receipt": "Passed · 51–50",
+        "line": "Motion carried. I’ll email the rest of this sentence."
+      },
+      "no": {
+        "receipt": "Rejected · 50–51",
+        "line": "Wonderful. Slide one of four hundred and twelve."
+      },
+      "left": {
+        "receipt": "Abstained",
+        "line": "We’ll circle back. Every Tuesday. Forever."
+      }
+    }
   },
   "realid": {
-    "title": "Port of entry",
+    "title": "Club Eclipse",
     "biome": "metro",
-    "rig": "scanner",
     "seed": 266,
-    "brief": "The port has issued a training credential. Scan its markings and log the verification at the entry desk.",
-    "steps": [
-      {
-        "label": "Credential reader",
-        "action": "Scan the credential",
-        "result": "The optical reader captures the training credential and compares its printed fields."
-      },
-      {
-        "label": "Entry desk",
-        "action": "Log the verification",
-        "result": "The entry desk records the result of the simulated credential check."
-      }
-    ],
+    "brief": "Spot the fake pass",
     "debrief": "For Real Identities, Bryce remodeled the interface and built the website using HTML, CSS, JavaScript and PHP.",
     "record": {
       "lead": "I redesigned the interface and built the website for an identity verification service.",
@@ -408,26 +432,34 @@
         }
       ]
     },
-    "reading": "Training credential · printed number 814   |   readback 841"
+    "activity": "door",
+    "action": "Work the door",
+    "hint": "Compare each guest’s eyes with their pass. One is fake.",
+    "customer": "Club manager",
+    "endings": {
+      "win": {
+        "receipt": "All clear",
+        "line": "Excellent. The last guy let in a vending machine."
+      },
+      "miss": {
+        "receipt": "Shift over",
+        "line": "The fake got in. He’s requesting the robot dance."
+      },
+      "wrong": {
+        "receipt": "Shift over",
+        "line": "You bounced the DJ. Enjoy the sound of ice."
+      },
+      "left": {
+        "receipt": "Door unstaffed",
+        "line": "Great. Now the line is inside."
+      }
+    }
   },
   "harvix": {
-    "title": "The ember archive",
-    "biome": "caldera",
-    "rig": "vault",
+    "title": "Midnight research",
+    "biome": "alpine",
     "seed": 308,
-    "brief": "A research crew needs an answer before departure. Recover a reference from the archive and assemble a briefing for the students.",
-    "steps": [
-      {
-        "label": "Reference archive",
-        "action": "Recover the source",
-        "result": "The archive indexes a source for the crew’s research question."
-      },
-      {
-        "label": "Research terminal",
-        "action": "Assemble the briefing",
-        "result": "The terminal places the reference alongside a direct answer in the research brief."
-      }
-    ],
+    "brief": "Read the lunar inscription",
     "debrief": "Bryce founded Harvix, built its student search frontend, and recruited an international team while developing education and data partnerships.",
     "record": {
       "lead": "I founded a student research engine, built its search frontend, and recruited an international team.",
@@ -442,6 +474,19 @@
         }
       ]
     },
-    "reading": "Question · local surface temperature   |   Available · probe log, event calendar"
+    "activity": "moon",
+    "action": "Use the telescope",
+    "hint": "Tap the marked crater to zoom in through the telescope.",
+    "customer": "Professor Luna",
+    "endings": {
+      "win": {
+        "receipt": "Source verified",
+        "line": "“Made on Earth.” Well, there goes my thesis."
+      },
+      "left": {
+        "receipt": "No citation",
+        "line": "I can’t accept “trust me, it’s up there” as a source."
+      }
+    }
   }
 }

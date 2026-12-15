@@ -39,6 +39,7 @@ home  Open the resume
 projects  Browse vibe projects
 starship  Explore the résumé by project
 starship-flight  Bank toward a field note
+starship-jobs  Play a job on each world
 starship-phone  Browse a short route on a phone
 starship-wash  Wash Pip’s car for Soapely
 ```
@@ -71,6 +72,7 @@ _Slow._
 - the mobile route contains the four projects with mobile experience
 - Ready.net previews the subscriber portal and opens a shareable chart selection
 - the bridge opens at the second mobile project with the full résumé available
+- the dish starts the family call with direct access to the next mobile project
 - dismissing another course keeps the chosen field note and the original route
 - a link to a specific field note restores that story on the bridge
 - the next matching project stays selected after reload
@@ -86,6 +88,22 @@ The ship recedes into a point of light. A visitor can steer toward a story, skip
 - the ship approaches the new project before the route controls return
 - tapping the left signal opens the mobile release story at Appearix
 
+### `starship-jobs`: Play a job on each world
+
+Play the campaign in order, retry a trade, skip a shift and continue from the planet to the next project.
+
+_Slow._
+
+- the diner claim can be corrected before the next project
+- buying the dip earns more chips than buying high
+- finding the fracture saves the inspection photo offline
+- leaving halfway produces a specific reaction and never forces a recap
+- all three subtasks finish the parent goal
+- the poster becomes a calendar invite in the game
+- the crow collects the objects in any order for one simulated token
+- matching each guest catches the one fake club pass
+- the last inscription leads to the end of the tour
+
 ### `starship-phone`: Browse a short route on a phone
 
 A reader on a narrow screen chooses founder experience, visits the last project and returns to the complete tour.
@@ -97,14 +115,14 @@ A reader on a narrow screen chooses founder experience, visits the last project 
 
 ### `starship-wash`: Wash Pip’s car for Soapely
 
-One guided wash has a tip for finishing and two skippable reactions for walking away. Each path returns to Bryce’s project on the bridge.
+One guided wash has a tip for finishing and two reactions for leaving. Replay, view the project, or go straight to the next stop.
 
 - the car wash opens immediately with one objective and an exit
 - leaving a dirty car earns a complaint and no tip
-- skipping the reaction opens the résumé without marking the wash complete
+- the optional project button opens the résumé without marking the wash complete
 - spraying clean paint twice gives no extra credit
 - leaving halfway gets a different reaction
 - two passes on a phone-sized screen reveal the blue car and a tip
-- the automatic beam up restores the Soapely story, replay button and next project
+- the project button keeps the original résumé and the earned replay after finishing
 
 <!-- builtwright:behavior:end -->

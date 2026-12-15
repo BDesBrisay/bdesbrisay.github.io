@@ -2,7 +2,7 @@ import { defineFlow, expect } from "builtwright";
 
 export default defineFlow({
   title: "Wash Pip’s car for Soapely",
-  description: "One guided wash has a tip for finishing and two skippable reactions for walking away. Each path returns to Bryce’s project on the bridge.",
+  description: "One guided wash has a tip for finishing and two reactions for leaving. Replay, view the project, or go straight to the next stop.",
   run: async ({ page, check }) => {
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
@@ -32,14 +32,14 @@ export default defineFlow({
     await tick(1400);
     await check("leaving a dirty car earns a complaint and no tip", async () => {
       await expect(job).toHaveAttribute("data-outcome", "left");
-      await expect(page.locator("#wash-line")).toContainText("This service sucks");
+      await expect(page.locator("#wash-line")).toContainText("five-star review");
       await expect(page.locator("#wash-tip")).toHaveText("No tip");
-      await expect(back).toHaveText("Beam up now");
+      await expect(back).toHaveText("View project");
     });
     await back.click();
     await tick();
-    await check("skipping the reaction opens the résumé without marking the wash complete", async () => {
-      await expect(page.locator("#bridge-lead")).toContainText("customers’ driveways");
+    await check("the optional project button opens the résumé without marking the wash complete", async () => {
+      await expect(page.locator("#bridge-lead")).toContainText("on-demand car detailing");
       await expect(page.locator("#beam-down")).toHaveText("Wash the car");
     });
     await page.locator("#beam-down").click();
@@ -60,15 +60,15 @@ export default defineFlow({
     await tick(1500);
     await check("leaving halfway gets a different reaction", async () => {
       await expect(job).toHaveAttribute("data-outcome", "partial");
-      await expect(page.locator("#wash-line")).toContainText("clean spot");
+      await expect(page.locator("#wash-line")).toContainText("clean side");
     });
-    // Deliver the resize before the bridge projects the replay button onto its glass.
+    // Replay stays on the planet, even after a rotation.
     await page.setViewportSize({ width: 390, height: 844 });
     await expect.poll(() => page.evaluate(() => innerWidth)).toBe(390);
     await tick(2200);
     await tick();
-    await expect(page.locator("#beam-down")).toBeInViewport();
-    await page.locator("#beam-down").click();
+    await expect(page.locator("#again")).toBeInViewport();
+    await page.locator("#again").click();
     await tick();
     await page.mouse.move(59, 410);
     await page.mouse.down();
@@ -85,8 +85,11 @@ export default defineFlow({
     });
     await tick(1600);
     await tick();
-    await check("the automatic beam up restores the Soapely story, replay button and next project", async () => {
-      await expect(page).toHaveURL(/#orbit=soapely&note=1$/);
+    await expect(page.locator("#onward")).toContainText("Appearix");
+    await back.click();
+    await tick(850);
+    await check("the project button keeps the original résumé and the earned replay after finishing", async () => {
+      await expect(page).toHaveURL(/#orbit=soapely$/);
       await expect(page.locator("#beam-down")).toHaveText("Wash again");
       await expect(page.locator("#next-stop")).toHaveAccessibleName("Next project, Appearix");
       await expect(page.locator("#read-more")).toBeInViewport();

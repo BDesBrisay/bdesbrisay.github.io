@@ -16,9 +16,11 @@ function checkRecord(spec,where){
   if(spec.biome!==undefined&&!biomes.has(spec.biome))errors.push(where+' has an unknown biome');
   if(spec.rig!==undefined&&!rigs.has(spec.rig))errors.push(where+' has an unknown rig');
   if(spec.activity!==undefined){
-    if(spec.activity!=='wash')errors.push(where+' has an unknown activity');
+    const choices={wash:['clean','partial'],claim:['win'],dip:['win','fair','high'],camera:['win'],tower:['win','partial'],call:['win'],tasks:['win','partial'],flyer:['win','partial'],crow:['win','partial'],vote:['win','no'],door:['win','wrong','miss'],moon:['win']};
+    if(!Object.hasOwn(choices,spec.activity)){errors.push(where+' has an unknown activity');return;}
+    if(spec.activity!=='wash')for(const field of ['action','hint'])if(!spec[field]?.trim())errors.push(where+' needs '+field);
     for(const field of ['brief','customer'])if(typeof spec[field]!=='string'||!spec[field].trim())errors.push(where+' needs '+field);
-    for(const key of ['clean','partial','left']){
+    for(const key of ['left',...choices[spec.activity]]){
       const end=spec.endings?.[key];
       if(![end?.line,end?.receipt].every(t=>typeof t==='string'&&t.trim()))errors.push(where+' needs a line and receipt for '+key);
     }
