@@ -2,8 +2,15 @@ import { defineFlow, expect } from "builtwright";
 
 export default defineFlow({
   title: "Bank toward a field note",
-  description: "The ship recedes into a point of light. A visitor can steer toward a story, skip to the bridge or watch the approach.",
+  description: "Watch the ship take off, bank toward a story, enter orbit and beam down to an event board, then ride the transporter back to the same story.",
+  slow: true,
   run: async ({ page, check }) => {
+    const errors: string[] = [];
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("console", m => {
+      if (/Shader Error|GL_INVALID|Survey scene unavailable/.test(m.text())) errors.push(m.text());
+    });
+    const scene = page.locator("#viewport canvas");
     await page.setViewportSize({ width: 900, height: 600 });
     await page.emulateMedia({ reducedMotion: "no-preference" });
     // Separate simulated flight time from the time it takes CI to draw 3D.
@@ -66,12 +73,45 @@ export default defineFlow({
       await expect(page.locator("#open-chart")).toBeHidden();
     });
     await page.clock.fastForward(1550);
+    await check("the horizon gives way to the bridge before the reading glass opens", async () => {
+      await expect(scene).toHaveAttribute("data-passage", "viewscreen", { timeout: 2500 });
+      await expect(scene).toHaveAttribute("data-camera", "bridge");
+      await expect(page.locator("#mission-screen")).toBeHidden();
+    });
     await page.clock.fastForward(1200);
     await check("tapping the left signal opens the mobile release story at Appearix", async () => {
       await expect(page.locator("#bridge-lead")).toContainText("iOS App Store", { timeout: 9500 });
       await expect(page.locator("#stop-title")).toHaveText("Appearix");
       await expect(page.locator(".bridge-notes [aria-pressed=true]")).toHaveText("Mobile release");
       await expect(page.locator("#next-stop")).toBeVisible();
+    });
+    const transit = async (direction: string) => {
+      await page.clock.fastForward(24);
+      await page.clock.fastForward(222);
+      await expect(scene).toHaveAttribute("data-passage", direction);
+      const frame = await scene.screenshot({ animations:"allow" });
+      await page.clock.fastForward(320);
+      await expect(scene).not.toHaveAttribute("data-passage", /.+/);
+      expect(frame.equals(await scene.screenshot({ animations:"allow" }))).toBe(false);
+    };
+    await page.locator("#beam-down").click();
+    await check("the beam clears in under a second and leaves the mission usable", async () => {
+      await transit("beam-in");
+      await expect(scene).toHaveAttribute("data-camera", "surface");
+      await expect(page.getByRole("button", { name: "Scan Lunar Disco" })).toBeInViewport();
+    });
+    await page.getByRole("button", { name: "Skip job" }).click();
+    await page.getByRole("button", { name: "View project" }).click();
+    await check("beaming back restores the selected story and working navigation", async () => {
+      await transit("beam-out");
+      await expect(page.locator("#bridge-lead")).toContainText("iOS App Store");
+      await expect(page.locator("#next-stop")).toBeEnabled();
+      await page.emulateMedia({ reducedMotion:"reduce" });
+      await page.locator("#beam-down").click();
+      await page.clock.fastForward(32);
+      await expect(scene).not.toHaveAttribute("data-passage", /.+/);
+      await expect(scene).toHaveAttribute("data-camera", "surface");
+      expect(errors).toEqual([]);
     });
   },
 });

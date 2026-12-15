@@ -80,14 +80,19 @@ _Slow._
 
 ### `starship-flight`: Bank toward a field note
 
-The ship recedes into a point of light. A visitor can steer toward a story, skip to the bridge or watch the approach.
+Watch the ship take off, bank toward a story, enter orbit and beam down to an event board, then ride the transporter back to the same story.
+
+_Slow._
 
 - the shared link selects Ready.net and offers a flight
 - warp produces a bright central point and keeps reading available without inactive controls
 - banking right selects Developer tools in warp
 - the selected story appears on the bridge with the full entry one click away
 - the ship approaches the new project before the route controls return
+- the horizon gives way to the bridge before the reading glass opens
 - tapping the left signal opens the mobile release story at Appearix
+- the beam clears in under a second and leaves the mission usable
+- beaming back restores the selected story and working navigation
 
 ### `starship-jobs`: Play a job on each world
 
