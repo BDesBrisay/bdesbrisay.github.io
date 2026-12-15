@@ -1,0 +1,96 @@
+import { defineFlow, expect } from "builtwright";
+
+export default defineFlow({
+  title: "Wash Pip’s car for Soapely",
+  description: "One guided wash has a tip for finishing and two skippable reactions for walking away. Each path returns to Bryce’s project on the bridge.",
+  run: async ({ page, check }) => {
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    page.on("console", message => {
+      if (/Shader Error|Survey scene unavailable/.test(message.text())) errors.push(message.text());
+    });
+    // Freeze the cutscene while the software renderer and evidence capture run.
+    const start = new Date("2026-12-14T10:00:00Z");
+    await page.setViewportSize({ width: 900, height: 600 });
+    await page.clock.install({ time: start });
+    await page.clock.pauseAt(new Date(+start + 1000));
+    await page.goto("/starship.html#mission=soapely");
+    const tick = async (ms = 550) => { await page.clock.fastForward(32); await page.clock.fastForward(ms); };
+    const back = page.locator("#back");
+    const field = page.locator("#wash-field");
+    const job = page.locator("#wash-job");
+    const meter = page.locator("#wash-progress");
+    await tick();
+    await check("the car wash opens immediately with one objective and an exit", async () => {
+      await expect(page.locator("#wash-title")).toHaveText("Wash Pip’s car");
+      await expect(page.locator("#wash-flat")).toBeHidden();
+      await expect(page.locator("#local-map")).toBeHidden();
+      await expect(back).toHaveText("Skip job");
+      await expect(meter).toHaveJSProperty("value", 0);
+    });
+    await back.click();
+    await tick(1400);
+    await check("leaving a dirty car earns a complaint and no tip", async () => {
+      await expect(job).toHaveAttribute("data-outcome", "left");
+      await expect(page.locator("#wash-line")).toContainText("This service sucks");
+      await expect(page.locator("#wash-tip")).toHaveText("No tip");
+      await expect(back).toHaveText("Beam up now");
+    });
+    await back.click();
+    await tick();
+    await check("skipping the reaction opens the résumé without marking the wash complete", async () => {
+      await expect(page.locator("#bridge-lead")).toContainText("customers’ driveways");
+      await expect(page.locator("#beam-down")).toHaveText("Wash the car");
+    });
+    await page.locator("#beam-down").click();
+    await tick();
+    await page.mouse.move(350, 305);
+    await page.mouse.down();
+    await page.mouse.move(480, 305);
+    await tick(100);
+    await page.mouse.up();
+    const partial = await meter.evaluate((el: HTMLProgressElement) => el.value);
+    await field.click({ position: { x: 480, y: 305 } });
+    await check("spraying clean paint twice gives no extra credit", async () => {
+      expect(partial).toBeGreaterThan(0);
+      expect(partial).toBeLessThan(100);
+      await expect(meter).toHaveJSProperty("value", partial);
+    });
+    await page.keyboard.press("Escape");
+    await tick(1500);
+    await check("leaving halfway gets a different reaction", async () => {
+      await expect(job).toHaveAttribute("data-outcome", "partial");
+      await expect(page.locator("#wash-line")).toContainText("clean spot");
+    });
+    // Deliver the resize before the bridge projects the replay button onto its glass.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect.poll(() => page.evaluate(() => innerWidth)).toBe(390);
+    await tick(2200);
+    await tick();
+    await expect(page.locator("#beam-down")).toBeInViewport();
+    await page.locator("#beam-down").click();
+    await tick();
+    await page.mouse.move(59, 410);
+    await page.mouse.down();
+    await page.mouse.move(340, 410);
+    await page.mouse.move(340, 451);
+    await page.mouse.move(43, 451);
+    await page.mouse.up();
+    await tick(1500);
+    await check("two passes on a phone-sized screen reveal the blue car and a tip", async () => {
+      await expect(job).toHaveAttribute("data-outcome", "clean");
+      await expect(page.locator("#wash-tip")).toHaveText("+$20 tip");
+      await expect(page.locator("#wash-line")).toBeInViewport();
+      await expect(back).toBeInViewport();
+    });
+    await tick(1600);
+    await tick();
+    await check("the automatic beam up restores the Soapely story, replay button and next project", async () => {
+      await expect(page).toHaveURL(/#orbit=soapely&note=1$/);
+      await expect(page.locator("#beam-down")).toHaveText("Wash again");
+      await expect(page.locator("#next-stop")).toHaveAccessibleName("Next project, Appearix");
+      await expect(page.locator("#read-more")).toBeInViewport();
+      expect(errors).toEqual([]);
+    });
+  },
+});

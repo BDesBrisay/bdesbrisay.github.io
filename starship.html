@@ -732,6 +732,50 @@
     #flight-title {font-size:1.35rem}
   }
 
+  /* A single guided surface task occupies the space between the ship's controls. */
+  #wash-job,#wash-field {position:fixed;inset:0}
+  #wash-job {z-index:4;user-select:none;-webkit-user-select:none;pointer-events:none;color:#f4fbff}
+  #wash-field {pointer-events:auto;touch-action:none;cursor:crosshair;outline-offset:-5px}
+  #wash-field:active {cursor:none}
+  #wash-field:focus-visible {outline:1px solid #94edff99}
+  #wash-flat {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,144vh)}
+  #wash-task,#wash-ending {position:absolute;inset:auto 0 0;padding:clamp(54px,12vh,135px) 5vw max(5.7vh,env(safe-area-inset-bottom),22px);
+    background:linear-gradient(transparent,#03111dc4 58%,#020b15f2);text-shadow:0 2px 7px #03101f}
+  #wash-task{display:flex;align-items:end;justify-content:space-between;gap:24px}
+  .wash-copy h2,#wash-line {font:650 clamp(1.85rem,3.35vw,3.7rem)/1.08 var(--sans);letter-spacing:-.045em;margin:6px 0 0}
+  .wash-tag,#wash-meter label {font:650 .8rem/1.4 var(--mono);color:#a8edff;text-transform:uppercase;letter-spacing:.1em}
+  #wash-hint {margin:8px 0 0;font:520 clamp(1rem,1.42vw,1.3rem)/1.4 var(--sans)}
+  #wash-meter {width:min(24vw,295px);margin-bottom:6px}
+  #wash-meter label {display:flex;align-items:baseline;justify-content:space-between;color:#e5f5ff}
+  #wash-percent {color:#a8fff0;font:650 1.35rem var(--sans);letter-spacing:-.015em}
+  #wash-progress {appearance:none;display:block;border:none;border-radius:8px;width:100%;height:7px;margin-top:8px;background:#597181;overflow:hidden;accent-color:#81ffef}
+  #wash-progress::-webkit-progress-bar{background:#526675}
+  #wash-progress::-webkit-progress-value{background:#81ffef}
+  #wash-progress::-moz-progress-bar{background:#81ffef}
+  #wash-ending {text-align:center;padding-top:18vh}
+  #wash-tip {display:inline-block;margin-left:10px;padding:4px 9px;font-size:.86rem;color:#ffd59d;background:#53341dd9;border-radius:4px}
+  #wash-job[data-outcome=clean] #wash-tip {background:#093931de;color:#93ffcd}
+  #wash-line {font-size:clamp(1.45rem,2.7vw,2.75rem);max-width:32ch;margin:13px auto 0;text-wrap:balance}
+  body[data-washing] #back {font:620 .92rem/1.2 var(--sans);text-transform:none;letter-spacing:0;min-height:42px;border:1px solid #a5d4ea96}
+  @media(pointer:coarse){#wash-hint span{display:none}}
+  @media(max-aspect-ratio:1/1) {
+    #wash-task {display:grid;grid-template-columns:1fr;gap:18px;padding-bottom:max(7vh,env(safe-area-inset-bottom))}
+    #wash-meter {width:100%;max-width:420px;margin-bottom:0}
+    #wash-percent {font-size:1.14rem}
+    #wash-line {font-size:clamp(1.38rem,5.7vw,2rem)}
+    .wash-tag,#wash-meter label {font-size:.7rem}
+    body[data-washing] .bar .brand span:last-child {display:none}
+  }
+  @media(max-height:510px) {
+    #wash-task,#wash-ending {padding-bottom:max(9px,env(safe-area-inset-bottom))}
+    .wash-tag,#wash-meter label{font-size:.64rem}
+    .wash-copy h2{font-size:1.3rem;margin-top:2px}
+    #wash-hint{margin-top:2px;font-size:.83rem}
+    #wash-line{font-size:1.33rem;margin-top:6px;max-width:48ch}
+    #wash-tip{font-size:.72rem;padding:2px 5px}
+    #wash-progress{margin-top:3px}
+  }
+
 </style>
 </head>
 <body data-view="intro">
@@ -852,6 +896,27 @@
       </div>
     </article>
   </section>
+  <section id="wash-job" hidden aria-labelledby="wash-title">
+    <div id="wash-field" tabindex="0" role="group" aria-label="Car wash. Drag or tap the car, or hold Space to spray. Escape skips the job.">
+      <canvas id="wash-flat" hidden aria-hidden="true" width="1024" height="512"></canvas>
+    </div>
+    <div id="wash-task">
+      <div class="wash-copy">
+        <div class="wash-tag" id="wash-tag"></div>
+        <h2 id="wash-title"></h2>
+        <p id="wash-hint">Drag across the dirt<span> or hold Space</span>.</p>
+      </div>
+      <div id="wash-meter">
+        <label for="wash-progress">Clean <output id="wash-percent">0%</output></label>
+        <progress id="wash-progress" value="0" max="100">0%</progress>
+      </div>
+    </div>
+    <div id="wash-ending" role="status" hidden>
+      <div class="wash-tag"><span id="wash-speaker"></span> <b id="wash-tip"></b></div>
+      <p id="wash-line"></p>
+    </div>
+  </section>
+
   <section id="landing" aria-label="Away mission" hidden>
     <div id="bearing" aria-label="Compass heading"><span></span><output id="bearing-value">N · 000°</output><span></span></div>
     <figure id="local-map"><canvas id="map-diagram" width="256" height="166" role="img" aria-label="Local navigation map showing both stations and your heading"></canvas><figcaption><span class="keys-tip">WASD to walk</span><span class="touch-tip">Tap ground to move</span> · drag to look</figcaption></figure>
@@ -905,7 +970,7 @@
 </main>
 
 <!-- The embedded data lets the downloaded file display the tour on its own. The hosted page uses PROJECTS.js. -->
-<script id="mission-data" type="application/json">{"fulcrum":{"title":"The policy foundry","biome":"caldera","rig":"mill","seed":17,"brief":"A policy packet has arrived at the foundry. Pull the fields off the intake line and send the case to its next workflow.","steps":[{"label":"Intake press","action":"Read the packet","result":"The intake press extracts the carrier, policy number and renewal date from the simulated packet."},{"label":"Dispatch terminal","action":"Route the case","result":"The dispatch terminal sends the structured case to the renewal queue."}],"debrief":"At Fulcrum, Bryce works across the stack on agentic document pipelines, chat-driven workflows and orchestration.","record":{"lead":"I build document pipelines and chat workflows for insurance teams.","notes":[{"title":"Document pipelines","text":"I work on the agents that turn insurance documents into structured data for policy operations."},{"title":"Workflow orchestration","text":"My work spans the chat interface and the platform that coordinates the steps behind each workflow."}]},"reading":"Packet type · existing policy, renewal due"},"greenline":{"title":"The closing signal","biome":"alpine","rig":"array","seed":64,"brief":"The exchange is quiet. Tune the receiver to a simulated market feed and see which rule fires at the close.","steps":[{"label":"Market receiver","action":"Tune the feed","result":"A simulated close crosses the threshold. The receiver tags the event for the rule engine."},{"label":"Strategy console","action":"Run the rule","result":"The rule engine records the signal and a simulated order in its event log."}],"debrief":"Bryce founded greenline.trading and built its rules-based investing platform from the interface to the trading API.","record":{"lead":"I founded and built a platform that turns investing rules into automated trades.","notes":[{"title":"Designing the product","text":"I designed and built greenline.trading end to end, including the interface for working with rules-based strategies."},{"title":"Connecting the market","text":"I connected the product to trading APIs so a strategy could watch the market and execute its rules."}]},"reading":"Close · 102   |   Prior close · 98   |   Threshold · 100"},"inspectmind":{"title":"Fault line","biome":"caldera","rig":"scanner","seed":73,"brief":"A survey crew found a fracture below the arch. Capture it in the field and transmit an inspection report from the ridge.","steps":[{"label":"Field camera","action":"Capture the fracture","result":"The field camera saves an image of the marked fracture to the local survey record."},{"label":"Report console","action":"Transmit the report","result":"The console pairs the field capture with the inspection note and transmits the demonstration report."}],"debrief":"At InspectMind.AI, Bryce shipped camera capture, offline support, markup tools, AI-generated reports and real-time collaboration.","variants":[{"id":"storm-watch","title":"Storm watch","biome":"harbor","seed":209,"brief":"After a storm, a cracked sample from the seawall needs documenting. Take an offline field capture and deliver it to the harbor team.","steps":[{"label":"Field camera","action":"Capture the seawall sample","result":"The field camera stores the marked seawall sample in its offline record."},{"label":"Report console","action":"Sync the inspection","result":"The inspection arrives at the harbor console with the capture and field note together."}],"reading":"Offline observation · seawall fracture   |   Sync queue · 1"}],"record":{"lead":"I shipped offline photo capture, markup, and reporting tools for field inspectors.","notes":[{"title":"Offline capture","text":"I shipped camera functionality and offline support so inspectors could collect evidence on site."},{"title":"Collaborative reports","text":"I shipped markup tools, real-time collaboration, and AI-generated reports to help teams turn field evidence into a finished inspection."}]},"reading":"Optical scan · a continuous break runs through the sample"},"ready":{"title":"First light","biome":"harbor","rig":"array","seed":48,"brief":"The harbor’s fiber landing is live. Align the relay and bring the first subscriber terminal online across the inlet.","steps":[{"label":"Coastal relay","action":"Align the relay","result":"The array locks onto the coastal repeater. Its carrier reaches the harbor exchange."},{"label":"Subscriber terminal","action":"Connect the subscriber","result":"A subscriber session opens. The harbor exchange confirms the link."}],"debrief":"At Ready.net, Bryce led frontend work on the ISP operations platform and built the web and mobile subscriber portal.","variants":[{"id":"polar-handoff","title":"Polar handoff","biome":"alpine","seed":124,"brief":"A remote research camp is changing uplinks. Acquire its carrier and hand the connection to the subscriber terminal.","steps":[{"label":"Uplink array","action":"Acquire the carrier","result":"The polar array acquires a stable carrier from the camp."},{"label":"Subscriber terminal","action":"Hand off the session","result":"The mobile subscriber session transfers to the camp’s new uplink."}],"reading":"Polar handoff · mobile subscriber   |   carrier P-12"}],"record":{"lead":"I led frontend development for an ISP operations platform and built the subscriber portal for web and mobile.","notes":[{"title":"Subscriber portal","text":"I built the web and mobile portal where subscribers manage their internet subscriptions. It sat alongside the operations tools I built for internet providers."},{"title":"Developer tools","text":"Over four years I helped teams work across a large frontend codebase. I led the shared React component library and established frontend guidelines across repositories."}]},"reading":"Exchange · HARBOR EAST   |   Port 07 locked"},"blazebuddies":{"title":"Open channel","biome":"alpine","rig":"beacon","seed":188,"brief":"Two polar camps need a private video link. Pair their beacons and open a live channel before the next shift.","steps":[{"label":"Peer beacon","action":"Pair the beacons","result":"The two simulated peers exchange connection signals. Both beacons acknowledge the pairing."},{"label":"Channel monitor","action":"Open the channel","result":"The monitor receives its first video signal through the peer-to-peer link."}],"debrief":"For Howlix, Bryce designed the brand and interface and built the encrypted streaming client with his own vanilla JavaScript SPA framework.","record":{"lead":"I designed Howlix and built its encrypted video client with a JavaScript framework I wrote.","notes":[{"title":"Streaming client","text":"I wrote a single-page app framework in vanilla JavaScript, HTML, and CSS to build and style the frontend for encrypted streams and group calls."},{"title":"Visual identity","text":"I designed the Howlix logo and the interface for its peer-to-peer video product, from the visual language to the user experience."}]},"reading":"Handshake · Camp East ↔ Camp West   |   Peers 2"},"donedingo":{"title":"The shift ledger","biome":"metro","rig":"vault","seed":92,"brief":"The dock crew has a goal for the next shift. File the objective and attach a measurable result to its board.","steps":[{"label":"Goal archive","action":"File the objective","result":"The archive registers a private shift objective and gives it a place on the board."},{"label":"Planning board","action":"Log a key result","result":"The board links one measurable result to the objective and saves the shift plan."}],"debrief":"Bryce built Donedingo, an OKR and KPI planner, with React, Firebase Auth and Firestore. He wrote unit tests for its database operations.","record":{"lead":"I built a private project planner around objectives, key results, and measurable progress.","notes":[{"title":"Planning interface","text":"For a University of Colorado Boulder course, I built an OKR and KPI planner with a React interface styled using CSS Modules."},{"title":"Data reliability","text":"I used Firebase Auth for accounts and Firestore for data and storage. I wrote unit tests for every database query and mutation."}]},"reading":"Objective · clear the dock   |   Target · unload 12 crates"},"soapely":{"title":"Tidewater dispatch","biome":"harbor","rig":"drone","seed":123,"brief":"A service request came in from the waterfront. Locate the customer and dispatch a mobile wash unit to the quay.","steps":[{"label":"Dispatch drone","action":"Locate the pickup","result":"The scout locates the marked berth and relays the service position."},{"label":"Booking terminal","action":"Dispatch the unit","result":"The dispatch board assigns a mobile unit to the waterfront booking."}],"debrief":"For Soapely, Bryce designed the logo, graphics and user experience and built the React frontend and its Apollo and GraphQL data layer.","record":{"lead":"I designed the identity and built the React frontend for an on-demand car detailing service.","notes":[{"title":"Booking experience","text":"I designed the logo, graphics, interface, and user experience for a service that brought car detailing to customers’ driveways."},{"title":"Frontend architecture","text":"I built the entire frontend in React with CSS Modules, and connected the interface to its data through Apollo and GraphQL."}]},"reading":"Customer beacon · pier C / berth 04"},"appearix":{"title":"After the lights","biome":"metro","rig":"beacon","seed":36,"brief":"Tonight’s event is missing from the district guide. Activate the venue beacon and publish its listing to nearby crews.","steps":[{"label":"Venue beacon","action":"Mark the venue","result":"The beacon fixes the event location on the district map."},{"label":"Events terminal","action":"Publish the event","result":"The listing appears on the local event feed with its venue attached."}],"debrief":"At Appearix, Bryce led frontend development, designed the branding and shipped the React Native app to both mobile stores.","record":{"lead":"I built the web interface and shipped the React Native app for a local events platform.","notes":[{"title":"Mobile release","text":"I built a React Native events app and shipped it to both the iOS App Store and Google Play."},{"title":"Design and discovery","text":"I designed the logos, refined the wireframes, and built the React web interface. I also worked with CU Boulder administrators and clubs on event outreach."}]},"reading":"Venue beacon · East Market   |   Event · night assembly"},"presearch":{"title":"The cold index","biome":"alpine","rig":"array","seed":145,"brief":"A search request has reached the polar array. Retrieve a result set and send it to the expedition browser.","steps":[{"label":"Index receiver","action":"Query the index","result":"The receiver collects a simulated result set for the expedition query."},{"label":"Search terminal","action":"Open the results","result":"The terminal displays a ranked response and an alternate result channel."}],"debrief":"Bryce built the Presearch frontend and an Electron browser and search prototype. His work also included the alternate Dsearch experience.","record":{"lead":"I built the frontend for a decentralized search engine and prototyped a desktop browser.","notes":[{"title":"Search interface","text":"I built the search frontend using the Bing API, Socket.io, React, GraphQL, and Apollo. The project also included an alternative results experience called Dsearch."},{"title":"Desktop browser","text":"I built a combined browser and search-engine prototype in Electron, using vanilla JavaScript, HTML, and CSS."}]},"reading":"Query · ice shelf   |   Channel · alternate index"},"magnifyprogress":{"title":"Assembly point","biome":"harbor","rig":"beacon","seed":208,"brief":"A waterfront neighborhood is organizing a meeting. Register its local action and relay the invitation across the district.","steps":[{"label":"Assembly beacon","action":"Register the action","result":"The beacon records the location of the public assembly."},{"label":"Community console","action":"Relay the invitation","result":"The local action is published to the district feed. The meeting point is lit."}],"debrief":"At Magnify.Progress, Bryce helped build React Native components, connected the client to GraphQL and contributed to the web and mobile UX.","record":{"lead":"I worked on the web and mobile experiences for a social network focused on local politics.","notes":[{"title":"Mobile app","text":"I helped develop React components and assemble the React Native app for iOS and Android."},{"title":"Product design","text":"I helped shape the user experience, interface, and overall design of the website and mobile app for civic participation."}]},"reading":"Meeting point · ferry square   |   Scope · harbor district"},"realid":{"title":"Port of entry","biome":"metro","rig":"scanner","seed":266,"brief":"The port has issued a training credential. Scan its markings and log the verification at the entry desk.","steps":[{"label":"Credential reader","action":"Scan the credential","result":"The optical reader captures the training credential and compares its printed fields."},{"label":"Entry desk","action":"Log the verification","result":"The entry desk records the result of the simulated credential check."}],"debrief":"For Real Identities, Bryce remodeled the interface and built the website using HTML, CSS, JavaScript and PHP.","record":{"lead":"I redesigned the interface and built the website for an identity verification service.","notes":[{"title":"Interface design","text":"I remodeled the user interface for a service that helps vendors check the integrity of an ID card."},{"title":"Building the site","text":"I assembled the website from scratch using HTML, CSS, JavaScript, and PHP, and designed the interface with search visibility in mind."}]},"reading":"Training credential · printed number 814   |   readback 841"},"harvix":{"title":"The ember archive","biome":"caldera","rig":"vault","seed":308,"brief":"A research crew needs an answer before departure. Recover a reference from the archive and assemble a briefing for the students.","steps":[{"label":"Reference archive","action":"Recover the source","result":"The archive indexes a source for the crew’s research question."},{"label":"Research terminal","action":"Assemble the briefing","result":"The terminal places the reference alongside a direct answer in the research brief."}],"debrief":"Bryce founded Harvix, built its student search frontend, and recruited an international team while developing education and data partnerships.","record":{"lead":"I founded a student research engine, built its search frontend, and recruited an international team.","notes":[{"title":"Student search","text":"I developed the frontend for a research engine designed to put relevant data in front of students immediately."},{"title":"Building the team","text":"I recruited an international team and developed partnerships with WolframAlpha, Seattle Public Schools, and Reddit."}]},"reading":"Question · local surface temperature   |   Available · probe log, event calendar"}}</script>
+<script id="mission-data" type="application/json">{"fulcrum":{"title":"The policy foundry","biome":"caldera","rig":"mill","seed":17,"brief":"A policy packet has arrived at the foundry. Pull the fields off the intake line and send the case to its next workflow.","steps":[{"label":"Intake press","action":"Read the packet","result":"The intake press extracts the carrier, policy number and renewal date from the simulated packet."},{"label":"Dispatch terminal","action":"Route the case","result":"The dispatch terminal sends the structured case to the renewal queue."}],"debrief":"At Fulcrum, Bryce works across the stack on agentic document pipelines, chat-driven workflows and orchestration.","record":{"lead":"I build document pipelines and chat workflows for insurance teams.","notes":[{"title":"Document pipelines","text":"I work on the agents that turn insurance documents into structured data for policy operations."},{"title":"Workflow orchestration","text":"My work spans the chat interface and the platform that coordinates the steps behind each workflow."}]},"reading":"Packet type · existing policy, renewal due"},"greenline":{"title":"The closing signal","biome":"alpine","rig":"array","seed":64,"brief":"The exchange is quiet. Tune the receiver to a simulated market feed and see which rule fires at the close.","steps":[{"label":"Market receiver","action":"Tune the feed","result":"A simulated close crosses the threshold. The receiver tags the event for the rule engine."},{"label":"Strategy console","action":"Run the rule","result":"The rule engine records the signal and a simulated order in its event log."}],"debrief":"Bryce founded greenline.trading and built its rules-based investing platform from the interface to the trading API.","record":{"lead":"I founded and built a platform that turns investing rules into automated trades.","notes":[{"title":"Designing the product","text":"I designed and built greenline.trading end to end, including the interface for working with rules-based strategies."},{"title":"Connecting the market","text":"I connected the product to trading APIs so a strategy could watch the market and execute its rules."}]},"reading":"Close · 102   |   Prior close · 98   |   Threshold · 100"},"inspectmind":{"title":"Fault line","biome":"caldera","rig":"scanner","seed":73,"brief":"A survey crew found a fracture below the arch. Capture it in the field and transmit an inspection report from the ridge.","steps":[{"label":"Field camera","action":"Capture the fracture","result":"The field camera saves an image of the marked fracture to the local survey record."},{"label":"Report console","action":"Transmit the report","result":"The console pairs the field capture with the inspection note and transmits the demonstration report."}],"debrief":"At InspectMind.AI, Bryce shipped camera capture, offline support, markup tools, AI-generated reports and real-time collaboration.","variants":[{"id":"storm-watch","title":"Storm watch","biome":"harbor","seed":209,"brief":"After a storm, a cracked sample from the seawall needs documenting. Take an offline field capture and deliver it to the harbor team.","steps":[{"label":"Field camera","action":"Capture the seawall sample","result":"The field camera stores the marked seawall sample in its offline record."},{"label":"Report console","action":"Sync the inspection","result":"The inspection arrives at the harbor console with the capture and field note together."}],"reading":"Offline observation · seawall fracture   |   Sync queue · 1"}],"record":{"lead":"I shipped offline photo capture, markup, and reporting tools for field inspectors.","notes":[{"title":"Offline capture","text":"I shipped camera functionality and offline support so inspectors could collect evidence on site."},{"title":"Collaborative reports","text":"I shipped markup tools, real-time collaboration, and AI-generated reports to help teams turn field evidence into a finished inspection."}]},"reading":"Optical scan · a continuous break runs through the sample"},"ready":{"title":"First light","biome":"harbor","rig":"array","seed":48,"brief":"The harbor’s fiber landing is live. Align the relay and bring the first subscriber terminal online across the inlet.","steps":[{"label":"Coastal relay","action":"Align the relay","result":"The array locks onto the coastal repeater. Its carrier reaches the harbor exchange."},{"label":"Subscriber terminal","action":"Connect the subscriber","result":"A subscriber session opens. The harbor exchange confirms the link."}],"debrief":"At Ready.net, Bryce led frontend work on the ISP operations platform and built the web and mobile subscriber portal.","variants":[{"id":"polar-handoff","title":"Polar handoff","biome":"alpine","seed":124,"brief":"A remote research camp is changing uplinks. Acquire its carrier and hand the connection to the subscriber terminal.","steps":[{"label":"Uplink array","action":"Acquire the carrier","result":"The polar array acquires a stable carrier from the camp."},{"label":"Subscriber terminal","action":"Hand off the session","result":"The mobile subscriber session transfers to the camp’s new uplink."}],"reading":"Polar handoff · mobile subscriber   |   carrier P-12"}],"record":{"lead":"I led frontend development for an ISP operations platform and built the subscriber portal for web and mobile.","notes":[{"title":"Subscriber portal","text":"I built the web and mobile portal where subscribers manage their internet subscriptions. It sat alongside the operations tools I built for internet providers."},{"title":"Developer tools","text":"Over four years I helped teams work across a large frontend codebase. I led the shared React component library and established frontend guidelines across repositories."}]},"reading":"Exchange · HARBOR EAST   |   Port 07 locked"},"blazebuddies":{"title":"Open channel","biome":"alpine","rig":"beacon","seed":188,"brief":"Two polar camps need a private video link. Pair their beacons and open a live channel before the next shift.","steps":[{"label":"Peer beacon","action":"Pair the beacons","result":"The two simulated peers exchange connection signals. Both beacons acknowledge the pairing."},{"label":"Channel monitor","action":"Open the channel","result":"The monitor receives its first video signal through the peer-to-peer link."}],"debrief":"For Howlix, Bryce designed the brand and interface and built the encrypted streaming client with his own vanilla JavaScript SPA framework.","record":{"lead":"I designed Howlix and built its encrypted video client with a JavaScript framework I wrote.","notes":[{"title":"Streaming client","text":"I wrote a single-page app framework in vanilla JavaScript, HTML, and CSS to build and style the frontend for encrypted streams and group calls."},{"title":"Visual identity","text":"I designed the Howlix logo and the interface for its peer-to-peer video product, from the visual language to the user experience."}]},"reading":"Handshake · Camp East ↔ Camp West   |   Peers 2"},"donedingo":{"title":"The shift ledger","biome":"metro","rig":"vault","seed":92,"brief":"The dock crew has a goal for the next shift. File the objective and attach a measurable result to its board.","steps":[{"label":"Goal archive","action":"File the objective","result":"The archive registers a private shift objective and gives it a place on the board."},{"label":"Planning board","action":"Log a key result","result":"The board links one measurable result to the objective and saves the shift plan."}],"debrief":"Bryce built Donedingo, an OKR and KPI planner, with React, Firebase Auth and Firestore. He wrote unit tests for its database operations.","record":{"lead":"I built a private project planner around objectives, key results, and measurable progress.","notes":[{"title":"Planning interface","text":"For a University of Colorado Boulder course, I built an OKR and KPI planner with a React interface styled using CSS Modules."},{"title":"Data reliability","text":"I used Firebase Auth for accounts and Firestore for data and storage. I wrote unit tests for every database query and mutation."}]},"reading":"Objective · clear the dock   |   Target · unload 12 crates"},"soapely":{"title":"Last wash of the night","activity":"wash","biome":"metro","seed":123,"brief":"Wash Pip’s car","customer":"Pip","endings":{"clean":{"line":"Wait. My car is blue?!","receipt":"+$20 tip"},"partial":{"line":"Great. Now I own a dirty car with a clean spot.","receipt":"No tip"},"left":{"line":"This service sucks. Even the dirt stayed.","receipt":"No tip"}},"debrief":"For Soapely, Bryce designed the logo, graphics and user experience and built the React frontend and its Apollo and GraphQL data layer.","record":{"lead":"I designed the identity and built the React frontend for an on-demand car detailing service.","notes":[{"title":"Booking experience","text":"I designed the logo, graphics, interface, and user experience for a service that brought car detailing to customers’ driveways."},{"title":"Frontend architecture","text":"I built the entire frontend in React with CSS Modules, and connected the interface to its data through Apollo and GraphQL."}]}},"appearix":{"title":"After the lights","biome":"metro","rig":"beacon","seed":36,"brief":"Tonight’s event is missing from the district guide. Activate the venue beacon and publish its listing to nearby crews.","steps":[{"label":"Venue beacon","action":"Mark the venue","result":"The beacon fixes the event location on the district map."},{"label":"Events terminal","action":"Publish the event","result":"The listing appears on the local event feed with its venue attached."}],"debrief":"At Appearix, Bryce led frontend development, designed the branding and shipped the React Native app to both mobile stores.","record":{"lead":"I built the web interface and shipped the React Native app for a local events platform.","notes":[{"title":"Mobile release","text":"I built a React Native events app and shipped it to both the iOS App Store and Google Play."},{"title":"Design and discovery","text":"I designed the logos, refined the wireframes, and built the React web interface. I also worked with CU Boulder administrators and clubs on event outreach."}]},"reading":"Venue beacon · East Market   |   Event · night assembly"},"presearch":{"title":"The cold index","biome":"alpine","rig":"array","seed":145,"brief":"A search request has reached the polar array. Retrieve a result set and send it to the expedition browser.","steps":[{"label":"Index receiver","action":"Query the index","result":"The receiver collects a simulated result set for the expedition query."},{"label":"Search terminal","action":"Open the results","result":"The terminal displays a ranked response and an alternate result channel."}],"debrief":"Bryce built the Presearch frontend and an Electron browser and search prototype. His work also included the alternate Dsearch experience.","record":{"lead":"I built the frontend for a decentralized search engine and prototyped a desktop browser.","notes":[{"title":"Search interface","text":"I built the search frontend using the Bing API, Socket.io, React, GraphQL, and Apollo. The project also included an alternative results experience called Dsearch."},{"title":"Desktop browser","text":"I built a combined browser and search-engine prototype in Electron, using vanilla JavaScript, HTML, and CSS."}]},"reading":"Query · ice shelf   |   Channel · alternate index"},"magnifyprogress":{"title":"Assembly point","biome":"harbor","rig":"beacon","seed":208,"brief":"A waterfront neighborhood is organizing a meeting. Register its local action and relay the invitation across the district.","steps":[{"label":"Assembly beacon","action":"Register the action","result":"The beacon records the location of the public assembly."},{"label":"Community console","action":"Relay the invitation","result":"The local action is published to the district feed. The meeting point is lit."}],"debrief":"At Magnify.Progress, Bryce helped build React Native components, connected the client to GraphQL and contributed to the web and mobile UX.","record":{"lead":"I worked on the web and mobile experiences for a social network focused on local politics.","notes":[{"title":"Mobile app","text":"I helped develop React components and assemble the React Native app for iOS and Android."},{"title":"Product design","text":"I helped shape the user experience, interface, and overall design of the website and mobile app for civic participation."}]},"reading":"Meeting point · ferry square   |   Scope · harbor district"},"realid":{"title":"Port of entry","biome":"metro","rig":"scanner","seed":266,"brief":"The port has issued a training credential. Scan its markings and log the verification at the entry desk.","steps":[{"label":"Credential reader","action":"Scan the credential","result":"The optical reader captures the training credential and compares its printed fields."},{"label":"Entry desk","action":"Log the verification","result":"The entry desk records the result of the simulated credential check."}],"debrief":"For Real Identities, Bryce remodeled the interface and built the website using HTML, CSS, JavaScript and PHP.","record":{"lead":"I redesigned the interface and built the website for an identity verification service.","notes":[{"title":"Interface design","text":"I remodeled the user interface for a service that helps vendors check the integrity of an ID card."},{"title":"Building the site","text":"I assembled the website from scratch using HTML, CSS, JavaScript, and PHP, and designed the interface with search visibility in mind."}]},"reading":"Training credential · printed number 814   |   readback 841"},"harvix":{"title":"The ember archive","biome":"caldera","rig":"vault","seed":308,"brief":"A research crew needs an answer before departure. Recover a reference from the archive and assemble a briefing for the students.","steps":[{"label":"Reference archive","action":"Recover the source","result":"The archive indexes a source for the crew’s research question."},{"label":"Research terminal","action":"Assemble the briefing","result":"The terminal places the reference alongside a direct answer in the research brief."}],"debrief":"Bryce founded Harvix, built its student search frontend, and recruited an international team while developing education and data partnerships.","record":{"lead":"I founded a student research engine, built its search frontend, and recruited an international team.","notes":[{"title":"Student search","text":"I developed the frontend for a research engine designed to put relevant data in front of students immediately."},{"title":"Building the team","text":"I recruited an international team and developed partnerships with WolframAlpha, Seattle Public Schools, and Reddit."}]},"reading":"Question · local surface temperature   |   Available · probe log, event calendar"}}</script>
 <script id="resume-data" type="application/json">[{"id":"fulcrum","title":"Fulcrum","position":"Senior Software Engineer","dates":"2025 - Present","description":"Fulcrum builds AI-powered workflows for insurance agencies — automating document processing, data extraction, and policy operations end to end. I work across the stack on agentic document pipelines, chat-driven workflows, and the platform that orchestrates them.","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"AI Agents","type":"Technology"},{"title":"Temporal","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://withfulcrum.com"}],"colors":{"background":"#f5a623","primary":"#f5a623"}},{"id":"greenline","title":"greenline.trading","position":"Founder","dates":"2024","description":"greenline.trading is an automated stock investing platform — rules-based strategies that watch the market and execute for you. I designed and built the product end to end.","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Trading APIs","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://greenline.trading"}],"colors":{"background":"#22c55e","primary":"#22c55e"}},{"id":"inspectmind","image":"./images/inspectmind.png","title":"InspectMind.AI","position":"Senior Software Engineer","dates":"October 2024 - Present","description":"InspectMind is a Y-Combinator AI-powered platform that transforms photos and notes taken on-site into comprehensive, customized reports. As a Senior Software Engineer, I lead various projects and have successfully shipped numerous features, including camera functionality, real-time collaboration, markup tools, AI-generated reports, user authentication, push notifications, offline support, and more.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"DynamoDB","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"React Native","type":"Technology"},{"title":"React Native Web","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"AWS","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"}],"links":[{"label":"Website","link":"https://www.inspectmind.ai"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/inspectmind-ai/id6475725008"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.inspectmindapp&hl=en_US"}],"colors":{"background":"#ce6fd3","primary":"#ce6fd3"}},{"id":"ready","image":"./images/ready.svg","title":"Ready.net","position":"Fullstack Engineer, Platform Frontend Lead","dates":"June 2020 - June 2024","description":"Ready is a Y-Combinator (S20) funded platform specializing in providing internet services to internet service providers. As the Lead Frontend Engineer I built out the entire frontend clients for an enterprise BSS/OSS solution for ISPs, a subscriber facing subscription management portal (both web & mobile app). Built and maintained a large codebase over the span of 4 years. Led various teams and product design efforts for the frontend. Spearheaded the development of developer experience focused tools and libraries such as the shared React.js component library and the creation of frontend guidelines and standard shared across numerous repos.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Apollo","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"Jest","type":"Technology"},{"title":"GCP","type":"Technology"},{"title":"Jenkins","type":"Technology"},{"title":"Node.js","type":"Technology"}],"links":[{"label":"Website","link":"https://ready.net"}],"colors":{"background":"#706FD3","primary":"#706FD3"}},{"id":"blazebuddies","image":"./images/blazebuddies.png","imageStyle":"margin-left: -12px;","title":"Howlix","position":"Founder, Frontend Developer & Designer","dates":"January 2020 - June 2020","description":"Howlix enables peer-to-peer, fully encrypted live streams and group video chats. I put together and styled the frontend client with a homemade single-page-application (SPA) framework using vanilla JavaScript, HTML, & CSS. I designed the logo as well as the overall UI and UX of the site.","tags":[{"title":"Socket.io","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"Peer.js","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://howlix.com"}],"colors":{"background":"#4a90e2","primary":"#e7596a"}},{"id":"donedingo","image":"./images/donedingo.png","imageStyle":"margin-left: -12px;","title":"Donedingo","position":"Founder","dates":"October 2019 - December 2019","description":"Donedingo is your private personal project planner based off of OKR and KPI techniques. This was a project for CSCI 3010 at the Univeristy of Colorado, Boulder during the semester of fall 2019. I built this project with a React.js frontend, CSS Modules for style, Firebase Auth for user accounts, Firebase Firestore for the database and storage, and custom unit tests for all database queries and mutations.","tags":[{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Firebase Auth","type":"Technology"},{"title":"Firebase Firestore","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://donedingo.herokuapp.com"}],"colors":{"background":"#302b63","primary":"#ffaf7b"}},{"id":"soapely","image":"./images/soapely.png","title":"Soapely","position":"Software Developer Consultant","dates":"July 2019 - October 2019","description":"Soapely brings car washes and detailing to your driveway in 30 minutes or less. I desgined the logo, graphics, UI, & UX of the site and built the entire frontend in React.js & CSS Modules with a data layer of Apollo + GraphQL.","tags":[{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"UI/UX","type":"SKill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Firebase Auth","type":"Technology"}],"links":[{"label":"Website","link":"https://soapelyapp.com"}],"colors":{"background":"#58b8bf","primary":"#58b8bf"}},{"id":"appearix","image":"./images/appearix.png","title":"Appearix","position":"Founder, VP Engineering","dates":"December 2018 - January 2020","description":"Appearix is a single place to discover, create, and share events. I designed the logos, modified wireframes, styled the client, and built out the entire frontend interface in React.js, Apollo/GraphQL, CSS Modules. I also built out an entire app using React Native that was deployed to both the iOS app store and the Google Play store. Worked on event outreach with the administration at University of Colorado, Boulder and various clubs there too.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://appearix.com"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/appearix/id1474876873"}],"colors":{"background":"#4a90e2","primary":"#4a90e2"}},{"id":"presearch","image":"./images/presearch.png","title":"Presearch","position":"Software Developer Consultant","dates":"October 2017 - December 2018","description":"Presearch is an open, decentralized search engine that rewards community members with PRE, Presearch's cryptocurrency token, for their use of the engine. I built an entire frontend for this search engine using the bing API, Socket.io, React.js, CSS Modules, GraphQL, & Apollo. I also setup and built out a browser + search engine prototype in Electron and vanilla Javascript, HTML, and CSS. There is also a version with alternative results called Dsearch.com.","tags":[{"title":"Electron","type":"Technology"},{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://engine.presearch.org"},{"label":"Dsearch.com","link":"https://dsearch.com"}],"colors":{"background":"#127fff","primary":"#127fff"}},{"id":"magnifyprogress","image":"./images/magnifyprogress.png","title":"Magnify.Progress","position":"Frontend Engineer","dates":"July 2017 - July 2018","description":"Magnify Progress is a political social network that allows you to take action today and make a difference in your local politics. Assisted in front-end development of React.js components and assembly of React Native iOS/Android app. Facilitated UX/UI and overall design of website and mobile app.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://www.magnifyprogress.com/"},{"label":"iOS App Store","link":"https://itunes.apple.com/us/app/magnify-progress/id1345672005"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.magnifyprogress"}],"colors":{"background":"#6090c9","primary":"#847aa0"}},{"id":"realid","image":"./images/realid.png","title":"Real Identities","position":"Freelance Web Developer","dates":"August 2016 - February 2017","description":"Real Identities help vendors check and verify the integrity of an ID card. Remodeled the user interface and assembled entire website from scratch. Used HTML, CSS, Javascript, and PHP in both design and development of website. Created SEO focused design and interface.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"PHP","type":"Language"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"SEO","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://realidentities.com"}],"colors":{"background":"#628ba1","primary":"#628ba1"}},{"id":"harvix","title":"\u003ch1 style=\"color: white;\">Har\u003cspan style=\"color: red;\">vix\u003c/span>\u003c/h1>","position":"Founder, Web Developer","dates":"January 2011 - August 2015","description":"Harvix is a research engine designed to provide students with relevant data upfront. I developed the front-end aspects for a new web search engine for students. I recruited and collaborated successfully with an international team while acquiring partnerships with WolframAlpha, Seattle Public Schools, and Reddit. Organized meetings with Sequoia Union High School District about widespread implementation.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"Web Application","type":"Skill"},{"title":"Recruiting","type":"Skill"},{"title":"Marketing","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"}],"links":[{"label":"Website","link":"https://harvix.com"}],"colors":{"background":"#000000","primary":"#ff0000"}}]</script>
 <script>
 if ('noModule' in HTMLScriptElement.prototype) {
@@ -1439,6 +1504,8 @@ function missionFor(stop,variantId='main'){
   const steps=defaults.map((fallback,i)=>Object.fromEntries(Object.entries(fallback).map(([key,text])=>[key,
     typeof spec.steps?.[i]?.[key]==='string' && spec.steps[i][key].trim() || text])));
   return {
+    activity:spec.activity==='wash' && ['clean','left','partial'].every(k=>spec.endings?.[k]?.line)?'wash':'survey',
+    customer:spec.customer,endings:spec.endings,
     project:stop.id,variant,key:[stop.id,variant,String(spec.revision||1)].map(encodeURIComponent).join(':'),
     title:spec.title||stop.title+' field survey',seed:Number.isFinite(spec.seed)?spec.seed:hash,
     biome:biomes.includes(spec.biome)?spec.biome:biomes[hash%biomes.length],
@@ -1499,7 +1566,7 @@ function updateBridgeMission(index){
   if(bio){brief.textContent='';return;}
   const mission=missionFor(stop,variantFor(stop)),progress=earned(mission);
   brief.textContent=(progress===2?'Mission logged · ':'')+mission.title;
-  $('beam-down').textContent=progress===1?'Resume mission':'Beam down';
+  $('beam-down').textContent=mission.activity==='wash'?(progress===2?'Wash again':'Wash the car'):progress===1?'Resume mission':'Beam down';
 }
 function missionRoute(){
   const p=new URLSearchParams(location.hash.slice(1));
@@ -1592,10 +1659,169 @@ $('other-note').addEventListener('click',()=>{
   noteIndex=1-noteIndex;bringNoteBack=true;checkpoint('surface',true);scene?.surfaceAction?.(1,stage);
   refreshField();revealText($('surface-note'));$('site-heading').focus({preventScroll:true});soundscape.cue('input');
 });
+// Washing is a single task. The paint mask lives in the camera's stationary
+// work plane. Resizing only changes the scale from pointer pixels to that plane.
+let wash=null;
+const washField=$('wash-field'),washJob=$('wash-job');
+function createWash(mission){
+  const dirt=document.createElement('canvas'),brush=dirt.getContext('2d');
+  dirt.width=896;dirt.height=448;
+  const rng=random(mission.seed);
+  // Build a mottled road film, then add the spray kicked up by both wheels.
+  const pigment=brush.createImageData(896,448),pixels=pigment.data;
+  const grit=Float32Array.from({length:128*128},rng);
+  function patches(x,y){
+    const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b;
+    const i=(b&127)*128,j=((b+1)&127)*128,left=a&127,right=(a+1)&127;
+    return lerp(lerp(grit[i+left],grit[i+right],u),lerp(grit[j+left],grit[j+right],u),v);
+  }
+  for(let y=0,i=0;y<448;y++)for(let x=0;x<896;x++,i+=4){
+    const grain=(rng()-.5)*39;
+    const film=patches(x*.019,y*.042)*.45+patches(x*.053,y*.071)*.29+
+      patches(x*.155,y*.25)*.17+patches(x*.84,y*.68)*.09;
+    const v=87*(film-.55)+grain,drip=patches(x*.23,y*.015);
+    pixels[i]=119+v;pixels[i+1]=86+v*.82;pixels[i+2]=60+v*.69;
+    pixels[i+3]=138+Math.min(72,(y-103)*.4)+(film-.5)*210+grain+(drip-.5)*65;
+  }
+  brush.putImageData(pigment,0,0);
+  for(let i=0;i<14800;i++){
+    const x=rng()*896,y=96+Math.sqrt(rng())*273,r=.28+Math.pow(rng(),10)*3.3;
+    brush.fillStyle=['#93644995','#69422dbd','#b48c67b5','#b49c7a90','#54362499'][i%5];
+    brush.beginPath();brush.ellipse(x,y,r*(1+rng()),r*.72,.44+rng(),0,tau);brush.fill();
+    if(i%47===0)brush.fillRect(x,y,r*.41,7+7*r);
+  }
+  const grid=document.createElement('canvas');grid.width=68;grid.height=34;
+  const stencil=grid.getContext('2d'),spots=[];
+  let count=0,started=false,activeId=null,previous=null,timer=0,assist=0,assistFrame=0;
+  let changed=true,drawFallback=null;
+  const game={mission,dirt,stencil,percentage:0,ending:null,departed:0,aim:{x:.52,y:.5},down:false,
+    dirty(){const old=changed;changed=false;return old;},
+    register(){
+      const data=stencil.getImageData(0,0,68,34).data;
+      for(let j=0;j<34;j++)for(let i=0;i<68;i++)if(data[(j*68+i)*4+3]>110)
+        spots.push({x:(i+.5)/68,y:(j+.5)/34,clean:false});
+    },
+    fallback(){
+      const flat=$('wash-flat'),c=flat.getContext('2d');
+      flat.hidden=false;
+      const body=new Path2D('M70 312 L87 198 L208 184 L331 99 L618 99 L759 186 L920 219 L959 299 L927 331 L107 331 Z');
+      stencil.save();stencil.scale(68/1024,34/512);stencil.fill(body);stencil.restore();game.register();
+      drawFallback=()=>{
+        c.clearRect(0,0,1024,512);c.save();c.clip(body);c.fillStyle='#209ddb';c.fillRect(0,0,1024,512);
+        c.fillStyle='#172b3a';c.fill(new Path2D('M260 184 L343 116 L470 116 L470 184Z M490 116 L612 116 L720 184 L490 184Z'));
+        c.fillStyle='#f6feff';c.fillRect(827,232,115,17);c.drawImage(dirt,0,0,1024,512);c.restore();
+        for(const x of [244,774])for(const [radius,color] of [[86,'#0c1723'],[57,'#98b7c6'],[35,'#1f3747']]){
+          c.fillStyle=color;c.beginPath();c.arc(x,312,radius,0,tau);c.fill();
+        }
+      };
+      drawFallback();
+    },
+    finish(success=false){
+      if(game.ending)return;
+      release();
+      const type=success?'clean':started?'partial':'left',end=mission.endings[type];
+      game.ending=type;game.departed=performance.now();
+      if(success){
+        brush.clearRect(0,0,896,448);changed=true;drawFallback?.();
+        stage=2;checkpoint('surface',true);markRoute();soundscape.cue('logged');
+      }
+      washJob.dataset.outcome=type;
+      $('wash-task').hidden=true;$('wash-ending').hidden=false;
+      $('wash-speaker').textContent=mission.customer+' · Customer';
+      $('wash-line').textContent='“'+end.line+'”';$('wash-tip').textContent=end.receipt;
+      $('back').textContent='Beam up now';$('back').focus({preventScroll:true});
+      // Commit only the completed job. Every outcome can be interrupted.
+      timer=setTimeout(()=>{if(wash===game && view==='surface')beamUp();},type==='partial'?3400:2900);
+    },
+    dispose(){clearTimeout(timer);release();delete washJob.dataset.outcome;delete document.body.dataset.washing;},
+    press(e){
+      if(game.ending||e.button!==0||activeId!==null)return;
+      washField.focus({preventScroll:true});washField.setPointerCapture(e.pointerId);
+      activeId=e.pointerId;game.down=true;soundscape.bed();game.move(e);
+    },
+    move(e){
+      if(game.ending || e.pointerId!==activeId)return;
+      const w=washField.clientWidth,h=washField.clientHeight,span=Math.min(w,1.44*h);
+      sweep(.5+(e.clientX-w*.5)/span,.5+2*(e.clientY-h*.5)/span);
+    },
+    release(e){if(!e||e.pointerId===activeId)release();},
+    assist(){
+      if(assistFrame||activeId!==null||game.ending)return;
+      game.down=true;soundscape.bed();
+      let last=performance.now();
+      const next=now=>{
+        if(!game.down||game.ending)return;
+        assist+=Math.min(.09,(now-last)/1000);last=now;
+        const lane=Math.floor(assist/1.15),f=assist/1.15-lane;
+        sweep(.105+.79*(lane%2?1-f:f),[.35,.535,.705,.46][lane%4]);
+        if(!game.ending)assistFrame=requestAnimationFrame(next);
+      };
+      assistFrame=requestAnimationFrame(next);
+    }
+  };
+  function release(){
+    cancelAnimationFrame(assistFrame);assistFrame=0;game.down=false;previous=null;soundscape.bed();
+    if(activeId!==null&&washField.hasPointerCapture(activeId))washField.releasePointerCapture(activeId);
+    activeId=null;
+  }
+  function sweep(x,y){
+    const radius=.083;
+    const last=previous||{x,y};
+    const steps=Math.max(1,Math.ceil(Math.hypot(x-last.x,(y-last.y)*.5)/.018));
+    for(let i=1;i<=steps;i++){
+      const dx=lerp(last.x,x,i/steps),dy=lerp(last.y,y,i/steps);
+      if(dx<-.1||dx>1.1||dy<-.2||dy>1.2)continue;
+      const px=896*dx,py=448*dy,r=radius*896;
+      brush.globalCompositeOperation='destination-out';
+      const foam=brush.createRadialGradient(px,py,r*.78,px,py,r*1.13);
+      foam.addColorStop(0,'#000');foam.addColorStop(1,'#0000');
+      brush.fillStyle=foam;brush.fillRect(px-r*1.14,py-r*1.14,r*2.28,r*2.28);
+      for(const spot of spots){
+        if(!spot.clean&&(spot.x-dx)**2+((spot.y-dy)*.5)**2<radius**2){
+          spot.clean=true;count++;
+        }
+      }
+    }
+    previous={x,y};game.aim=previous;changed=true;drawFallback?.();
+    started=count>0;
+    // Leave the narrow edges and trim to the final rinse.
+    const percent=Math.min(100,Math.floor(100*count/Math.max(1,spots.length*.84)));
+    if(percent!==game.percentage){
+      game.percentage=percent;$('wash-progress').value=percent;$('wash-percent').textContent=percent+'%';
+      if(percent===100)game.finish(true);
+    }
+  }
+  $('wash-tag').textContent=stops[sceneConfig.selected].title+'  /  '+mission.title;
+  $('wash-title').textContent=mission.brief;$('wash-flat').hidden=true;
+  $('wash-ending').hidden=true;$('wash-task').hidden=false;
+  $('wash-progress').value=0;$('wash-percent').textContent='0%';
+  return game;
+}
+washField.addEventListener('pointerdown',e=>wash?.press(e));
+washField.addEventListener('pointermove',e=>wash?.move(e));
+for(const type of ['pointerup','pointercancel','lostpointercapture'])washField.addEventListener(type,e=>wash?.release(e));
+washField.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();wash?.assist();}});
+washField.addEventListener('keyup',e=>{if(e.code==='Space')wash?.release();});
+washField.addEventListener('blur',()=>wash?.release());
+window.addEventListener('blur',()=>wash?.release());
+
+
+function leaveSite(){
+  if(wash&&!wash.ending){wash.finish();return;}
+  beamUp();
+}
 function openSite(variant='main'){
   const stop=stops[sceneConfig.selected];
   if(!stop?.id)return;
   currentMission=missionFor(stop,variant);stage=earned(currentMission);selectedStation=-1;beamFocus=false;choosing=false;feedback='';
+  wash?.dispose();wash=null;
+  if(currentMission.activity==='wash'){
+    noteIndex=0;stage=0;bringNoteBack=true;
+    wash=createWash(currentMission);
+    transport('surface');
+    if(!scene?.available||document.body.classList.contains('surface-text-mode'))wash.fallback();
+    washField.focus({preventScroll:true});return;
+  }
   bringNoteBack=Boolean(stage===2 && currentMission.notes && Object.hasOwn(journal.notes,currentMission.key));
   noteIndex=journal.notes[currentMission.key]===1?1:0;choosing=Boolean(stage===1 && currentMission.notes);
   const options=[{id:'main',title:missionFor(stop).title},...variations(stop)];
@@ -1612,7 +1838,7 @@ function beamDown(){
 }
 function beamUp(){
   if(view!=='surface')return;
-  if(bringNoteBack && currentMission.notes && stage===2){
+  if(bringNoteBack && currentMission.notes && (wash||stage===2)){
     showLog(sceneConfig.selected);
     showBridgeNote(currentMission.lead,currentMission.notes,noteIndex);
     savedReading=0;
@@ -1668,6 +1894,10 @@ function makeSoundscape(){
     const t=ctx.currentTime,surface=view==='surface',flight=view==='flight';
     hull.frequency.setTargetAtTime(surface?37:flight?80:48,t,.4);
     humGain.gain.setTargetAtTime(surface?.045:flight?.28:.15,t,.35);
+    if(surface && wash?.down){
+      filter.frequency.setTargetAtTime(7600,t,.03);noiseGain.gain.setTargetAtTime(1.16,t,.04);
+      return;
+    }
     filter.frequency.setTargetAtTime(surface?(currentMission?.biome==='harbor'?1080:680):flight?1240:250,t,.45);
     noiseGain.gain.setTargetAtTime(surface?.35:flight?.37:.13,t,.35);
   }
@@ -1755,7 +1985,10 @@ function updateRoute(index,traveling) {
 }
 
 function setView(next) {
-  $('flight-deck').hidden=next==='intro';
+  if(next!=='surface' && wash){wash.dispose();wash=null;}
+  washJob.hidden=!wash;
+  document.body.toggleAttribute('data-washing',!!wash);
+  $('flight-deck').hidden=next==='intro'||!!wash;
   missionScreen.hidden=next!=='bridge' || Boolean(scene?.available);
   view = document.body.dataset.view = next;
   $('intro').hidden = $('ship-tag').hidden = next !== 'intro';
@@ -1763,7 +1996,8 @@ function setView(next) {
   $('surface-scan').hidden = next !== 'bridge' || !scene?.available;
   $('back').hidden=next==='intro';$('face-forward').hidden=true;
   $('back').textContent=next==='surface'?'Beam up':next==='flight'?'Exit flight':'Exit tour';
-  $('landing').hidden=next!=='surface';
+  $('landing').hidden=next!=='surface'||!!wash;
+  if(wash)$('back').textContent='Skip job';
   if(next!=='surface'){$('sample-photo').removeAttribute('src');$('sample-photo').hidden=true;}
   if(next==='surface')document.body.style.setProperty('--field-photo','url("./starship/worlds/'+currentMission.biome+'.webp")');
   scene?.setView(next);checkpoint(next);writeRoute(next);soundscape.bed();
@@ -1827,7 +2061,7 @@ function returnToLaunch(finished=false) {
 }
 
 $('face-forward').addEventListener('click',()=>scene?.faceForward());
-$('back').addEventListener('click',()=>view==='surface'?beamUp():returnToLaunch());
+$('back').addEventListener('click',()=>view==='surface'?leaveSite():returnToLaunch());
 $('previous-stop').addEventListener('click', () => travelTo(adjacentStop(sceneConfig.selected,-1)));
 $('next-stop').addEventListener('click', () => {
   const next=adjacentStop(sceneConfig.selected,1);
@@ -1851,7 +2085,7 @@ document.addEventListener('pointerdown', event => {
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || atlas.open) return;
   if (!$('settings').hidden) toggleSettings(false, true);
-  else if(view==='surface')beamUp();
+  else if(view==='surface')leaveSite();
   else if (view !== 'intro') returnToLaunch();
 });
 $('reset').addEventListener('click', () => scene?.reset());
@@ -3822,9 +4056,9 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const aftLamp=new T.PointLight(0xc3e7ff,25,11,1.65);
   aftLamp.position.set(-1.1,3.56,7.6);
   bridgeLights.add(aftLamp);
-  const wash=new T.PointLight(0x98d4ff,15,10,1.60);
-  wash.position.set(3.8,2.90,5.0);
-  bridgeLights.add(wash);
+  const bridgeWash=new T.PointLight(0x98d4ff,15,10,1.60);
+  bridgeWash.position.set(3.8,2.90,5.0);
+  bridgeLights.add(bridgeWash);
   block(warmGray,13.5,4.28,.38,0,2.0,11.02);
   block(deck,13.1,.31,4.5,0,.10,8.90);
   for (const side of [-1,1]) {
@@ -4576,6 +4810,366 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     const vista=new Image();vista.decoding='async';
     vista.onload=()=>{if(released)return;uniforms.photo.value=surfaceTexture(vista);};
     vista.src=new URL('./starship/worlds/'+mission.biome+'.webp',location.href).href;
+    // Keep the work plane fixed while washing. At wrap, the camera can move
+    // freely and the dirt stays attached to the bodywork in world coordinates.
+    if(wash && mission.activity==='wash')return makeWashBay(wash);
+    function makeWashBay(job){
+      const keys=new Set(),car=group(),yard=group(),V=(...xyz)=>new T.Vector3(...xyz);
+      const home=V(4.65,2.12,7.65),focus=V(0,.75,0),range=home.distanceTo(focus);
+      lens.position.copy(home);lens.lookAt(focus);lens.updateMatrixWorld();
+      const workView=lens.matrixWorldInverse.clone(),film=surfaceTexture(job.dirt);
+      film.generateMipmaps=false;film.minFilter=T.LinearFilter;film.anisotropy=1;
+      const span=5.92;
+      function dirtyPaint(color,roughness,metalness,opacity=1){
+        const mat=std(color,roughness,metalness);
+        mat.customProgramCacheKey=()=> 'car-wash-v1';
+        mat.onBeforeCompile=shader=>{
+          Object.assign(shader.uniforms,{roadFilm:{value:film},workView:{value:workView},washStrength:{value:opacity},
+            vistaMap:uniforms.photo,skyMix:uniforms.photoMix,polish:{value:mat===glass?.72:mat===coat?.33:.09},
+            workScale:{value:range/span}});
+          shader.vertexShader='varying vec2 bodyUV; uniform mat4 workView; uniform float workScale;\n'+
+            shader.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+              vec4 vehiclePoint=vec4(transformed,1.);
+              #ifdef USE_INSTANCING
+                vehiclePoint=instanceMatrix*vehiclePoint;
+              #endif
+              vec4 station=workView*modelMatrix*vehiclePoint;
+              bodyUV=vec2(.5)+station.xy*vec2(1.,2.)*workScale/(-station.z);`);
+          shader.fragmentShader='varying vec2 bodyUV; uniform sampler2D roadFilm,vistaMap; uniform float washStrength,skyMix,polish;\n'+
+            shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+              vec4 mud=texture2D(roadFilm,bodyUV);
+              float cover=clamp(mud.a*washStrength,0.,.99);
+              diffuseColor.rgb=mix(diffuseColor.rgb,mud.rgb,cover);`)
+            .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(roughnessFactor,.94,cover);')
+            .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n metalnessFactor*=1.-cover;')
+            .replace('#include <opaque_fragment>',`
+              vec3 reflected=reflect(-normalize(vViewPosition),normal);
+              vec2 viewUV=vec2(.47+.23*reflected.x+.1*bodyUV.x,.52+.22*reflected.y+.17*(bodyUV.y-.5));
+              vec3 skyline=texture2D(vistaMap,viewUV).rgb;
+              outgoingLight+=skyline*skyMix*polish*(1.-cover)*1.58;
+              #include <opaque_fragment>`);
+        };
+        return mat;
+      }
+      const coat=dirtyPaint('#079aff',.21,.54,1.22),glass=dirtyPaint('#0b2034',.11,.48,1.02);
+      const fin=dirtyPaint('#26364a',.3,.38,.98),trim=std('#0e1722',.33,.38);
+      const alloy=dirtyPaint('#c1daf0',.2,.74,.88),white=luminous('#e0f9ff',2.85),red=luminous('#ff3627',3);
+      const tire=dirtyPaint('#151a1d',.79,.09,.7),accent=std('#ff7a24',.31,.45);
+      const hub=std('#252a32',.37,.6),pale=std('#e7e5d4',.27,.38);
+      const metal=geometry(new T.RingGeometry(.94,1,48));alloy.side=tire.side=T.DoubleSide;
+      const ribbon=(points,w,m,p=car)=>{
+        for(let n=1;n<points.length;n++)strut(p,points[n-1],points[n],w,m);
+      };
+      // Rasterize the silhouette of the paint, windows and tires just once.
+      // The small grid measures area instead of drag length or elapsed time.
+      function mark(points){
+        const c=job.stencil;c.beginPath();
+        for(const a of points){
+          const v=V(...a).applyMatrix4(workView),scale=-68*range/(v.z*span);
+          c.lineTo(34+scale*v.x,17-scale*v.y);
+        }
+        c.closePath();c.fill();
+      }
+      function panel(m,rows){
+        const vertices=[],indices=[],n=rows[0].length;
+        for(let i=0;i<rows.length;i++){
+          vertices.push(...rows[i].flat());
+          if(i===0)continue;
+          for(let j=1;j<n;j++){
+            const a=(i-1)*n+j-1;
+            indices.push(a,a+1,a+n,a+n,a+1,a+n+1);
+          }
+          mark([...rows[i-1],...rows[i].slice().reverse()]);
+        }
+        const g=geometry(new T.BufferGeometry());
+        g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+        g.setIndex(indices);g.computeVertexNormals();m.side=T.DoubleSide;
+        mesh(g,m,0,0,0,1,1,1,car);
+      }
+      // A low, wide electric grand tourer. Profiles give it rolled shoulders,
+      // cut-out wheel wells and a continuous sloping glass canopy.
+      const axles=[-1.51,1.46],sections=[];
+      for(let i=0;i<=106;i++){
+        const x=-2.36+4.72*i/106;
+        const axle=Math.min(...axles.map(a=>Math.abs(x-a)));
+        const arch=axle<.456?.397+Math.sqrt(.456**2-(axle**2)):.18;
+        const haunch=Math.exp(-(axle**2)/.21);
+        const nose=smooth(1.73,2.37,x),back=smooth(1.90,2.37,-x);
+        const w=.922+.062*haunch-.132*nose-.083*back;
+        const h=.912-.045*x+.047*haunch-.139*nose-.072*back;
+        const edge=Math.max(h-.019+.048*haunch,arch+.045);
+        const side=[[0,h+.025],[w*.61,h+.004],[w*.75,h-.019],[w*.86,edge+.02],
+          [w*.96,edge],[w,edge-.04],[w*.987,lerp(edge,arch,.51)],[w*.972,arch+.014],[w*.868,arch-.008]];
+        sections.push([...side.slice(1).reverse().map(([z,y])=>[x,y,-z]),...side.map(([z,y])=>[x,y,z])]);
+      }
+      panel(coat,sections);
+      const canopy=[[-1.87,.985,.75],[-1.24,1.266,.718],[-.84,1.434,.691],[-.64,1.474,.68],[-.08,1.465,.675],[.09,1.433,.68],[.86,.998,.788],[1.02,.875,.813]];
+      panel(glass,canopy.map(([x,y,w])=>[[-w,.885],[-w*.93,y-.028],[-w*.89,y],[-w*.58,y+.021],[0,y+.026],[w*.58,y+.021],[w*.89,y],[w*.93,y-.028],[w,.885]].map(([z,h])=>[x,h,z])));
+      panel(coat,canopy.slice(2,6).map(([x,y,w])=>[[x,y+.013,-w*.90],[x,y+.038,-w*.46],[x,y+.041,0],[x,y+.038,w*.46],[x,y+.013,w*.90]]));
+      for(const s of [-1,1]){
+        ribbon(canopy.map(([x,y,w])=>[x,y+.005,w*s*.91]),.026,coat);
+        ribbon([[-1.85,.99,.715*s],[-1.39,1.1,.712*s],[-1.06,1.31,.674*s],[-.89,1.428,.623*s]],.057,coat);
+        strut(car,[-.57,.93,s*.722],[-.51,1.475,s*.617],.043,fin);
+        strut(car,[.82,.925,s*.765],[.09,1.436,s*.632],.027,coat);
+        casePart(fin,-.028,.218,s*.892,2.19,.145,.164,car);
+        block(blue,-.05,.20,s*.974,1.87,.009,.01,car);
+        ribbon([[-1.04,.866,.911*s],[-.88,.777,.951*s],[-.82,.328,.914*s],[-.68,.286,.907*s],[.69,.28,.917*s],[.78,.348,.92*s],[.78,.839,.946*s]],.009,fin);
+        casePart(fin,-.614,.784,.938*s,.205,.032,.018,car);
+        strut(car,[.596,.963,s*.775],[.54,1.002,s*1.029],.023,fin);
+        casePart(coat,.54,1.053,s*1.042,.195,.115,.234,car);
+        block(white,.64,1.049,s*1.05,.01,.012,.165,car);
+        for(const x of axles){
+          const z=s*.907,y=.403;
+          const wheel=group(car);wheel.position.set(x,y,z);wheel.rotation.x=s*Math.PI/2;
+          const disc=(m,h,r,d)=>tube(m,0,h,0,r,d,wheel);
+          disc(tire,0,.405,.274);disc(hub,.141,.324,.02);disc(steel,.158,.278,.012);
+          disc(trim,.17,.252,.012);disc(steel,.19,.084,.03);disc(hub,.211,.062,.027);
+          for(const r of [.29,.372])mesh(metal,r>.3?tire:alloy,0,.152,0,r,r,r,wheel).rotation.x=Math.PI/2;
+          for(let i=0;i<10;i++){
+            const a=tau*i/10;
+            block(alloy,Math.cos(a)*.16,.182,Math.sin(a)*.16,.217,.035,.038,wheel).rotation.y=-a+.21;
+            if(i%2===0)tube(steel,.049*Math.cos(a),.229,.049*Math.sin(a),.009,.012,wheel);
+          }
+          block(accent,-.18,.179,0,.068,.033,.194,wheel);
+          mark(Array.from({length:20},(_,i)=>[x+.402*Math.cos(i*tau/20),y+.402*Math.sin(i*tau/20),z+s*.134]));
+          const curve=Array.from({length:19},(_,i)=>[x+.453*Math.cos(i*Math.PI/18),y+.453*Math.sin(i*Math.PI/18),.975*s]);
+          ribbon(curve,.018,fin);
+        }
+      }
+      casePart(trim,0,.28,0,4.45,.19,1.57,car);
+      casePart(coat,2.317,.461,0,.13,.49,1.595,car);
+      casePart(fin,2.376,.601,0,.061,.136,1.589,car);
+      casePart(trim,2.383,.327,0,.09,.159,1.55,car);
+      casePart(fin,2.34,.188,0,.205,.062,1.72,car);
+      casePart(coat,-2.304,.549,0,.125,.725,1.658,car);
+      block(red,-2.35,.712,0,.05,.064,1.58,car);
+      block(fin,-2.21,.998,0,.174,.035,1.82,car);
+      for(const s of [-1,1]){
+        casePart(white,2.411,.612,s*.55,.016,.041,.414,car);
+        for(let j=0;j<4;j++)block(white,2.411,.557,s*(.485+j*.071),.015,.019,.043,car);
+        block(amber,2.307,.617,s*.842,.18,.039,.016,car);
+        block(amber,2.439,.306,s*.724,.012,.085,.021,car);
+        for(let j=0;j<7;j++)block(fin,2.432,.32,s*(.288+j*.055),.015,.102,.015,car);
+        ribbon([[.81,.929,.51*s],[1.41,.908,.552*s],[1.89,.84,.537*s],[2.28,.732,.50*s]],.007,fin);
+      }
+      const placard=(text,color,bg)=>{
+        const [image,c]=textureCanvas(512,128);
+        c.fillStyle=bg;c.fillRect(0,0,512,128);c.fillStyle=color;c.font='bold 79px system-ui';
+        c.textAlign='center';c.fillText(text,256,92,482);
+        return material(new T.MeshBasicMaterial({map:surfaceTexture(image)}));
+      };
+      const plate=mesh(planeGeo,placard('PIP  07','#132940','#ffc979'),2.434,.371,0,.42,.112,1,car);
+      plate.rotation.y=Math.PI/2;
+      mark([[2.41,.71,-.815],[2.41,.71,.815],[2.41,.19,.815],[2.41,.19,-.815]]);
+      job.register();
+      for(const wheel of car.children)if(wheel.isGroup)batch(wheel);
+      batch(car);
+
+
+      // Rooftop wash pad. Light strips and their wet reflections frame the
+      // car, leaving the skyline open during the short pullback.
+      set.environmentIntensity=1.32;
+      sun.position.set(-5,7,4);sun.intensity=3.55;
+      const rim=new T.DirectionalLight(0x72dcff,3.4);rim.position.set(3,3,-7);set.add(rim);
+      const warm=new T.PointLight(0xff8447,12,7);warm.position.set(-2,2.4,1.6);set.add(warm);
+      pavement.roughness=.31;pavement.metalness=.43;
+      block(pavement,0,-.115,1,26,.22,21,yard);
+      const [shadowImage,shadow]=textureCanvas(256,128);
+      const shade=shadow.createRadialGradient(128,64,22,128,64,122);
+      shade.addColorStop(0,'#070d17');shade.addColorStop(.66,'#090914d9');shade.addColorStop(1,'#0b142300');
+      shadow.scale(1,.5);shadow.fillStyle=shade;shadow.fillRect(0,0,256,256);
+      const stain=material(new T.MeshBasicMaterial({map:surfaceTexture(shadowImage),transparent:true,depthWrite:false}));
+      mesh(planeGeo,stain,0,.009,0,6.98,4.21,1,yard).rotation.x=-Math.PI/2;
+      const border=std('#d5bf94',.56,.17);
+      for(const s of [-1,1]){
+        block(border,.1,.002,s*1.64,6.28,.01,.048,yard);
+        block(border,s*3.04,.002,0,.04,.01,3.27,yard);
+        block(trim,.1,.004,s*1.86,5.8,.013,.194,yard);
+        for(let i=0;i<47;i++)block(steel,-2.72+i*.12,.012,s*1.86,.021,.01,.194,yard);
+        block(blue,.1,.011,s*1.966,5.8,.008,.017,yard);
+      }
+      const coral=luminous('#ff8759',2.1);
+      for(const z of [-5,-8]){
+        block(graphite,0,.21,z,27,.4,.21,yard);block(steel,0,.89,z,27,.041,.05,yard);
+        block(graphite,0,.57,z,27,.024,.034,yard);
+        for(let i=-8;i<=9;i++){
+          const x=i*1.5;
+          block(steel,x,.56,z,.077,.81,.081,yard);
+          block(i%4?blue:amber,x,.971,z,.083,.068,.089,yard);
+        }
+      }
+      for(const x of [-5,4.7,9.1]){
+        block(graphite,x,2.03,-3.55,.14,4.1,.15,yard);
+        block(steel,x,4.01,-2.15,.16,.131,3,yard);
+        block(white,x,3.93,-1.71,.13,.04,1.7,yard);
+        strut(yard,[x,3.1,-3.55],[x,4,-2.35],.035,steel);
+        block(coral,x,1.25,-3.458,.053,1.72,.02,yard);
+      }
+      // Fluorescent canopy and a local service sign.
+      const sign=group(yard);sign.position.set(-4.35,2.23,-1.77);sign.rotation.y=.76;sign.scale.setScalar(.81);
+      block(trim,0,0,0,2.29,.8,.166,sign);
+      mesh(planeGeo,placard('SOAPELY','#a2fcff','#0b2437'),0,.018,.091,2.12,.57,1,sign);
+      for(const y of [-.36,.36])block(blue,0,y,.098,2.28,.027,.028,sign);
+      for(const x of [-.97,.97])block(graphite,x,-1.15,0,.113,2.21,.12,sign);
+      for(const x of [-3.82,3.57]){
+        casePart(steel,x,.68,-2.21,.69,1.39,.63,yard);
+        casePart(trim,x,.94,-1.88,.59,.66,.085,yard);
+        mesh(planeGeo,placard('WASH','#80eaff','#0c1830'),x,.96,-1.832,.51,.153,1,yard);
+        for(const h of [.34,.66,1.29])block(blue,x,h,-1.875,.6,.025,.06,yard);
+        for(const h of [.05,.135,.218])block(fin,x,h,-1.886,.52,.042,.04,yard);
+        ribbon([[x+.21,.8,-1.91],[x+.44,1.19,-1.85],[x+.69,.73,-1.66],[x+.43,.1,-1.47],[x+.203,.57,-1.83]],.035,rubber,yard);
+      }
+      for(let i=0;i<6;i++){
+        const x=-6.1+i*2.9;
+        block(fin,x,.4,-4.7,.15,.8,.15,yard);
+        block(amber,x,.84,-4.7,.136,.057,.135,yard);
+      }
+      const shuttle=group();casePart(graphite,0,0,0,1.78,.18,.44,shuttle);
+      casePart(steel,-.12,.09,0,.91,.19,.52,shuttle);
+      block(coral,-.9,0,.12,.09,.087,.32,shuttle);block(blue,.24,.04,.27,.59,.038,.027,shuttle);
+      flattenStatic(yard);
+
+      // Pip is a local cab owner. The face is a small live display, so the
+      // same 3D character can grin, glare and follow us as we walk away.
+      const pip=group(),head=group(pip),leftArm=group(pip),rightArm=group(pip);
+      const [display,draw]=textureCanvas(384,220),face=surfaceTexture(display);
+      const visor=material(new T.MeshBasicMaterial({map:face}));
+      const jacket=std('#ed6e19',.36,.36);
+      const shell=geometry(new T.RoundedBoxGeometry(1,1,1,4,.21));
+      const pod=(m,x,y,z,w,h,d,parent)=>mesh(shell,m,x,y,z,w,h,d,parent);
+      head.position.y=.34;
+      pod(pale,0,0,0,.69,.53,.52,head);
+      pod(trim,0,-.01,.109,.617,.439,.362,head);
+      mesh(planeGeo,visor,0,-.01,.293,.511,.294,1,head);
+      strut(head,[.195,.216,0],[.27,.433,0],.013,steel);
+      mesh(globe,amber,.27,.433,0,.046,.046,.046,head);
+      pod(jacket,0,-.202,0,.486,.478,.39,pip);
+      pod(trim,0,-.207,.172,.266,.176,.068,pip);
+      for(let i=0;i<3;i++)block(i===0?amber:blue,i*.053-.05,-.207,.21,.029,.055,.012,pip);
+      tube(trim,0,-.466,0,.17,.115,pip);tube(blue,0,-.53,0,.126,.023,pip);
+      for(const [arm,s] of [[leftArm,-1],[rightArm,1]]){
+        arm.position.set(.275*s,-.07,0);
+        mesh(globe,graphite,0,0,0,.098,.098,.098,arm);
+        pod(pale,0,-.178,0,.15,.27,.157,arm);
+        pod(trim,0,-.32,.031,.148,.12,.146,arm);
+        tube(steel,.338*s,-.05,-.046,.109,.064,head).rotation.z=Math.PI/2;
+      }
+      let expression='';
+      function drawFace(mood){
+        expression=mood;
+        const happy=mood==='clean',angry=mood==='left'||mood==='partial';
+        draw.fillStyle='#0a1625';draw.fillRect(0,0,384,220);
+        draw.strokeStyle=angry?'#ff8350':'#70fff4';draw.lineCap='round';draw.lineWidth=23;
+        draw.shadowBlur=19;draw.shadowColor=draw.strokeStyle;
+        for(const sign of [-1,1]){
+          const x=192+sign*87;draw.beginPath();
+          if(happy)draw.arc(x,104,39,Math.PI,tau);
+          else if(angry){draw.moveTo(x-sign*31,104);draw.lineTo(x+sign*34,72);}
+          else {draw.moveTo(x,65);draw.lineTo(x,110);}
+          draw.stroke();
+        }
+        draw.lineWidth=12;draw.beginPath();draw.moveTo(159,161);draw.quadraticCurveTo(192,angry?125:happy?212:173,225,161);draw.stroke();face.needsUpdate=true;
+      }
+      drawFace('waiting');
+      const token=group(rightArm);token.position.set(0,-.44,.071);
+      tube(amber,0,0,0,.147,.032,token).rotation.x=Math.PI/2;
+      mesh(planeGeo,placard('$20','#291902','#ffcd58'),0,0,.018,.221,.145,1,token);
+      token.visible=false;
+
+
+      const wand=group(),tip=V(),impact=V(),ray=new T.Raycaster(),hits=[];
+      const sprayer=(m,z,r,h)=>{const ring=tube(m,0,0,z,r,h,wand);ring.rotation.x=Math.PI/2;ring.castShadow=false;};
+      sprayer(graphite,-.34,.031,.52);sprayer(steel,-.32,.032,.29);
+      sprayer(trim,-.102,.051,.174);sprayer(jacket,-.084,.053,.094);
+      sprayer(blue,-.025,.049,.012);
+      for(let i=0;i<6;i++)sprayer(trim,-.37-i*.023,.041,.009);
+      const drops=quality===settings.low?228:464;
+      const sprayPositions=new Float32Array(drops*3);
+      const sprayGeo=geometry(new T.BufferGeometry());
+      sprayGeo.setAttribute('position',new T.BufferAttribute(sprayPositions,3).setUsage(T.DynamicDrawUsage));
+      const sprayMat=material(new T.ShaderMaterial({
+        uniforms:{size:{value:1}},
+        vertexShader:`uniform float size;
+          void main(){vec4 v=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*v;
+            gl_PointSize=clamp(size/(-v.z),1.,17.);}`,
+        fragmentShader:`void main(){float d=length(gl_PointCoord-.5);
+          gl_FragColor=vec4(.62,.87,1.,.78*(1.-smoothstep(.04,.5,d)));}`,
+        transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
+      const spray=new T.Points(sprayGeo,sprayMat);spray.frustumCulled=false;spray.renderOrder=4;set.add(spray);
+      const scatter=Array.from({length:drops},()=>[rand(),rand()*tau,.22+.78*rand()]);
+      let last=performance.now(),splash=0;
+      const sight=V(),center=V(),tipAim=V(),screenPoint=new T.Vector2();
+      function sprayAt(t,width,height,scale,dt){
+        spray.visible=job.down;
+        splash=job.down?1:Math.max(0,splash-dt*7);
+        wand.visible=Boolean(!motion.matches && splash);
+        if(!splash)return;
+        const x=(job.aim.x-.5)*scale,y=(.5-job.aim.y)*scale*.5;
+        screenPoint.set(x*2/width,y*2/height);
+        ray.setFromCamera(screenPoint,lens);
+        hits.length=0;ray.intersectObject(car,true,hits);
+        if(hits.length)ray.ray.at(hits[0].distance-.023,impact);
+        else ray.ray.at(range,impact);
+        tipAim.set((x*.3+width*.236)*2/width,(-height*(.32+.18*(1-splash))+y*.13)*2/height,.84).unproject(lens);
+        tip.copy(tipAim);wand.position.copy(tip);
+        wand.lookAt(impact);
+        const ratio=tip.distanceTo(lens.position)*height/(range*scale)*1.85;
+        wand.scale.setScalar(ratio);
+        if(!spray.visible)return;
+        sprayMat.uniforms.size.value=clamp(scale*.34,36,92);
+        for(let i=0;i<drops;i++){
+          const [delay,a,speed]=scatter[i],jet=i<drops*.56;
+          const p=(t*(jet?4.8:2.84)+delay)%1;
+          const r=(jet?.165*p*p:.62*p)*speed;
+          if(jet)sight.lerpVectors(tip,impact,p);
+          else sight.copy(impact).addScaledVector(ray.ray.direction,-.397*p*speed);
+          sprayPositions[i*3]=sight.x+Math.cos(a)*r;
+          sprayPositions[i*3+1]=sight.y+Math.sin(a)*r+(jet?-.19*p*(1-p):(.42-p*.8)*p);
+          sprayPositions[i*3+2]=sight.z+Math.sin(a*2)*r*.7;
+        }
+        sprayGeo.attributes.position.needsUpdate=true;
+      }
+      function update(now,stamp){
+        const dt=clamp((stamp-last)/1000,0,.09);last=stamp;
+        const t=motion.matches?0:now;
+        const good=job.ending==='clean',out=job.ending?(motion.matches?2.3:Math.max(0,(stamp-job.departed)*.001)):0;
+        const step=smooth(.12,1.49,out),wave=Math.sin(12*out)*(1-smooth(1.7,2.6,out));
+        const w=viewportWidth,h=viewportHeight,scale=Math.min(w,h*1.44);
+        // Backpedal two steps as Pip comes around the rear fender.
+        const bounce=motion.matches?0:Math.sin(13*out)*.052*Math.sin(Math.PI*step);
+        const narrow=w<h;
+        center.copy(focus).lerp(sight.set(-1.95,1.42,1.28),step);
+        lens.position.copy(home).addScaledVector(sight.set(-.85,.19,1.24),step);
+        lens.position.y+=bounce;
+        lens.lookAt(center);
+        const gate=lerp(span*h/scale,narrow?Math.max(3.85,2.06*h/w):3.25,step);
+        lens.aspect=w/h;lens.fov=T.MathUtils.radToDeg(2*Math.atan(gate/(2*lens.position.distanceTo(center))));
+        lens.updateProjectionMatrix();lens.updateMatrixWorld();sky.position.copy(lens.position);
+        if(uniforms.photo.value)uniforms.photoMix.value=motion.matches?1:Math.min(1,uniforms.photoMix.value+dt*3.6);
+        uniforms.crop.value=.115;
+        sun.castShadow=quality.shadow;
+        if(job.dirty())film.needsUpdate=true;
+        const respond=smooth(.07,1.3,out);
+        pip.position.set(-2.72+.77*respond,1.47+.078*Math.sin(t*2.21)-.23*respond,-.25+1.87*respond);
+        pip.rotation.y=Math.atan2(lens.position.x-pip.position.x,lens.position.z-pip.position.z)-.16*(1-respond);
+        head.rotation.z=job.ending?(good?.13*wave:-.22+.055*wave):.066*Math.sin(t*1.39);
+        head.rotation.y=job.ending&&!good?.31*Math.sin(out*9)*Math.sin(Math.PI*smooth(.34,1.8,out)):0;
+        leftArm.rotation.z=-.24-respond*(good?.47:1.01);
+        rightArm.rotation.z=.34+respond*(good?1.82+.33*wave:1.26+.11*wave);
+        token.visible=good&&respond>.38;token.rotation.z=-rightArm.rotation.z;
+        if(expression!==(job.ending||'waiting'))drawFace(job.ending||'waiting');
+        shuttle.position.set(-18+((t*1.86+10)%30),3.8+.12*Math.sin(t),-12);
+        sprayAt(t,w,h,scale,dt);
+      }
+      function dispose(){
+        released=true;vista.onload=null;for(const image of pendingImages)image.onload=null;
+        keys.clear();set.traverse(obj=>{if(obj.isInstancedMesh)obj.dispose()});
+        sun.shadow.dispose();for(const item of [...assets,...materials,...shapes])item.dispose();
+      }
+      return {set,lens,update,keys,dispose,key:mission.key,overview(){},look(){},zoom(){},hit(){return false},walkTo(){}};
+    }
+
+
     function elevation(x,z){
       const edge=smooth(8.0,27,Math.abs(x))+.68*smooth(12,36,-z);
       return -1.16+edge*(1.5*noise(x*.13,4+mission.seed%32,z*.13)+.43*Math.sin(x*.24+z*.15));
@@ -5310,7 +5904,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     activeView=next;refocusGlass=false;
     canvas.classList.remove('targeting','dragging');
     canvas.dataset.camera=next==='surface'?'surface':next==='bridge'?'bridge':'exterior';
-    if(site && (next!=='surface'||site.key!==currentMission?.key)){site.dispose();site=null;}
+    if(site && (next!=='surface'||site.key!==currentMission?.key||wash)){site.dispose();site=null;}
     document.body.classList.remove('surface-text-mode');
     stateStarted=performance.now();
     flightKeys.clear();
@@ -5530,7 +6124,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     if (!running) return;
     requestAnimationFrame(render);
     if(motion.matches && activeView!=='flight'){
-      if(!paintsDue && !site?.keys.size && !contacts.size && now-lastStillPaint<1000)return;
+      if(!paintsDue && !wash?.down && !site?.keys.size && !contacts.size && now-lastStillPaint<1000)return;
       if(paintsDue)paintsDue--;
       lastStillPaint=now;
     }
@@ -5663,7 +6257,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   document.addEventListener('keydown',event => {
     if(atlas.open)return;
     const key = event.key.toLowerCase();
-    if(activeView==='surface' && ['w','a','s','d'].includes(key) && $('settings').hidden && !event.altKey && !event.ctrlKey && !event.metaKey && !event.target.matches?.('input, select, textarea, [contenteditable]')){
+    if(activeView==='surface' && !wash && ['w','a','s','d'].includes(key) && $('settings').hidden && !event.altKey && !event.ctrlKey && !event.metaKey && !event.target.matches?.('input, select, textarea, [contenteditable]')){
       event.preventDefault();site?.keys.add(key);return;
     }
     if (activeView !== 'flight' || !steeringKeys[key] || !$('settings').hidden || event.altKey ||

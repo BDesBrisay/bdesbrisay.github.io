@@ -40,6 +40,7 @@ projects  Browse vibe projects
 starship  Explore the résumé by project
 starship-flight  Bank toward a field note
 starship-phone  Browse a short route on a phone
+starship-wash  Wash Pip’s car for Soapely
 ```
 
 ### `home`: Open the resume
@@ -93,5 +94,17 @@ A reader on a narrow screen chooses founder experience, visits the last project 
 - Harvix finishes the five-project founder route
 - the closing screen credits only the founder project opened
 - revisiting the résumé starts at the bio with the entire career log
+
+### `starship-wash`: Wash Pip’s car for Soapely
+
+One guided wash has a tip for finishing and two skippable reactions for walking away. Each path returns to Bryce’s project on the bridge.
+
+- the car wash opens immediately with one objective and an exit
+- leaving a dirty car earns a complaint and no tip
+- skipping the reaction opens the résumé without marking the wash complete
+- spraying clean paint twice gives no extra credit
+- leaving halfway gets a different reaction
+- two passes on a phone-sized screen reveal the blue car and a tip
+- the automatic beam up restores the Soapely story, replay button and next project
 
 <!-- builtwright:behavior:end -->

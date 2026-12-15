@@ -248,23 +248,17 @@
     "reading": "Objective · clear the dock   |   Target · unload 12 crates"
   },
   "soapely": {
-    "title": "Tidewater dispatch",
-    "biome": "harbor",
-    "rig": "drone",
+    "title": "Last wash of the night",
+    "activity": "wash",
+    "biome": "metro",
     "seed": 123,
-    "brief": "A service request came in from the waterfront. Locate the customer and dispatch a mobile wash unit to the quay.",
-    "steps": [
-      {
-        "label": "Dispatch drone",
-        "action": "Locate the pickup",
-        "result": "The scout locates the marked berth and relays the service position."
-      },
-      {
-        "label": "Booking terminal",
-        "action": "Dispatch the unit",
-        "result": "The dispatch board assigns a mobile unit to the waterfront booking."
-      }
-    ],
+    "brief": "Wash Pip’s car",
+    "customer": "Pip",
+    "endings": {
+      "clean": { "line": "Wait. My car is blue?!", "receipt": "+$20 tip" },
+      "partial": { "line": "Great. Now I own a dirty car with a clean spot.", "receipt": "No tip" },
+      "left": { "line": "This service sucks. Even the dirt stayed.", "receipt": "No tip" }
+    },
     "debrief": "For Soapely, Bryce designed the logo, graphics and user experience and built the React frontend and its Apollo and GraphQL data layer.",
     "record": {
       "lead": "I designed the identity and built the React frontend for an on-demand car detailing service.",
@@ -278,8 +272,7 @@
           "text": "I built the entire frontend in React with CSS Modules, and connected the interface to its data through Apollo and GraphQL."
         }
       ]
-    },
-    "reading": "Customer beacon · pier C / berth 04"
+    }
   },
   "appearix": {
     "title": "After the lights",

@@ -15,6 +15,14 @@ function checkRecord(spec,where){
   if(!spec||typeof spec!=='object'||Array.isArray(spec)){errors.push(where+' must be an object');return;}
   if(spec.biome!==undefined&&!biomes.has(spec.biome))errors.push(where+' has an unknown biome');
   if(spec.rig!==undefined&&!rigs.has(spec.rig))errors.push(where+' has an unknown rig');
+  if(spec.activity!==undefined){
+    if(spec.activity!=='wash')errors.push(where+' has an unknown activity');
+    for(const field of ['brief','customer'])if(typeof spec[field]!=='string'||!spec[field].trim())errors.push(where+' needs '+field);
+    for(const key of ['clean','partial','left']){
+      const end=spec.endings?.[key];
+      if(![end?.line,end?.receipt].every(t=>typeof t==='string'&&t.trim()))errors.push(where+' needs a line and receipt for '+key);
+    }
+  }
   if(spec.seed!==undefined&&!Number.isFinite(spec.seed))errors.push(where+' needs a numeric seed');
   if(spec.steps!==undefined){
     if(!Array.isArray(spec.steps)||spec.steps.length!==2)errors.push(where+' needs two steps');
