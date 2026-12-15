@@ -76,11 +76,13 @@ _Slow._
 
 ### `starship-flight`: Bank toward a field note
 
-Flying from a chart preview lets the visitor steer into a specific story or tap its name, then read it on the bridge.
+The ship recedes into a point of light. A visitor can steer toward a story, skip to the bridge or watch the approach.
 
 - the shared link selects Ready.net and offers a flight
+- warp produces a bright central point and keeps reading available without inactive controls
 - banking right selects Developer tools in warp
 - the selected story appears on the bridge with the full entry one click away
+- the ship approaches the new project before the route controls return
 - tapping the left signal opens the mobile release story at Appearix
 
 ### `starship-phone`: Browse a short route on a phone

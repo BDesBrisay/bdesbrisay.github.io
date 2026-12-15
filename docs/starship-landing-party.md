@@ -1,6 +1,6 @@
 # The Atlas Expedition
 
-The opening action goes straight to Bryce’s bio. Each bridge record opens with the contribution, role, dates and project links. Select either field note on the glass to read it immediately. **Full résumé entry** opens the original description and skills on the same glass. **Next project** flies to the next record and shows its résumé lead as soon as the ship departs. The career log jumps directly to any project. [Play the tour](https://bdesbrisay.github.io/starship.html)
+The opening action goes straight to Bryce’s bio. Each bridge record opens with the contribution, role, dates and project links. Select either field note on the glass to read it immediately. **Full résumé entry** opens the original description and skills on the same glass. **Next project** sends the ship into a pinpoint of light before the approach to the next world. The flight shows the destination and two optional stories. **Read now** skips the flight. The career log jumps directly to any project. [Play the tour](https://bdesbrisay.github.io/starship.html)
 
 Each of the twelve authored projects also has an optional away mission. Operate its instrument and choose which part of Bryce’s work to read about. The terminal records the chosen note and brings it back to the bridge when you beam up. Read the other note, beam back to the résumé, or fly on. For example, the Ready.net harbor relay opens notes on the subscriber portal and developer tools. [Visit Ready.net](https://bdesbrisay.github.io/starship.html#orbit=ready)
 
@@ -70,7 +70,7 @@ To author a particular mission, add a matching key to [starship/missions.json](.
 | `rig` | `scanner`, `array`, `mill`, `drone`, `beacon`, or `vault`. Selects the physical source instrument and its response. The second station carries the project’s mark and mission readout. |
 | `seed` | A repeatable numeric seed for layout and scenery. The project ID supplies a seed when omitted. |
 | `steps` | Two instruments in order. Visitors can inspect either one and always reach the project links. |
-| `record` | Optional first-person `lead` and two `notes`, each with a short `title` and factual `text`. The lead appears in flight and on the bridge. On the surface a visitor chooses a note after using the first instrument. Both choices earn the same mission credit. Without a record, the bridge reads directly from the project description. |
+| `record` | Optional first-person `lead` and two `notes`, each with a short `title` and factual `text`. The lead appears in the chart and on the bridge. On the surface a visitor chooses a note after using the first instrument. Both choices earn the same mission credit. Without a record, the bridge reads directly from the project description. |
 | `reading` | Optional instrument reading shown after the first operation. |
 | `check` | For assignments without field notes. Optional decision at the second station. The zero-based `answer` identifies the correct response. A wrong answer shows the hint and keeps the acquired reading. Omit it for a two-action mission. |
 | `variants` | Alternatives inherit the base assignment. Supply only fields that differ. A variant’s `steps`, `record` and `check` each replace the entire base field. Set `check` to `null` to remove the decision. |

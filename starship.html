@@ -205,16 +205,6 @@
     0% {transform: translateY(-100%); opacity: 0;} 17%,75% {opacity: 1;}
     100% {transform: translateY(629%); opacity: 0;}
   }
-  .flight-instruments.entering .flight-status { bottom: auto; }
-  .flight-instruments { position: fixed; z-index: 3; inset: 0; pointer-events: none; }
-  .flight-status {
-    position: absolute; top: 14%; left: 50%; transform: translateX(-50%); text-align: center;
-    width: min(330px, 86vw); color: #ffe5c9; text-shadow: 0 0 14px #0b0512, 0 1px 3px #000;
-    font: .75rem/1.4 var(--mono);
-  }
-  .flight-status p { margin: 0 0 9px; }
-  #phase-text { font-weight: 700; text-transform: uppercase; letter-spacing: .16em; }
-  .flight-status .steer-hint { margin: 9px 0 0; color: #eed6ed; }
   .settings .mode-buttons { display: flex; width: 100%; }
   .settings .mode-buttons button { flex: 1; }
   .settings small { display: block; color: var(--muted); margin-top: 12px; line-height: 1.35; }
@@ -242,8 +232,6 @@
     .veil { background: linear-gradient(0deg, #070510 5%, #070510d9 27%, transparent 68%), linear-gradient(180deg,#070511b8,transparent 21%); }
     #stop-position { margin-top: 5px; }
     .scan-aperture { clip-path: polygon(0 16%,17% 1%,83% 1%,100% 16%,100% 44%,0 44%); }
-    .flight-status { top: 13%; }
-    .steer-hint span { display: none; }
   }
   @media (max-width: 365px) {
     body:not([data-view="intro"]) .brand > span:last-child { display: none; }
@@ -287,8 +275,6 @@
   #stop-body .skills li {font:.8rem/1.35 var(--mono);color:#b9e6ff;background:#14406366;border-color:#4c86a85c;padding:3px 6px;}
   .stop-links a {color:#91e5ff;font-size:1rem;font-weight:650;text-underline-offset:3px;}
   .map-credit {font:.74rem/1.4 var(--sans);color:#93b8cd;margin-top:14px;}
-  #skip-flight {font:600 .88rem var(--sans);padding:8px 12px;color:#dff5ff;background:#0c2b41;border:1px solid #7597ad;border-radius:4px;}
-  #skip-flight {pointer-events:auto;margin-top:12px;}
   .flight-deck {position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:14px;
     min-height:72px;padding:9px max(18px,3.3vw) max(9px,env(safe-area-inset-bottom));color:#e6f5ff;
     background:linear-gradient(180deg,#132b3ef8,#071521fb);box-shadow:0 -3px 14px #102b3744;}
@@ -307,8 +293,6 @@
   .route-actions button:disabled {opacity:.46;cursor:default;}
   body:not([data-view=intro]) .brand,body:not([data-view=intro]) .toolbar .pill {color:#effbff;background:#0b2235e8;border-radius:5px;}
   body:not([data-view=intro]) .brand {padding:3px 9px 3px 4px;}
-  .flight-status {color:#dff6ff;}
-  #phase-text,.flight-status .steer-hint {color:#e4f6ff;}
   .scene-unavailable .mission-screen {left:50%;top:15%;width:min(800px,94vw);height:68%;transform:translateX(-50%);}
   @media(max-width:720px) {
     .flight-deck {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:7px 10px max(7px,env(safe-area-inset-bottom));}
@@ -367,9 +351,6 @@
   .route-location {max-width:60vw}
   .flight-deck {min-height:59px;background:linear-gradient(180deg,#11232cf7,#08121bfa);box-shadow:none}
   .route-location select {background:#10202b}
-  .flight-status,.flight-instruments.entering .flight-status {top:auto;bottom:max(100px,12vh);left:5vw;transform:none;text-align:left;width:min(370px,85vw)}
-  #phase-text {font:600 clamp(1rem,1.7vw,1.5rem)/1.25 var(--sans);text-transform:none;letter-spacing:-.025em}
-  #skip-flight {margin-top:2px;background:#0a1b2dcc}
   .surface-scan i,.surface-scan span {border-color:#85cee680}
   .scene-unavailable .mission-screen {left:50%;top:14%;width:min(800px,91vw)!important;height:68%!important;transform:translateX(-50%)!important;transform-origin:center;background:#0a1a27}
   .scene-unavailable .glass-reading {padding:16px}
@@ -415,7 +396,6 @@
     .ship-tag {bottom:2vh}
     .flight-deck {min-height:36px}
     .route-location select {max-width:32vw}
-    .flight-status,.flight-instruments.entering .flight-status {bottom:50px}
   }
   #world-name{margin:0 0 9px;color:#b8edff;font:600 clamp(.65rem,.84vw,.79rem)/1.28 var(--mono);letter-spacing:.06em}
   #stop-type{color:#bce8f7;margin-bottom:5px;font-size:.68rem}
@@ -430,7 +410,6 @@
   @media(max-aspect-ratio:94/100){#world-name{margin-bottom:3px}.identity-line .stop-image{width:37px;height:37px}.glass-reading{padding-left:3px}}
   #campaign-saved{color:#b0e1db;font:600 .74rem/1.5 var(--mono);margin:10px 0 0}
   #bridge-order{margin:8px 0 6px;color:#a6eeee;font:650 .82rem/1.4 var(--sans)}
-  #course-order{font:650 .72rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:#b1dfe8;margin:0 0 4px}
   #beam-down {align-self:start;margin:3px 3px 3px 0;padding:7px 13px;border:1px solid #80def2;border-radius:3px;color:#e2fbff;background:#123f54e8;font:650 .86rem var(--sans)}
   .record-tools{display:flex;flex:none;align-items:center;gap:7px}
   #landing{position:fixed;inset:0;z-index:4;pointer-events:none;--field-accent:#c4eddc}
@@ -542,15 +521,6 @@
   #beam-down {color:#c8f1fb;border:1px solid #81b1c5;background:#0e2b3bc4}
   #beam-down:hover,#read-more:hover {filter:brightness(1.12)}
   #bridge-order {min-width:0;flex:1;margin:0;font:500 .7rem/1.2 var(--mono);color:#b1ced8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #flight-title {margin:3px 0 5px;font:600 clamp(1.9rem,3.9vw,3.7rem)/1.02 var(--sans);letter-spacing:-.047em}
-  #flight-excerpt {font:520 clamp(.97rem,1.25vw,1.2rem)/1.40 var(--sans);color:#eaf7fb;max-width:43ch;text-wrap:pretty}
-  .flight-status,.flight-instruments.entering .flight-status {inset:auto auto max(86px,11vh) 5vw;transform:none;width:min(460px,85vw)}
-  .flight-instruments {background:linear-gradient(90deg,#050e1b6b,transparent 56%),linear-gradient(0deg,#040d18b3,transparent 35%)}
-  .flight-line {display:flex;align-items:center;gap:8px;margin:10px 0 7px}
-  .flight-line #phase-text {font:590 .68rem/1.2 var(--mono);letter-spacing:.035em;color:#b7d3df;margin:0}
-  .engine-meter {width:22px;height:7px;background:repeating-linear-gradient(90deg,#9cd5e5 0 2px,transparent 2px 4px)}
-  #skip-flight {min-height:35px;padding:6px 11px;color:#dff6ff;border-color:#84b6c8;font-size:.85rem}
-  #steer-hint {display:inline-block;font-size:.66rem;margin-left:9px}
   #transporter {background:linear-gradient(0deg,transparent 8%,#6ddae836 47%,#ccf4f060 51%,transparent 83%),repeating-linear-gradient(90deg,transparent 0 16px,#93f0fe38 17px,transparent 19px 42px)}
   #other-note {order:-1;min-height:38px;color:#162e35;background:#c8eee1;border:1px solid #d5f8e9;border-radius:3px;text-align:left;padding:7px 11px;font:650 .91rem/1.25 var(--sans)}
   .field-orders:has(#other-note:not([hidden])) #site-action {min-height:24px;justify-self:start;padding:0;color:#c9dddf;border:0;background:none;box-shadow:none;font:570 .75rem/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px}
@@ -566,8 +536,6 @@
     #stop-body {padding-top:8px;margin-top:7px}.record-lead {font-size:clamp(1rem,4.2vw,1.25rem);line-height:1.37}
     .stop-links a {font-size:.82rem}#bridge-order {display:none}
     .record-tools {gap:7px;min-height:34px}#read-more,#beam-down {min-height:32px}
-    .flight-instruments {background:linear-gradient(0deg,#040b18d4,transparent 57%)}
-    .flight-status,.flight-instruments.entering .flight-status {bottom:max(76px,9vh)}
   }
   @media(max-width:760px) {
     .field-orders:has(#other-note:not([hidden])) #other-note {grid-column:1;grid-row:1/3;min-height:37px;font-size:.82rem}
@@ -579,8 +547,7 @@
     .identity-line .stop-image {width:28px;height:28px}#stop-title {font-size:1.17rem}#stop-position,#stop-dates {font-size:.68rem}
     #stop-body {margin-top:3px;padding-top:3px}.record-lead {font-size:.88rem;line-height:1.23;margin:0 0 3px}
     .record-tools {min-height:24px;padding-top:2px}#beam-down,#read-more {min-height:24px;font-size:.69rem}
-    #bridge-order {display:none}.flight-status,.flight-instruments.entering .flight-status {bottom:47px}
-    #flight-title{font-size:1.6rem}#flight-excerpt{font-size:.83rem}.flight-line {margin:3px 0}
+    #bridge-order {display:none}
   }
   #face-forward {position:fixed;z-index:5;left:50%;top:max(23px,env(safe-area-inset-top));transform:translateX(-50%);padding:8px 12px;border:1px solid #8badbe;border-radius:3px;background:#0d2637e8;color:#e2f5fc;font:620 .85rem/1.3 var(--sans)}
   @media(max-width:720px){#face-forward{top:65px}}
@@ -717,22 +684,54 @@
     #ship-tag {display:none}
   }
 
-  #signal-pick {position:absolute;top:max(13vh,77px);left:50%;transform:translateX(-50%);width:min(590px,87vw);text-align:center;
-    animation:acquire .38s ease-out both;pointer-events:none}
-  #signal-pick>div {display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,42px)}
-  #signal-instruction {margin:0 0 9px;font:640 .72rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:#d4f7ff;text-shadow:0 1px 4px #041222}
-  #signal-pick button {pointer-events:auto;display:flex;justify-content:center;align-items:center;gap:12px;min-height:42px;
-    max-width:48%;border:1px solid #a1d5e181;color:#e2f5ff;background:#071e32c9;padding:7px 15px;border-radius:4px;font:610 .93rem/1.25 var(--sans);transition:background .2s,border-color .2s}
-  #signal-pick button i {display:block;width:9px;height:9px;flex:none;border-left:2px solid #ade7f9;border-bottom:2px solid #ade7f9;transform:rotate(45deg)}
+  /* Keep the sight line clear. The destination and the optional stories share
+     a single strip. Route controls return once the ship reaches orbit. */
+  [data-view=flight] #flight-deck {height:0;min-height:0;padding:0;display:block;border:0}
+  [data-view=flight] #flight-deck>:not(.route-meter) {display:none}
+  .flight-instruments {
+    position:fixed;inset:auto 0 0;z-index:3;pointer-events:none;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+    padding:clamp(65px,11vh,134px) max(4vw,18px) max(4.5vh,20px,env(safe-area-inset-bottom));
+    background:linear-gradient(transparent,#040c1c9c 48%,#020a16e8);
+    text-shadow:0 1px 5px #020b16;color:#f5fcff;
+  }
+  .flight-status {display:flex;gap:clamp(12px,2vw,28px);align-items:center;min-width:0}
+  #phase-text,#signal-instruction {color:#b8e9fe;font:620 .73rem/1.38 var(--mono);
+    text-transform:uppercase;letter-spacing:.095em;margin:0 0 7px}
+  #phase-text::before {content:"";display:inline-block;width:18px;height:1px;margin-right:9px;
+    background:#90e1ff;box-shadow:0 0 6px #4acaff;vertical-align:middle}
+  #flight-title {font:610 clamp(1.55rem,3vw,3rem)/1.04 var(--sans);letter-spacing:-.047em;margin:0;overflow-wrap:anywhere}
+  #skip-flight,#signal-pick button {pointer-events:auto;min-height:43px;display:flex;justify-content:center;
+    align-items:center;gap:11px;padding:8px 14px;border:1px solid #a1d5e16b;background:#082033bd;
+    color:#e1f5ff;font:610 .91rem/1.23 var(--sans);border-radius:5px;transition:background .16s,color .16s}
+  #skip-flight {align-self:flex-end;flex:none;background:transparent;border-color:transparent;color:#bcecff;
+    text-decoration:underline;text-underline-offset:5px;text-decoration-color:#9ce4ff7d}
+  #signal-pick {text-align:right;flex-shrink:0;max-width:52%;animation:acquire .38s ease-out both}
+  #signal-pick>div {display:flex;gap:10px}
+  #signal-pick button i {display:block;width:8px;height:8px;flex:none;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
   #signal-pick #signal-right i {transform:rotate(225deg)}
   #signal-pick button[aria-pressed=true] {background:#b2eff1;color:#072d39;border-color:#d6fff9;box-shadow:0 0 24px #8df2f35e}
-  #signal-pick button[aria-pressed=true] i {border-color:#07333a}
-  @keyframes acquire {from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}
-  @media(max-width:640px){#signal-pick {top:max(12vh,66px);width:94vw}#signal-pick button {font-size:.82rem;gap:8px;padding:6px 10px}#signal-instruction {font-size:.61rem}}
-  @media(max-height:510px) and (orientation:landscape){
-    #signal-pick {top:46px;left:auto;right:3vw;width:42vw;transform:none}#signal-pick button {min-height:32px;padding:4px 8px;font-size:.74rem;gap:7px}
-    #signal-instruction {font-size:.6rem}#flight-excerpt {max-width:42vw}#steer-hint{display:none}
+  @media(hover:hover){#signal-pick button[aria-pressed=false]:hover,#skip-flight:hover {background:#193c51;color:white}}
+  @keyframes acquire {from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+  @media(max-width:880px){
+    #skip-flight,#signal-pick button {padding:7px 10px;font-size:.81rem;gap:7px}
+    #signal-instruction,#phase-text {font-size:.66rem}
   }
+  @media(max-width:735px) and (orientation:portrait){
+    .flight-instruments {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-bottom:max(22px,env(safe-area-inset-bottom))}
+    .flight-status {justify-content:space-between;gap:8px}
+    #signal-pick {text-align:left;max-width:none}
+    #signal-pick button {flex:1;min-height:44px}
+    #flight-title {font-size:clamp(1.48rem,7vw,2.3rem)}
+  }
+  @media(max-height:510px) and (orientation:landscape){
+    .flight-instruments {padding:40px 3vw max(13px,env(safe-area-inset-bottom));gap:9px}
+    #skip-flight,#signal-pick button {min-height:34px;font-size:.76rem;padding:5px 7px}
+    .flight-status {gap:5px}
+    #signal-instruction,#phase-text {font-size:.59rem}
+    #flight-title {font-size:1.35rem}
+  }
+
 </style>
 </head>
 <body data-view="intro">
@@ -889,21 +888,17 @@
     <div class="surface-scan" id="surface-scan" hidden><i></i><i></i><i></i><i></i><span></span></div>
   </div>
   <aside class="flight-instruments" id="phase" aria-label="Flight controls" hidden>
+    <div class="flight-status">
+      <div><p id="phase-text"></p><h2 id="flight-title"></h2></div>
+      <button id="skip-flight" type="button">Read now →</button>
+    </div>
     <section id="signal-pick" aria-label="Choose a field note for arrival" hidden>
-      <p id="signal-instruction">Bank or tap to pick a field note</p>
+      <p id="signal-instruction">Bank or tap to pick a story</p>
       <div>
         <button id="signal-left" type="button" aria-pressed="false"><i aria-hidden="true"></i><span></span></button>
         <button id="signal-right" type="button" aria-pressed="false"><span></span><i aria-hidden="true"></i></button>
       </div>
     </section>
-    <div class="flight-status">
-      <p id="course-order"></p>
-      <h2 id="flight-title"></h2>
-      <p id="flight-excerpt"></p>
-      <div class="flight-line"><span class="engine-meter" aria-hidden="true"></span><p id="phase-text"></p></div>
-      <button id="skip-flight" type="button">Read now →</button>
-      <p class="steer-hint" id="steer-hint">Drag to bank <span>· WASD / arrows</span></p>
-    </div>
   </aside>
   <p class="sr-only" id="fallback" role="status" hidden>3D is unavailable. The résumé route is ready.</p>
   <p class="sr-only" id="announcement" role="status"></p>
@@ -1394,6 +1389,7 @@ $('open-chart').addEventListener('click',()=>openChart());
 new ResizeObserver(layoutChart).observe(space);
 motion.addEventListener('change',()=>{
   cancelAnimationFrame(chartFrame);
+  if(view==='flight' && motion.matches)finishLeg?.();
   if(atlas.open){previewWorld(chartIndex);animateChart(0);}
 });
 
@@ -1690,6 +1686,21 @@ function makeSoundscape(){
   }
   function cue(kind){
     if(!wanted||!ctx||ctx.state!=='running'||document.hidden)return;
+    if(kind==='warp'){
+      const t=ctx.currentTime;
+      for(const hz of [98,392,590]){
+        const voice=ctx.createOscillator(),gain=ctx.createGain();
+        voice.frequency.setValueAtTime(hz*.63,t);
+        voice.frequency.exponentialRampToValueAtTime(hz*1.74,t+.082);
+        voice.frequency.exponentialRampToValueAtTime(hz*.32,t+.49);
+        gain.gain.setValueAtTime(.001,t);
+        gain.gain.exponentialRampToValueAtTime(hz===98?.31:.085,t+.088);
+        gain.gain.exponentialRampToValueAtTime(.001,t+.56);
+        voice.connect(gain);gain.connect(master);voice.start(t);voice.stop(t+.58);
+        voice.onended=()=>{voice.disconnect();gain.disconnect();};
+      }
+      return;
+    }
     const notes=kind==='logged'?[393,523,659]:kind==='beam'?[617,927]:[511,639];
     notes.forEach((hz,i)=>{
       const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+i*.081;
@@ -1716,7 +1727,7 @@ function pickSignal(index){
   if(view!=='flight' || !flightNotes || signalChoice===index)return;
   signalChoice=index;
   signalButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
-  $('signal-instruction').textContent='Field note selected for arrival';
+  $('signal-instruction').textContent='Story selected for arrival';
   $('announcement').textContent=flightNotes[index].title+' selected for arrival';
   soundscape.cue('input');
 }
@@ -1784,21 +1795,17 @@ function travelTo(index,{direct=false,land=false}={}) {
   updateRoute(index,true);
   flightDuration=view==='intro'?5300:4600;
   const destination = index ? stops[index].title : 'Homeworld';
-  $('course-order').textContent=index?'En route  /  '+String(routePosition(index)).padStart(2,'0')+' of '+itinerary.indices.length:'En route  /  Sol';
   $('flight-title').textContent=index?destination:profile.title;
-  $('flight-excerpt').textContent=record?.lead||profile.description;
   $('signal-pick').hidden=!flightNotes;
   if(flightNotes){
-    $('signal-instruction').textContent='Bank or tap to pick a field note';
+    $('signal-instruction').textContent='Bank or tap to pick a story';
     signalButtons.forEach((button,i)=>{
       button.setAttribute('aria-pressed','false');
       button.querySelector('span').textContent=flightNotes[i].title;
     });
   }
   $('skip-flight').textContent=land?'Land now →':'Read now →';
-  $('phase-text').textContent = 'Departing for ' + destination;
-  $('steer-hint').hidden = false;
-  $('phase').classList.remove('entering');
+  $('phase-text').textContent = 'Departing';
   $('announcement').textContent = 'Traveling to ' + destination;
   setView('flight');
   finishLeg=() => {
@@ -1948,7 +1955,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       image: { value: target.texture }, glow: { value: blurred.texture },
       resolution: { value: new T.Vector2() }, texelSize: { value: new T.Vector2() }, palette: { value: new T.Color() },
       mode: { value: 0 }, scale: { value: 1 }, glyphAtlas: { value: glyphAtlas },
-      glyphCount: { value: glyphs.length }, flash: { value: 0 }, previousScene: { value: null }, dissolve: { value: 0 }, bloom: { value: 1 }
+      glyphCount: { value: glyphs.length }, previousScene: { value: null }, dissolve: { value: 0 }, bloom: { value: 1 }
     },
     vertexShader: fullScreenVertex,
     fragmentShader: `
@@ -1957,7 +1964,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       uniform vec2 resolution, texelSize;
       uniform vec3 palette;
       uniform int mode;
-      uniform float scale, glyphCount, flash, dissolve, bloom;
+      uniform float scale, glyphCount, dissolve, bloom;
       float brightness(vec3 c) { return dot(c, vec3(.2126,.7152,.0722)); }
       vec3 lit(vec2 p) {
         vec3 c = texture2D(image,p).rgb + texture2D(glow,p).rgb * .33 * bloom;
@@ -2008,7 +2015,6 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
             c=mix(c,(lit(vUv-direction*.70)+lit(vUv+direction*.70))*.5,.40);
           }
         }
-        c = mix(c, vec3(.47,.76,1.0), flash);
         if (dissolve > .001) c = mix(c, texture2D(previousScene,vUv).rgb, dissolve);
         gl_FragColor = vec4(c,1.0);
         #include <colorspace_fragment>
@@ -2658,7 +2664,6 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       const zoom=motion.matches?1:.91+.09*smooth(0,380,now-chartTimer);
       chartHero.scale.setScalar(chartHero.userData.radius*zoom);
     }
-    post.uniforms.flash.value=0;
     // Share one detailed map between the enlarged globe and its chart marker.
     // The remaining markers keep their tiny textures even after a long visit.
     const map=chartHero.visible && focus?.surface.material.uniforms.surfaceMap;
@@ -3149,8 +3154,8 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
 
   const warpRandom = random(88781);
-  const particles = Array.from({ length: 450 }, () => {
-    const angle = warpRandom() * tau, distance = 1.73+warpRandom()*3.6;
+  const particles = Array.from({ length: 310 }, () => {
+    const angle = warpRandom() * tau, distance = 1.08+warpRandom()*4.25;
     return [Math.cos(angle)*distance, Math.sin(angle)*distance, warpRandom(), warpRandom()];
   });
   const streaks = new T.BufferGeometry();
@@ -3166,28 +3171,78 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }));
   warp.frustumCulled=false;warp.renderOrder=5;
   camera.add(warp);
-  const slipstream=new T.Mesh(new T.PlaneGeometry(150,100),new T.ShaderMaterial({
-    uniforms:{clock:{value:0},power:{value:0},bend:{value:0}},
-    vertexShader:`varying vec2 field;void main(){ field=position.xy/36.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-    fragmentShader:`varying vec2 field;uniform float clock,power,bend;
-    void main(){
-      vec2 q=field-vec2(bend,.055);
-      float r=length(q),a=atan(q.y,q.x),depth=1./(.14+r);
-      float twist=.16*sin(depth*1.2-clock*.66)+.08*cos(depth*2.+clock*.34);
-      float bands=pow(.5+.5*cos(16.*a+5.*sin(3.*a+twist)+twist*12.),7.);
-      float threads=pow(.5+.5*cos(93.*a+4.*sin(11.*a)+twist*18.),14.);
-      float wave=.5+.5*sin(depth*8.+clock*7.+1.3*sin(4.*a));
-      float edge=smoothstep(.023,.25,r);
-      float energy=edge*(bands*(.12+.42*wave)+threads*.18)*power;
-      vec3 col=mix(vec3(.045,.32,.84),vec3(.39,.81,1.0),wave);
-      float veil=clamp(power*power*(.83+.17*exp(-r*3.)),0.,.96);
-      vec3 tunnel=vec3(.004,.008,.027)+col*energy*(1.36+.40*wave);
-      gl_FragColor=vec4(tunnel,max(energy,veil));
-    }`,
-    transparent:true,depthTest:true,depthWrite:false
+  // Project the actual engine tips into a single light pass. Values are in
+  // units of the shorter viewport dimension, so a flare stays round on phones.
+  const jumpUniforms={
+    center:{value:new T.Vector2()},port:{value:new T.Vector2()},starboard:{value:new T.Vector2()},
+    span:{value:new T.Vector2()},wake:{value:0},glint:{value:0},age:{value:0},
+    throttle:{value:0},tilt:{value:0}
+  };
+  const jumpLight=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+    uniforms:jumpUniforms,
+    vertexShader:`varying vec2 screenPoint;
+      void main(){screenPoint=position.xy*.5;gl_Position=vec4(position.xy,0.,1.);}`,
+    fragmentShader:`
+      varying vec2 screenPoint;
+      uniform vec2 center,port,starboard,span;
+      uniform float wake,glint,age,throttle,tilt;
+      float gauss(float d){return exp(-d*d);}
+      vec3 engine(vec2 point,vec2 tip,float side){
+        vec2 delta=point-tip;
+        float r=length(delta);
+        float light=gauss(r/.009)*2.1+.34*gauss(r/.031);
+        vec3 hot=mix(vec3(.075,.43,1.),vec3(1.,1.5,2.),gauss(r/.006));
+        vec2 aft=vec2(side*.22,-.16+side*tilt);
+        float t=clamp(dot(delta,aft)/dot(aft,aft),0.,1.);
+        float width=.003+.018*t;
+        float d=length(delta-aft*t)/width;
+        float stream=(gauss(d)*1.4+.28*gauss(d*.33))*(1.-t)*(1.-t);
+        return hot*light*throttle+mix(vec3(.24,.91,2.1),vec3(.27,.14,1.2),t)*stream*wake;
+      }
+      void main(){
+        vec2 p=screenPoint*span;
+        if(abs(p.y)>.43 || abs(p.x)>1.05)discard;
+        vec2 d=p-center;
+        float r=length(d);
+        vec3 col=engine(p,port,1.)+engine(p,starboard,-1.);
+        // A hot core with an ice-blue diffraction pattern. Only the leading
+        // edge of the wavefront separates into its constituent colors.
+        float pulse=glint*glint;
+        float core=gauss(r/(.003+.011*pulse));
+        float halo=.9*gauss(r/.031)+.29*gauss(r/.092)+.06*gauss(r/.28);
+        float rays=gauss(d.y/(.001+.002*pulse))*exp(-abs(d.x)*7.);
+        rays+=gauss(d.x/.0017)*exp(-abs(d.y)*24.)*.75;
+        vec2 q=mat2(.8,.6,-.6,.8)*d;
+        rays+=.41*(gauss(q.y/.0014)*exp(-abs(q.x)*27.)+gauss(q.x/.0014)*exp(-abs(q.y)*27.));
+        float rim=length(d*vec2(1.,1.14))-.012-.16*age;
+        vec3 ring=vec3(gauss((rim-.003)/.004),gauss(rim/.004),gauss((rim+.003)/.007));
+        col+=vec3(3.8,4.4,5.)*core*glint;
+        col+=vec3(.14,.52,1.48)*halo*glint;
+        col+=vec3(.56,1.35,2.)*rays*pulse;
+        col+=ring*(1.-age)*.26*glint;
+        gl_FragColor=vec4(col,1.);
+      }`,
+    blending:T.AdditiveBlending,depthTest:false,depthWrite:false,transparent:true
   }));
-  slipstream.position.z=-36;
-  slipstream.renderOrder=4;slipstream.visible=false;camera.add(slipstream);
+  jumpLight.frustumCulled=false;jumpLight.visible=false;jumpLight.renderOrder=10;
+  camera.add(jumpLight);
+  const projected=new T.Vector3();
+  function projectEngine(uniform,x,z){
+    projected.set(x,.34,z).multiplyScalar(ship.scale.x).applyQuaternion(ship.quaternion).add(ship.position).project(camera);
+    uniform.value.set(projected.x,projected.y).multiply(jumpUniforms.span.value).multiplyScalar(.5);
+  }
+  function lightJump(progress,bank){
+    const u=jumpUniforms;
+    const release=smooth(.291,.323,progress);
+    u.throttle.value=smooth(.125,.25,progress)*(1-smooth(.29,.318,progress));
+    u.wake.value=smooth(.219,.283,progress)*(1-smooth(.294,.336,progress));
+    u.glint.value=release*(1-.77*smooth(.34,.383,progress)-.23*smooth(.37,.485,progress));
+    u.age.value=smooth(.303,.428,progress);
+    u.tilt.value=bank*.088;
+    u.span.value.set(Math.max(camera.aspect,1),Math.max(1/camera.aspect,1));
+    projectEngine(u.port,-2.16,-4.61);projectEngine(u.starboard,2.16,-4.61);
+    u.center.value.addVectors(u.port.value,u.starboard.value).multiplyScalar(.5);
+  }
 
   world.add(camera);
 
@@ -3880,7 +3935,6 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   };
   let helmX = 0, helmY = 0, helmGoalX = 0, helmGoalY = 0;
   let flightBeat = -1,laneBank=0;
-  const flightOverlay = $('phase');
   const flightLabel = $('phase-text');
   const scanner = $('surface-scan');
 
@@ -4327,7 +4381,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const aim=new T.Vector3(),eyeOffset=new T.Vector3(),worldUp=new T.Vector3(0,1,0);
   const pose=new T.Object3D(),openingRotation=camera.quaternion.clone();
   const savedEye=new T.Vector3(),savedAim=camera.quaternion.clone(),openingOffset=new T.Vector3();
-  let openingScale=1;
+  let openingScale=1,launchPoseReady=false,departFromHero=false;
   function rememberExterior() {
     camera.updateMatrixWorld();
     openingScale=ship.scale.x;
@@ -4357,7 +4411,11 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     up.crossVectors(right,tangent).normalize();
     course.addScaledVector(right,sx*.12).addScaledVector(up,sy*.09);
     const burn=smooth(.18,.39,p),follow=smooth(.38,.56,p),capture=smooth(.54,.94,p);
-    const distance=(1.75+3.25*burn-1.39*follow+1.58*capture)*(compact?1.24:1)*zoomTarget;
+    // The camera lags behind the ship on ignition, then closes the gap.
+    // The hull keeps its physical scale and the original arrival tangent.
+    const launch=Math.pow(clamp((p-.221)/.107,0,1),5);
+    const catchUp=Math.pow(1-smooth(.411,.612,p),4);
+    const distance=(1.93+2.93*burn-1.25*follow+1.58*capture+110*launch*catchUp)*(compact?1.31:1)*zoomTarget;
     const height=.34+.14*(1-burn)+.82*capture;
     camera.position.copy(course).addScaledVector(tangent,-distance).addScaledVector(up,height)
       .addScaledVector(right,headingSign*(.29*(1-burn)+1.45*capture));
@@ -4372,23 +4430,23 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     pose.position.copy(course);pose.up.copy(up);pose.lookAt(ahead.copy(course).add(tangent));
     pose.rotateZ(bank);pose.rotateX(-sy*.085);
     ship.position.copy(course);ship.quaternion.copy(pose.quaternion);ship.scale.setScalar(hullScale);
-    if(firstLeg && p<.19) {
+    if(departFromHero && p<.19) {
       const board=smooth(0,.19,p);
       camera.position.lerp(savedEye,1-board);camera.quaternion.slerp(savedAim,1-board);
       const start=eyeOffset.copy(openingOffset).multiplyScalar(hullScale/openingScale).applyQuaternion(camera.quaternion).add(camera.position);
       ship.position.lerp(start,1-board);
       ship.quaternion.slerp(pose.quaternion.copy(camera.quaternion).multiply(openingRotation),1-board);
     }
-    const fov=firstLeg?lerp(43,50,smooth(0,.18,p)):50;
-    camera.fov=fov+9.5*burn*(1-capture);camera.updateProjectionMatrix();
+    const fov=departFromHero?lerp(43,50,smooth(0,.18,p)):50;
+    camera.fov=fov+9.5*smooth(.37,.50,p)*(1-capture);camera.updateProjectionMatrix();
     if(p<.30 && !firstLeg) {
-      orbitView.position.set(-headingSign*8.8,-6.5,14);
+      orbitView.position.set(-headingSign*8.8,-6.5-32*smooth(.12,.29,p),14);
       orbitView.scale.setScalar(bodyRadius/2.37);
     } else {
       orbitView.position.copy(destination);
-      orbitView.scale.setScalar(bodyRadius/2.37*smooth(.30,.41,p));
+      orbitView.scale.setScalar(bodyRadius/2.37*smooth(.45,.544,p));
     }
-    orbitView.visible=(!firstLeg&&p<.30)||p>.305;
+    orbitView.visible=(!firstLeg&&p<.28)||p>.45;
     camera.updateMatrixWorld();
   }
 
@@ -5246,7 +5304,9 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     const captured=captureDeparture();
     // The first painted frame starts the dissolve, including on a cold landing.
     dissolveStarted=0;dissolveDuration=captured?(next==='surface'||last==='surface'?280:380):0;
-    if(next==='flight' && last==='intro') rememberExterior();
+    departFromHero=next==='flight' && last==='intro' && launchPoseReady;
+    if(departFromHero)rememberExterior();
+    launchPoseReady=false;
     activeView=next;refocusGlass=false;
     canvas.classList.remove('targeting','dragging');
     canvas.dataset.camera=next==='surface'?'surface':next==='bridge'?'bridge':'exterior';
@@ -5306,7 +5366,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     const transfer=.165;
     const ease=reduce?1:1-Math.exp(-dt*5);
     const orbitDistance=compact?12.1:12.6;
-    const flightRamp=smooth(.19,.40,progress);
+    const flightRamp=smooth(.14,.26,progress);
     const brake=smooth(.57,.94,progress);
     const impulse=inFlight?flightRamp*(1-brake):0;
     const steerBlend=inFlight?1-smooth(.78,1.0,progress):0;
@@ -5334,7 +5394,8 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       foreground.position.set(35*departure,12*departure,-25*departure);
     }
     orbitView.visible=!launch;
-    ship.visible=launch||inFlight;
+    // The hull falls below the glare at the vanishing point.
+    ship.visible=launch||(inFlight&&(progress<.315||progress>.439));
 
     const overLimb=inFlight?smooth(.56,.88,progress):0;
     orbitalFill.intensity=.96*overLimb;
@@ -5345,6 +5406,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     moon.surface.rotation.y=.32+idle*.023;
 
     if (launch) {
+      launchPoseReady=true;
       const launchDistance=compact?17.5:15.52;
       const launchX=widthAt(launchDistance)*(compact?-.05:.349);
       const launchY=(compact?heightAt(launchDistance)*.43:-.17)+.14*Math.sin(idle*.56);
@@ -5427,34 +5489,30 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       scanner.style.visibility=scanProjection.z>1||Math.abs(signedAngle(roomYaw))>.31?'hidden':'';
     }
 
-    const warpAmount=inFlight?smooth(.18,.36,progress)*(1-smooth(.49,.66,progress)):0;
+    jumpLight.visible=inFlight && !reduce && progress>.124 && progress<.486;
+    if(jumpLight.visible)lightJump(progress,controlX);
+    const warpAmount=inFlight && !reduce?smooth(.372,.454,progress)*(1-smooth(.47,.61,progress)):0;
     exhaust.visible=inFlight && impulse>.005;
     plume.uniforms.power.value=impulse;
-    warp.visible=slipstream.visible=warpAmount>.004;
-    slipstream.material.uniforms.clock.value=seconds;
-    slipstream.material.uniforms.power.value=warpAmount*.9;
-    slipstream.material.uniforms.bend.value=controlX*.035;
+    warp.visible=warpAmount>.004;
     if (warp.visible) {
-      const clock=seconds*1.31+smooth(.18,.66,progress)*6.3;
-      const length=.055+Math.pow(warpAmount,1.48)*3.46;
-      const bankX=controlX*.32,bankY=controlY*.28;
+      const clock=seconds*1.19+smooth(.37,.61,progress)*2.3;
+      const length=.04+Math.pow(warpAmount,1.48)*2.85;
       particles.forEach(([x,y,depth],index)=>{
-        const z=.72+((depth+32-clock)%1)*27;
-        warpVertices.set([x+bankX*.34,y+bankY*.34,-z-length,x+bankX,y+bankY,-z],index*6);
+        const z=1+((depth+32-clock)%1)*27;
+        const dx=controlX*z*.015,dy=controlY*z*.012;
+        warpVertices.set([x+dx,y+dy,-z-length,x+dx,y+dy,-z],index*6);
       });
       streaks.attributes.position.needsUpdate=true;
-      warp.material.opacity=warpAmount*.76;
+      warp.material.opacity=warpAmount*.73;
     }
-    post.uniforms.flash.value=Math.pow(warpAmount,6)*.049;
     if (inFlight) {
       $('route-progress').value=lerp(routePosition(sceneConfig.selected),routePosition(targetStop),progress);
-      const beat=progress<transfer?0:progress<.34?1:progress<.57?2:progress<.90?3:4;
+      const beat=progress<transfer?0:progress<.302?1:progress<.403?2:progress<.595?3:progress<.90?4:5;
       if (beat!==flightBeat) {
+        if(beat===2&&!reduce)soundscape.cue('warp');
         flightBeat=beat;
-        const target=targetStop===0?'Homeworld':stops[targetStop].title;
-        flightLabel.textContent=['Leaving orbit','Warp course aligned','At warp','Braking at '+target,'Orbit established'][beat];
-        flightOverlay.classList.toggle('entering',beat>=3);
-        $('steer-hint').hidden=beat>=4;
+        flightLabel.textContent=['Departing','Engaging warp','Warp jump','In transit','Approaching','In orbit'][beat];
       }
     }
   }
@@ -5483,7 +5541,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     if(!atlas.open){
       if(landed){
         if(!site)return;
-        site.update(elapsed,now);post.uniforms.flash.value=0;
+        site.update(elapsed,now);
       }else updateFlight(now,dt);
     }
 
