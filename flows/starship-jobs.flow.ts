@@ -10,6 +10,8 @@ export default defineFlow({
     page.on("console", m => {if (/Shader Error|Survey scene unavailable|GL_INVALID/.test(m.text())) errors.push(m.text());});
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
+    const start = new Date("2026-12-15T09:00:00Z");
+    await page.clock.install({ time: start });
     await page.goto("/starship.html#mission=fulcrum");
     const press = (name: string) => page.getByRole("button", {name, exact: true}).click({timeout: 7500});
     const ticket = page.locator("#wash-tip"), onward = page.locator("#onward");
@@ -28,21 +30,24 @@ export default defineFlow({
       await expect(onward).toContainText("greenline.trading");
       await expect(page.locator("#flight-deck")).toBeHidden();
     });
-    await next("greenline");
-    const buyAt = async (cheap: boolean) => {
-      await page.waitForFunction(low => {
-        const price = Number(document.querySelector("#job-actions button")?.textContent?.split("·")[1]);
-        return low ? price < 1.32 : price > 4.9;
-      }, cheap, {timeout: 10000});
-      await press("Buy chips");
-      return parseInt((await ticket.textContent()) || "0", 10);
-    };
-    const peak = await buyAt(false);
+    // Hold the price steady during Playwright's actionability checks. A loaded
+    // software renderer can otherwise advance the market between reading and buying.
+    await onward.click();
+    await expect(page).toHaveURL(/#orbit=greenline$/);
+    await expect(page.locator("#beam-down")).toBeInViewport();
+    await page.clock.pauseAt(new Date(+start + 90000));
+    await page.locator("#beam-down").click();
+    await page.clock.fastForward(64);
+    await press("Buy chips");
+    const peak = await ticket.textContent();
     await page.locator("#again").click();
-    const dip = await buyAt(true);
+    await page.clock.fastForward(2600);
+    await expect(page.locator("#job-actions button")).toHaveText("Buy · 1.00");
+    await press("Buy chips");
+    await page.clock.resume();
     await check("buying the dip earns more chips than buying high", async () => {
-      expect(peak).toBeLessThanOrEqual(3);
-      expect(dip).toBeGreaterThan(peak);
+      expect(peak).toMatch(/^2 chips/);
+      await expect(ticket).toHaveText("12 chips · 1.00 each");
     });
     await next("inspectmind");
     await press("Photograph crack");
@@ -67,7 +72,13 @@ export default defineFlow({
     await check("all three subtasks finish the parent goal", async () => {
       await expect(ticket).toHaveText("✓ Launch rocket · 3/3");
     });
-    await next("soapely");
+    // A direct hash change can skip the intermediate bridge entirely.
+    await page.goto("/starship.html#mission=soapely");
+    await page.locator("#wash-field").click({ position:{ x:195, y:422 }, timeout:5000 });
+    await check("opening the wash directly from the launch ending accepts a first spray", async () => {
+      await expect(page.locator("#wash-job")).not.toHaveAttribute("data-outcome", "won");
+      await expect(page.locator("#wash-progress")).not.toHaveJSProperty("value", 0);
+    });
     await press("Skip job");
     await next("appearix");
     await press("Scan Lunar Disco");

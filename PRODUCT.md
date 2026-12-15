@@ -99,6 +99,7 @@ _Slow._
 - finding the fracture saves the inspection photo offline
 - leaving halfway produces a specific reaction and never forces a recap
 - all three subtasks finish the parent goal
+- opening the wash directly from the launch ending accepts a first spray
 - the poster becomes a calendar invite in the game
 - the crow collects the objects in any order for one simulated token
 - matching each guest catches the one fake club pass

@@ -2311,7 +2311,9 @@ function setView(next) {
   if(wash||episode)updateJobCount();
   washJob.hidden=!wash;
   washField.hidden=!wash;
-  if(!wash)delete washJob.dataset.outcome;
+  // A shared mission link can open directly from a different job’s ending.
+  // Clear the old result before accepting input, including on the wash field.
+  delete washJob.dataset.outcome;
   document.body.toggleAttribute('data-washing',!!(episode||wash));
   $('flight-deck').hidden=next==='intro'||!!wash||!!episode;
   missionScreen.hidden=next!=='bridge' || Boolean(scene?.available);
