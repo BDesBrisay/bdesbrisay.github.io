@@ -16,7 +16,7 @@ function checkRecord(spec,where){
   if(spec.biome!==undefined&&!biomes.has(spec.biome))errors.push(where+' has an unknown biome');
   if(spec.rig!==undefined&&!rigs.has(spec.rig))errors.push(where+' has an unknown rig');
   if(spec.activity!==undefined){
-    const choices={wash:['clean','partial'],claim:['win'],dip:['win','fair','high'],camera:['win'],tower:['win','partial'],call:['win'],tasks:['win','partial'],flyer:['win','partial'],crow:['win','partial'],vote:['win','no'],door:['win','wrong','miss'],moon:['win']};
+    const choices={wash:['clean','partial'],claim:['win','partial'],dip:['win','fair','high','partial'],camera:['win','partial'],tower:['win','partial'],call:['win','partial'],tasks:['win','partial'],flyer:['win','partial'],crow:['win','partial'],vote:['win','no'],door:['win','wrong','miss'],library:['win']};
     if(!Object.hasOwn(choices,spec.activity)){errors.push(where+' has an unknown activity');return;}
     if(spec.activity!=='wash')for(const field of ['action','hint'])if(!spec[field]?.trim())errors.push(where+' needs '+field);
     for(const field of ['brief','customer'])if(typeof spec[field]!=='string'||!spec[field].trim())errors.push(where+' needs '+field);

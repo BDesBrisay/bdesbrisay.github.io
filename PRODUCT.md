@@ -72,6 +72,7 @@ _Slow._
 - the mobile route contains the four projects with mobile experience
 - Ready.net previews the subscriber portal and opens a shareable chart selection
 - the bridge opens at the second mobile project with the full résumé available
+- the climb stops at the mast and requires a separate installation
 - the dish starts the family call with direct access to the next mobile project
 - dismissing another course keeps the chosen field note and the original route
 - a link to a specific field note restores that story on the bridge
@@ -90,20 +91,22 @@ The ship recedes into a point of light. A visitor can steer toward a story, skip
 
 ### `starship-jobs`: Play a job on each world
 
-Play the campaign in order, retry a trade, skip a shift and continue from the planet to the next project.
+Play the campaign in order, trade a share, skip a shift and continue from the planet to the next project.
 
 _Slow._
 
-- the diner claim can be corrected before the next project
-- buying the dip earns more chips than buying high
-- finding the fracture saves the inspection photo offline
-- leaving halfway produces a specific reaction and never forces a recap
-- all three subtasks finish the parent goal
+- correct the diner report, find the clause and show the owner
+- the executed prices determine the profit on one simulated share
+- walk under the bridge, frame the crack and save the photo offline
+- reversing partway down and leaving gets a specific reaction
+- correct a misdial and connect the requested line
+- launch is separate and available only once all three tasks are done
 - opening the wash directly from the launch ending accepts a first spray
-- the poster becomes a calendar invite in the game
-- the crow collects the objects in any order for one simulated token
-- matching each guest catches the one fake club pass
-- the last inscription leads to the end of the tour
+- the poster becomes an in-game calendar invite with one more attendee
+- find the objects in any order, with an optional hint, for a demo token
+- a voter can revise the mark until submission and change the outcome
+- flipping and matching each pass catches the fake
+- cite the right textbook to finish the tour
 
 ### `starship-phone`: Browse a short route on a phone
 

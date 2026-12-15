@@ -1,9 +1,9 @@
 {
   "fulcrum": {
-    "title": "The breakfast incident",
+    "title": "Breakfast interrupted",
     "biome": "caldera",
     "seed": 17,
-    "brief": "Route the diner’s claim",
+    "brief": "A satellite hit the diner",
     "debrief": "At Fulcrum, Bryce works across the stack on agentic document pipelines, chat-driven workflows and orchestration.",
     "record": {
       "lead": "I build document pipelines and chat workflows for insurance teams.",
@@ -19,25 +19,29 @@
       ]
     },
     "activity": "claim",
-    "action": "File a claim",
-    "hint": "A satellite hit the roof. Pick the matching clause.",
-    "customer": "Diner owner",
+    "action": "Investigate crash",
+    "hint": "Record the damage, then check the diner’s policy.",
+    "customer": "Milo · diner owner",
     "endings": {
       "win": {
-        "receipt": "Claim filed",
-        "line": "Good. Now who covers the emotional damage to my waffles?"
+        "receipt": "Claim approved",
+        "line": "You saved breakfast. Have a waffle. It’s on the house. So’s the satellite."
       },
       "left": {
-        "receipt": "Claim pending",
-        "line": "Sure. I’ll just put “skylight” on the menu."
+        "receipt": "Claim open",
+        "line": "Today’s special is a very open kitchen."
+      },
+      "partial": {
+        "receipt": "Report saved",
+        "line": "Do you know how much extra I pay for a roof?"
       }
     }
   },
   "greenline": {
-    "title": "Midnight market",
+    "title": "Opening bell",
     "biome": "metro",
     "seed": 64,
-    "brief": "Buy the dip",
+    "brief": "Trade ORBT",
     "debrief": "Bryce founded greenline.trading and built its rules-based investing platform from the interface to the trading API.",
     "record": {
       "lead": "I founded and built a platform that turns investing rules into automated trades.",
@@ -53,33 +57,37 @@
       ]
     },
     "activity": "dip",
-    "action": "Buy the dip",
-    "hint": "Tap Buy at the lowest price. You have 12 demo credits.",
-    "customer": "Chip vendor",
+    "action": "Trade a stock",
+    "hint": "Buy a share low, then sell it higher. This is a simulated market.",
+    "customer": "Trading desk",
     "endings": {
       "win": {
-        "receipt": "Perfect dip",
-        "line": "The whole bowl?! Somebody unplug that algorithm."
+        "receipt": "Profitable trade",
+        "line": "Beautiful timing. The captain wants you to manage the snack budget."
       },
       "fair": {
-        "receipt": "Nice trade",
-        "line": "Several chips. That’s a diversified portfolio."
+        "receipt": "Trade closed",
+        "line": "You broke even. The accountants are beside themselves."
       },
       "high": {
-        "receipt": "Bought high",
-        "line": "I’ll let you smell the guac."
+        "receipt": "Trade closed",
+        "line": "We’re calling this a long-term investment. Please don’t check the chart."
       },
       "left": {
         "receipt": "No trade",
-        "line": "Still waiting? I ate your position."
+        "line": "Cash held. The ship’s accountant just exhaled."
+      },
+      "partial": {
+        "receipt": "Order cancelled",
+        "line": "Position cancelled. Nobody tell the accountants."
       }
     }
   },
   "inspectmind": {
-    "title": "Under the span",
+    "title": "Pier 17",
     "biome": "harbor",
     "seed": 73,
-    "brief": "Photograph the crack",
+    "brief": "Approach the bridge",
     "debrief": "At InspectMind.AI, Bryce shipped camera capture, offline support, markup tools, AI-generated reports and real-time collaboration.",
     "variants": [
       {
@@ -117,17 +125,21 @@
       ]
     },
     "activity": "camera",
-    "action": "Take a photo",
-    "hint": "Tap the fracture under the bridge. No signal out here.",
-    "customer": "Site inspector",
+    "action": "Inspect bridge",
+    "hint": "Hold Walk to reach the inspection point. Back up for a wider view.",
+    "customer": "Field inspector",
     "endings": {
       "win": {
         "receipt": "Saved offline",
-        "line": "That pigeon’s in every photo. Put him on payroll."
+        "line": "Excellent detail. We can even read the pigeon’s ankle tag."
       },
       "left": {
-        "receipt": "No evidence",
-        "line": "Fine. I’ll draw it from memory. How many legs did it have?"
+        "receipt": "No photo",
+        "line": "The pigeon says it’s fine. He also lives here."
+      },
+      "partial": {
+        "receipt": "No photo",
+        "line": "The witness flew off before I could get a statement."
       }
     }
   },
@@ -135,7 +147,7 @@
     "title": "Home for the holidays",
     "biome": "alpine",
     "seed": 48,
-    "brief": "Get the cabin online",
+    "brief": "Climb the relay tower",
     "debrief": "At Ready.net, Bryce led frontend work on the ISP operations platform and built the web and mobile subscriber portal.",
     "variants": [
       {
@@ -174,28 +186,28 @@
     },
     "activity": "tower",
     "action": "Climb the tower",
-    "hint": "Swipe up the ladder or tap Climb. The family call starts soon.",
+    "hint": "Hold Climb to go up. Release to stop, or climb down.",
     "customer": "Grandma",
     "endings": {
       "win": {
         "receipt": "Wi-Fi online",
-        "line": "I can see all twelve of you! Which button makes you smaller?"
+        "line": "There you are! I’ve been saying hello to my own reflection for twenty minutes."
       },
       "left": {
-        "receipt": "Still offline",
+        "receipt": "No signal",
         "line": "I’ll mail you a screenshot of Christmas."
       },
       "partial": {
         "receipt": "No dish",
-        "line": "Lovely view up there. Wish you could send a photo."
+        "line": "Lovely view. Shame you can’t send me a photo."
       }
     }
   },
   "blazebuddies": {
-    "title": "Long distance",
+    "title": "Night operator",
     "biome": "alpine",
     "seed": 188,
-    "brief": "Connect the two callers",
+    "brief": "Connect the call",
     "debrief": "For Howlix, Bryce designed the brand and interface and built the encrypted streaming client with his own vanilla JavaScript SPA framework.",
     "record": {
       "lead": "I designed Howlix and built its encrypted video client with a JavaScript framework I wrote.",
@@ -211,17 +223,21 @@
       ]
     },
     "activity": "call",
-    "action": "Connect a call",
-    "hint": "Drag between the headsets or tap Connect. No relay server.",
-    "customer": "Caller 02",
+    "action": "Patch a call",
+    "hint": "Patch the caller’s cable to the requested extension.",
+    "customer": "Operator",
     "endings": {
       "win": {
         "receipt": "Peer to peer",
-        "line": "Can you mute? I can hear you through the wall."
+        "line": "They’ve been saying “you hang up first” for six years."
       },
       "left": {
-        "receipt": "Call declined",
-        "line": "Great. I’ll go knock."
+        "receipt": "On hold",
+        "line": "I hope you like the flute. It’s our only hold music."
+      },
+      "partial": {
+        "receipt": "Line open",
+        "line": "Hello? Hello? This is going on my bill, isn’t it?"
       }
     }
   },
@@ -229,7 +245,7 @@
     "title": "One small launch",
     "biome": "caldera",
     "seed": 92,
-    "brief": "Clear the launch checklist",
+    "brief": "Prepare for launch",
     "debrief": "Bryce built Donedingo, an OKR and KPI planner, with React, Firebase Auth and Firestore. He wrote unit tests for its database operations.",
     "record": {
       "lead": "I built a private project planner around objectives, key results, and measurable progress.",
@@ -245,21 +261,21 @@
       ]
     },
     "activity": "tasks",
-    "action": "Clear the list",
-    "hint": "Check all three tasks to launch the rocket.",
+    "action": "Prep the rocket",
+    "hint": "Use the three marked parts of the rocket to finish the checklist.",
     "customer": "Mission control",
     "endings": {
       "win": {
-        "receipt": "Goal complete",
-        "line": "The confetti was supposed to go inside the rocket."
+        "receipt": "Launch complete",
+        "line": "I said pack a little confetti. We’ve lost sight of the moon."
       },
       "left": {
         "receipt": "Launch delayed",
         "line": "Meeting scheduled to discuss scheduling the launch."
       },
       "partial": {
-        "receipt": "Launch delayed",
-        "line": "I’ve made a follow-up task to finish the first task."
+        "receipt": "On standby",
+        "line": "Good news. The checklist has its own checklist now."
       }
     }
   },
@@ -272,15 +288,15 @@
     "customer": "Pip",
     "endings": {
       "clean": {
-        "line": "Wait. My car is blue?!",
+        "line": "It’s BLUE?! I’ve been reporting a brown car to the insurance company.",
         "receipt": "+$20 tip"
       },
       "partial": {
-        "line": "Perfect. I’ll just park with the clean side facing the house.",
+        "line": "Great. I’ll park the clean side facing the neighbors.",
         "receipt": "No tip"
       },
       "left": {
-        "line": "This service sucks. The dirt just left me a five-star review.",
+        "line": "You washed absolutely nothing. The dirt just gave you a five-star review.",
         "receipt": "No tip"
       }
     },
@@ -303,7 +319,7 @@
     "title": "After hours",
     "biome": "metro",
     "seed": 36,
-    "brief": "Scan the gig poster",
+    "brief": "Find a gig for Saturday",
     "debrief": "At Appearix, Bryce led frontend development, designed the branding and shipped the React Native app to both mobile stores.",
     "record": {
       "lead": "I built the web interface and shipped the React Native app for a local events platform.",
@@ -320,28 +336,28 @@
     },
     "activity": "flyer",
     "action": "Find a show",
-    "hint": "Tap the poster for Lunar Disco to open Appearix.",
+    "hint": "Scan the Lunar Disco poster on the event board.",
     "customer": "Rae · invited",
     "endings": {
       "win": {
-        "receipt": "On the calendar",
-        "line": "You said a quiet night in. This is a volcano."
+        "receipt": "Calendar saved",
+        "line": "Twenty other people and you still managed to invite my ex."
       },
       "left": {
         "receipt": "No tickets",
-        "line": "Guess I’ll just Shazam the bass through my ceiling."
+        "line": "I’ll listen through the ceiling."
       },
       "partial": {
         "receipt": "Invite unsent",
-        "line": "So we’re “going” in the group chat sense."
+        "line": "So we’re going in the group-chat sense."
       }
     }
   },
   "presearch": {
-    "title": "Shiny search",
+    "title": "Under the leaves",
     "biome": "harbor",
     "seed": 145,
-    "brief": "Find three shiny objects",
+    "brief": "Find three lost objects",
     "debrief": "Bryce built the Presearch frontend and an Electron browser and search prototype. His work also included the alternate Dsearch experience.",
     "record": {
       "lead": "I built the frontend for a decentralized search engine and prototyped a desktop browser.",
@@ -357,13 +373,13 @@
       ]
     },
     "activity": "crow",
-    "action": "Find the loot",
-    "hint": "Tap the key, ring and spoon. Your crow will fetch them.",
+    "action": "Search the trail",
+    "hint": "Search the leaf litter for a key, a ring and a spoon.",
     "customer": "Crow handler",
     "endings": {
       "win": {
         "receipt": "+1 PRE · demo",
-        "line": "One token for you. Three open investigations for the bird."
+        "line": "You found my keys. The crow would like to speak to his lawyer."
       },
       "left": {
         "receipt": "Empty nest",
@@ -371,12 +387,12 @@
       },
       "partial": {
         "receipt": "Search paused",
-        "line": "He’s already listed those on the bird market."
+        "line": "The crow is appealing the seizure of his personal effects."
       }
     }
   },
   "magnifyprogress": {
-    "title": "City hall",
+    "title": "Polling day",
     "biome": "harbor",
     "seed": 208,
     "brief": "Vote on Bill 404",
@@ -395,9 +411,9 @@
       ]
     },
     "activity": "vote",
-    "action": "Cast a vote",
-    "hint": "Should meetings longer than five minutes become emails?",
-    "customer": "Council chair",
+    "action": "Cast a ballot",
+    "hint": "Mark your ballot, then submit it at the polling station.",
+    "customer": "Election clerk",
     "endings": {
       "win": {
         "receipt": "Passed · 51–50",
@@ -417,7 +433,7 @@
     "title": "Club Eclipse",
     "biome": "metro",
     "seed": 266,
-    "brief": "Spot the fake pass",
+    "brief": "Check the guest list",
     "debrief": "For Real Identities, Bryce remodeled the interface and built the website using HTML, CSS, JavaScript and PHP.",
     "record": {
       "lead": "I redesigned the interface and built the website for an identity verification service.",
@@ -434,12 +450,12 @@
     },
     "activity": "door",
     "action": "Work the door",
-    "hint": "Compare each guest’s eyes with their pass. One is fake.",
+    "hint": "Flip the pass. Match the eye count to the guest. One pass is fake.",
     "customer": "Club manager",
     "endings": {
       "win": {
         "receipt": "All clear",
-        "line": "Excellent. The last guy let in a vending machine."
+        "line": "Good work. Last night we let in a vending machine."
       },
       "miss": {
         "receipt": "Shift over",
@@ -456,10 +472,10 @@
     }
   },
   "harvix": {
-    "title": "Midnight research",
+    "title": "The midnight stacks",
     "biome": "alpine",
     "seed": 308,
-    "brief": "Read the lunar inscription",
+    "brief": "Find a source",
     "debrief": "Bryce founded Harvix, built its student search frontend, and recruited an international team while developing education and data partnerships.",
     "record": {
       "lead": "I founded a student research engine, built its search frontend, and recruited an international team.",
@@ -474,18 +490,18 @@
         }
       ]
     },
-    "activity": "moon",
-    "action": "Use the telescope",
-    "hint": "Tap the marked crater to zoom in through the telescope.",
-    "customer": "Professor Luna",
+    "activity": "library",
+    "action": "Search the library",
+    "hint": "Pick the book that answers the student’s question.",
+    "customer": "Student",
     "endings": {
       "win": {
-        "receipt": "Source verified",
-        "line": "“Made on Earth.” Well, there goes my thesis."
+        "receipt": "Source found",
+        "line": "A source AND a page number? I might actually start this paper tonight."
       },
       "left": {
         "receipt": "No citation",
-        "line": "I can’t accept “trust me, it’s up there” as a source."
+        "line": "Apparently “I read it somewhere” isn’t a citation."
       }
     }
   }

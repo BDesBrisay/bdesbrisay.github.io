@@ -3,7 +3,7 @@ import { defineFlow, expect } from "builtwright";
 export default defineFlow({
   title: "Play a job on each world",
   slow: true,
-  description: "Play the campaign in order, retry a trade, skip a shift and continue from the planet to the next project.",
+  description: "Play the campaign in order, trade a share, skip a shift and continue from the planet to the next project.",
   run: async ({ page, check }) => {
     const errors: string[] = [];
     page.on("pageerror", e => errors.push(e.message));
@@ -13,7 +13,14 @@ export default defineFlow({
     const start = new Date("2026-12-15T09:00:00Z");
     await page.clock.install({ time: start });
     await page.goto("/starship.html#mission=fulcrum");
-    const press = (name: string) => page.getByRole("button", {name, exact: true}).click({timeout: 7500});
+    const button = (name: string) => page.getByRole("button", {name, exact: true});
+    const press = (name: string) => button(name).click({timeout: 5000});
+    const walkTo = async (action: string) => {
+      await button("Walk").focus();
+      await page.keyboard.down("Space");
+      await expect(button(action)).toBeVisible({timeout: 7500});
+      await page.keyboard.up("Space");
+    };
     const ticket = page.locator("#wash-tip"), onward = page.locator("#onward");
     const next = async (id: string) => {
       await onward.click();
@@ -21,56 +28,86 @@ export default defineFlow({
       await page.locator("#beam-down").click();
       await expect(page).toHaveURL(new RegExp("#mission="+id+"$"));
     };
-    await press("Flood");
+    await press("Start report");
+    await press("Delivery van");
+    await expect(page.locator("#job-hint")).toContainText("parking lot");
+    await press("Diner roof");
+    await page.locator(".clauses button").first().click();
     await expect(page.locator("#job-hint")).toContainText("orbit");
-    await press("Falling objects");
-    await check("the diner claim can be corrected before the next project", async () => {
-      await expect(ticket).toHaveText("Claim filed");
+    await page.getByRole("button", { name:/Falling objects/ }).click();
+    await press("Show coverage");
+    await check("correct the diner report, find the clause and show the owner", async () => {
+      await expect(ticket).toHaveText("Claim approved");
       await expect(page.locator("#job-count span")).toHaveText("1 / 12 jobs");
       await expect(onward).toContainText("greenline.trading");
       await expect(page.locator("#flight-deck")).toBeHidden();
     });
-    // Hold the price steady during Playwright's actionability checks. A loaded
-    // software renderer can otherwise advance the market between reading and buying.
+
+    // Hold the clock still while checking the executed prices. The quote varies
+    // on each play, but the selloff and recovery have predictable time ranges.
     await onward.click();
     await expect(page).toHaveURL(/#orbit=greenline$/);
     await expect(page.locator("#beam-down")).toBeInViewport();
     await page.clock.pauseAt(new Date(+start + 90000));
     await page.locator("#beam-down").click();
+    const quote = async () => Number((await page.locator(".exchange b").innerText()).slice(1));
     await page.clock.fastForward(64);
-    await press("Buy chips");
-    const peak = await ticket.textContent();
-    await page.locator("#again").click();
-    await page.clock.fastForward(2600);
-    await expect(page.locator("#job-actions button")).toHaveText("Buy · 1.00");
-    await press("Buy chips");
+    const first = await quote();
+    await expect(button("Sell")).toBeDisabled();
+    await page.clock.fastForward(63*118);
+    const paid = await quote();
+    await press("Buy");
+    await expect(button("Buy")).toBeDisabled();
+    await page.clock.fastForward(36*118);
+    const sold = await quote();
+    await press("Sell");
     await page.clock.resume();
-    await check("buying the dip earns more chips than buying high", async () => {
-      expect(peak).toMatch(/^2 chips/);
-      await expect(ticket).toHaveText("12 chips · 1.00 each");
+    await check("the executed prices determine the profit on one simulated share", async () => {
+      expect(paid).toBeLessThan(first-13);
+      expect(sold).toBeGreaterThan(paid+18);
+      await expect(ticket).toHaveText("+$"+(sold-paid).toFixed(2)+" · 1 share");
     });
+
     await next("inspectmind");
-    await press("Photograph crack");
-    await check("finding the fracture saves the inspection photo offline", async () => {
+    await walkTo("Zoom in");
+    await press("Zoom in");
+    await press("Zoom out");
+    await press("Zoom in");
+    await press("Take photo");
+    await check("walk under the bridge, frame the crack and save the photo offline", async () => {
       await expect(ticket).toHaveText("Saved offline");
     });
     await next("ready");
-    await press("Climb ↑");
+    await button("Climb").press("Space",{delay:1400});
+    const altitude = async () => Number((await page.locator("#job-tag").innerText()).match(/(\d+) m\s*\//i)?.[1]);
+    const height = await altitude();
+    await button("Descend").press("Space",{delay:710});
+    const lower = await altitude();
     await press("Skip job");
-    await check("leaving halfway produces a specific reaction and never forces a recap", async () => {
+    await check("reversing partway down and leaving gets a specific reaction", async () => {
+      expect(lower).toBeLessThan(height);
       await expect(ticket).toHaveText("No dish");
       await expect(onward).toContainText("Howlix");
     });
     await next("blazebuddies");
-    await press("Connect");
-    await expect(ticket).toHaveText("Peer to peer");
+    const destination = (await page.locator("#job-title").innerText()).split(" ").pop()!;
+    await press("Pick up plug");
+    await press(destination === "Lab" ? "Bridge" : "Lab");
+    await expect(page.locator("#job-hint")).toContainText("Try the "+destination);
+    await press(destination);
+    await check("correct a misdial and connect the requested line", async () => {
+      await expect(ticket).toHaveText("Peer to peer");
+    });
     await next("donedingo");
-    await press("Fuel the engines");
-    await press("Seal the hatch");
-    await expect(page.locator(".task-parent")).toContainText("2 / 3");
-    await press("Pack the confetti");
-    await check("all three subtasks finish the parent goal", async () => {
-      await expect(ticket).toHaveText("✓ Launch rocket · 3/3");
+    await press("Fuel engines");
+    await press("Seal hatch");
+    await expect(page.locator(".flight-list .check")).toHaveCount(2);
+    await expect(button("Launch")).toHaveCount(0);
+    await press("Load confetti");
+    await expect(page.locator(".flight-list .check")).toHaveCount(3);
+    await press("Launch");
+    await check("launch is separate and available only once all three tasks are done", async () => {
+      await expect(ticket).toHaveText("Launch rocket · 3/3");
     });
     // A direct hash change can skip the intermediate bridge entirely.
     await page.goto("/starship.html#mission=soapely");
@@ -84,38 +121,61 @@ export default defineFlow({
     await press("Scan Lunar Disco");
     await expect(page.locator(".ticket img")).toBeVisible();
     await expect(page.locator(".ticket")).toContainText("Lunar Disco");
+    await expect(page.locator(".ticket")).toContainText("20 going");
     await press("Save & invite Rae");
-    await check("the poster becomes a calendar invite in the game", async () => {
-      await expect(ticket).toHaveText("On the calendar");
+    await check("the poster becomes an in-game calendar invite with one more attendee", async () => {
+      await expect(ticket).toContainText("21 going");
     });
     await next("presearch");
+    await expect(page.locator(".buried.show")).toHaveCount(0);
+    await press("Hint");
+    await expect(page.locator(".buried.show")).toHaveCount(1);
     for (const name of ["Ring","Spoon","Key"]) await press(name);
-    await check("the crow collects the objects in any order for one simulated token", async () => {
+    await check("find the objects in any order, with an optional hint, for a demo token", async () => {
       await expect(ticket).toHaveText("+1 PRE · demo");
     });
     await next("magnifyprogress");
-    await press("Vote no");
+    await walkTo("Submit ballot");
+    await expect(button("Submit ballot")).toBeDisabled();
+    await press("Yes");
+    await press("No");
+    await press("Submit ballot");
     await expect(ticket).toContainText("Rejected");
     await page.locator("#again").click();
-    await press("Vote yes");
-    await expect(ticket).toContainText("Passed");
+    await walkTo("Submit ballot");
+    await press("Yes");
+    await press("Submit ballot");
+    await check("a voter can revise the mark until submission and change the outcome", async () => {
+      await expect(ticket).toContainText("Passed");
+    });
     await next("realid");
-    for (let i=0; i<3; i++) await press("Let in");
+    const flip = page.locator(".robot-pass");
+    for (let i=0; i<3; i++) {
+      await expect(button("Let in")).toBeDisabled();
+      await flip.click();
+      await press("Let in");
+    }
     await expect(ticket).toHaveText("2 / 3 correct");
     await page.locator("#again").click();
     for(const eyes of [2,1,3]){
-      const pass = await page.locator(".clue").innerText();
-      await press(pass.includes(eyes+" eye") ? "Let in" : "Turn away");
+      await flip.click();
+      const pass = await page.locator(".pass-back strong").innerText();
+      await press(pass.toLowerCase().includes(eyes+" eye") ? "Let in" : "Turn away");
     }
-    await check("matching each guest catches the one fake club pass", async () => {
+    await check("flipping and matching each pass catches the fake", async () => {
       await expect(ticket).toHaveText("3 / 3 correct");
       await expect(page.locator("#wash-job")).toHaveAttribute("data-outcome","won");
     });
     await next("harvix");
-    await press("Zoom in");
-    await press("Read plaque");
-    await check("the last inscription leads to the end of the tour", async () => {
-      await expect(page.locator("#wash-line")).toContainText("Made on Earth");
+    const q = await page.locator("#job-title").innerText();
+    const book = /owls/i.test(q) ? "Birds" : /tides/i.test(q) ? "Oceans" : /plants/i.test(q) ? "Botany" : "Geology";
+    await press(book==="Birds" ? "Botany" : "Birds");
+    await expect(page.locator("#job-hint")).toContainText("different subject");
+    await press(book);
+    await expect(page.locator(".excerpt")).toContainText(book);
+    await page.getByRole("button",{name:/Cite page/}).click();
+    await check("cite the right textbook to finish the tour", async () => {
+      await expect(ticket).toContainText(book+" · p.");
       await expect(page.locator("#job-count span")).toHaveText("10 / 12 jobs");
       await expect(onward).toHaveText("Finish tour →");
       expect(errors).toEqual([]);

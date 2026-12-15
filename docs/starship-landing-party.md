@@ -4,6 +4,8 @@ The résumé starts with Bryce’s bio. **Play missions** starts at the first pr
 
 All twelve projects have a [playable job](starship-stories.md). Use the project’s action button to land with the tool ready. **Skip job** works from the first frame. A short reaction plays on the planet. **Next** flies straight to the next project on the chosen course. **Replay** keeps earned credit. **View project** restores the current bridge, including the selected field note. Escape skips the job, then opens the project.
 
+The tower, bridge inspection and polling station share a guided third-person camera. Hold the forward or reverse action to move and release to stop. Detailed tasks switch to close-ups. All controls are available in the scene or the bottom action bar. Keyboard users can focus an action and hold Space or Enter.
+
 New projects without an authored job and the two legacy survey variations use two stations. Choosing a station moves the camera there automatically. WASD and drag provide manual controls in those surveys.
 
 ## Choose a course
@@ -71,7 +73,7 @@ For a guided job, copy an existing activity from [the catalog](../starship/missi
 | `biome` | `caldera`, `harbor`, `alpine`, or `metro`. Selects the panorama, light, weather, ground finish and surrounding infrastructure. |
 | `rig` | `scanner`, `array`, `mill`, `drone`, `beacon`, or `vault`. Selects the physical source instrument and its response. The second station carries the project’s mark and mission readout. |
 | `seed` | A repeatable numeric seed for layout and scenery. The project ID supplies a seed when omitted. |
-| `activity` | Optional guided job. Available values are `claim`, `dip`, `camera`, `tower`, `call`, `tasks`, `wash`, `flyer`, `crow`, `vote`, `door` and `moon`. |
+| `activity` | Optional guided job. Available values are `claim`, `dip`, `camera`, `tower`, `call`, `tasks`, `wash`, `flyer`, `crow`, `vote`, `door` and `library`. |
 | `action`, `brief`, `hint` | Short button text, objective and instructions. The wash provides its own device-specific hint and button. |
 | `customer`, `endings` | Speaker and a set of outcomes. Each outcome needs a one-line `line` and `receipt`. Use `left` for skipping. Copy any additional keys for the chosen activity. |
 | `steps` | Two instruments in order for a survey. Visitors can inspect either one and always reach the project links. |

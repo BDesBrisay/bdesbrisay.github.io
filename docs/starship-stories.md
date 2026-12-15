@@ -6,22 +6,24 @@ The bridge tells the real story of each project. The optional ground jobs are fi
 
 | Project | Your job | What changes |
 | --- | --- | --- |
-| [Fulcrum](https://bdesbrisay.github.io/starship.html#mission=fulcrum) | Match a satellite crash at a roadside diner to a clause in the insurance policy. | The correct clause stamps the claim. The wrong one gets you a hint. |
-| [greenline.trading](https://bdesbrisay.github.io/starship.html#mission=greenline) | Time a single buy on the chip market with 12 demo credits. | The price cycles every 5.2 seconds. The lower you buy, the more chips drop into the bowl. Try to get all 12. |
-| [InspectMind.AI](https://bdesbrisay.github.io/starship.html#mission=inspectmind) | Photograph a fracture under a bridge with no signal. | The simulated camera marks the crack. A pigeon takes credit for the inspection. |
-| [Ready.net](https://bdesbrisay.github.io/starship.html#mission=ready) | Swipe up the tower or tap Climb, then tap the mount. | Snow falls, the cabin lights up and Grandma joins the holiday call. Leave at the top for a different reaction. |
-| [Howlix](https://bdesbrisay.github.io/starship.html#mission=blazebuddies) | Drag from one headset to the other or tap Connect. | Two peers connect directly. A retracting wall reveals just how close they are. |
-| [Donedingo](https://bdesbrisay.github.io/starship.html#mission=donedingo) | Seal the hatch, fuel the engines and pack confetti in any order. | The third check completes the parent goal and launches the rocket. |
-| [Soapely](https://bdesbrisay.github.io/starship.html#mission=soapely) | Drag across the dirty paint or hold Space. | A clean car earns a $20 tip. A partial wash and an untouched car each earn a different complaint. |
-| [Appearix](https://bdesbrisay.github.io/starship.html#mission=appearix) | Scan the Lunar Disco poster and invite Rae from the event ticket. | The simulated calendar and invitation stay inside the game. |
-| [Presearch](https://bdesbrisay.github.io/starship.html#mission=presearch) | Direct the crow to a key, ring and spoon. | It retrieves the three objects for one simulated PRE token. |
-| [Magnify.Progress](https://bdesbrisay.github.io/starship.html#mission=magnifyprogress) | Cast the deciding vote on converting long meetings into emails. | Both choices count. Only one gets you out of the meeting. |
-| [Real Identities](https://bdesbrisay.github.io/starship.html#mission=realid) | Check three robots at Club Eclipse. Turn away the one whose eye count differs from the pass. | The fake pass is randomized. All three decisions count toward the score. |
-| [Harvix](https://bdesbrisay.github.io/starship.html#mission=harvix) | Zoom into the marked crater, then inspect the plaque. | The engraving upends Professor Luna’s thesis. |
+| [Fulcrum](https://bdesbrisay.github.io/starship.html#mission=fulcrum) | Watch a satellite land on the diner. File a damage report and show Milo the relevant clause. | The wrong answer earns a hint. The right one saves breakfast. |
+| [greenline.trading](https://bdesbrisay.github.io/starship.html#mission=greenline) | Trade a share of fictional ORBT. Buy during the selloff, then decide when to sell. | Candles show past prices only. The timing and noise vary. The receipt shows the difference between the executed prices. |
+| [InspectMind.AI](https://bdesbrisay.github.io/starship.html#mission=inspectmind) | Walk along the pier, zoom in on the fracture and photograph it. | Back up or zoom out to reframe the shot. Watch for the pigeon in the inspection photo. |
+| [Ready.net](https://bdesbrisay.github.io/starship.html#mission=ready) | Climb the tower and hold Install at the top. | Stop or descend at any point on the ladder. Connecting the cabin brings Grandma online. |
+| [Howlix](https://bdesbrisay.github.io/starship.html#mission=blazebuddies) | Patch an incoming call on the night switchboard. Drag the plug to the named socket or tap it. | A wrong connection gives a clue. The requested extension varies between calls. |
+| [Donedingo](https://bdesbrisay.github.io/starship.html#mission=donedingo) | Seal the hatch, fuel the engines and load the confetti in any order. | Each action crosses off a task. Launch becomes available once all three are done. |
+| [Soapely](https://bdesbrisay.github.io/starship.html#mission=soapely) | Drag a finger or the pointer across the dirty car. | A full wash earns a tip. Leaving a dirty or half-clean car gets a different review. |
+| [Appearix](https://bdesbrisay.github.io/starship.html#mission=appearix) | Scan the Lunar Disco poster, save the calendar event and invite Rae. | The invite shows the venue, time and guest count. The total changes when you join. |
+| [Presearch](https://bdesbrisay.github.io/starship.html#mission=presearch) | Find a key, ring and spoon among fallen leaves. | The hiding places change on replay. Hint marks one remaining item. All three earn a demo PRE token. |
+| [Magnify.Progress](https://bdesbrisay.github.io/starship.html#mission=magnifyprogress) | Walk to the polls, mark a ballot on ending long meetings and submit it. | Change the mark before submitting. Your vote breaks a 50–50 tie. |
+| [Real Identities](https://bdesbrisay.github.io/starship.html#mission=realid) | Flip each robot’s pass at Club Eclipse. Compare the eye count with the guest and decide who gets in. | One pass is fake. Replay to try for a perfect shift. |
+| [Harvix](https://bdesbrisay.github.io/starship.html#mission=harvix) | Find a library book that answers the student’s question, read the passage and cite its page. | A different subject may come up next time. Try another shelf title if the first one misses the question. |
 
 ## Playing on a phone or keyboard
 
-Keep the phone upright or turn it sideways. No walking, camera permissions, cryptocurrency account or sign-in are needed. Tab reaches the actions and the targets in the scene. Press Enter or Space on a focused button. Escape skips a job and a second Escape opens its project. Use the star chart on the bridge to change course.
+On the pier, at the tower and at the polls, hold the forward or reverse button to move along the route. Release it to stop. On a keyboard, use Tab to focus a button and hold Space or Enter. Close-up controls and objects can also be activated with a tap, click or keypress. Escape skips a job. A second Escape opens the project. Use the star chart on the bridge to change course.
+
+The jobs are simulations. They use no camera, calendar or trading account. Reports, calls, invitations, votes and tokens stay in the game.
 
 ## Authoring
 

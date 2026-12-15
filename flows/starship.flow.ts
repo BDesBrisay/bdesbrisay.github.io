@@ -38,8 +38,20 @@ export default defineFlow({
     await page.getByRole("button", { name: "Back to brief" }).click();
     await page.getByRole("button", { name: "Developer tools" }).click();
     await page.getByRole("button", { name: "Climb the tower" }).click();
-    await page.getByRole("button", { name: "Climb ↑" }).click();
-    await page.getByRole("button", { name: "Install dish" }).click();
+    const climb = page.getByRole("button", { name: "Climb", exact: true });
+    const install = page.getByRole("button", { name: "Install", exact: true });
+    await climb.focus({timeout: 5000});
+    await page.keyboard.down("Space");
+    await expect(install).toBeVisible({timeout: 9000});
+    await page.keyboard.up("Space");
+    await check("the climb stops at the mast and requires a separate installation", async () => {
+      await expect(page.locator("#onward")).toBeHidden();
+      await expect(page.getByRole("button", {name:"Descend"})).toBeEnabled();
+    });
+    await install.focus();
+    await page.keyboard.down("Enter");
+    await expect(page.locator("#onward")).toBeVisible({timeout: 6500});
+    await page.keyboard.up("Enter");
     await check("the dish starts the family call with direct access to the next mobile project", async () => {
       await expect(page.locator("#wash-tip")).toHaveText("Wi-Fi online");
       await expect(page.locator("#onward")).toContainText("Appearix");
