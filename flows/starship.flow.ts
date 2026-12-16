@@ -12,11 +12,16 @@ export default defineFlow({
     // The first landing should also work with the large panorama unavailable.
     await page.route("**/starship/worlds/alpine.webp", route => route.abort());
     await page.goto("/starship.html");
-    await check("the launch screen offers the guided tour and project chart", async () => {
-      await expect(page.getByText("Tour my résumé", { exact: true })).toBeVisible();
-      await expect(page.getByRole("button", { name: "Explore projects" })).toBeVisible();
+    await check("the first view is Homeworld with the bio, links, jobs and star chart", async () => {
+      await expect(page).toHaveURL(/#orbit=bio$/);
+      await expect(page.locator("#intro")).toBeHidden();
+      await expect(page.locator("#stop-title")).toHaveText("Bryce DesBrisay");
+      await expect(page.locator("#tracker")).toHaveAccessibleName(/Jobs log, 0 of 12 visited/);
+      await expect(page.locator("#next-stop")).toHaveAccessibleName("First job, Fulcrum");
+      await expect(page.locator(".stop-links a")).toHaveCount(4);
+      await expect(page.getByRole("button", {name:"Star chart"})).toBeVisible();
     });
-    await page.getByRole("button", { name: "Explore projects" }).click();
+    await page.getByRole("button", { name: "Star chart" }).click();
     await page.getByRole("button", { name: "Mobile", exact: true }).click();
     await check("the mobile route contains the four projects with mobile experience", async () => {
       await expect(page.locator(".chart-world span")).toHaveText(["InspectMind.AI", "Ready.net", "Appearix", "Magnify.Progress"]);
@@ -73,10 +78,10 @@ export default defineFlow({
     await page.keyboard.up("Enter");
     await check("the dish starts the family call with direct access to the next mobile project", async () => {
       await expect(page.locator("#wash-tip")).toHaveText("Wi-Fi online");
-      await expect(page.locator("#onward")).toContainText("Appearix");
+      await expect(page.locator("#onward")).toHaveAttribute("title",/Appearix$/);
       await expect(page.locator("#mission-screen")).toBeHidden();
     });
-    await page.getByRole("button", { name: "Beam me up" }).click();
+    await page.getByRole("button", { name: "Back to bridge" }).click();
     await page.getByRole("button", { name: "Star chart" }).click();
     await page.getByRole("button", { name: "Founder", exact: true }).click();
     await page.keyboard.press("Escape");

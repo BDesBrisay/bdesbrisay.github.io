@@ -2,7 +2,7 @@ import { defineFlow, expect } from "builtwright";
 
 export default defineFlow({
   title: "Wash Pip’s car for Soapely",
-  description: "One guided wash has a tip for finishing and two reactions for leaving. Replay, view the project, or go straight to the next stop.",
+  description: "One guided wash has a tip for finishing and two reactions for leaving. Restart, view the project, or go straight to the next stop.",
   run: async ({ page, check }) => {
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
@@ -34,7 +34,7 @@ export default defineFlow({
       await expect(job).toHaveAttribute("data-outcome", "left");
       await expect(page.locator("#wash-line")).toContainText("five-star review");
       await expect(page.locator("#wash-tip")).toHaveText("No tip");
-      await expect(back).toHaveText("Beam me up");
+      await expect(back).toHaveText("Back to bridge");
     });
     await back.click();
     await tick();
@@ -83,12 +83,16 @@ export default defineFlow({
       await expect(job).toHaveAttribute("data-outcome", "clean");
       await expect(page.locator("#wash-tip")).toHaveText("+$20 tip");
       await expect(page.locator("#wash-line")).toBeInViewport();
-      await expect(back).toBeInViewport();
+      await expect(back).toBeHidden();
+      await expect(page.locator("#again .bcopy")).toHaveText("Restart");
+      await expect(page.locator("#onward small")).toHaveText("Beam me up");
     });
     await tick(1600);
     await tick();
-    await expect(page.locator("#onward")).toContainText("Appearix");
-    await back.click();
+    await expect(page.locator("#onward")).toHaveAttribute("title",/Appearix$/);
+    await page.locator("#tracker").click();
+    await expect(page.locator('[data-project="soapely"] .earned-check')).toBeVisible();
+    await page.locator("#view-entry").click();
     await tick(850);
     await check("the project button keeps the original résumé and the earned replay after finishing", async () => {
       await expect(page).toHaveURL(/#orbit=soapely$/);

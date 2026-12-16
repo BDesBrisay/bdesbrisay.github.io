@@ -28,6 +28,7 @@ export default defineFlow({
       await page.locator("#beam-down").click();
       await expect(page).toHaveURL(new RegExp("#mission="+id+"$"));
     };
+    await expect(button("Start report")).toBeInViewport({timeout:30000});
     await press("Start report");
     await press("Delivery van");
     await expect(page.locator("#job-hint")).toContainText("parking lot");
@@ -39,7 +40,7 @@ export default defineFlow({
     await check("correct the diner report, find the clause and show the owner", async () => {
       await expect(ticket).toHaveText("Claim approved");
       await expect(page.locator(".bar #tracker")).toHaveAccessibleName(/1 of 12 jobs/);
-      await expect(onward).toContainText("greenline.trading");
+      await expect(onward).toHaveAttribute("title",/greenline\.trading$/);
       await expect(page.locator("#flight-deck")).toBeHidden();
     });
 
@@ -87,7 +88,7 @@ export default defineFlow({
     await check("reversing partway down and leaving gets a specific reaction", async () => {
       expect(lower).toBeLessThan(height);
       await expect(ticket).toHaveText("No dish");
-      await expect(onward).toContainText("Howlix");
+      await expect(onward).toHaveAttribute("title",/Howlix$/);
     });
     await next("blazebuddies");
     const destination = (await page.locator("#job-title").textContent())!.split(" ").pop()!;
@@ -184,7 +185,7 @@ export default defineFlow({
     await check("cite the right textbook to finish the tour", async () => {
       await expect(ticket).toContainText(book+" · p.");
       await expect(page.locator(".bar #tracker")).toHaveAccessibleName(/10 of 12 jobs/);
-      await expect(onward).toHaveAccessibleName("Finish tour");
+      await expect(onward).toHaveAccessibleName("Finish tour, beam me up");
       expect(errors).toEqual([]);
     });
     await onward.click();

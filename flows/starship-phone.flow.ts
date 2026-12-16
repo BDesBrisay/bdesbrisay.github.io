@@ -25,10 +25,10 @@ export default defineFlow({
       await expect(page.locator("#closing-contact")).toBeInViewport();
     });
     await page.locator("#engage").click();
-    await check("revisiting the résumé starts at the bio with the entire career log", async () => {
+    await check("revisiting the résumé starts at the bio with the entire Jobs log", async () => {
       await expect(page.locator("#stop-title")).toHaveText("Bryce DesBrisay");
-      await expect(page.locator("#route-label")).toHaveText("Career log");
-      await expect(page.locator("#next-stop")).toHaveAccessibleName("Next project, Fulcrum");
+      await expect(page.locator("#route-label")).toHaveText("Jobs log");
+      await expect(page.locator("#next-stop")).toHaveAccessibleName("First job, Fulcrum");
     });
   },
 });

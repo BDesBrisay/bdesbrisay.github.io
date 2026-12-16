@@ -102,7 +102,7 @@ export default defineFlow({
       await expect(page.getByRole("button", { name: "Scan Lunar Disco" })).toBeInViewport();
     });
     await page.getByRole("button", { name: "Skip job" }).click();
-    await page.getByRole("button", { name: "Beam me up" }).click();
+    await page.getByRole("button", { name: "Back to bridge" }).click();
     await check("beaming back restores the selected story and working navigation", async () => {
       await transit("beam-out");
       await expect(page.locator("#bridge-lead")).toContainText("iOS App Store");

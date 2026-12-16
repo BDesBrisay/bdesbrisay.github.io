@@ -1112,7 +1112,7 @@ body[data-washing] #settings #reset,body[data-washing] #settings #reset+small{di
 #locker[open]{display:flex;flex-direction:column}
 #locker::backdrop{background:rgba(0,5,12,.63);backdrop-filter:blur(6px)}
 #earned-label{color:var(--hot);font:500 13px/1.4 var(--hudMono);margin:0 0 13px}
-#job-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:auto;padding:5px;overscroll-behavior:contain}
+#job-list{overflow:auto;overscroll-behavior:contain}
 #job-list button{height:auto;min-height:64px;padding:9px 12px;justify-content:start;text-align:left;gap:14px;box-shadow:none}
 #job-list [aria-current]{background:color-mix(in srgb,var(--hot) 10%,transparent);border-color:var(--hot)}
 #job-list .medal{color:var(--fog);width:35px;height:35px;flex:none;border:1px solid var(--wire)}
@@ -1228,7 +1228,6 @@ body #engage{background:var(--hot);color:var(--ink)}
  #job-bar #job-hint,#wash-task #wash-hint{font-size:13px}
  #job-bar .job-copy:has(.hud-stamp),#wash-task .wash-copy{align-items:center}
  #wash-task #wash-meter{width:100%;max-width:none}
- #locker #job-list{grid-template-columns:1fr}
  #locker #job-list button{min-height:60px;padding-block:7px}
  #locker #view-entry{font-size:13px}
  #result-flag .prize{width:42px;height:42px}
@@ -1306,12 +1305,6 @@ body #engage{background:var(--hot);color:var(--ink)}
 [data-movement=toggle] .grip.held .bcopy .verb span:before{content:none!important}
 #wrap-actions #again:before{display:none;content:none}
 #wrap-actions #onward{background:var(--hot);border-color:var(--hot);color:var(--ink)}
-@media(max-width:355px){
- #wrap-actions #again{font-size:14px}
- #wrap-actions #again .bcopy{display:none}
- :root[data-hud] #wrap-actions #again{max-width:52px}
- :root[data-hud] #wrap-actions #again .hi{width:21px;height:21px}
-}
 :root[data-hud=asteria] #job-actions button.grip:disabled{background:#3b3047;color:#e9dff5be}
 :root[data-hud=asteria] #job-actions button.grip.held{background:var(--lc-green)}
 :root[data-hud] body :is(.form-row,.scan,.aim,.ticket){touch-action:manipulation}
@@ -1521,7 +1514,7 @@ body #flight-log #stop-reading .record-heading{justify-content:flex-start;align-
  #flight-log #stop-reading .record-heading{margin:0 0 8px}
 }
 @media(max-height:480px){#flight-log #stop-reading .record-heading{display:none}}
-/* Single career log. Homeworld sits outside the count of project badges. */
+/* One Jobs log for the helm and the ground. */
 :root[data-hud] body :is(.bar,.flight-deck) #tracker{
  position:relative;align-items:center;flex:none;min-width:0;color:var(--lc-amber);cursor:pointer;
  --log-pad:15px;box-sizing:border-box;display:flex;justify-content:space-between;gap:12px;
@@ -1538,20 +1531,6 @@ body #flight-log #stop-reading .record-heading{justify-content:flex-start;align-
 #locker #earned-label{font:inherit;margin:0}
 #route-label{font:inherit}
 #route-count.numbered::before{content:"Stop "}
-#locker #homeworld{background:#30253e;border:1px solid transparent;display:flex;border-radius:10px;align-items:center;flex:none;justify-content:start;gap:13px;text-align:left;padding:0 15px;min-height:56px;margin:0 5px 6px}
-#locker #homeworld[aria-current],#locker #homeworld:hover{border-color:var(--hot)}
-#homeworld .hi:first-child{color:var(--lc-violet);width:30px;height:30px}
-#homeworld .hi:last-child{margin-left:auto;width:17px}
-#homeworld small{display:block;color:#d0bedb;font-weight:500;margin-top:3px}
-#locker #job-list button{border-radius:10px;align-items:center}
-#locker #job-list button strong{font-size:14px}
-#locker #job-list button small{font-size:12px;line-height:1.35}
-#locker #job-list button .medal{border-radius:50%;width:33px;height:33px}
-#locker #job-list button[data-done=true] .medal{background:var(--done);color:var(--ink)}
-#locker #job-list button[data-done=true] .medal .hi{color:inherit}
-#locker #job-list{min-height:0;scrollbar-color:#997fcc66 transparent;scrollbar-width:thin}
-#locker #job-list button[aria-current]{box-shadow:inset 4px 0 var(--hot)}
-/* Helm controls share the lower sightline, freeing the full viewer for the log. */
 body #flight-deck{display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:center;padding-top:18px;background:linear-gradient(transparent,#0906118a 19%,#090613ed 100%)}
 body #flight-deck #open-chart{gap:8px;font-size:16px;background:#100b1cf2;padding:0 17px}
 body #flight-deck .route-actions{grid-column:4;gap:5px}
@@ -1578,7 +1557,9 @@ body[data-recalling] :is(.bar,#flight-deck,#mission-screen,#face-forward,.scan-a
  --lc-corner-radius:clamp(12px,1.22vw,22px);--notch:calc(var(--lc-corner-radius) + var(--lc-corner-stem));
  --joint:clamp(4px,.36vw,7px);--frame-inset:max(10px,1.3vmin);
  padding:calc(var(--frame-inset) + var(--lc-corner-band) + 7px) var(--y) var(--base) calc(var(--x) + var(--notch));
- background:linear-gradient(transparent,#06040aeb var(--frame-inset),#060409fc 52%)}
+ background:#050408;
+ border-radius:calc(var(--x) + var(--notch)) calc(var(--y) + var(--lc-corner-band)/2) 0 0 /
+    calc(var(--frame-inset) + var(--lc-corner-band) + var(--lc-corner-radius)) calc(var(--frame-inset) + var(--lc-corner-band)/2) 0 0}
 :root[data-hud] body :is(#job-bar,#wash-task) .lc-frame{display:flex;align-items:start;inset:var(--frame-inset) var(--y) var(--base) var(--x);gap:var(--joint);padding:0 0 0 var(--notch)}
 :root[data-hud] .lc-frame .lcars-classic-corner{left:0;width:var(--notch);border-color:var(--lc-amber)}
 .lc-frame .lcars-classic-corner:after{content:'';position:absolute;bottom:0;left:calc(-1 * var(--lc-corner-stem));width:var(--lc-corner-stem);height:23%;background:var(--lc-coral);border-top:var(--joint) solid #07050a}
@@ -1665,20 +1646,160 @@ body[data-recalling] :is(.bar,#flight-deck,#mission-screen,#face-forward,.scan-a
 
 
 </style>
+<style>
+/* The bio is the entry point, including when the portfolio is opened locally. */
+html[data-boarding] :is(#intro,#ship-tag,.bar){visibility:hidden}
+#mission-screen.home-view #stop-reading .stop-links>a{display:inline-flex;align-items:center;gap:4px;padding:8px 0}
+#mission-screen.home-view #stop-reading .map-credit a{font:inherit;color:inherit}
+#mission-screen.home-view .map-credit{margin-top:10px;font-size:11px;color:#d8cbe4}
+:root[data-hud] #tracker i.won{background:var(--lc-green)}
+:root[data-hud] #tracker i.active{outline:1px solid #fff;outline-offset:1px}
+
+/* The two legend colors match the pips on the helm. Empty seals are unexplored. */
+:root[data-hud] #locker{
+ --row-gap:14px;--medal:42px;--date:44px;--inset:12px;--spine:calc(var(--inset) + var(--date) + var(--row-gap) + var(--medal)/2);
+ width:min(480px,94vw);max-height:min(90dvh,880px);padding:18px;
+ background:#0d0a14;border:1px solid #514259;box-shadow:0 28px 110px #050309bb;overflow:hidden}
+#locker .hud-titl{margin:0 0 8px;flex:none;align-items:center}
+#locker .hud-titl #locker-title{font-size:30px;letter-spacing:.03em;line-height:1}
+#locker .log-readout{font:600 12px/1.4 var(--ui);gap:6px;flex:none;flex-wrap:wrap;margin:0 3px 14px}
+#locker #earned-label,#locker #earned-label span{display:inline-flex;align-items:center;gap:6px}
+#locker #earned-label{gap:15px}
+#locker #earned-label span:before{content:'';width:9px;height:9px;border-radius:50%;background:currentColor}
+#locker #earned-label span:last-child{color:var(--lc-green)}
+#locker #homeworld,#locker #job-list button{
+ display:grid;grid-template-columns:var(--date) var(--medal) minmax(0,1fr) auto;gap:var(--row-gap);align-items:center;justify-content:stretch;
+ flex:none;text-align:left;padding:9px var(--inset);min-height:66px;width:100%;height:auto;border:0;
+ background:none;border-radius:12px;box-shadow:none;position:relative;text-transform:none;color:#f8f3ff;letter-spacing:normal}
+#locker #homeworld{background:#21172e;margin-bottom:5px}
+#locker #homeworld:before{content:'SOL';text-align:center;color:var(--lc-violet);font:700 16px/1 var(--head);letter-spacing:.09em}
+#locker #job-list{
+ display:flex;flex-direction:column;min-height:0;gap:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;
+ padding:0;scrollbar-color:#8a739e transparent;overscroll-behavior:contain}
+#locker #job-list button::before,#locker #job-list button::after{
+ content:'';position:absolute;left:calc(var(--spine) - 1px);width:2px;height:calc(50% - var(--medal)/2 - 2px);
+ background:#453950;top:0;pointer-events:none}
+#locker #job-list button::after{top:auto;bottom:0}
+#locker #job-list button:last-child:after{display:none}
+#locker #job-list button:hover,#locker #homeworld:hover{background:#271c38}
+#locker #job-list button:focus-visible,#locker #homeworld:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#locker #job-list button[aria-current],#locker #homeworld[aria-current]{background:#342231;box-shadow:inset 0 0 0 1px #ffba7680}
+#locker #job-list .when{color:#c7b4dd;font:600 14px/1 var(--hudMono);text-align:center}
+#locker #job-list .here{color:var(--lc-amber);font:700 15px/1 var(--head);text-transform:uppercase;letter-spacing:.06em}
+#locker #job-list .job-entry{min-width:0}
+#locker #job-list button strong,#locker #homeworld strong{display:block;font:650 16px/1.18 var(--ui)}
+#locker #job-list button small,#locker #homeworld small{display:block;font:500 12px/1.3 var(--ui);color:#c4b8d3;margin-top:4px;text-wrap:pretty}
+#locker #job-list button>.hi,#locker #homeworld>.hi{width:17px;color:#c8b6e1}
+#locker #job-list button[data-done=true]>.hi{color:var(--lc-green)}
+:root[data-hud] #locker button .medal{
+ position:relative;width:var(--medal);height:var(--medal);display:grid;place-items:center;
+ color:#a495b9;border:1.5px dashed #726287;background:#17121e;box-shadow:none;border-radius:50%}
+:root[data-hud] #locker button .medal>.hi{color:inherit;width:54%;height:54%;stroke-width:2}
+:root[data-hud] #locker button[data-visited=true] .medal{
+ color:#1b1019;border:2px solid #ffd896;background:var(--lc-amber);box-shadow:inset 0 0 0 2px #ab5b30,0 0 12px #ffb67024}
+:root[data-hud] #locker button[data-done=true] .medal{
+ color:#151711;border-color:#f6ffbc;background:var(--lc-green);box-shadow:inset 0 0 0 2px #86954b,0 0 12px #e9fb811a}
+:root[data-hud] #locker button .medal .earned-check{
+ position:absolute;bottom:-4px;right:-5px;width:19px;height:19px;padding:2px;border-radius:50%;
+ stroke-width:4px;color:var(--lc-green);background:#17121e;border:1px solid var(--lc-green)}
+#locker #view-entry{flex:none;margin-top:10px;min-height:44px;padding:9px 12px}
+@media(max-width:530px){
+ :root[data-hud] #locker{--date:34px;--medal:37px;--row-gap:10px;--inset:8px;padding:13px 10px}
+ #locker #job-list button,#locker #homeworld{min-height:62px}
+ #locker #job-list .when{font-size:12px}
+ #locker #job-list button strong,#locker #homeworld strong{font-size:14px}
+ #locker .hud-titl{padding-left:4px}
+ #locker .hud-titl #locker-title{font-size:25px}
+ #locker #job-list button small{font-size:11.5px}
+ #locker .log-readout{font-size:11px}
+ #locker #earned-label{gap:9px}
+}
+@media(max-height:510px){
+ :root[data-hud] #locker{max-height:96dvh;padding-block:8px;--medal:34px}
+ #locker .hud-titl,#locker .log-readout{margin-bottom:5px}
+ #locker :is(#job-list button,#homeworld){padding-block:4px;min-height:46px}
+ #locker #view-entry{margin-top:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #locker button[data-visited=true][aria-current] .medal{animation:stamp-in .35s ease-out}
+ @keyframes stamp-in{0%{transform:scale(.65) rotate(-14deg)}65%{transform:scale(1.08)}}
+}
+/* A separate centered ship command above the phone navigation keys. */
+@media(max-aspect-ratio:94/100) and (max-width:960px) and (min-height:470px){
+ body #flight-deck{grid-template-columns:auto auto 1fr;gap:9px;pointer-events:none}
+ body #flight-deck button{pointer-events:auto}
+ body #flight-deck .route-actions{grid-column:3;justify-self:end;gap:4px}
+ body #flight-deck #beam-down{position:absolute;grid-column:auto;bottom:calc(var(--base) + var(--cap) + clamp(8px,1.45dvh,18px));left:50%;transform:translateX(-50%);
+   min-width:min(235px,70vw);min-height:clamp(46px,6.2dvh,58px);font-size:21px;
+   padding:4px 18px;gap:12px;box-shadow:0 4px 14px #03020aa6,0 0 0 3px #100b14bf}
+ body #flight-deck #beam-down .beam-symbol{display:block;width:28px;height:28px}
+ body #flight-deck #beam-down span{text-align:left}
+ body #flight-deck #beam-down small{font-size:11px;letter-spacing:.06em}
+ body #flight-deck #previous-stop[hidden]+#next-stop{min-width:clamp(92px,32vw,148px)}
+ body #flight-deck .route-actions #next-stop{gap:6px;width:auto;padding-inline:16px}
+ body #flight-deck .route-actions #next-stop #next-short{display:block}
+ body #flight-deck .route-actions #next-stop #next-name{display:none}
+ body #flight-deck .route-actions #next-stop .hi{display:block;width:19px}
+}
+@media(max-width:380px){
+ body #flight-deck{gap:6px}
+ body #flight-deck .route-actions #next-stop{padding-inline:11px}
+}
+@media(max-width:760px),(max-height:510px),(pointer:coarse){
+ body:has(#wrap-actions:not([hidden])) .bar #back{display:none}
+ :root[data-hud] body:has(#wrap-actions:not([hidden])) .bar #settings-toggle{border-radius:30px}
+}
+:root[data-hud] #wrap-actions #onward .bcopy{gap:1px}
+:root[data-hud] #wrap-actions #onward small{font:700 13px/1.12 var(--head);letter-spacing:.075em}
+@media(max-width:560px){
+ :root[data-hud] #wrap-actions{display:grid;grid-template-columns:2fr 3fr;gap:5px}
+ :root[data-hud] #wrap-actions :is(#again,#onward){padding-inline:8px;min-width:0;gap:8px;white-space:nowrap;font-size:clamp(17px,5vw,21px)}
+ :root[data-hud] #wrap-actions #again .bcopy{display:flex}
+}
+
+#mission-screen.home-view #stop-reading .record-lead{max-width:54ch}
+#mission-screen.home-view #stop-reading .stop-links{display:flex;flex-wrap:wrap;gap:4px;margin-block:17px 6px}
+#mission-screen.home-view #stop-reading .stop-links a{
+ color:#e1ceff;text-decoration:none;justify-content:center;border-radius:4px;
+ padding:10px 15px;background:#251d39;min-height:42px;font:700 16px/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
+#mission-screen.home-view #stop-reading .stop-links a:first-child{background:var(--lc-amber);color:#190f17;border-radius:24px 4px 4px 24px;padding-left:20px}
+#mission-screen.home-view #stop-reading .stop-links a:last-child{border-radius:4px 24px 24px 4px;padding-right:20px}
+#mission-screen.home-view #stop-reading .stop-links a:hover{filter:brightness(1.32)}
+@media(max-width:1250px),(max-height:550px){
+ #mission-screen.home-view #stop-reading .stop-links{margin-block:8px;gap:3px;width:100%;max-width:410px}
+ #mission-screen.home-view #stop-reading .stop-links a:after{display:none}
+ #mission-screen.home-view #stop-reading .stop-links a:nth-child(n){flex:1 1 auto;padding:8px 4px;min-height:40px;font-size:clamp(13px,3.6vw,16px);letter-spacing:.015em}
+}
+@media(max-width:380px){
+ body #flight-deck .route-actions #previous-stop[hidden]+#next-stop{padding-inline:10px;min-width:90px;font-size:16px}
+}
+@media(max-height:510px){
+ #locker #job-list button,#locker #homeworld{min-height:50px;padding-block:6px}
+}
+
+
+</style>
 </head>
 <body data-view="intro">
+<script>
+  // Keep the exterior menu from flashing while the embedded scene loads.
+  if('noModule' in HTMLScriptElement.prototype){
+    document.documentElement.setAttribute('data-boarding','');
+    setTimeout(()=>document.documentElement.removeAttribute('data-boarding'),4500);
+  }
+</script>
 <div class="viewport" id="viewport"></div>
 <div class="veil"></div>
 
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol><symbol id="i-CheckCheck" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"></path><path d="m22 10-7.5 7.5L13 16"></path></symbol><symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol><symbol id="i-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol><symbol id="i-ChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol><symbol id="i-ChevronsUp" viewBox="0 0 24 24"><path d="m17 11-5-5-5 5"></path><path d="m17 18-5-5-5 5"></path></symbol><symbol id="i-ChevronsDown" viewBox="0 0 24 24"><path d="m7 6 5 5 5-5"></path><path d="m7 13 5 5 5-5"></path></symbol><symbol id="i-CircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></symbol><symbol id="i-SkipForward" viewBox="0 0 24 24"><path d="M21 4v16"></path><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"></path></symbol><symbol id="i-SlidersHorizontal" viewBox="0 0 24 24"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></symbol><symbol id="i-Settings2" viewBox="0 0 24 24"><path d="M14 17H5"></path><path d="M19 7h-9"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></symbol><symbol id="i-Settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol><symbol id="i-ArrowLeft" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></symbol><symbol id="i-ArrowUp" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></symbol><symbol id="i-ArrowDown" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></symbol><symbol id="i-RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></symbol><symbol id="i-Radio" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"></path><path d="M19.075 4.933a10 10 0 0 1 0 14.134"></path><path d="M4.925 19.067a10 10 0 0 1 0-14.134"></path><path d="M7.753 16.239a6 6 0 0 1 0-8.478"></path><circle cx="12" cy="12" r="2"></circle></symbol><symbol id="i-TowerControl" viewBox="0 0 24 24"><path d="M18.2 12.27 20 6H4l1.8 6.27a1 1 0 0 0 .95.73h10.5a1 1 0 0 0 .96-.73Z"></path><path d="M8 13v9"></path><path d="M16 22v-9"></path><path d="m9 6 1 7"></path><path d="m15 6-1 7"></path><path d="M12 6V2"></path><path d="M13 2h-2"></path></symbol><symbol id="i-RadioTower" viewBox="0 0 24 24"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"></path><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"></path><circle cx="12" cy="9" r="2"></circle><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"></path><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"></path><path d="M9.5 18h5"></path><path d="m8 22 4-11 4 11"></path></symbol><symbol id="i-ScanLine" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></symbol><symbol id="i-Camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle></symbol><symbol id="i-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></symbol><symbol id="i-ZoomIn" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></symbol><symbol id="i-ZoomOut" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="8" x2="14" y1="11" y2="11"></line></symbol><symbol id="i-Wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></symbol><symbol id="i-Hammer" viewBox="0 0 24 24"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9"></path><path d="m18 15 4-4"></path><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"></path></symbol><symbol id="i-PlugZap" viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"></path><path d="m2 22 3-3"></path><path d="M7.5 13.5 10 11"></path><path d="M10.5 16.5 13 14"></path><path d="m18 3-4 4h6l-4 4"></path></symbol><symbol id="i-Vote" viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"></path><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"></path><path d="M22 19H2"></path></symbol><symbol id="i-Send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></symbol><symbol id="i-ListChecks" viewBox="0 0 24 24"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></symbol><symbol id="i-BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></symbol><symbol id="i-BookMarked" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2"></path><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path></symbol><symbol id="i-FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></symbol><symbol id="i-CalendarPlus" viewBox="0 0 24 24"><path d="M16 19h6"></path><path d="M16 2v4"></path><path d="M19 16v6"></path><path d="M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5"></path><path d="M3 10h18"></path><path d="M8 2v4"></path></symbol><symbol id="i-CalendarCheck" viewBox="0 0 24 24"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></symbol><symbol id="i-Ribbon" viewBox="0 0 24 24"><path d="M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22"></path><path d="m12 18 2.57-3.5"></path><path d="M6.243 9.016a7 7 0 0 1 11.507-.009"></path><path d="M9.35 14.53 12 11.22"></path><path d="M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z"></path></symbol><symbol id="i-ShieldCheck" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></symbol><symbol id="i-BadgeCheck" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></symbol><symbol id="i-Droplets" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path></symbol><symbol id="i-SprayCan" viewBox="0 0 24 24"><path d="M3 3h.01"></path><path d="M7 5h.01"></path><path d="M11 7h.01"></path><path d="M3 7h.01"></path><path d="M7 9h.01"></path><path d="M3 11h.01"></path><rect width="4" height="4" x="15" y="5"></rect><path d="m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2"></path><path d="m13 14 8-2"></path><path d="m13 19 8-2"></path></symbol><symbol id="i-Fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path><path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path><path d="M2 12a10 10 0 0 1 18-6"></path><path d="M2 16h.01"></path><path d="M21.8 16c.2-2 .131-5.354 0-6"></path><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path><path d="M8.65 22c.21-.66.45-1.32.57-2"></path><path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path></symbol><symbol id="i-Landmark" viewBox="0 0 24 24"><path d="M10 18v-7"></path><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"></path><path d="M14 18v-7"></path><path d="M18 18v-7"></path><path d="M3 22h18"></path><path d="M6 18v-7"></path></symbol><symbol id="i-Orbit" viewBox="0 0 24 24"><path d="M20.341 6.484A10 10 0 0 1 10.266 21.85"></path><path d="M3.659 17.516A10 10 0 0 1 13.74 2.152"></path><circle cx="12" cy="12" r="3"></circle><circle cx="19" cy="5" r="2"></circle><circle cx="5" cy="19" r="2"></circle></symbol><symbol id="i-Rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"></path><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"></path></symbol><symbol id="i-BriefcaseBusiness" viewBox="0 0 24 24"><path d="M12 12h.01"></path><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M22 13a18.15 18.15 0 0 1-20 0"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></symbol><symbol id="i-Telescope" viewBox="0 0 24 24"><path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"></path><path d="m13.56 11.747 4.332-.924"></path><path d="m16 21-3.105-6.21"></path><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"></path><path d="m6.158 8.633 1.114 4.456"></path><path d="m8 21 3.105-6.21"></path><circle cx="12" cy="13" r="2"></circle></symbol><symbol id="i-KeyRound" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></symbol><symbol id="i-ScanFace" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></symbol><symbol id="i-Star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></symbol><symbol id="i-ShieldAlert" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></symbol><symbol id="i-ChartNoAxesCombined" viewBox="0 0 24 24"><path d="M12 16v5"></path><path d="M16 14v7"></path><path d="M20 10v11"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18v3"></path><path d="M8 14v7"></path></symbol><symbol id="i-Trophy" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"></path><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"></path><path d="M18 9h1.5a1 1 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"></path><path d="M6 9H4.5a1 1 0 0 1 0-5H6"></path></symbol><symbol id="i-Signal" viewBox="0 0 24 24"><path d="M2 20h.01"></path><path d="M7 20v-4"></path><path d="M12 20v-8"></path><path d="M17 20V8"></path><path d="M22 4v16"></path></symbol><symbol id="i-Flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"></path></symbol><symbol id="i-Target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></symbol><symbol id="i-MapPin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></symbol><symbol id="i-Map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></symbol><symbol id="i-Compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></symbol><symbol id="i-Aperture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="m14.31 8 5.74 9.94"></path><path d="M9.69 8h11.48"></path><path d="m7.38 12 5.74-9.94"></path><path d="M9.69 16 3.95 6.06"></path><path d="M14.31 16H2.83"></path><path d="m16.62 12-5.74 9.94"></path></symbol><symbol id="i-Mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></symbol><symbol id="i-Snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18"></path><path d="M10 4 8.75 6.5 6 6"></path><path d="m14 20 1.25-2.5L18 18"></path><path d="m14 4 1.25 2.5L18 6"></path><path d="m17 21-3-6h-4"></path><path d="m17 3-3 6 1.5 3"></path><path d="M2 12h6.5L10 9"></path><path d="m20 10-1.5 2 1.5 2"></path><path d="M22 12h-6.5L14 15"></path><path d="m4 10 1.5 2L4 14"></path><path d="m7 21 3-6-1.5-3"></path><path d="m7 3 3 6h4"></path></symbol><symbol id="i-Construction" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="8" rx="1"></rect><path d="M17 14v7"></path><path d="M7 14v7"></path><path d="M17 3v3"></path><path d="M7 3v3"></path><path d="M10 14 2.3 6.3"></path><path d="m14 6 7.7 7.7"></path><path d="m8 6 8 8"></path></symbol><symbol id="i-Layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></symbol><symbol id="i-Boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></symbol><symbol id="i-Waypoints" viewBox="0 0 24 24"><path d="m10.586 5.414-5.172 5.172"></path><path d="m18.586 13.414-5.172 5.172"></path><path d="M6 12h12"></path><circle cx="12" cy="20" r="2"></circle><circle cx="12" cy="4" r="2"></circle><circle cx="20" cy="12" r="2"></circle><circle cx="4" cy="12" r="2"></circle></symbol><symbol id="i-Expand" viewBox="0 0 24 24"><path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path></symbol><symbol id="i-Minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"></path><path d="M21 8h-3a2 2 0 0 1-2-2V3"></path><path d="M3 16h3a2 2 0 0 1 2 2v3"></path><path d="M16 21v-3a2 2 0 0 1 2-2h3"></path></symbol><symbol id="i-Maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></symbol><symbol id="i-Laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"></path><path d="M20.054 15.987H3.946"></path></symbol><symbol id="i-Smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></symbol><symbol id="i-Monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol><symbol id="i-Award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></symbol><symbol id="i-Lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol><symbol id="i-Pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"></rect><rect x="5" y="3" width="5" height="18" rx="1"></rect></symbol><symbol id="i-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></symbol><symbol id="i-Zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></symbol><symbol id="i-Bus" viewBox="0 0 24 24"><path d="M8 6v6"></path><path d="M15 6v6"></path><path d="M2 12h19.6"></path><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path><circle cx="7" cy="18" r="2"></circle><path d="M9 18h5"></path><circle cx="16" cy="18" r="2"></circle></symbol><symbol id="i-PhoneCall" viewBox="0 0 24 24"><path d="M13 2a9 9 0 0 1 9 9"></path><path d="M13 6a5 5 0 0 1 5 5"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></symbol><symbol id="i-TrendingDown" viewBox="0 0 24 24"><path d="M16 17h6v-6"></path><path d="m22 17-8.5-8.5-5 5L2 7"></path></symbol><symbol id="i-TrendingUp" viewBox="0 0 24 24"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></symbol><symbol id="i-ShoppingCart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></symbol><symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></symbol><symbol id="i-Volume2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path></symbol><symbol id="i-VolumeX" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></symbol><symbol id="i-Crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="22" x2="18" y1="12" y2="12"></line><line x1="6" x2="2" y1="12" y2="12"></line><line x1="12" x2="12" y1="6" y2="2"></line><line x1="12" x2="12" y1="22" y2="18"></line></symbol><symbol id="i-FileSearch" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><circle cx="11.5" cy="14.5" r="2.5"></circle><path d="M13.3 16.3 15 18"></path></symbol><symbol id="i-FolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></symbol><symbol id="i-ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></symbol><symbol id="i-ScanEye" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="1"></circle><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"></path></symbol><symbol id="i-Info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></symbol><symbol id="i-Medal" viewBox="0 0 24 24"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"></path><path d="M11 12 5.12 2.2"></path><path d="m13 12 5.88-9.8"></path><path d="M8 7h8"></path><circle cx="12" cy="17" r="5"></circle><path d="M12 18v-2h-.5"></path></symbol><symbol id="i-CircleDot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="1"></circle></symbol><symbol id="i-RadioReceiver" viewBox="0 0 24 24"><path d="M5 16v2"></path><path d="M19 16v2"></path><rect width="20" height="8" x="2" y="8" rx="2"></rect><path d="M18 12h.01"></path></symbol><symbol id="i-SatelliteDish" viewBox="0 0 24 24"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"></path><path d="m9 15 3-3"></path><path d="M17 13a6 6 0 0 0-6-6"></path><path d="M21 13A10 10 0 0 0 11 3"></path></symbol><symbol id="i-CircleArrowUp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="m16 12-4-4-4 4"></path><path d="M12 16V8"></path></symbol><symbol id="i-Cpu" viewBox="0 0 24 24"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></symbol><symbol id="i-Gamepad2" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></symbol><symbol id="i-PanelTop" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path></symbol><symbol id="i-MoveUp" viewBox="0 0 24 24"><path d="M8 6L12 2L16 6"></path><path d="M12 2V22"></path></symbol><symbol id="i-Navigation" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></symbol><symbol id="i-User" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></symbol><symbol id="i-SearchCheck" viewBox="0 0 24 24"><path d="m8 11 2 2 4-4"></path><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></symbol><symbol id="i-Pickaxe" viewBox="0 0 24 24"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999"></path><path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024"></path><path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069"></path><path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z"></path></symbol><symbol id="i-Sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></symbol><symbol id="i-Ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></symbol><symbol id="i-Eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-MousePointer2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"></path></symbol><symbol id="i-GripHorizontal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="1"></circle><circle cx="19" cy="9" r="1"></circle><circle cx="5" cy="9" r="1"></circle><circle cx="12" cy="15" r="1"></circle><circle cx="19" cy="15" r="1"></circle><circle cx="5" cy="15" r="1"></circle></symbol><symbol id="i-Ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></symbol><symbol id="i-Scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></symbol><symbol id="i-Barcode" viewBox="0 0 24 24"><path d="M3 5v14"></path><path d="M8 5v14"></path><path d="M12 5v14"></path><path d="M17 5v14"></path><path d="M21 5v14"></path></symbol><symbol id="i-Wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></symbol><symbol id="i-IdCard" viewBox="0 0 24 24"><path d="M16 10h2"></path><path d="M16 14h2"></path><path d="M6.17 15a3 3 0 0 1 5.66 0"></path><circle cx="9" cy="11" r="2"></circle><rect x="2" y="5" width="20" height="14" rx="2"></rect></symbol><symbol id="i-TicketCheck" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="m9 12 2 2 4-4"></path></symbol><symbol id="i-CalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></symbol><symbol id="i-List" viewBox="0 0 24 24"><path d="M3 5h.01"></path><path d="M3 12h.01"></path><path d="M3 19h.01"></path><path d="M8 5h13"></path><path d="M8 12h13"></path><path d="M8 19h13"></path></symbol><symbol id="i-Filter" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"></path></symbol><symbol id="i-CircleEllipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M17 12h.01"></path><path d="M12 12h.01"></path><path d="M7 12h.01"></path></symbol><symbol id="i-Clock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6h4"></path></symbol><symbol id="i-RefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></symbol><symbol id="i-BadgePercent" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m15 9-6 6"></path><path d="M9 9h.01"></path><path d="M15 15h.01"></path></symbol><symbol id="i-FastForward" viewBox="0 0 24 24"><path d="M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z"></path><path d="M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z"></path></symbol><symbol id="i-GalleryHorizontalEnd" viewBox="0 0 24 24"><path d="M2 7v10"></path><path d="M6 5v14"></path><rect width="12" height="18" x="10" y="3" rx="2"></rect></symbol><symbol id="i-Sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></symbol><symbol id="i-Moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></symbol><symbol id="i-Book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path></symbol><symbol id="i-Key" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"></path><path d="m21 2-9.6 9.6"></path><circle cx="7.5" cy="15.5" r="5.5"></circle></symbol><symbol id="i-CameraOff" viewBox="0 0 24 24"><path d="M14.564 14.558a3 3 0 1 1-4.122-4.121"></path><path d="m2 2 20 20"></path><path d="M20 20H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 .819-.175"></path><path d="M9.695 4.024A2 2 0 0 1 10.004 4h3.993a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v7.344"></path></symbol><symbol id="i-Move" viewBox="0 0 24 24"><path d="M12 2v20"></path><path d="m15 19-3 3-3-3"></path><path d="m19 9 3 3-3 3"></path><path d="M2 12h20"></path><path d="m5 9-3 3 3 3"></path><path d="m9 5 3-3 3 3"></path></symbol><symbol id="i-ClipboardList" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></symbol></svg><template id="lc-controls"><button type="button" data-tone="amber" data-variant="solid" class="lcars-classic-button"></button><span class="lcars-classic-badge" data-tone="green"><i aria-hidden="true"></i>Mission complete</span><div class="lcars-classic-meter" data-tone="amber"><div><span>Jobs</span><strong>0 / 12</strong></div><div class="lcars-classic-meter-track" role="progressbar" aria-label="Jobs" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-valuetext="0 / 12"><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i><i data-filled="false"></i></div></div><div data-lcars-classic="true" data-appearance="bridge" class="lcars-classic-surface"></div></template>
 <dialog id="locker" aria-labelledby="locker-title">
-  <div class="hud-titl"><h2 id="locker-title">Career log</h2>
+  <div class="hud-titl"><h2 id="locker-title">Jobs log</h2>
     <button type="button" id="log-chart" aria-haspopup="dialog"><svg class="hi" aria-hidden="true"><use href="#i-Orbit"/></svg>Star chart</button>
-    <button type="button" id="close-log" aria-label="Close career log"><svg class="hi" aria-hidden="true"><use href="#i-X"/></svg></button>
+    <button type="button" id="close-log" aria-label="Close jobs log"><svg class="hi" aria-hidden="true"><use href="#i-X"/></svg></button>
   </div>
   <div class="log-readout"><span id="earned-label"></span><span><b id="route-label"></b> <span id="route-count"></span></span></div>
-  <button type="button" id="homeworld"><svg class="hi" aria-hidden="true"><use href="#i-Orbit"/></svg><span><strong>Homeworld</strong><small>Bryce DesBrisay · Bio</small></span><svg class="hi" aria-hidden="true"><use href="#i-ChevronRight"/></svg></button>
-  <div id="job-list"></div>
+  <button type="button" id="homeworld"><span class="medal"><svg class="hi" aria-hidden="true"><use href="#i-Orbit"/></svg></span><span><strong>Homeworld</strong><small>Bryce DesBrisay · Bio</small></span><svg class="hi" aria-hidden="true"><use href="#i-ChevronRight"/></svg></button>
+  <div id="job-list" role="group" aria-label="Jobs by start date, earliest first"></div>
   <button type="button" id="view-entry"><svg class="hi" aria-hidden="true"><use href="#i-BriefcaseBusiness"/></svg><span>View project</span><svg class="hi" aria-hidden="true"><use href="#i-ArrowUpRight"/></svg></button>
 </dialog><header class="bar">
 <button id="tracker" type="button" aria-haspopup="dialog" aria-controls="locker" hidden></button>
@@ -1803,7 +1924,7 @@ body[data-recalling] :is(.bar,#flight-deck,#mission-screen,#face-forward,.scan-a
     </div>
   </section>
   <div id="wrap-actions" hidden>
-    <button id="again" type="button">↻ Replay</button>
+    <button id="again" type="button">Restart</button>
     <button id="onward" type="button"></button>
   </div>
   <section id="wash-job" hidden aria-labelledby="wash-title">
@@ -1931,6 +2052,7 @@ const profile = {
   description: 'I’ve worked with startups to build products from the ground up, from UI/UX and visual design to frontend interfaces and APIs. I typically build with React, React Native, and Node.js.',
   story: 'I first learned to code in fifth grade and have worked on side projects and startups ever since. I’ve been building for the web professionally since 2016.',
   links: [
+    { label: 'Résumé', link: './simple.html' },
     { label: 'GitHub', link: 'https://github.com/BDesBrisay' },
     { label: 'LinkedIn', link: 'https://www.linkedin.com/in/bryce-desbrisay-b36818108/' },
     { label: 'Contact me', link: 'https://docs.google.com/forms/d/e/1FAIpQLSd4W-KoHfJJ1VwsNyBj380TZw-xtKdOA7IvnRpelT2bkZcOVg/viewform?usp=sf_link' }
@@ -2018,6 +2140,7 @@ function showLog(index) {
   const image=stop.image || (defaultMarks[stop.id]?'./images/'+defaultMarks[stop.id]:'');
   logo.hidden=true;
   logo.alt=bio?'':stop.title+' logo';
+  $('mission-screen').classList.toggle('home-view',bio);
   $('world-name').textContent=bio?'Sol · Earth':destinationFor(stop)[1];
   $('mission-screen').style.setProperty('--world-ink',stop.colors?.primary || '#6ee5ff');
   logo.classList.toggle('portrait', bio);
@@ -2068,6 +2191,7 @@ function showLog(index) {
     const link = document.createElement('a');
     link.href = url;
     link.textContent = item.label;
+    if(bio && item.link==='./simple.html')link.title='Printable résumé';
     if(!bio && (stop.links||[]).length===1 && /^website$/i.test(item.label))link.setAttribute('aria-label','Visit '+stop.title+' website');
     links.append(link);
   }
@@ -2075,11 +2199,12 @@ function showLog(index) {
     const credit = document.createElement('span');
     credit.className = 'map-credit';
     credit.innerHTML = 'Earth surface and cloud imagery · <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">NASA Earth Observatory</a>';
-    details.append(credit);
+    content.append(details,links,credit);
+  } else {
+    if(!stop.description)details.prepend(createParagraph(record.lead,'description'));
+    content.append(details);
+    if(links.childElementCount)content.append(links);
   }
-  else if(!stop.description) details.prepend(createParagraph(record.lead,'description'));
-  content.append(details);
-  if(links.childElementCount)content.append(links);
   const notes=record?.notes;
   if(notes){
     const topics=document.createElement('div');
@@ -2383,11 +2508,15 @@ function readJournal(){
     const saved=JSON.parse(localStorage.getItem(journalKey));
     if(saved && typeof saved.runs==='object' && saved.runs!==null && !Array.isArray(saved.runs)){
       saved.opened=Array.isArray(saved.opened)?saved.opened:[];
+      if(!Array.isArray(saved.visited)){
+        saved.visited=[...saved.opened];
+        if(saved.at)saved.visited.push(saved.at.id||'bio');
+      }
       saved.notes=saved.notes && typeof saved.notes==='object' && !Array.isArray(saved.notes)?saved.notes:{};
       return saved;
     }
   }catch{}
-  return {runs:{},at:null,opened:[],notes:{}};
+  return {runs:{},at:null,opened:[],visited:[],notes:{}};
 }
 function stableSeed(id){
   let h=2166136261;
@@ -2443,6 +2572,9 @@ function checkpoint(next,award=false){
   const variant=variantFor(stop);
   const newer=readJournal();
   for(const [key,value] of Object.entries(newer.runs))journal.runs[key]=Math.max(Number(journal.runs[key])||0,Number(value)||0);
+  // Visiting a work site also collects its icon. Only reading an entry
+  // counts toward résumé coverage, and only completing a job earns a check.
+  journal.visited=[...new Set([...newer.visited,...journal.visited,stop.id||'bio'])];
   const opened=new Set([...newer.opened,...journal.opened]);
   if(next==='bridge' && stop.id)opened.add(stop.id);
   journal.opened=[...opened];
@@ -2451,7 +2583,8 @@ function checkpoint(next,award=false){
     journal.runs[currentMission.key]=Math.max(earned(currentMission),stage);
     if(stage===2 && currentMission.notes)journal.notes[currentMission.key]=noteIndex;
   }
-  journal.at={id:stop.id||'',variant,view:next,course:itinerary.id};
+  // Landing at Homeworld must not erase the last job's resume point.
+  if(stop.id || !journal.at?.id)journal.at={id:stop.id||'',variant,view:next,course:itinerary.id};
   if(next==='bridge' && bridgeNote)journal.at.note=bridgeNote;
   try{localStorage.setItem(journalKey,JSON.stringify(journal));}catch{}
 }
@@ -2459,7 +2592,7 @@ const openingCopy=$('intro-copy').textContent,openingEyebrow=$('intro-eyebrow').
 function updateLaunch(){
   const cursor=journal.at,stop=cursor?.id&&stops.find(s=>s.id===cursor.id);
   const opened=itinerary.indices.filter(i=>journal.opened.includes(stops[i].id)).length;
-  $('engage-label').textContent=tourEnded?'Revisit my résumé':stop?'Continue my résumé':'Tour my résumé';
+  $('engage-label').textContent=tourEnded?'Revisit my résumé':stop?'Continue my résumé':'Return to Homeworld';
   $('campaign-saved').hidden=!tourEnded&&!stop;
   $('closing-contact').hidden=!tourEnded;
   $('try-landing').hidden=tourEnded || !stops[1];
@@ -2760,11 +2893,11 @@ function conclude(job,ending,success,receipt){
   $('wash-task').hidden=true;$('wash-ending').hidden=false;
   $('wash-speaker').textContent=job.mission.customer;
   $('wash-line').textContent='“'+result.line+'”';$('wash-tip').textContent=receipt||result.receipt;
-  $('back').textContent='Beam me up';
+  $('back').textContent='Back to bridge';
   const next=stops[adjacentStop(sceneConfig.selected,1)];
   const onward=$('onward');
   onward.textContent=next?'Next planet':'Finish tour';
-  onward.dataset.destination=next?.title||'';
+  onward.dataset.last=String(!next);
   onward.title=next?'Beam up and fly to '+next.title:'Beam up and finish the tour';
   $('wrap-actions').hidden=false;
   if(!motion.matches)$('wash-ending').animate([{opacity:.2,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:290,easing:'ease-out'});
@@ -3438,8 +3571,8 @@ signalButtons.forEach((button,index)=>button.addEventListener('click',()=>{
 }));
 $('skip-flight').addEventListener('click',()=>finishLeg?.());
 function updateRoute(index,traveling) {
-  const label=itinerary.id==='all'?'Career log':itinerary.label;
-  if(!traveling)$('stop-type').textContent=index?label+'  /  '+String(routePosition(index)).padStart(2,'0'):'Captain’s log';
+  const label=itinerary.id==='all'?'Jobs log':itinerary.label;
+  if(!traveling)$('stop-type').textContent=index?label+'  /  '+String(routePosition(index)).padStart(2,'0'):'Homeworld';
 
   $('open-chart').disabled=traveling || !projects.length;
   $('previous-stop').hidden=index===0;
@@ -3447,9 +3580,9 @@ function updateRoute(index,traveling) {
   $('previous-stop').disabled=traveling || index===0;
   $('next-stop').disabled=traveling;
   const next=stops[adjacentStop(index,1)];
-  $('next-short').textContent=next?'Next':'Finish tour';
-  $('next-name').textContent=next?'Next · '+next.title:'Finish tour';
-  $('next-stop').setAttribute('aria-label',next?'Next project, '+next.title:'Finish tour');
+  $('next-short').textContent=next?(index?'Next':'First job'):'Finish tour';
+  $('next-name').textContent=next?(index?'Next · ':'First job · ')+next.title:'Finish tour';
+  $('next-stop').setAttribute('aria-label',next?(index?'Next project, ':'First job, ')+next.title:'Finish tour');
 }
 
 function setView(next) {
@@ -3465,18 +3598,20 @@ function setView(next) {
   $('flight-deck').hidden=next==='intro'||next==='flight'||!!wash||!!episode;
   if(next!=='bridge')$('beam-down').hidden=true;
   missionScreen.hidden=next!=='bridge' || Boolean(scene?.available);
+  if(!missionScreen.hidden)reading.scrollTop=beamFocus?savedReading:0;
   view = document.body.dataset.view = next;
+  if(!document.body.hasAttribute('data-recalling'))checkpoint(next);
   refreshTracker();
   $('intro').hidden = $('ship-tag').hidden = next !== 'intro';
   $('phase').hidden = next !== 'flight';
   $('surface-scan').hidden = next !== 'bridge' || !scene?.available;
   $('back').hidden=next==='intro';$('face-forward').hidden=true;
-  $('back').textContent=next==='surface'?'Beam up':next==='flight'?'Exit flight':'Exit tour';
+  $('back').textContent=next==='surface'?'Beam up':next==='flight'?'Exit flight':'Ship view';
   $('landing').hidden=next!=='surface'||!!wash||!!episode;
   if(wash||episode)$('back').textContent='Skip job';
   if(next!=='surface'){$('sample-photo').removeAttribute('src');$('sample-photo').hidden=true;}
   if(next==='surface')document.body.style.setProperty('--field-photo','url("./starship/worlds/'+currentMission.biome+'.webp")');
-  scene?.setView(next);checkpoint(next);writeRoute(next);soundscape.bed();
+  scene?.setView(next);writeRoute(next);soundscape.bed();
   if(next==='intro')updateLaunch();
   if(next==='intro'||next==='flight')revealText(next==='intro'?$('intro-title'):$('flight-title'));
 }
@@ -6252,7 +6387,12 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
     if(missionScreen.hidden) {
       missionScreen.hidden=false;
-      if(beamFocus){beamFocus=false;reading.scrollTop=savedReading;$('beam-down').focus({preventScroll:true});return;}
+      // While the panel is hidden there is no scroll box to reset. Apply
+      // the position once layout exists. Only a return to the same job
+      // should restore the reader's previous place.
+      reading.scrollTop=beamFocus?savedReading:0;
+      syncScrollCue();
+      if(beamFocus){beamFocus=false;$('beam-down').focus({preventScroll:true});return;}
       $('stop-title').focus({preventScroll:true});
     }
   }
@@ -9629,7 +9769,7 @@ const medals={
 const glyphs={'Climb':'ChevronsUp','Walk':'MoveUp','Back':'ArrowDown','Descend':'ChevronsDown','Install':'Wrench',
  'Start report':'FileText','Show coverage':'ShieldCheck','Zoom in':'ZoomIn','Zoom out':'ZoomOut','Take photo':'Camera',
  'Save & invite Rae':'CalendarPlus','Buy':'TrendingUp','Sell':'TrendingDown','Launch':'Rocket','Hint':'Search',
- 'Submit ballot':'Vote','Turn away':'X','Let in':'Check','Replay':'RotateCcw','Tap to stop':'Pause'};
+ 'Submit ballot':'Vote','Turn away':'X','Let in':'Check','Restart':'RotateCcw','Tap to stop':'Pause'};
 const medFor=m=>medals[m?.activity]||['Star','Explorer'];
 const pad=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -9669,16 +9809,16 @@ function refreshActions(){
   list.forEach((b,i)=>{
     const primary=i===list.length-1,hold=b.classList.contains('grip');
     let label=b.getAttribute('aria-label')||b.textContent.replace(/[↻→]/g,'').trim();
-    if(b.id==='onward'&&!b.querySelector('.hi'))label=b.textContent.replace('→','').trim();
+    if(b.id==='onward')label=b.dataset.last==='true'?'Finish tour':'Next planet';
     const key=hold?(primary?'W':'S'):b.id==='again'?'R':primary?'E':'Q';
-    const name=glyphs[label]||(label.startsWith('Cite')?'BookOpen':'ArrowRight');
+    const name=b.id==='onward'?'CircleArrowUp':glyphs[label]||(label.startsWith('Cite')?'BookOpen':'ArrowRight');
     b.dataset.hotkey=key;b.setAttribute('aria-keyshortcuts',key);
     annotate(b,label,name,key);
-    if(b.id==='onward'&&b.dataset.destination&&!b.querySelector('small')){
-      const destination=document.createElement('small');
-      destination.textContent=b.dataset.destination;
-      b.querySelector('.bcopy').append(destination);
-      b.setAttribute('aria-label','Next planet, '+b.dataset.destination);
+    if(b.id==='onward'&&!b.querySelector('small')){
+      const sub=document.createElement('small');
+      sub.textContent='Beam me up';
+      b.querySelector('.bcopy').prepend(sub);
+      b.setAttribute('aria-label',label+', beam me up');
     }
     applyKit(b,primary?'amber':'violet');
     if(hold){
@@ -9688,25 +9828,42 @@ function refreshActions(){
   });
   setHoldMeters(episode);
 }
+// The ship follows the selected course. The log always reads from the
+// earliest start to the latest, even when the course is filtered.
+function startDate(index){
+  const [first]=String(stops[index].dates||'').split(/\s*[-–—]\s*/);
+  const year=first.match(/\b(?:19|20)\d\d\b/)?.[0];
+  const month=first.match(/[a-z]{3}/i)?.[0].toLowerCase();
+  const number='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').indexOf(month);
+  return {index,year:year||'—',rank:year?Number(year)*12+Math.max(0,number):Infinity};
+}
+const chronology=allStops.map(startDate).sort((a,b)=>a.rank-b.rank);
+const visited=stop=>journal.visited.includes(stop.id||'bio')||chartCredits.has(stop.id);
 function refreshTracker(){
   const bridge=view==='bridge';
   tracker.hidden=!(bridge||episode||wash);
   if(tracker.hidden)return;
-  // One progress meter follows the visitor between the helm and the ground.
   const host=bridge?$('flight-deck'):document.querySelector('header.bar');
   if(tracker.parentElement!==host)host.prepend(tracker);
-  const ids=allStops,total=ids.length,n=ids.filter(i=>chartCredits.has(stops[i].id)).length;
-  const pips=ids.map(i=>'<i class="'+(chartCredits.has(stops[i].id)?'got ':'')+(i===sceneConfig.selected?'active':'')+'"></i>').join('');
-  const course=itinerary.id==='all'?'Career log':itinerary.label;
+  const total=allStops.length,n=allStops.filter(i=>visited(stops[i])).length;
+  const course=itinerary.id==='all'?'Jobs log':itinerary.label;
   const location=sceneConfig.selected?pad(routePosition(sceneConfig.selected))+' / '+itinerary.indices.length:'Bio';
-  tracker.setAttribute('aria-label','Career log, '+n+' of '+total+' jobs complete, '+(itinerary.id==='all'?'':course+' ')+location);
-  tracker.title='Open career log (J)';
+  tracker.setAttribute('aria-label','Jobs log, '+n+' of '+total+' visited, '+chartCredits.size+' of '+total+' jobs complete, '+(itinerary.id==='all'?'':course+' ')+location);
+  tracker.title='Jobs log (J) · '+n+' visited · '+chartCredits.size+' complete';
   const meter=getKit('meter'),track=meter.lastElementChild;
-  meter.querySelector('span').textContent='Career log';
+  meter.querySelector('span').textContent='Jobs log';
   meter.querySelector('strong').textContent=pad(n)+' / '+pad(total);
+  track.setAttribute('aria-label','Jobs visited');
   track.setAttribute('aria-valuenow',Math.round(100*n/Math.max(1,total)));
-  track.setAttribute('aria-valuetext',n+' of '+total+' jobs complete');
-  track.innerHTML=pips;
+  track.setAttribute('aria-valuetext',n+' of '+total+' jobs visited');
+  track.replaceChildren();
+  for(const i of allStops){
+    const pip=document.createElement('i');
+    pip.classList.toggle('got',visited(stops[i]));
+    pip.classList.toggle('won',chartCredits.has(stops[i].id));
+    pip.classList.toggle('active',i===sceneConfig.selected);
+    track.append(pip);
+  }
   tracker.replaceChildren(meter);
   tracker.insertAdjacentHTML('beforeend',icon('ChevronDown','log-caret'));
   $('route-label').textContent=course;
@@ -9714,6 +9871,7 @@ function refreshTracker(){
   $('route-count').textContent=location;
   $('route-count').classList.toggle('numbered',itinerary.id==='all'&&sceneConfig.selected>0);
 }
+
 function showReward(job,success,first){
   const [img,name]=medFor(job.mission),el=$('result-flag');
   const text=success?(first?'Badge earned':'Mission complete'):job.kind==='door'&&job.selected.length===3?'Shift ended':'Job skipped';
@@ -9731,33 +9889,48 @@ function stopMovement(){
   episode?.stopMotion?.();wash?.release();keyHeld=null;pressed=null;
 }
 function fillLog(){
-  const ids=allStops;
-  $('log-chart').hidden=view!=='bridge'||$('open-chart').getBoundingClientRect().width>0;
+  $('log-chart').hidden=view!=='bridge';
   const home=$('homeworld');
+  home.dataset.visited=String(visited(profile));
   if(!sceneConfig.selected)home.setAttribute('aria-current','page');
   else home.removeAttribute('aria-current');
-  $('earned-label').textContent=ids.filter(i=>chartCredits.has(stops[i].id)).length+' of '+ids.length+' badges earned';
-  const list=$('job-list');list.replaceChildren();
-  ids.forEach((index,i)=>{
-    const stop=stops[index],m=missionFor(stop,variantFor(stop)),completed=chartCredits.has(stop.id);
+  const count=allStops.filter(i=>visited(stops[i])).length;
+  $('earned-label').innerHTML='<span>'+count+' visited</span><span>'+chartCredits.size+' complete</span>';
+  const list=$('job-list');
+  list.replaceChildren();
+  for(const {index,year} of chronology){
+    const stop=stops[index],m=missionFor(stop,variantFor(stop));
     const [symbol,badge]=medFor(m);
-    const b=document.createElement('button');b.type='button';b.dataset.done=String(completed);
-    if(index===sceneConfig.selected)b.setAttribute('aria-current','step');
-    b.innerHTML='<span class="medal">'+icon(symbol)+'</span><span><strong>'+esc(stop.title)+'</strong><small>'+esc(view==='bridge' ? (stop.position||m.title) : completed?badge:m.title)+'</small></span>'+icon(completed?'CircleCheck':index===sceneConfig.selected?'Play':'ChevronRight');
-    b.setAttribute('aria-label',stop.title+(completed?' completed':'')+(index===sceneConfig.selected?', current mission':view==='bridge'?', read project':', play mission'));
+    const done=chartCredits.has(stop.id),seen=visited(stop),current=index===sceneConfig.selected;
+    const b=document.createElement('button');
+    b.type='button';b.dataset.project=stop.id;b.dataset.visited=String(seen);b.dataset.done=String(done);
+    if(current)b.setAttribute('aria-current','step');
+    const detail=view==='bridge'?stop.position||m.title:done?badge:m.title;
+    const status=done?'Mission complete, '+badge:seen?'Visited':'Unvisited';
+    b.title=[stop.title,stop.dates,status].filter(Boolean).join(' · ');
+    b.setAttribute('aria-label',b.title+(current?', current stop':view==='bridge'?', read project':', play mission'));
+    b.innerHTML='<span class="when">'+year+'</span>'+
+      '<span class="medal">'+icon(symbol)+(done?icon('Check','earned-check'):'')+'</span>'+
+      '<span class="job-entry"><strong>'+esc(stop.title)+'</strong><small>'+esc(detail)+'</small></span>'+
+      (current?'<span class="here">Here</span>':icon(view==='bridge'?'ChevronRight':'Play'));
     b.onclick=()=>{
       locker.close();
-      if(index!==sceneConfig.selected)startAt({id:stop.id,course:itinerary.indices.includes(index)?itinerary.id:'all',view:view==='bridge'?'bridge':'surface',variant:m.variant});
-    };list.append(b);
-  });
+      if(!current)startAt({id:stop.id,course:itinerary.indices.includes(index)?itinerary.id:'all',view:view==='bridge'?'bridge':'surface',variant:m.variant});
+    };
+    list.append(b);
+  }
   $('view-entry').hidden=view==='bridge';
   $('view-entry').querySelector('span').textContent='Read '+stops[sceneConfig.selected].title+' résumé entry';
 }
+
 function openLog(){
   if(tracker.hidden||locker.open||departureTimer)return;
   stopMovement();toggleSettings(false);fillLog();locker.showModal();
   $('close-log').focus({preventScroll:true});
-  locker.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+  const list=$('job-list');
+  const current=list.querySelector('[aria-current]');
+  if(current)current.scrollIntoView({block:'center'});
+  else list.scrollTop=0;
 }
 tracker.setAttribute('aria-keyshortcuts','J');
 $('settings-toggle').setAttribute('aria-label','Settings');
@@ -9796,7 +9969,7 @@ function barIcons(){
   if(!b.querySelector('.hi')){
     const label=b.textContent.trim();
     b.removeAttribute('aria-label');
-    annotate(b,label,label==='Beam me up'?'CircleArrowUp':label==='Skip job'?'SkipForward':'ArrowLeft');
+    annotate(b,label,label==='Back to bridge'?'CircleArrowUp':label==='Ship view'?'Orbit':label==='Skip job'?'SkipForward':'ArrowLeft');
   }
   applyKit(b,'violet');applyKit($('settings-toggle'),'cyan');
   const btn=$('sound-toggle');
@@ -9835,12 +10008,14 @@ updateAssist();barIcons();
 
 useRoute(routeFor(journal.at?.course),0);
 updateLaunch();markRoute();
-if(!window.starshipStartRequested)startAt(missionRoute());
+const homeRoute={id:'bio',view:'bridge',course:'all'};
+if(!window.starshipStartRequested&&!startAt(missionRoute()))startAt(homeRoute);
+document.documentElement.removeAttribute('data-boarding');
 window.addEventListener('hashchange',()=>{
   const route=missionRoute();
   if(atlas.open && route?.view!=='chart')closeChart(false);
   if(route)startAt(route);
-  else if(!location.hash && view!=='intro')returnToLaunch();
+  else if(!location.hash)startAt(homeRoute);
 });
 if (window.starshipStartRequested) {
   $('engage').removeAttribute('aria-busy');

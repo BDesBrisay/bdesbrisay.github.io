@@ -2,7 +2,7 @@
 
 [Start the tour](https://bdesbrisay.github.io/starship.html) · [Open the chart](https://bdesbrisay.github.io/starship.html#chart=all) · [Add a project](starship-landing-party.md)
 
-The bridge tells the real story of each project. The optional ground jobs are fiction. Follow any link below to try a job immediately. **Skip job** gives the local character the last word. Choose **Replay**, **View project** or the next destination. Progress stays in this browser, and skipping a replay keeps earlier credit.
+The bridge tells the real story of each project. The optional ground jobs are fiction. Follow any link below to try a job immediately. **Skip job** gives the local character the last word. Choose **Restart** or **Beam me up / Next planet**. Open **Jobs log** to read the current entry again. Progress stays in this browser, and skipping a replay keeps earlier credit.
 
 | Project | Your job | What changes |
 | --- | --- | --- |

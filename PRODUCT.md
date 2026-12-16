@@ -16,7 +16,7 @@ Visitors only. No accounts.
 
 ## Architecture
 
-Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the page, styles and particle canvas script inline; content comes from `PROFILE.js` and `PROJECTS.js`. `projects/` is a separate static page. The standalone `starship.html` résumé reads the same projects and adds field notes from `starship/missions.json`. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a Career log with Homeworld, all twelve projects and earned badges. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
+Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the page, styles and particle canvas script inline; content comes from `PROFILE.js` and `PROJECTS.js`. `projects/` is a separate static page. The standalone `starship.html` résumé reads the same projects and adds field notes from `starship/missions.json`. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a chronological Jobs log with Homeworld, all twelve projects and separate visit and completion marks. The default page opens on Homeworld. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
 
 ## Run it locally
 
@@ -39,7 +39,7 @@ home  Open the resume
 projects  Browse vibe projects
 starship  Explore the résumé by project
 starship-flight  Bank toward a field note
-starship-helm  Read the career log at the helm
+starship-helm  Collect visits in the Jobs log
 starship-jobs  Play a job on each world
 starship-phone  Browse a short route on a phone
 starship-wash  Wash Pip’s car for Soapely
@@ -69,7 +69,7 @@ A visitor uses the star chart to find mobile work, reads a project immediately a
 
 _Slow._
 
-- the launch screen offers the guided tour and project chart
+- the first view is Homeworld with the bio, links, jobs and star chart
 - the mobile route contains the four projects with mobile experience
 - Ready.net previews the subscriber portal and opens a shareable chart selection
 - the bridge opens at the second mobile project with the full résumé available
@@ -98,15 +98,15 @@ _Slow._
 - beaming back restores the selected story and working navigation
 - Next planet beams the crew up before starting the next flight
 
-### `starship-helm`: Read the career log at the helm
+### `starship-helm`: Collect visits in the Jobs log
 
-Use the same Career log from orbit and on the ground, read each project and revisit Homeworld.
+Use the same Jobs log from orbit and on the ground, read each project and revisit Homeworld.
 
 _Slow._
 
 - each of the twelve project entries opens with its logo and one mission button
 - the complete Ready entry scrolls while the away action stays put
-- the job panel clears both utility buttons at 320 pixels, even after skipping
+- the small phone has a solid rounded task rail and one combined departure button
 - the same log can take the crew straight from a mission to the bio
 
 ### `starship-jobs`: Play a job on each world
@@ -135,11 +135,11 @@ A reader on a narrow screen chooses founder experience, visits the last project 
 - the founder chart keeps both the first and last ventures in reach
 - Harvix finishes the five-project founder route
 - the closing screen credits only the founder project opened
-- revisiting the résumé starts at the bio with the entire career log
+- revisiting the résumé starts at the bio with the entire Jobs log
 
 ### `starship-wash`: Wash Pip’s car for Soapely
 
-One guided wash has a tip for finishing and two reactions for leaving. Replay, view the project, or go straight to the next stop.
+One guided wash has a tip for finishing and two reactions for leaving. Restart, view the project, or go straight to the next stop.
 
 - the car wash opens immediately with one objective and an exit
 - leaving a dirty car earns a complaint and no tip
