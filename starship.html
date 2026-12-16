@@ -955,6 +955,12 @@
     #job-title {font-size:clamp(1.33rem,6vw,1.85rem)}
     #scene-tools .robot-pass {top:60%}
   }
+  @media(max-width:550px) and (min-height:680px){
+    #scene-tools .ballot {top:27%}
+    #scene-tools .robot-pass {top:59%}
+    #scene-tools .ballot.submitted {animation-name:castPhone}
+  }
+  @keyframes castPhone {to {opacity:0;transform:translate(-50%,11vh) perspective(500px) rotateX(70deg) scale(.21)}}
   @media(max-height:670px){
     .paper {padding:11px 14px;font-size:.91rem}
     .paper strong {font-size:1.15rem;margin:4px 0}
@@ -1881,7 +1887,9 @@ $('other-note').addEventListener('click',()=>{
 // work plane. Resizing only changes the scale from pointer pixels to that plane.
 let wash=null;
 const washField=$('wash-field'),washJob=$('wash-job');
-function createWash(mission){
+// Yield between strips of the wash texture during flight. Direct links can
+// finish the same iterator synchronously without waiting for an idle frame.
+function* prepareWash(mission){
   const dirt=document.createElement('canvas'),brush=dirt.getContext('2d');
   dirt.width=896;dirt.height=448;
   const rng=random(mission.seed);
@@ -1893,16 +1901,20 @@ function createWash(mission){
     const i=(b&127)*128,j=((b+1)&127)*128,left=a&127,right=(a+1)&127;
     return lerp(lerp(grit[i+left],grit[i+right],u),lerp(grit[j+left],grit[j+right],u),v);
   }
-  for(let y=0,i=0;y<448;y++)for(let x=0;x<896;x++,i+=4){
-    const grain=(rng()-.5)*39;
-    const film=patches(x*.019,y*.042)*.45+patches(x*.053,y*.071)*.29+
-      patches(x*.155,y*.25)*.17+patches(x*.84,y*.68)*.09;
-    const v=87*(film-.55)+grain,drip=patches(x*.23,y*.015);
-    pixels[i]=119+v;pixels[i+1]=86+v*.82;pixels[i+2]=60+v*.69;
-    pixels[i+3]=138+Math.min(72,(y-103)*.4)+(film-.5)*210+grain+(drip-.5)*65;
+  for(let y=0;y<448;y++){
+    if(y && !(y%32))yield;
+    for(let x=0,i=y*896*4;x<896;x++,i+=4){
+      const grain=(rng()-.5)*39;
+      const film=patches(x*.019,y*.042)*.45+patches(x*.053,y*.071)*.29+
+        patches(x*.155,y*.25)*.17+patches(x*.84,y*.68)*.09;
+      const v=87*(film-.55)+grain,drip=patches(x*.23,y*.015);
+      pixels[i]=119+v;pixels[i+1]=86+v*.82;pixels[i+2]=60+v*.69;
+      pixels[i+3]=138+Math.min(72,(y-103)*.4)+(film-.5)*210+grain+(drip-.5)*65;
+    }
   }
   brush.putImageData(pigment,0,0);
   for(let i=0;i<14800;i++){
+    if(!(i%2048))yield;
     const x=rng()*896,y=96+Math.sqrt(rng())*273,r=.28+Math.pow(rng(),10)*3.3;
     brush.fillStyle=['#93644995','#69422dbd','#b48c67b5','#b49c7a90','#54362499'][i%5];
     brush.beginPath();brush.ellipse(x,y,r*(1+rng()),r*.72,.44+rng(),0,tau);brush.fill();
@@ -2010,6 +2022,15 @@ function createWash(mission){
       if(percent===100)game.finish(true);
     }
   }
+  return game;
+}
+function startWash(mission,game){
+  if(!game){
+    const work=prepareWash(mission);
+    let result;
+    do{result=work.next()}while(!result.done);
+    game=result.value;
+  }
   $('wash-tag').textContent=stops[sceneConfig.selected].title+'  /  '+mission.title;
   $('wash-hint').firstChild.data='Drag across the dirt';
   $('wash-title').textContent=mission.brief;$('wash-flat').hidden=true;
@@ -2061,15 +2082,43 @@ function conclude(job,ending,success,receipt){
 }
 $('onward').onclick=()=>{if(view==='surface'){soundscape.cue('beam');advanceTour()}};
 $('again').onclick=()=>{if(view==='surface')openSite(currentMission.variant)};
-function beginEpisode(m){
+const books=[
+  ['Birds','Why do owls fly so quietly?','Tiny fringes on their feathers soften the sound of air passing over the wing.','52'],
+  ['Oceans','What causes the tides?','The Moon’s gravity pulls more strongly on the near side of Earth than the far side. The Sun contributes too.','84'],
+  ['Botany','How do plants make sugar?','Chlorophyll captures light energy. Plants use that energy to turn carbon dioxide and water into sugars.','37'],
+  ['Geology','How does obsidian form?','Lava cools so rapidly that crystals have little time to grow. The result is volcanic glass.','19']
+];
+
+// Build the render state without starting a timer, binding input or awarding credit.
+// The random clues and the geometry must use the very same visit.
+function newVisit(m){
   const kind=m.activity,start=performance.now();
   const job={mission:m,kind,step:0,selected:[],changed:start,began:start,ending:'',departed:0,done:false,choice:'',flat:false};
   const guests=['Pip','Iris','Bix'],fake=Math.floor(Math.random()*3);
   const eyes=[2,1,3];
   job.guest=()=>{const i=Math.min(2,job.step);return {name:guests[i],eyes:eyes[i],pass:i===fake?eyes[(i+1)%3]:eyes[i]}};
+  job.book=Math.floor(Math.random()*books.length);
+  // Rotate the hiding places while preserving a full thumb target around each.
+  const shift=()=>Math.random()*.38-.19;
+  job.loot=[[-2.1+shift(),.83+shift()],[1.77+shift(),.38+shift()],[-.15+shift(),-1.04+shift()]];
+  for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[job.loot[i],job.loot[j]]=[job.loot[j],job.loot[i]]}
+  job.patch=[[-2.34,.45],[0,.45],[2.34,.45]];
+  job.outlets=['Galley','Lab','Bridge'];
+  job.to=Math.floor(Math.random()*3);
+  job.cable={x:0,y:-1.48};job.wrong=-1;
+  job.stamps=[];job.mark='';
+  job.distance=0;job.fit=0;job.busy=false;
+  return job;
+}
+function beginEpisode(m,job=newVisit(m)){
+  const kind=m.activity;
+  job.began=job.changed=performance.now();
   const title=$('job-title'),hint=$('job-hint');
   const tag=$('job-tag'),stop=stops[sceneConfig.selected];
-  const progress=text=>tag.textContent=stop.title+'  /  '+text;
+  function progress(text){
+    const label=stop.title+'  /  '+text;
+    if(tag.textContent!==label)tag.textContent=label;
+  }
   progress(m.title);title.textContent=m.brief;hint.textContent=m.hint;
   assignment.classList.remove('no-stage');
   job.dispose=()=>{cleanup();toolsLayer.replaceChildren();actions.replaceChildren();toolsLayer.onpointermove=toolsLayer.onpointerdown=toolsLayer.onpointerup=toolsLayer.onpointercancel=null;delete assignment.dataset.kind;};
@@ -2090,8 +2139,7 @@ function beginEpisode(m){
   const say=(what,tip)=>{title.textContent=what;hint.textContent=tip};
   const heading=label=>progress(label);
   const clear=()=>{toolsLayer.replaceChildren();actions.replaceChildren()};
-  let holding=null,raf=0,last=0;
-  job.distance=0;job.fit=0;job.busy=false;
+  let holding=null,raf=0;
   function stopHold(){
     if(!holding)return;
     holding.btn.classList.remove('held');
@@ -2107,21 +2155,27 @@ function beginEpisode(m){
     const btn=action(label,()=>{});
     btn.className='grip';btn.setAttribute('aria-label',label);
     btn.innerHTML='<b aria-hidden="true">'+(sign<0?'↓':field==='fit'?'＋':'↑')+'</b><span>'+label+'</span>';
+    const advance=now=>{
+      if(holding?.btn!==btn||job.ending)return;
+      const value=holding.from+sign*Math.max(0,now-holding.start)/duration;
+      const v=job[field]=clamp(value,0,1);
+      job.changed=now;
+      btn.style.setProperty('--fill',(sign<0?1-v:v)*100+'%');update(v);
+      if(sign>0?v>=1:v<=0){stopHold();complete()}
+    };
+    const frame=now=>{
+      advance(now);
+      if(holding?.btn===btn)raf=requestAnimationFrame(frame);
+    };
     const start=()=>{
       if(holding||job.ending||btn.disabled||!btn.isConnected)return;
-      holding={btn};btn.classList.add('held');job.busy=true;
-      last=performance.now();soundscape.cue('sample');
-      const frame=now=>{
-        if(holding?.btn!==btn||job.ending)return;
-        const v=job[field]=clamp(job[field]+sign*Math.max(0,now-last)/duration,0,1);
-        last=now;job.changed=now;
-        btn.style.setProperty('--fill',(sign<0?1-v:v)*100+'%');update(v);
-        if(sign>0?v>=1:v<=0){stopHold();complete();return}
-        raf=requestAnimationFrame(frame);
-      };
+      holding={btn,start:performance.now(),from:job[field]};
+      btn.classList.add('held');job.busy=true;soundscape.cue('sample');
       raf=requestAnimationFrame(frame);
     };
-    const release=()=>{if(holding?.btn===btn)stopHold()};
+    const cancel=()=>{if(holding?.btn===btn)stopHold()};
+    // A short hold may start and end between two paints on a busy phone.
+    const release=()=>{advance(performance.now());cancel()};
     // A hold may finish while a finger is still down. Suppress the browser's
     // synthetic tap so the new action underneath never receives that release.
     btn.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
@@ -2129,7 +2183,8 @@ function beginEpisode(m){
       if(!e.isPrimary||e.button!==0)return;
       e.preventDefault();btn.setPointerCapture(e.pointerId);start();
     };
-    btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=btn.onblur=release;
+    btn.onpointerup=release;
+    btn.onpointercancel=btn.onlostpointercapture=btn.onblur=cancel;
     btn.oncontextmenu=e=>e.preventDefault();
     btn.onkeydown=e=>{if(['Enter','Space'].includes(e.code)){e.preventDefault();if(!e.repeat)start()}};
     btn.onkeyup=e=>{if(['Enter','Space'].includes(e.code)){e.preventDefault();release()}};
@@ -2173,22 +2228,6 @@ function beginEpisode(m){
     reverse.disabled=d===0;actions.prepend(reverse);
     if(!d)heading(tower?'Tower · 0 m / 14 m':'Walkway · 0 m / 12 m');
   }
-  const books=[
-    ['Birds','Why do owls fly so quietly?','Tiny fringes on their feathers soften the sound of air passing over the wing.','52'],
-    ['Oceans','What causes the tides?','The Moon’s gravity pulls more strongly on the near side of Earth than the far side. The Sun contributes too.','84'],
-    ['Botany','How do plants make sugar?','Chlorophyll captures light energy. Plants use that energy to turn carbon dioxide and water into sugars.','37'],
-    ['Geology','How does obsidian form?','Lava cools so rapidly that crystals have little time to grow. The result is volcanic glass.','19']
-  ];
-  job.book=Math.floor(Math.random()*books.length);
-  // Rotate the hiding places while preserving a full thumb target around each.
-  const shift=()=>Math.random()*.38-.19;
-  job.loot=[[-2.1+shift(),.83+shift()],[1.77+shift(),.38+shift()],[-.15+shift(),-1.04+shift()]];
-  for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[job.loot[i],job.loot[j]]=[job.loot[j],job.loot[i]]}
-  job.patch=[[-2.34,.45],[0,.45],[2.34,.45]];
-  job.outlets=['Galley','Lab','Bridge'];
-  job.to=Math.floor(Math.random()*3);
-  job.cable={x:0,y:-1.48};job.wrong=-1;
-  job.stamps=[];job.mark='';
   job.skip=()=>job.finish((job.step||job.distance>0||job.entry!=null||job.selected.length)&&m.endings.partial?'partial':'left');
 
   function button(parent,text,fn,cls){
@@ -2470,6 +2509,7 @@ function beginEpisode(m){
         card.innerHTML='<span class="pass-front"><small>CLUB ECLIPSE</small><strong>'+g.name+'</strong><small>Flip pass ↻</small></span><span class="pass-back"><small>OPTICAL RECORD</small><strong>'+g.pass+(g.pass===1?' eye':' eyes')+'</strong><small>Pass 0'+(job.step+1)+' / 03</small></span>';
         const decide=block=>{
           const good=block===(g.eyes!==g.pass);
+          job.turned=block;job.flipped=false;job.checkedAt=performance.now();
           job.selected.push(good?'ok':block?'wrong':'miss');
           if(job.step<2){
             change();hint.textContent=(good?'Correct. ':block?'That pass matched. ':'That was the fake! ')+'Flip the next pass.';
@@ -2482,7 +2522,7 @@ function beginEpisode(m){
         const no=action('Turn away',()=>decide(true)),yes=action('Let in',()=>decide(false));no.disabled=yes.disabled=true;
         card.onclick=()=>{
           card.classList.toggle('flipped');no.disabled=yes.disabled=false;
-          const back=card.classList.contains('flipped');
+          const back=job.flipped=card.classList.contains('flipped');
           card.ariaLabel=guest+(back?describe(g.pass)+' on pass. Flip back':'Flip pass');
           hint.textContent=back?'Does the eye count match? Let in only a match.':'Flip the pass to see the eye count.';
           if(job.flat)hint.textContent+=' Guest has '+g.eyes+' eyes.';
@@ -2518,14 +2558,14 @@ function openSite(variant='main'){
   wash?.dispose();wash=null;
   episode?.dispose();episode=null;bringNoteBack=false;
   if(activities.includes(currentMission.activity)){
-    stage=0;episode=beginEpisode(currentMission);
+    stage=0;episode=beginEpisode(currentMission,scene?.preparedVisit?.(currentMission));
     transport('surface');
     if(!scene?.available||document.body.classList.contains('surface-text-mode'))episode.fallback();
     $('job-title').focus({preventScroll:true});return;
   }
   if(currentMission.activity==='wash'){
     noteIndex=0;stage=0;bringNoteBack=false;
-    wash=createWash(currentMission);
+    wash=startWash(currentMission,scene?.preparedVisit?.(currentMission));
     transport('surface');
     if(!scene?.available||document.body.classList.contains('surface-text-mode'))wash.fallback();
     washField.focus({preventScroll:true});return;
@@ -3031,12 +3071,15 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     if(duration)canvas.dataset.passage=['blend','beam-in','beam-out','viewscreen'][type];
     else delete canvas.dataset.passage;
   }
-  function captureDeparture(){
-    if(!hasFrame || motion.matches || !running)return false;
-    const next=(lastStill+1)%2;
+  function reserveStill(next){
     const frame=stillFrames[next] ||= new T.WebGLRenderTarget(1,1,{depthBuffer:false,stencilBuffer:false});
     const scale=Math.min(1,960/Math.max(target.width,target.height));
     frame.setSize(Math.max(1,Math.round(target.width*scale)),Math.max(1,Math.round(target.height*scale)));
+    return frame;
+  }
+  function captureDeparture(){
+    if(!hasFrame || motion.matches || !running)return false;
+    const next=(lastStill+1)%2,frame=reserveStill(next);
     plane.material=post;gl.setRenderTarget(frame);gl.render(screen,screenCamera);gl.setRenderTarget(null);
     lastStill=next;post.uniforms.previousScene.value=frame.texture;
     return true;
@@ -5637,7 +5680,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     landingFinishes={plating:art,wear};
     return landingFinishes;
   }
-  function makeLandingSite(mission){
+  function makeLandingSite(mission,visit=episode||wash){
     const set=new T.Scene(),lens=new T.PerspectiveCamera(48,1,.055,290);
     const rand=random(mission.seed),project=stops[sceneConfig.selected];
     const region={
@@ -5655,7 +5698,8 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     const sun=new T.DirectionalLight(region.sun,mission.biome==='metro'?2.3:3.25);
     sun.position.set(-13,11,4);sun.target.position.set(0,0,-2);set.add(sun,sun.target);
     Object.assign(sun.shadow.camera,{left:-15,right:15,top:14,bottom:-14,near:.2,far:49});
-    sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(1024,1024);
+    const shadowSize=compact && sceneConfig.detail!=='high'?512:1024;
+    sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(shadowSize,shadowSize);
     sun.shadow.bias=-.00030;sun.shadow.normalBias=.021;sun.shadow.autoUpdate=false;sun.shadow.needsUpdate=true;
     set.add(new T.HemisphereLight(region.fill,region.soil,1.22));
     const bounce=new T.DirectionalLight(0xc0def6,.85);bounce.position.set(5,3,8);set.add(bounce);
@@ -5743,8 +5787,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     vista.src=new URL('./starship/worlds/'+mission.biome+'.webp',location.href).href;
     // Keep the work plane fixed while washing. At wrap, the camera can move
     // freely and the dirt stays attached to the bodywork in world coordinates.
-    if(wash && mission.activity==='wash')return makeWashBay(wash);
-    if(episode)return buildEpisode(episode);
+    if(visit)return mission.activity==='wash'?makeWashBay(visit):buildEpisode(visit);
     // A single three-dimensional stage is resident at a time. Fixed coordinates
     // keep gesture targets lined up in portrait, landscape and all post effects.
     function buildEpisode(job){
@@ -5822,9 +5865,19 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         pole(a,steel,0,-.22,0,.3,.26);
         pod(cream,0,0,0,1.63,1.24,1.21,head);pod(night,0,0,.295,1.53,1.06,.79,head);
         pod(dark,0,0,.547,1.43,.95,.3,head);
+        const arms=[];
         for(let s of [-1,1]){
-          pod(coat,s*.697,-.63,0,.28,.74,.44,a).rotation.z=s*.23;
-          ball(graphite,s*.8,-1,.02,.19,a);
+          const upper=at(a,s*.587,-.407,.012),fore=at(upper,0,-.382,0);
+          ball(steel,0,0,0,.145,upper);
+          pod(coat,0,-.164,0,.292,.388,.41,upper);
+          ball(graphite,0,0,0,.134,fore);
+          pod(coat,0,-.134,.029,.252,.297,.337,fore);
+          bar(steel,0,-.218,.027,.263,.052,.347,fore);
+          const palm=at(fore,0,-.36,.048);
+          pod(graphite,0,0,0,.293,.222,.263,palm);
+          for(let i=-1;i<=1;i++)pod(steel,i*.087,-.083,.095,.072,.125,.127,palm);
+          pod(steel,-s*.145,.021,.094,.103,.123,.123,palm);
+          arms.push({upper,fore,palm,s});
           pod(phones?gold:coat,s*.846,0,0,.27,.6,.57,head);
           pod(steel,s*.87,0,.235,.12,.47,.16,head);
           if(phones)bar(night,s*.83,.34,0,.15,.72,.29,head);
@@ -5840,14 +5893,30 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         }
         for(const side of [-1,1]){
           for(const y of [-.29,-.37,-.45])bar(graphite,side*.386,y,.411,.162,.026,.019,a);
-          bar(steel,side*.68,-.829,.244,.216,.064,.061,a).rotation.z=side*.23;
         }
         pole(a,graphite,0,-1.082,0,.413,.171);
         pole(a,blue,0,-1.183,0,.341,.041);
         halo(a,0,-1.19,.1,1.86,'#40dcff').material.opacity=.51;
         expressions.push(gaze);
-        bar(blue,0,-.235,.714,.29,.053,.073,head);
-        batch(a);return {a,head};
+        const lips=at(head,0,-.246,.714);
+        const smile=bar(blue,0,0,0,.209,.047,.057,lips),corners=[];
+        for(const s of [-1,1])corners.push(bar(blue,s*.144,0,0,.11,.046,.053,lips));
+        batch(a);
+        function emote(t,left,right,forward,mood,look=0){
+          gaze.position.x=look*.106;
+          smile.scale.y=.042+.07*Math.max(0,-mood);
+          corners.forEach((part,i)=>{
+            part.rotation.z=(i?1:-1)*mood*.68;
+            part.position.y=mood*.037;
+          });
+          for(const {upper,fore,palm,s} of arms){
+            const lift=s>0?right:left,idle=.06*Math.sin(2.52*t+s);
+            upper.rotation.set(-.17-forward*.73+idle,0,s*(.226+lift*1.35+idle*.42));
+            fore.rotation.set(-.16-.83*forward,0,s*(lift*.91-.064+idle));
+            palm.rotation.z=s*(.16+lift*.41);
+          }
+        }
+        return {a,head,emote};
       }
       function bird(p,x,y,z,black=false){
         const a=at(p,x,y,z),feather=black?night:ivory;
@@ -5900,10 +5969,23 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       // Camera and character use metres. A restrained moving follow camera
       // gives way to a separate close view when the tool is raised.
       function follow(x,y,z,ax,ay,az,fov=48,minWidth=.82){
-        cut.eye=V(x,y,z);cut.aim=V(ax,ay,az);
+        (cut.eye??=V()).set(x,y,z);(cut.aim??=V()).set(ax,ay,az);
         cut.fov=2*Math.atan(Math.tan(fov*Math.PI/360)*Math.max(1,minWidth*viewportHeight/viewportWidth))*180/Math.PI;
       }
       const travelTime=(now,duration)=>motion.matches?1:smooth(0,duration,now-job.changed);
+      // Presentation follows the held control with a short, frame-rate independent
+      // ease. Raw distance, hold duration and the moment credit is earned are unchanged.
+      const locomotion={distance:0,speed:0};
+      function track(dt){
+        const body=locomotion,delta=job.distance-body.distance;
+        if(motion.matches){body.speed=0;body.distance=job.distance;return}
+        const gain=1-Math.exp(-dt*17);
+        body.distance+=gain*delta;
+        const duration=kind==='tower'?3.7:kind==='camera'?2.68:1.66;
+        const velocity=Math.min(1,Math.abs(delta)*gain*duration/Math.max(.001,dt));
+        body.speed+=(velocity-body.speed)*(1-Math.exp(-dt*22));
+        if(Math.abs(delta)<.00002)body.distance=job.distance;
+      }
       function explorer(){
         const person=at(actors,0,0,0),spine=group(person),helm=at(spine,0,1.63,0);
         const cloth=std('#df5926',.64,.06),stripe=std('#edf5dd',.49,.06);
@@ -5939,74 +6021,155 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         pole(helm,steel,0,-.125,0,.141,.025);
         pole(helm,strap,0,.018,0,.186,.015);
         pole(helm,cream,0,.153,0,.117,.026);
+        // Rotate round the belt, so the straps, helmet and shoulders travel together.
+        const trunk=at(person,0,.94,0);
+        trunk.add(spine);spine.position.y=-.94;
+        const ivoryTrim=std('#ffecd2',.43,.23);
+        for(const s of [-1,1]){
+          pod(boot,.19*s,1.154,.236,.064,.069,.048,pack);
+          bar(amber,.191*s,1.155,.262,.032,.019,.009,pack);
+          strut(pack,[s*.127,1.496,.13],[s*.166,1.409,.269],.016,strap);
+          strut(pack,[s*.163,1.41,.27],[s*.203,1.21,.258],.013,strap);
+          // Cheek seal, temple lamp and high visibility crown.
+          pod(boot,s*.152,.06,-.089,.066,.065,.089,helm);
+          bar(blue,s*.157,.06,-.137,.042,.022,.014,helm);
+          oval(helm,cloth,s*.045,.083,.015,.015,.117,.164);
+        }
+        const scanner=kind==='camera'?group(person):null;
+        if(scanner){
+          pod(boot,0,.049,0,.329,.219,.117,scanner);
+          pole(scanner,steel,0,.049,-.112,.082,.145).rotation.x=Math.PI/2;
+          pod(stripe,.143,.044,.003,.071,.213,.143,scanner);
+          bar(blue,0,.05,.063,.238,.147,.012,scanner);
+          bar(stationBlue,0,.05,.072,.217,.127,.01,scanner);
+          for(const s of [-1,1]){
+            bar(snow,.08*s,.05,.08,.012,.072,.006,scanner);
+            bar(snow,.061*s,.089,.08,.05,.009,.006,scanner);
+          }
+          ball(amber,.122,.162,0,.019,scanner);
+          batch(scanner);
+        }
+        const armature=kind==='tower'?group(person):null;
+        let lit;
+        if(armature){
+          pod(gold,.059,.055,0,.204,.107,.117,armature);
+          pod(boot,-.012,0,0,.067,.163,.083,armature);
+          pole(armature,steel,.24,.053,0,.024,.22).rotation.z=Math.PI/2;
+          lit=ball(amber,.151,.098,0,.022,armature);
+          for(let i=0;i<3;i++)bar(boot,.023*i,.056,.059,.011,.045,.01,armature);
+          batch(armature);
+        }
         const limbs=[];
+        const vertical=V(0,1,0),v=V(),normal=V();
+        // The pole vector picks the bend plane. Keep upper and lower bones
+        // the same length as contacts move past the hip or shoulder.
+        function hinge(mid,base,end,length,x,y,z){
+          v.subVectors(end,base);
+          const span=v.length();v.normalize();
+          normal.set(x,y,z);normal.addScaledVector(v,-normal.dot(v)).normalize();
+          mid.lerpVectors(base,end,.5).addScaledVector(normal,Math.sqrt(Math.max(.001,length*length-span*span*.25)));
+        }
         function link(m,w){
           const part=mesh(rounded,m,0,0,0,w,1,w,person);
-          const n=V(),up=V(0,1,0);
-          return (a,b)=>{n.subVectors(b,a);part.scale.y=n.length()+.038;part.position.lerpVectors(a,b,.5);part.quaternion.setFromUnitVectors(up,n.normalize())};
+          return (a,b)=>{
+            v.subVectors(b,a);part.scale.y=v.length()+.038;
+            part.position.lerpVectors(a,b,.5);part.quaternion.setFromUnitVectors(vertical,v.normalize());
+          };
         }
         for(const s of [-1,1]){
           pod(steel,s*.17,-.02,-.018,.042,.113,.117,helm);
           pod(strap,s*.186,1.302,.139,.062,.377,.074,spine);
           pod(steel,s*.221,1.024,.092,.058,.121,.123,spine);
-          const leg=link(cloth,.172),calf=link(boot,.145),arm=link(cloth,.135),wrist=link(strap,.107);
-          const pad=ball(boot,0,0,0,.101,person),elbow=ball(cloth,0,0,0,.075,person),hand=pod(boot,0,0,0,.113,.138,.128,person);
-          const foot=pod(boot,0,0,0,.163,.145,.284,person),cuff=pod(stripe,0,0,0,.156,.046,.163,person);
+          const leg=link(cloth,.172),calf=link(boot,.145),arm=link(cloth,.137),wrist=link(strap,.112);
+          const pad=ball(boot,0,0,0,.099,person),elbow=ball(cloth,0,0,0,.075,person);
+          const hand=group(person),foot=group(person);
+          pod(boot,0,0,0,.123,.136,.129,hand);
+          pod(strap,-s*.062,.018,-.026,.052,.08,.067,hand);
+          bar(steel,s*.061,.01,0,.015,.056,.083,hand);
+          pod(boot,0,0,-.042,.162,.138,.284,foot);
+          pod(rubber,0,-.064,-.042,.171,.039,.294,foot);
+          bar(gold,0,-.006,.104,.11,.019,.009,foot);
+          const cuff=pod(stripe,0,0,0,.156,.046,.163,person);
+          const brace=pod(ivoryTrim,0,0,0,.119,.04,.121,person);
           const shoulder=ball(stripe,0,0,0,.103,person);
-          const hip=V(),neck=V(),ankle=V(),knee=V(),grip=V(),flex=V(),axis=V(),up=V(0,1,0);
-          limbs.push((phase,climb,shift,reach,stride)=>{
-            const t=(phase/Math.PI+(s>0?0:1))%2;
-            const swing=t<1?Math.sin(Math.PI*t):0;
-            const strideOffset=2*smooth(0,1,t)-t;
-            const counter=(t+1)%2;
-            const push=2*smooth(0,1,counter)-counter;
-            const lift=swing*swing;
-            const w=Math.cos(phase)*s*stride;
-            hip.set(.123*s,.938+shift,.02*w);
-            neck.set(.253*s,1.39+shift,-.05*w);
+          const hip=V(),neck=V(),ankle=V(),knee=V(),grip=V(),flex=V();
+          const contact=kind==='tower'?null:shade(person,0,.024,0,.54,.69);
+          // Each climbing cycle is four rungs, with a planted interval and a
+          // smooth swing. Reversing the input retraces those same contacts.
+          const rung=(q,lead)=>{
+            const f=q/4+lead+.105,i=Math.floor(f);
+            return (i-lead+smooth(.31,1,f-i))*4-q;
+          };
+          limbs.push((phase,climb,h,pace,reach,look,cast)=>{
+            hip.set(.122*s,0,0).applyQuaternion(trunk.quaternion).add(trunk.position);
+            neck.set(.247*s,.456,0).applyQuaternion(trunk.quaternion).add(trunk.position);
+            const lead=s>0?.5:0,cycle=phase/tau+lead;
+            const u=cycle-Math.floor(cycle);
             if(climb){
-              ankle.set(.161*s,.215+.368*strideOffset,-.216+.135*lift);
-              grip.set(.35*s,1.219+.368*push,-.283+.075*(counter<1?Math.sin(counter*Math.PI):0));
+              const q=h/.368,goal=job.distance*14/.368,rest=Math.round(goal)-goal;
+              const step=(u+.105)%1,flight=Math.sin(Math.PI*clamp((step-.31)/.69,0,1))*pace;
+              const handPhase=(u+.605)%1,release=Math.sin(Math.PI*clamp((handPhase-.31)/.69,0,1))*pace;
+              const support=lerp(rest+(s>0?1:0),rung(q,lead),pace);
+              ankle.set(.148*s,.227+.368*support+.085*flight,-.191+.128*flight);
+              foot.rotation.x=-.38*flight;
+              grip.set(.292*s,1.215+.368*lerp(rest+(s<0?1:0),rung(q,.5-lead),pace),-.321+.111*release);
               if(s>0){
-                grip.x+=reach*.426;grip.y=lerp(grip.y,1.447+.041*Math.sin(41*job.fit),reach);
-                grip.z+=.019*reach;
+                const stroke=Math.sin(job.fit*32)*reach;
+                grip.x=lerp(grip.x,.765,reach);
+                grip.y=lerp(grip.y,1.307+.026*stroke,reach);
+                grip.z=lerp(grip.z,-.311,reach);
+                armature.visible=reach>.03;
+                armature.position.copy(grip);
+                armature.rotation.set(.25*stroke,0,-.075*stroke);
+                armature.scale.setScalar(smooth(0,.7,reach));
+                lit.material=job.fit>.81?lime:amber;
               }
             }else{
-              ankle.set(.135*s,.079+.19*lift*stride,.83*(.5-strideOffset)*stride);
-              grip.set(.302*s,.894+shift+.12*w*w,-.331*w);
+              const swing=smooth(.38,1,u),lift=Math.sin(Math.PI*swing);
+              const stride=2*(u-swing)-.38;
+              ankle.set(.122*s,.087+.268*lift*pace,.895*stride*pace+.05*s*(1-pace));
+              foot.rotation.x=(-.65*lift+.29*Math.sin(tau*swing))*pace;
+              contact.position.z=ankle.z-.042;contact.scale.x=.53-.32*lift*pace;
+              const pump=Math.cos(tau*(u-.386))*pace;
+              grip.set(.29*s,.91+.214*pace+.11*pump*pump,-.09-.402*pump);
+              if(s>0 && scanner){
+                grip.x+=lerp(.108+.055*pace,.146,look);
+                grip.y=lerp(grip.y,1.508,look);
+                grip.z=lerp(grip.z,-.287,look);
+                scanner.position.copy(grip);
+                scanner.rotation.set(lerp(-.92,.56,look),lerp(-1.06,.083,look),.085*(1-look));
+              }
+              if(s>0 && kind==='vote'){
+                grip.x+=.17*look;grip.y=lerp(grip.y,1.235+.54*cast,look);
+                grip.z=lerp(grip.z,-.324-.103*cast,look);
+              }
             }
-            // Solve for a forward knee, keeping the two leg segments rigid.
-            axis.subVectors(ankle,hip);
-            const span=Math.max(.01,Math.hypot(axis.y,axis.z));
-            const bend=Math.sqrt(Math.max(.003,.457*.457-.25*span*span));
-            knee.lerpVectors(hip,ankle,.51);
-            knee.z+=axis.y*bend/span;knee.y-=axis.z*bend/span;
-            flex.lerpVectors(neck,grip,.50);flex.x+=s*(climb?.051:.043);
-            flex.z+=climb?.211:.157;flex.y-=climb?.16:.021;
+            hinge(knee,hip,ankle,.465,s*.21,0,-1);
+            hinge(flex,neck,grip,.336,.41*s,-.67,.96);
             leg(hip,knee);calf(knee,ankle);arm(neck,flex);wrist(flex,grip);
             pad.position.copy(knee);hand.position.copy(grip);shoulder.position.copy(neck);
-            foot.position.copy(ankle);foot.position.z-=.042;
-            foot.rotation.x=(climb?-.21:-.31)*swing*stride;
+            foot.position.copy(ankle);hand.rotation.x=climb?1.16:.17+look*.83;
             cuff.position.lerpVectors(knee,ankle,.66);
-            cuff.quaternion.setFromUnitVectors(up,axis.subVectors(ankle,knee).normalize());
+            cuff.quaternion.setFromUnitVectors(vertical,v.subVectors(ankle,knee).normalize());
+            brace.position.lerpVectors(flex,grip,.73);
+            brace.quaternion.setFromUnitVectors(vertical,v.subVectors(grip,flex).normalize());
             elbow.position.copy(flex);
           });
         }
         batch(spine);
-        return (x,y,z,phase,climb,turn=0)=>{
+        return (x,y,z,metres,climb,turn=0,look=0,cast=0)=>{
           const rest=motion.matches?0:Math.sin(elapsed*2.4);
-          const stride=climb?1:smooth(0,.055,job.distance)*(1-smooth(.938,1,job.distance));
-          const sway=Math.sin(phase)*stride;
-          const shift=.006*rest+Math.cos(phase*2)*(climb?.014:-.024)*stride;
-          person.position.set(x-.035*sway,y,z);
-          person.rotation.y=turn;
-          spine.position.y=shift;
-          spine.rotation.y=.083*Math.cos(phase)*stride;spine.rotation.z=.025*sway;
-          spine.rotation.x=climb?-.052:-.067*stride;
-          helm.rotation.x=(climb?.33:.06)+.025*rest;
-          helm.rotation.y=-.05*sway+(climb?-.45*job.fit:0);
-          const reach=climb?smooth(.03,.29,job.fit)*(1-smooth(.88,1,job.fit)):0;
-          for(const setPose of limbs)setPose(phase,climb,shift,reach,stride);
+          const pace=locomotion.speed;
+          const phase=Math.PI*metres/(climb?.736:.895);
+          const sway=Math.sin(phase)*pace;
+          const reach=climb?smooth(.035,.47,job.fit)*(1-smooth(.88,1,job.fit)):0;
+          const lift=(climb?.013:-.039)*Math.cos(phase*2-.66)*pace;
+          person.position.set(x,y,z);person.rotation.y=turn;
+          trunk.position.set(-.044*sway+.112*reach,.94+.006*rest+lift-.031*pace,0);
+          trunk.rotation.set((climb?-.126:-.167*pace)+.024*rest,-.139*Math.cos(phase)*pace-.54*reach-.18*look,.056*sway-.193*reach);
+          helm.rotation.x=(climb?.411:.095+.41*look)+.029*rest;
+          helm.rotation.y=.093*sway-(climb?.39*smooth(0,.6,job.fit):.12*look)+.09*rest*(1-pace);
+          for(const setPose of limbs)setPose(phase,climb,y,pace,reach,look,cast);
         };
       }
 
@@ -6108,8 +6271,17 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
           }
           cut.x=impact?.142*Math.exp(-impact*6)*Math.sin(impact*50):0;
           cut.y=drop*1.94;cut.z=-1.52*drop+a*.57;
-          beacon.rotation.y=t*3.4;vendor.head.rotation.z=win?.12:-.23+.05*Math.sin(t*2);
-          vendor.a.rotation.y=win?.1:.58;paid.visible=win;
+          const shock=smooth(.64,1.04,age)*(1-smooth(.09,.83,impact));
+          const pleading=smooth(.5,1.23,impact)*(1-a),relief=win?smooth(0,.44,out):0;
+          const settle=Math.sin(impact*16)*Math.exp(-4.2*impact);
+          beacon.rotation.y=t*3.4;
+          vendor.head.rotation.set(-.55+.43*pleading+.49*a+.29*settle,.39-.77*pleading-.42*a,
+            -.23+.05*Math.sin(t*2)+.39*relief+.23*settle);
+          vendor.a.rotation.y=.57-.35*pleading-.47*a;
+          vendor.a.rotation.z=.17*shock-.16*settle;
+          vendor.emote(t,1.04*shock+.16*pleading+.93*relief,1.13*shock+.62*pleading+relief*(.94+.17*Math.sin(t*9)),
+            .34*pleading,-.66-.33*shock+1.61*relief,1-pleading-a);
+          paid.visible=win;
           const pop=smooth(0,.31,out)*(1-.16*Math.sin(18*out)*Math.exp(-4*out));
           paid.scale.set(2.55*pop,.84*pop,1);
         };
@@ -6176,7 +6348,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
           pole(backdrop,graphite,.69*s,8,-.21,.062,16.33);
           for(let j=1;j<=4;j++)bar(cream,s*1.17,12+j,-1.3,.12,.5,1.08);
         }
-        for(let i=0;i<41;i++){
+        for(let i=0;i<44;i++){
           const y=i*.368+.111;
           bar(steel,0,y,.083,.753,.059,.128);
           bar(cream,0,y+.029,.094,.672,.009,.084);
@@ -6220,6 +6392,10 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         const bracket=at(backdrop,1.16,15.35,-.1);
         pole(bracket,steel,0,.61,0,.086,2.85);
         for(const y of [0,.34,.68])pole(bracket,graphite,0,y,0,.124,.155);
+        // A socket on the near face of the mounting post meets the driver's bit.
+        pod(graphite,-.026,.011,.189,.195,.188,.337,bracket);
+        pole(bracket,gold,-.05,.011,.221,.074,.125).rotation.z=Math.PI/2;
+        const latch=bar(amber,-.034,.017,.362,.123,.049,.018,bracket);
         const dish=at(actors,1.72,15.93,.09),ceramic=std('#edf5ee',.32,.43);ceramic.side=T.DoubleSide;
         const profile=Array.from({length:19},(_,i)=>new T.Vector2(i/18*.992,.32*(i/18)**2));
         mesh(geometry(new T.LatheGeometry(profile,64)),ceramic,0,0,0,1,1,1,dish).rotation.x=Math.PI/2;
@@ -6244,10 +6420,11 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         snow.add(flurries);
         const crystal=new T.Object3D();
         animate=(t,a,out,win,now)=>{
-          const f=job.distance,h=14*f,r=smooth(.71,1,f),fit=job.fit;
+          const f=locomotion.distance,h=14*f,r=smooth(.71,1,f),fit=job.fit;
           const victory=win?a:0;
           if(quality.shadow && now-shadowStamp>172){sun.position.y=11+h;sun.target.position.y=h+1;}
-          pose(0,h,.419,h*Math.PI/.368,true,-.39*fit);
+          pose(0,h,.419,h,true);
+          foot.visible=h<.85;foot.scale.setScalar(1-smooth(0,.85,h));
           flakes.forEach(([x,y,z],i)=>{
             const rise=(y*16+16-(t*(.47+.52*z)+h)%16)%16;
             crystal.position.set(x*12-6+.49*Math.sin(t*.84+y*12),rise-6.5,z*8-4);
@@ -6269,15 +6446,18 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
           lights.visible=wifi.visible=win&&out>.62;
           video.visible=win&&out>.46;
           video.position.set(3.86,15.33,-.58);video.scale.setScalar(.001+smooth(.46,1.18,out)*.77);video.rotation.y=-.206;
-          gran.head.rotation.z=.117*Math.sin(t*4.51);
+          gran.head.rotation.z=.092*Math.sin(t*4.51);
+          gran.head.rotation.x=.088*Math.sin(t*6.62);
+          gran.emote(t,.026,.89+.222*Math.sin(t*8.6),.07,1);
+          latch.material=fit>.81?lime:amber;
           const install=fit>0||win;
           const raised=smooth(0,.84,fit);
           dish.visible=install;dish.position.set(1.711+.214*(1-raised),15.68-2.33*(1-raised),.18+.63*(1-raised));
-          dish.scale.setScalar(.72+.28*smooth(0,.25,fit));
+          dish.scale.setScalar(smooth(0,.16,fit)*(.72+.28*smooth(0,.25,fit)));
           dish.rotation.set(-.32*raised,1.27-.71*smooth(.37,1,fit),.21*(1-fit));
-          const sway=motion.matches?0:.014*Math.sin(h*Math.PI/.368);
-          follow(-1.47+2.33*r+.69*victory,1.07+h+.895*r+sway,4.21+1.11*r+.52*victory,
-            .26+.68*r+1.34*victory,1.75+h-.15*r,-.2-.36*victory,50,.79+.16*r+.22*victory);
+          const sway=motion.matches?0:.014*Math.sin(h*Math.PI/.736)*locomotion.speed;
+          follow(-2.29+3.15*r+.69*victory,1.18+h+.785*r+sway,4.08+1.24*r+.52*victory,
+            .17+.77*r+1.34*victory,1.41+h+.19*r,-.2-.36*victory,50,.79+.16*r+.22*victory);
         };
       }
       if(kind==='camera'){
@@ -6349,12 +6529,16 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         bar(sea,0,-2.42,1,88,.16,73);
         for(let i=0;i<245;i++)bar(i%3?stationBlue:steel,rand()*46-23,-2.33,rand()*29-20,rand()*1.34+.32,.012,.012+rand()*.09);
         const ground=at(actors,0,0,0);shade(ground,0,.027,0,2.1,1.43);
+        const wings=[];
         const pigeon=at(actors,0,4.341,.57),neck=at(pigeon,0,.18,.11),wing=std('#495872',.52,.31),sheen=std('#266c6c',.31,.53);
         mesh(globe,wing,0,.144,0,.108,.108,.192,pigeon).rotation.x=-.28;
         mesh(bead,sheen,0,.028,0,.067,.102,.076,neck);ball(stationBlue,0,.113,.013,.078,neck);
         for(let s of [-1,1]){
-          mesh(bead,steel,s*.092,.136,-.029,.037,.069,.139,pigeon).rotation.x=-.13;
-          for(let j=0;j<2;j++)bar(graphite,s*.122,.135,-.037-j*.037,.011,.117,.017,pigeon).rotation.x=-.61;
+          const joint=at(pigeon,s*.077,.151,.059);
+          wings.push([joint,s]);
+          mesh(bead,steel,s*.017,-.015,-.088,.037,.069,.139,joint).rotation.x=-.13;
+          for(let j=0;j<2;j++)bar(graphite,s*.045,-.016,-.096-j*.037,.011,.117,.017,joint).rotation.x=-.61;
+          for(let j=0;j<4;j++)pod(wing,s*(.008+j*.007),-.036+j*.018,-.216,.022,.03,.137,joint).rotation.x=-.19;
           ball(gold,s*.067,.133,.046,.014,neck);ball(night,s*.074,.135,.051,.009,neck);
           strut(pigeon,[s*.037,.091,.063],[s*.041,0,.043],.008,red);
           for(let k=-1;k<=1;k++)strut(pigeon,[s*.041,0,.043],[s*.041+k*.024,0,.1],.004,paint);
@@ -6368,22 +6552,32 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         pole(pigeon,gold,-.042,.043,.06,.023,.03);
         let zoom=0,fromZoom=0,zoomStart=0,zoomTarget=0;
         animate=(t,a,out,win,now)=>{
-          const d=job.distance,z=15.8-12*d;
+          const d=locomotion.distance,z=15.8-12*d;
           traffic.forEach((car,i)=>car.position.x=((t*(5.31+i*.29)+18*i+9)%58)-29);
-          ground.position.set(-.27,0,z);pose(-.27,0,z,d*12*Math.PI/.83,false,.04);
+          ground.position.set(-.27,0,z);
+          const raise=smooth(.87,1,d);
+          pose(-.27,0,z,d*12,false,-.08*raise,raise);
           const k=job.step===2?1:0;
           if(k!==zoomTarget){zoomTarget=k;zoomStart=job.changed;fromZoom=zoom}
           zoom=motion.matches?k:lerp(fromZoom,k,smooth(0,k?560:420,now-zoomStart));
           const x=.38;
           const birdHop=win?smooth(.04,.53,out):0;
-          pigeon.position.set(1.62-.84*birdHop,4.357+.13*Math.sin(birdHop*Math.PI),.493);
+          const flap=Math.sin(birdHop*Math.PI);
+          for(const [joint,s] of wings){
+            joint.rotation.y=-s*flap*1.44;
+            joint.rotation.x=flap*(.8+.93*Math.cos(out*35));
+          }
+          neck.rotation.y=.63*Math.sin(t*1.38)-.61*flap;
+          neck.position.z=.11+.036*Math.pow(Math.max(0,Math.sin(3.81*t)),5);
+          pigeon.position.set(1.62-.84*birdHop,4.357+.278*flap,.493);
           pigeon.rotation.y=-.92+.17*Math.sin(t*3);
           pigeon.scale.setScalar(1.24+.12*birdHop);neck.rotation.x=.23*Math.sin(t*3.83);
           trace.visible=win;trace.scale.setScalar(.01+.99*smooth(.035,.44,out));
           trace.scale.y*=.73;
-          const shift=motion.matches?0:Math.sin(12*d*Math.PI/.83)*.017;
-          follow(lerp(.69,.48,zoom),lerp(1.48+shift,3.42,zoom),lerp(z+3.38,3.823,zoom),
-            lerp(0,x,zoom),lerp(2.27+d*.985,5.05,zoom),lerp(z-3.28,.287,zoom),lerp(54,33,zoom),.95);
+          const shift=motion.matches?0:Math.sin(12*d*Math.PI/.895)*.013*locomotion.speed;
+          const run=motion.matches?0:Math.sin(d*Math.PI);
+          follow(lerp(.69+.42*run,.48,zoom),lerp(1.48+shift,3.42,zoom),lerp(z+3.71+.61*run,3.823,zoom),
+            lerp(0,x,zoom),lerp(1.99+d*.81-.63*run,5.05,zoom),lerp(z-3.28,.287,zoom),lerp(54,33,zoom),.95);
         };
       }
       if(kind==='dip'){
@@ -6767,6 +6961,9 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         bar(night,0,1.065,.801,2.36,.176,.062,box);
         sign(box,0,-.18,.781,2.91,.64,'BALLOTS  /  07','#eefafe','#163258');
         const status=bar(lime,0,1.066,.839,2.23,.018,.016,box);
+        const ballot=group(actors);
+        bar(cream,0,0,0,.467,.368,.009,ballot);
+        for(let j=0;j<3;j++)bar(indigo,0,.062-j*.057,.007,j===2?.12:.29,.018,.004,ballot);
         const result=at(actors,0,.87,1.722);
         const tally=canvasPanel(result,0,0,0,4.87,2.08,(c,w,h)=>{
           c.fillStyle='#101c33';c.fillRect(0,0,w,h);type(c,'BILL 404    /    FINAL COUNT',w/2,h*.22,36,'#fff');
@@ -6777,12 +6974,21 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         },896);
         let painted=false;
         animate=(t,a,out,win,now)=>{
-          const d=job.distance,z=8.48-6*d,close=job.step?travelTime(now,530):0;
-          voterShadow.position.set(-.49-.81*close,-1.9,z);
-          pose(-.49-.81*close,-1.91,z,6*d*Math.PI/.83,false,.06);
+          const d=locomotion.distance,z=8.48-6*d;
+          const close=smooth(.81,1,d);
+          const cast=job.cast?travelTime(now,557):0;
+          ballot.visible=close>.03&&cast<1;
+          ballot.position.set(-.66+.22*cast,-.61+1.051*cast,z-.182-.91*cast);
+          ballot.rotation.set(-1.53*cast,0,-.186*(1-cast));
+          ballot.scale.setScalar(close*(1-smooth(.72,1,cast)));
+          const portrait=viewportWidth<viewportHeight*.76;
+          const voterX=-.49-(portrait?.23:.81)*close;
+          ballot.position.x+=portrait?.58*close:0;
+          voterShadow.position.set(voterX,-1.9,z);
+          pose(voterX,-1.91,z,6*d,false,-.23*close,close*(1-smooth(.16,.66,out)),cast);
           const reveal=win?a:0;
           follow(.46-.46*close,.11+.12*close+.68*reveal,z+3.1+close+1.56*reveal,
-            0,.06+.2*close+.745*reveal,1.1,46+.84*close,.913);
+            0,.06+(portrait?.75:.2)*close+.745*reveal,1.1,46+.84*close,.913);
           status.visible=!!job.mark;
           status.scale.x=win?2.23:1.23+Math.sin(t*4);
           result.visible=win;if(win&&!painted){tally.paint();painted=true}
@@ -6817,16 +7023,34 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         }
         const row=[red,indigo,gold].map((m,i)=>local(actors,0,0,0,m,[2,1,3][i]));
         animate=(t,a,out,win,now)=>{
-          const entry=job.step&&!motion.matches?smooth(0,.45,(now-job.changed)*.001):1;
+          const age=motion.matches?10:Math.max(0,(now-(job.checkedAt??job.began))*.001);
+          const entry=job.step?smooth(.065,.56,age):1;
+          const leaving=smooth(.026,.59,age);
+          const show=smooth(job.step?.32:.07,job.step?.67:.42,age);
           spots.forEach((light,i)=>light.material.opacity=.39+.14*Math.sin(3*t+i*3));
-          row.forEach(({a:p,head},i)=>{
-            const j=i-job.step;p.visible=j>=0;
-            p.position.set(j===0?1.68*(1-entry):j===1?1.68:-1.68,
-              (j===0?.17:-.21)+.052*Math.sin(t*2.49+i),j===0?.81-5.02*(1-entry):-3-j*1.21);
-            p.scale.setScalar(j===0?1.03:.9);
-            head.rotation.y=Math.sin(t*1.75+i)*.145;head.rotation.z=a*(win?.3:-.23);
-            p.rotation.y=j===0?-.52*(1-entry):j===1?-.52:.52;
+          row.forEach(({a:p,head,emote},i)=>{
+            const j=i-job.step,front=j===0,previous=j===-1&&!job.ending;
+            p.visible=j>=0 || (previous&&leaving<1);
+            if(!p.visible)return;
+            const side=i===2?-1:1;
+            const atDesk=front?entry:previous?1-leaving:0;
+            const away=previous?(job.turned?1:-1):side;
+            const wave=Math.sin(age*12)*Math.sin(Math.PI*leaving);
+            const tilt=previous?away*.26*Math.sin(Math.PI*leaving):0;
+            const extension=front?show*(1-a):0;
+            p.position.set(away*(previous?5.9:1.68)*(1-atDesk),
+              -.21+.38*atDesk+.052*Math.sin(t*2.49+i)+Math.abs(tilt),
+              previous?.81+(job.turned?1.5:-5.3)*leaving:lerp(i===2?-5.42:-4.21,.81,atDesk));
+            p.scale.setScalar(.9+.13*atDesk);
+            p.rotation.set(.08*(1-atDesk),previous?away*leaving*2.18:-side*.52*(1-atDesk),-tilt);
+            head.rotation.y=Math.sin(t*1.75+i)*.126+(previous&&job.turned?wave*.57:0);
+            head.rotation.x=front?(job.flipped?.133:.04)*extension:0;
+            head.rotation.z=front?a*(win?.3:-.23):.095*Math.sin(t+i);
+            const mood=previous?(job.turned?-.85:.99):front&&job.ending?(win?1:-1):.35;
+            emote(t+i,previous&&!job.turned?.95+.22*wave:.09,front&&win?.95*a:0,
+              extension*(job.flipped?.39:.97),mood,front?0:-side);
           });
+
           cut.z=.95*a;
         };
       }
@@ -6900,11 +7124,12 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         const out=job.ending?(motion.matches?3:Math.max(0,(now-job.departed)/1000)):0;
         const a=smooth(.04,1.32,out);
         const t=motion.matches?0:elapsed;
+        track(dt);
         animate(t,a,out,job.done,now);
         expressions.forEach((eyes,i)=>{
           const blink=motion.matches?0:Math.pow(Math.max(0,Math.cos(1.54*t+i*3.43+2)),325);
           eyes.scale.y=1-.85*blink;
-          eyes.position.x=.035*Math.sin(t*1.8+i);
+          eyes.position.x+=.024*Math.sin(t*1.8+i);
         });
         if(motes){
           air.forEach(([x,y,z,v],i)=>{
@@ -7278,10 +7503,16 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         const respond=smooth(.07,1.3,out);
         pip.position.set(-2.72+.77*respond,1.47+.078*Math.sin(t*2.21)-.23*respond,-.25+1.87*respond);
         pip.rotation.y=Math.atan2(lens.position.x-pip.position.x,lens.position.z-pip.position.z)-.16*(1-respond);
+        // Pip watches the jet and leans away as it passes the rear window.
+        const sprayFocus=motion.matches||job.ending?0:splash;
+        const flinch=sprayFocus*(1-smooth(.12,.43,job.aim.x));
+        pip.rotation.z=-.16*flinch;
+        head.rotation.x=job.ending?.055*wave:.16+sprayFocus*(job.aim.y-.5)*.83;
         head.rotation.z=job.ending?(good?.13*wave:-.22+.055*wave):.066*Math.sin(t*1.39);
-        head.rotation.y=job.ending&&!good?.31*Math.sin(out*9)*Math.sin(Math.PI*smooth(.34,1.8,out)):0;
-        leftArm.rotation.z=-.24-respond*(good?.47:1.01);
-        rightArm.rotation.z=.34+respond*(good?1.82+.33*wave:1.26+.11*wave);
+        head.rotation.y=job.ending&&!good?.31*Math.sin(out*9)*Math.sin(Math.PI*smooth(.34,1.8,out)):sprayFocus*(job.aim.x-.5)*.91;
+        leftArm.rotation.z=-.24-respond*(good?.47:1.01)-flinch*1.44;
+        leftArm.rotation.x=-.43*flinch;
+        rightArm.rotation.z=.34+respond*(good?1.82+.33*wave:1.26+.11*wave)+.22*sprayFocus;
         token.visible=good&&respond>.38;token.rotation.z=-rightArm.rotation.z;
         if(expression!==(job.ending||'waiting'))drawFace(job.ending||'waiting');
         shuttle.position.set(-18+((t*1.86+10)%30),3.8+.12*Math.sin(t),-12);
@@ -8018,6 +8249,118 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       zoom(factor){zoom=clamp(zoom*factor,.78,1.17);},key:mission.key};
   }
 
+  // Prepare just the destination. One idle slice per frame leaves room for steering
+  // and dissolves. The small first draw uploads buffers without touching the view.
+  let staging=null;
+  const rehearsal=new T.WebGLRenderTarget(32,32,{type:targetType});
+  function cancelStaging(){
+    const old=staging;
+    staging=null;
+    delete canvas.dataset.prepared;
+    old?.site?.dispose();
+  }
+  function preparedVisit(m){
+    return staging?.site?.key===m.key?staging.visit:undefined;
+  }
+  function stageDestination(index){
+    const stop=stops[index],m=stop?.id?missionFor(stop,variantFor(stop)):null;
+    if(m && staging?.key===m.key)return;
+    cancelStaging();
+    if(!running||!m||(!activities.includes(m.activity)&&m.activity!=='wash'))return;
+    const pending=staging={key:m.key,visit:null,site:null};
+    const valid=()=>staging===pending && running && !gl.getContext().isContextLost();
+    function schedule(task){
+      requestAnimationFrame(()=>{
+        if(!valid())return;
+        const run=()=>{
+          if(!valid())return;
+          try{task()}catch(error){
+            cancelStaging();
+            console.warn('Destination will load on arrival.',error);
+          }
+        };
+        if(window.requestIdleCallback)window.requestIdleCallback(run,{timeout:110});
+        else setTimeout(run,0);
+      });
+    }
+    function prime(){
+      const stage=pending.site,now=performance.now();
+      pending.visit.began=pending.visit.changed=now;
+      stage.update(elapsed,now);
+      // Upload the vista and surface maps separately. Group the geometry by
+      // program so a cold GPU doesn't have to link everything in one frame.
+      const maps=new Set(),batches=new Map();
+      stage.set.traverseVisible(o=>{
+        const mat=o.material;
+        if(!mat)return;
+        for(const tex of [mat.map,mat.bumpMap,mat.roughnessMap,mat.uniforms?.photo?.value]){
+          if(tex?.image)maps.add(tex);
+        }
+        const k=mat.type+(o.isInstancedMesh?'i':'')+(mat.map?'m':'')+(mat.bumpMap?'b':'');
+        if(!batches.has(k))batches.set(k,[]);
+        batches.get(k).push(o);
+      });
+      const images=[...maps],groups=[...batches.values()];
+      // Direct orbit links have never used the composite target before.
+      if(!motion.matches && lastStill<0 && hasFrame){
+        const saved=gl.getRenderTarget();
+        try{
+          gl.setRenderTarget(reserveStill(0));
+          gl.render(screen,screenCamera);
+        }finally{gl.setRenderTarget(saved)}
+      }
+      function upload(){
+        const start=performance.now();
+        while(images.length && performance.now()-start<3)gl.initTexture(images.shift());
+        schedule(images.length?upload:draw);
+      }
+      function draw(){
+        groups.shift();
+        const saved=gl.getRenderTarget(),shadows=gl.shadowMap.autoUpdate;
+        const hidden=groups.flat();
+        for(const o of hidden)o.visible=false;
+        try{
+          gl.setRenderTarget(rehearsal);
+          if(groups.length)gl.shadowMap.autoUpdate=false;
+          gl.render(stage.set,stage.lens);
+        }finally{
+          gl.shadowMap.autoUpdate=shadows;
+          gl.setRenderTarget(saved);
+          for(const o of hidden)o.visible=true;
+        }
+        if(groups.length)schedule(draw);
+        else canvas.dataset.prepared=m.key;
+      }
+      schedule(upload);
+    }
+    function build(){
+      pending.site=makeLandingSite(m,pending.visit);
+      schedule(compile);
+    }
+    function compile(){
+      const stage=pending.site;
+      if(!gl.compileAsync){schedule(prime);return}
+      const saved=gl.getRenderTarget();
+      try{
+        gl.setRenderTarget(rehearsal);
+        gl.compileAsync(stage.set,stage.lens).then(()=>schedule(prime),()=>schedule(prime));
+      }finally{gl.setRenderTarget(saved)}
+    }
+    const work=m.activity==='wash'?prepareWash(m):null;
+    function prepare(){
+      if(work){
+        const start=performance.now();
+        do{
+          const piece=work.next();
+          if(piece.done){pending.visit=piece.value;break}
+        }while(performance.now()-start<3);
+        if(!pending.visit){schedule(prepare);return}
+      }else pending.visit=newVisit(m);
+      schedule(build);
+    }
+    setTimeout(()=>schedule(prepare),activeView==='flight'?650:60);
+  }
+
   function setSceneView(next) {
     invalidate();
     const last=activeView;
@@ -8037,10 +8380,16 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     flightKeys.clear();
     if(next==='surface'){
       cockpitVisible=false;
+      if(staging?.site && staging.visit===(episode||wash) && staging.site.key===currentMission?.key){
+        site=staging.site;
+        staging.site=null;
+      }
+      cancelStaging();
       if(running && !site)try{site=makeLandingSite(currentMission);}catch(error){console.warn('Survey scene unavailable.',error);}
       document.body.classList.toggle('surface-text-mode',!site);
       return;
     }
+    stageDestination(next==='flight'?targetStop:next==='bridge'?sceneConfig.selected:-1);
     if (next==='bridge') {
       if(last==='surface')stateStarted-=750;
       preparePlanet(sceneConfig.selected);
@@ -8278,7 +8627,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     else setTimeout(prepare,80);
   }
   function invalidate(){paintsDue=2;}
-  for(const type of ['click','change','wheel','keydown','pointerdown','pointerup','hashchange']){
+  for(const type of ['click','change','wheel','keydown','keyup','pointerdown','pointerup','pointercancel','hashchange']){
     window.addEventListener(type,invalidate,{passive:true,capture:true});
   }
   motion.addEventListener('change',invalidate);
@@ -8449,7 +8798,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   });
   canvas.addEventListener('webglcontextlost',event => {
     event.preventDefault();
-    programsPending.clear();running=false;hasFrame=false;beginCut(0,0);post.uniforms.dissolve.value=0;
+    cancelStaging();programsPending.clear();running=false;hasFrame=false;beginCut(0,0);post.uniforms.dissolve.value=0;
     if (scene) scene.available = false;
     showFallback();
   });
@@ -8468,7 +8817,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   palette();
   setSceneView(view);
   requestAnimationFrame(render);
-  return { available:true,bankTo,faceForward,previewChart,placeChart,chartTransition,samplePhoto:()=>site?.capture(),surfaceAction:(i,n)=>site?.action(i,n),surfaceOverview:n=>site?.overview(n),setView:setSceneView, resize, palette, zoom, reset };
+  return { available:true,preparedVisit,bankTo,faceForward,previewChart,placeChart,chartTransition,samplePhoto:()=>site?.capture(),surfaceAction:(i,n)=>site?.action(i,n),surfaceOverview:n=>site?.overview(n),setView:setSceneView, resize, palette, zoom, reset };
 }
 
 function showFallback(show = true) {

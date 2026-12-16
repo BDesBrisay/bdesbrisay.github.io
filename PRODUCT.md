@@ -72,6 +72,8 @@ _Slow._
 - the mobile route contains the four projects with mobile experience
 - Ready.net previews the subscriber portal and opens a shareable chart selection
 - the bridge opens at the second mobile project with the full résumé available
+- the tower is ready while the reader is still on the bridge
+- beaming down starts at ground level and releases the prepared scene
 - the climb stops at the mast and requires a separate installation
 - the dish starts the family call with direct access to the next mobile project
 - dismissing another course keeps the chosen field note and the original route

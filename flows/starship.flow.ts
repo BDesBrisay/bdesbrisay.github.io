@@ -37,9 +37,22 @@ export default defineFlow({
     });
     await page.getByRole("button", { name: "Back to brief" }).click();
     await page.getByRole("button", { name: "Developer tools" }).click();
+    const canvas = page.locator("#viewport canvas");
+    await check("the tower is ready while the reader is still on the bridge", async () => {
+      await expect(canvas).toHaveAttribute("data-prepared", /^ready:main:/, {timeout: 10000});
+      await expect(canvas).toHaveAttribute("data-camera", "bridge");
+      await expect(page.locator("#assignment")).toBeHidden();
+      await expect(page.getByRole("button", { name: "Climb the tower" })).toBeInViewport();
+    });
     await page.getByRole("button", { name: "Climb the tower" }).click();
     const climb = page.getByRole("button", { name: "Climb", exact: true });
     const install = page.getByRole("button", { name: "Install", exact: true });
+    await check("beaming down starts at ground level and releases the prepared scene", async () => {
+      await expect(canvas).toHaveAttribute("data-camera", "surface");
+      await expect(canvas).not.toHaveAttribute("data-prepared", /.+/);
+      await expect(page.locator("#job-tag")).toContainText("0 m / 14 m");
+      await expect(page.getByRole("button", {name: "Descend"})).toBeDisabled();
+    });
     await climb.focus({timeout: 5000});
     await page.keyboard.down("Space");
     await expect(install).toBeVisible({timeout: 9000});
