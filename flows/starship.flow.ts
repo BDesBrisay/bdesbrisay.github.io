@@ -29,9 +29,10 @@ export default defineFlow({
       await expect(page.getByRole("button", {name:"Star chart"})).toBeVisible();
     });
     await page.getByRole("button", { name: "Enter the bridge" }).click();
-    await check("boarding brings up the first job and leaves Ship view in the header", async () => {
+    await check("boarding offers the next planet and leaves Ship view in the header", async () => {
       await expect(page).toHaveURL(/#orbit=bio$/);
-      await expect(page.locator("#next-stop")).toHaveAccessibleName("First job, Fulcrum");
+      await expect(page.locator("#next-stop")).toHaveAccessibleName("Next planet, Fulcrum");
+      await expect(page.locator("#next-name")).toHaveText("Next planet / Fulcrum");
       await expect(page.locator("header #back")).toHaveAccessibleName("Ship view");
       await expect(page.getByRole("button", { name: "Enter the bridge" })).toHaveCount(0);
     });

@@ -65,10 +65,7 @@
     border: 1px solid #e5c4ff4d; border-radius: 50%; color: var(--accent);
     background: #191129cc; box-shadow: inset 0 0 14px #ab73ff20;
   }
-  .insignia::before {
-    content: ""; width: 20px; height: 24px; background: currentColor;
-    clip-path: polygon(56% 4%, 93% 91%, 65% 76%, 49% 56%, 41% 72%, 7% 94%);
-  }
+  .insignia svg { display: block; width: 75%; height: 75%; fill: currentColor; }
   .brand strong { display: block; font-size: .89rem; font-weight: 700; }
   .brand small, .eyebrow, .caption, .pill, .instrument {
     font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase; font-size: .72rem;
@@ -1507,6 +1504,11 @@ body #flight-deck{display:grid;grid-template-columns:auto auto 1fr auto;gap:10px
 body #flight-deck #open-chart{gap:8px;font-size:16px;background:#100b1cf2;padding:0 17px}
 body #flight-deck .route-actions{grid-column:4;gap:5px}
 body #flight-deck .route-actions #next-stop{background:var(--lc-cyan)}
+#next-short small{display:block;font:inherit;font-size:12px;letter-spacing:.07em;margin-bottom:2px}
+@media(max-width:370px){
+ body[data-view=bridge] #flight-deck #previous-stop[hidden]+#next-stop .hi{display:none}
+ body[data-view=bridge] #flight-deck #previous-stop[hidden]+#next-stop #next-short{font-size:14px}
+}
 body #flight-deck .route-actions #previous-stop[hidden]+#next-stop{border-radius:30px;background:var(--lc-amber)}
 body #flight-deck :is(#previous-stop,#next-stop){min-width:var(--cap);padding:0 clamp(14px,1.55vw,25px)}
 body #flight-deck #beam-down{
@@ -1740,7 +1742,10 @@ html[data-boarding] :is(#intro,#mission-screen,.bar,#flight-deck){visibility:hid
 #mission-screen.home-view #stop-reading .stop-links a:first-child{border-radius:24px 4px 4px 24px;padding-left:20px}
 #mission-screen.home-view #stop-reading .stop-links a:last-child{border-radius:4px 24px 24px 4px;padding-right:20px}
 #mission-screen.home-view #stop-reading .stop-links a:hover{filter:brightness(1.32)}
-@media(max-width:1250px),(max-height:550px){
+@media(max-width:1370px),(max-height:750px){
+ #mission-screen.home-view #stop-reading .record-lead{line-height:1.4;margin-bottom:.45em}
+ #mission-screen.home-view #stop-reading .map-credit{margin-top:5px}
+ #mission-screen.home-view #flight-log #stop-reading{padding-bottom:8px}
  #mission-screen.home-view #stop-reading .stop-links{margin-block:8px;gap:3px;width:100%;max-width:410px}
  #mission-screen.home-view #stop-reading .stop-links a:after{display:none}
  #mission-screen.home-view #stop-reading .stop-links a:nth-child(n){flex:1 1 auto;padding:8px 4px;min-height:40px;font-size:clamp(13px,3.6vw,16px);letter-spacing:.015em}
@@ -1777,7 +1782,11 @@ body[data-view=intro] #stop-reading #stop-dates {margin:clamp(10px,1.9vh,20px) 0
 }
 @media(max-aspect-ratio:94/100){
   body[data-view=intro] .veil {background:linear-gradient(0deg,#070511 0%,#070511f9 44%,#070511bd 56%,transparent 68%)}
-  body[data-view=intro] #mission-screen {inset:41dvh 0 calc(var(--base) + var(--cap) + 9px);margin-inline:auto;width:min(92vw,560px)!important}
+  /* Reserve room for the bio and links while leaving the ship in view on short phones. */
+  body[data-view=intro] #mission-screen {
+    inset:clamp(36dvh, 100dvh - 522px, 41dvh) 0 calc(var(--base) + var(--cap) + 9px);
+    margin-inline:auto;width:min(92vw,560px)!important
+  }
   body[data-view=intro] #stop-reading .record-heading {margin:0 0 10px}
   body[data-view=intro] #stop-reading #stop-dates {margin:8px 0}
   body[data-view=intro] #stop-reading #stop-title {font-size:clamp(25px,7.6vw,44px)}
@@ -1821,6 +1830,8 @@ body[data-view=bridge][data-turned] #mission-screen,body[data-turned] .scan-aper
   body #mission-screen.home-view #stop-reading .stop-links a:nth-child(n){font-size:clamp(12px,3.6vw,15px);padding-inline:4px;letter-spacing:.005em}
 }
 @media(max-width:560px){
+  body[data-view=bridge] #mission-screen.home-view #stop-body{display:flex;flex-direction:column}
+  body[data-view=bridge] #mission-screen.home-view #stop-reading .stop-links{order:-1;margin:0 0 10px}
   body[data-view=bridge] .bar .brand>span:last-child{display:none}
   body[data-view=bridge] .bar .brand{padding:4px 5px;border-radius:25px}
   body[data-view=intro] #stop-reading{padding-block:2px}
@@ -1869,7 +1880,11 @@ body[data-view=bridge][data-turned] #mission-screen,body[data-turned] .scan-aper
 </dialog><header class="bar">
 <button id="tracker" type="button" aria-haspopup="dialog" aria-controls="locker" hidden></button>
   <a class="brand" href="./" data-portfolio-link aria-label="Bryce DesBrisay, portfolio home">
-    <span class="insignia" aria-hidden="true"></span>
+    <span class="insignia" aria-hidden="true">
+      <svg viewBox="0 0 100 100" focusable="false">
+        <path d="M49 2C33 24 18 57 12 92C30 72 48 55 59 55C69 55 79 65 90 79C81 46 66 19 49 2Z"/>
+      </svg>
+    </span>
     <span><strong>USS Enterprise</strong><small>NCC-1701-D</small></span>
   </a>
   <div class="toolbar">
@@ -3634,9 +3649,17 @@ function updateRoute(index,traveling) {
   $('previous-stop').disabled=traveling || index===0;
   $('next-stop').disabled=traveling;
   const next=stops[adjacentStop(index,1)];
-  $('next-short').textContent=next?(index?'Next':'First job'):'Finish tour';
-  $('next-name').textContent=next?(index?'Next · ':'First job · ')+next.title:'Finish tour';
-  $('next-stop').setAttribute('aria-label',next?(index?'Next project, ':'First job, ')+next.title:'Finish tour');
+  if(!index && next){
+    const caption=document.createElement('small');
+    caption.textContent='Next planet';
+    $('next-short').replaceChildren(caption,next.title);
+    $('next-name').textContent='Next planet / '+next.title;
+    $('next-stop').setAttribute('aria-label','Next planet, '+next.title);
+  }else{
+    $('next-short').textContent=next?'Next':'Finish tour';
+    $('next-name').textContent=next?'Next · '+next.title:'Finish tour';
+    $('next-stop').setAttribute('aria-label',next?'Next project, '+next.title:'Finish tour');
+  }
 }
 
 function setView(next) {

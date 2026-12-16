@@ -2,7 +2,7 @@ import { defineFlow, expect } from "builtwright";
 
 export default defineFlow({
   title: "Visit Homeworld from outside the ship",
-  description: "Swivel from the forward console to the command seats, return to the ship, board again to start the first job and revisit a job from the same log on a phone.",
+  description: "Swivel from the forward console to the command seats, return to the ship, board again to visit the next planet and revisit a job from the same log on a phone.",
   slow: true,
   run: async ({ page, check }) => {
     const faults: string[] = [];
@@ -20,6 +20,11 @@ export default defineFlow({
     await check("Homeworld shows the short bio in one paragraph", async () => {
       await expect(paragraph).toHaveCount(1);
       await expect(paragraph).toHaveText(homeBio);
+    });
+    const emblem = page.locator(".brand .insignia svg");
+    await check("the ship insignia is visible in the header", async () => {
+      await expect(emblem).toBeInViewport({ ratio: 1 });
+      await expect(emblem.locator("path")).toBeVisible();
     });
     const screen = page.locator("#mission-screen");
     const scene = page.locator("#viewport canvas");
@@ -52,6 +57,7 @@ export default defineFlow({
     await check("dragging turns the chair and Face forward restores the reading position", async () => {
       await expect(scene).toHaveAttribute("data-camera", "bridge");
       await expect(swivel).toHaveAccessibleName("Look around");
+      await expect(emblem).toBeInViewport({ ratio: 1 });
       await expect(paragraph).toHaveText(homeBio);
       await expect(screen).toBeVisible();
       const before = await screen.boundingBox();
@@ -88,10 +94,10 @@ export default defineFlow({
       await expect(screen).toBeVisible();
     });
     await board.click();
-    await check("boarding stops at Homeworld until First job starts the flight", async () => {
+    await check("boarding stops at Homeworld until Next planet starts the flight", async () => {
       await expect(page).toHaveURL(/#orbit=bio$/);
       await expect(tracker).toHaveAccessibleName(/0 of 12 visited/);
-      await page.getByRole("button", { name: "First job, Fulcrum" }).click();
+      await page.getByRole("button", { name: "Next planet, Fulcrum" }).click();
       await expect(page.locator("#stop-title")).toHaveText("Fulcrum");
       await expect(page.locator("#beam-down")).toBeInViewport();
       await expect(tracker).toHaveAccessibleName(/1 of 12 visited/);
@@ -102,6 +108,8 @@ export default defineFlow({
     await check("both experience counts advance with the calendar on mobile", async () => {
       await expect(paragraph).toContainText("about 16 years ago");
       await expect(paragraph).toContainText("the last 11 building software professionally");
+      await expect(screen.locator(".map-credit")).toBeInViewport({ ratio: 1 });
+      await expect(emblem).toBeInViewport({ ratio: 1 });
     });
     await check("a phone can resume the last job or board the bridge at Homeworld", async () => {
       await expect(page.locator("#back")).toHaveAccessibleName("Bridge view");
@@ -120,7 +128,7 @@ export default defineFlow({
       await swivel.click();
       await expect(screen).toBeVisible();
       await expect(page).toHaveURL(/#orbit=bio$/);
-      await expect(page.locator("#next-stop")).toHaveAccessibleName("First job, Fulcrum");
+      await expect(page.locator("#next-stop")).toHaveAccessibleName("Next planet, Fulcrum");
       expect(await links()).toEqual(contacts);
     });
     await check("closing a shared chart restores the open view or gives a new visitor the selected course", async () => {
@@ -137,6 +145,7 @@ export default defineFlow({
       await expect(tracker).toBeInViewport();
       await board.click();
       await expect(page).toHaveURL(/#orbit=bio&course=mobile$/);
+      await expect(page.locator("#next-stop")).toHaveAccessibleName("Next planet, InspectMind.AI");
       expect(faults).toEqual([]);
     });
   },
