@@ -1,6 +1,6 @@
 # The Atlas Expedition
 
-The tour opens on **Homeworld** in [**Ship view**](../starship.html#ship) above Earth. **Boring Resume** opens the printable résumé alongside links to GitHub, LinkedIn and email. Choose **Enter the bridge** in the lower right to take a seat at the forward console. Once aboard, the same button becomes **First job** and starts the selected course.
+The tour opens on **Homeworld** in [**Ship view**](../starship.html#ship) above Earth. The bio counts professional experience from 2016 and learning from 2011. **Boring Resume** opens the printable résumé alongside links to GitHub, LinkedIn and email. Choose **Enter the bridge** in the lower right to take a seat at the forward console. Once aboard, the same button becomes **First job** and starts the selected course.
 
 Outside, drag or use the arrow keys to orbit the ship. Pinch, scroll or press + and − to zoom. **Reset view** in Settings restores the original angle.
 

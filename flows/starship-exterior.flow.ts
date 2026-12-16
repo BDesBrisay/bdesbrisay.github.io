@@ -12,7 +12,15 @@ export default defineFlow({
     });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width: 1280, height: 800 });
+    await page.clock.setFixedTime(new Date("2026-07-01T12:00:00Z"));
     await page.goto("/starship.html");
+    const paragraph = page.locator("#stop-body p");
+    const homeBio = "I started coding in fifth grade, about 15 years ago, and have spent the last 10 building software professionally. " +
+      "I specialize in building startups from the ground up, handling everything from graphic and product design to full-stack web and mobile development.";
+    await check("Homeworld shows the short bio in one paragraph", async () => {
+      await expect(paragraph).toHaveCount(1);
+      await expect(paragraph).toHaveText(homeBio);
+    });
     const screen = page.locator("#mission-screen");
     const scene = page.locator("#viewport canvas");
     const tracker = page.locator("#flight-deck #tracker");
@@ -44,6 +52,7 @@ export default defineFlow({
     await check("dragging turns the chair and Face forward restores the reading position", async () => {
       await expect(scene).toHaveAttribute("data-camera", "bridge");
       await expect(swivel).toHaveAccessibleName("Look around");
+      await expect(paragraph).toHaveText(homeBio);
       await expect(screen).toBeVisible();
       const before = await screen.boundingBox();
       const front = await scene.screenshot();
@@ -88,7 +97,12 @@ export default defineFlow({
       await expect(tracker).toHaveAccessibleName(/1 of 12 visited/);
     });
     await page.setViewportSize({ width: 375, height: 812 });
+    await page.clock.setFixedTime(new Date("2027-07-01T12:00:00Z"));
     await page.goto("/starship.html#ship");
+    await check("both experience counts advance with the calendar on mobile", async () => {
+      await expect(paragraph).toContainText("about 16 years ago");
+      await expect(paragraph).toContainText("the last 11 building software professionally");
+    });
     await check("a phone can resume the last job or board the bridge at Homeworld", async () => {
       await expect(page.locator("#back")).toHaveAccessibleName("Bridge view");
       await expect(board).toBeInViewport({ ratio: 1 });

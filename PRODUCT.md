@@ -16,7 +16,7 @@ Visitors only. No accounts.
 
 ## Architecture
 
-Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the page, styles and particle canvas script inline; content comes from `PROFILE.js` and `PROJECTS.js`. `projects/` is a separate static page. The standalone `starship.html` résumé reads the same projects and adds field notes from `starship/missions.json`. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a chronological Jobs log with Homeworld, all twelve projects and separate visit and completion marks. Homeworld opens in Ship view (`#ship`) above Earth. The lower-right **Enter the bridge** button opens the Homeworld console (`#orbit=bio`) with the same bio, links, Jobs log and course. It changes to **First job** once aboard. The bridge lets visitors swivel to see the command seats and tactical rail, then face forward without losing their place in an entry. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
+Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the page, styles and particle canvas script inline; content comes from `PROFILE.js` and `PROJECTS.js`. `projects/` is a separate static page. The standalone `starship.html` résumé reads the same projects and adds field notes from `starship/missions.json`. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a chronological Jobs log with Homeworld, all twelve projects and separate visit and completion marks. Homeworld opens in Ship view (`#ship`) above Earth. The lower-right **Enter the bridge** button opens the Homeworld console (`#orbit=bio`) with the same bio, links, Jobs log and course. It changes to **First job** once aboard. Both views show a single bio paragraph with year counts based on 2011 and 2016. The bridge lets visitors swivel to see the command seats and tactical rail, then face forward without losing their place in an entry. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
 
 ## Run it locally
 
@@ -89,10 +89,12 @@ Swivel from the forward console to the command seats, return to the ship, board 
 
 _Slow._
 
+- Homeworld shows the short bio in one paragraph
 - Enter the bridge is the bottom-right action outside the scrolling bio
 - dragging turns the chair and Face forward restores the reading position
 - Ship view keeps the badge, Homeworld bio, links, log and chart
 - boarding stops at Homeworld until First job starts the flight
+- both experience counts advance with the calendar on mobile
 - a phone can resume the last job or board the bridge at Homeworld
 - closing a shared chart restores the open view or gives a new visitor the selected course
 

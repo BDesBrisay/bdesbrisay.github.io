@@ -1729,7 +1729,10 @@ html[data-boarding] :is(#intro,#mission-screen,.bar,#flight-deck){visibility:hid
  :root[data-hud] #wrap-actions #again .bcopy{display:flex}
 }
 
-#mission-screen.home-view #stop-reading .record-lead{max-width:54ch}
+#mission-screen.home-view #stop-reading .record-lead{
+  max-width:none;color:#f3eff5;line-height:1.47;text-shadow:0 1px 4px #070410
+}
+#mission-screen.home-view .record-lead b{color:var(--lc-amber);font-weight:650}
 #mission-screen.home-view #stop-reading .stop-links{display:flex;flex-wrap:wrap;gap:4px;margin-block:17px 6px}
 #mission-screen.home-view #stop-reading .stop-links a{
  color:#e1ceff;text-decoration:none;justify-content:center;border-radius:4px;
@@ -2093,8 +2096,8 @@ const profile = {
   position: 'Full-stack developer & designer',
   dates: 'Remote · San Francisco Bay Area',
   image: './images/bryceProfile3.jpg',
-  description: 'I’ve worked with startups to build products from the ground up, from UI/UX and visual design to frontend interfaces and APIs. I typically build with React, React Native, and Node.js.',
-  story: 'I first learned to code in fifth grade and have worked on side projects and startups ever since. I’ve been building for the web professionally since 2016.',
+  experienceStartYear: 2016,
+  learningStartYear: 2011,
   links: [
     { label: 'Boring Resume', link: './simple.html' },
     { label: 'GitHub', link: 'https://github.com/BDesBrisay' },
@@ -2102,6 +2105,17 @@ const profile = {
     { label: 'Contact me', link: 'https://docs.google.com/forms/d/e/1FAIpQLSd4W-KoHfJJ1VwsNyBj380TZw-xtKdOA7IvnRpelT2bkZcOVg/viewform?usp=sf_link' }
   ]
 };
+
+function formatBio(profile) {
+  const year = new Date().getFullYear();
+  const learningYears = year - profile.learningStartYear;
+  const experienceYears = year - profile.experienceStartYear;
+  return (
+    `I started coding in fifth grade, about ${learningYears} years ago, and have spent the last ${experienceYears} building software professionally. ` +
+    "I specialize in building startups from the ground up, handling everything from " +
+    "<b>graphic and product design</b> to <b>full-stack web and mobile development</b>."
+  );
+}
 
 function plainText(html = '') {
   const template = document.createElement('template');
@@ -2194,15 +2208,14 @@ function showLog(index) {
   }
   else logo.removeAttribute('src');
   const record=bio?null:missionFor(stop,variantFor(stop));
-  const lead=bio?stop.description:'';
-  const message=createParagraph(lead,'record-lead');
+  const message=createParagraph('','record-lead');
+  if(bio)message.innerHTML=formatBio(profile);
   message.id='bridge-lead';message.setAttribute('aria-live','polite');
   message.hidden=!bio;
   content.replaceChildren(message);
   const details=document.createElement('div');
   details.id='entry-details';
-  if(bio)details.append(createParagraph(stop.story,'description'));
-  else if(stop.description){
+  if(!bio && stop.description){
     const sentences=stop.description.split(/(?<=[.!?])\s+(?=[A-Z])/);
     let paragraph='';
     for(const sentence of sentences){
@@ -2243,7 +2256,7 @@ function showLog(index) {
     const credit = document.createElement('span');
     credit.className = 'map-credit';
     credit.innerHTML = 'Earth surface and cloud imagery · <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">NASA Earth Observatory</a>';
-    content.append(details,links,credit);
+    content.append(links,credit);
   } else {
     if(!stop.description)details.prepend(createParagraph(record.lead,'description'));
     content.append(details);
