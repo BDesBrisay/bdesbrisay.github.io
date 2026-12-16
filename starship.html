@@ -3845,6 +3845,24 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   gl.shadowMap.type = T.PCFShadowMap;
   gl.toneMapping = T.NoToneMapping;
   gl.outputColorSpace = T.SRGBColorSpace;
+  // three's compileAsync throws from its timer when a material is disposed while
+  // its shader still compiles (a flight leaving the scene), and never resolves.
+  // Treat a material with no program as finished instead.
+  gl.compileAsync = function(scene, lens, target = null) {
+    const materials = gl.compile(scene, lens, target);
+    return new Promise(resolve => {
+      const poll = () => {
+        materials.forEach(m => {
+          const program = gl.properties.get(m).currentProgram;
+          if (!program || program.isReady()) materials.delete(m);
+        });
+        if (materials.size === 0) resolve(scene);
+        else setTimeout(poll, 10);
+      };
+      if (gl.extensions.has('KHR_parallel_shader_compile')) poll();
+      else setTimeout(poll, 10);
+    });
+  };
 
   const world = new T.Scene();
   const camera = new T.PerspectiveCamera(43, 1, .07, 420);
