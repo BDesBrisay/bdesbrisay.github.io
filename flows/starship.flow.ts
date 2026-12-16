@@ -9,6 +9,8 @@ export default defineFlow({
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.emulateMedia({ reducedMotion: "reduce" });
+    // The first landing should also work with the large panorama unavailable.
+    await page.route("**/starship/worlds/alpine.webp", route => route.abort());
     await page.goto("/starship.html");
     await check("the launch screen offers the guided tour and project chart", async () => {
       await expect(page.getByText("Tour my résumé", { exact: true })).toBeVisible();
@@ -42,6 +44,7 @@ export default defineFlow({
       await expect(canvas).toHaveAttribute("data-prepared", /^ready:main:/, {timeout: 10000});
       await expect(canvas).toHaveAttribute("data-camera", "bridge");
       await expect(page.locator("#assignment")).toBeHidden();
+      await expect(page.locator("#vista-alpine")).toHaveJSProperty("naturalWidth", 640);
       await expect(page.getByRole("button", { name: "Climb the tower" })).toBeInViewport();
     });
     await page.getByRole("button", { name: "Climb the tower" }).click();
