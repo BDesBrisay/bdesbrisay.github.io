@@ -1734,7 +1734,7 @@ html[data-boarding] :is(#intro,#mission-screen,.bar,#flight-deck){visibility:hid
 #mission-screen.home-view #stop-reading .stop-links a{
  color:#e1ceff;text-decoration:none;justify-content:center;border-radius:4px;
  padding:10px 15px;background:#251d39;min-height:42px;font:700 16px/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
-#mission-screen.home-view #stop-reading .stop-links a:first-child{background:var(--lc-amber);color:#190f17;border-radius:24px 4px 4px 24px;padding-left:20px}
+#mission-screen.home-view #stop-reading .stop-links a:first-child{border-radius:24px 4px 4px 24px;padding-left:20px}
 #mission-screen.home-view #stop-reading .stop-links a:last-child{border-radius:4px 24px 24px 4px;padding-right:20px}
 #mission-screen.home-view #stop-reading .stop-links a:hover{filter:brightness(1.32)}
 @media(max-width:1250px),(max-height:550px){
@@ -1753,7 +1753,6 @@ html[data-boarding] :is(#intro,#mission-screen,.bar,#flight-deck){visibility:hid
 </style>
 <style>
 /* The exterior shares the real Homeworld entry and the helm navigation. */
-body[data-view=bridge] .viewport canvas:not(.targeting){cursor:default}
 body[data-view=intro] .veil {
   background:linear-gradient(90deg,#050510ee 0%,#070617c9 25%,#07061675 40%,transparent 57%),
              linear-gradient(0deg,#05031563,transparent 30%);
@@ -1795,6 +1794,52 @@ body[data-view=intro] #stop-reading #stop-dates {margin:clamp(10px,1.9vh,20px) 0
   body[data-view=intro] #flight-log {animation:board-log .33s ease-out}
   @keyframes board-log {from{opacity:0;transform:translateY(6px)}}
 }
+#swivel:hover{filter:brightness(1.14)}
+#swivel:active{transform:scale(.97)}
+#swivel {
+  display:inline-flex;flex:none;align-items:center;justify-content:center;gap:8px;
+  height:var(--cap);padding-inline:17px;background:#120e20ee;color:#ffcb96;
+  border:1px solid #574357;border-radius:30px;
+  font:700 17px/1 var(--head);letter-spacing:.035em;text-transform:uppercase;
+  pointer-events:auto;margin-right:5px
+}
+#swivel .hi{height:23px;width:23px}
+#swivel[data-away]{color:#170d15;background:var(--lc-amber);border-color:transparent}
+#swivel[data-away] svg{transform:scaleX(-1)}
+body[data-view=bridge] .viewport canvas:not(.targeting){cursor:grab}
+body[data-view=bridge] .viewport canvas.dragging{cursor:grabbing}
+body[data-view=bridge][data-turned] #mission-screen,body[data-turned] .scan-aperture{visibility:hidden;pointer-events:none}
+@media(max-width:1150px){
+  #mission-screen.home-view #stop-reading .stop-links a:nth-child(n){padding-inline:6px;font-size:clamp(12px,1.53vw,16px);white-space:nowrap}
+  #mission-screen.home-view #stop-reading .stop-links a:after{display:none}
+}
+@media(max-width:760px){
+  #swivel{gap:5px;padding-inline:10px;font-size:15px;margin-right:0}
+  body #mission-screen.home-view #stop-reading .stop-links a:nth-child(n){font-size:clamp(12px,3.6vw,15px);padding-inline:4px;letter-spacing:.005em}
+}
+@media(max-width:560px){
+  body[data-view=bridge] .bar .brand>span:last-child{display:none}
+  body[data-view=bridge] .bar .brand{padding:4px 5px;border-radius:25px}
+  body[data-view=intro] #stop-reading{padding-block:2px}
+  body[data-view=intro] #stop-body .map-credit{margin-top:6px}
+  body[data-view=intro] #mission-screen.home-view #stop-reading .stop-links{margin-block:8px 0}
+}
+@media(max-width:370px){
+  body[data-view=intro] #flight-deck .route-actions #next-stop .hi{display:none}
+  #swivel{padding-inline:9px;font-size:14px}
+  #swivel .hi{display:none}
+  body #mission-screen.home-view #stop-reading .stop-links a:nth-child(n){font-size:12px;padding-inline:2px}
+}
+@media(max-height:810px) and (max-aspect-ratio:94/100),(max-height:540px) and (orientation:landscape) {
+  body[data-view=intro] #stop-body{display:flex;flex-direction:column}
+  body[data-view=intro] #mission-screen.home-view #stop-reading .stop-links {order:-3;margin:1px 0 0}
+  body[data-view=intro] #stop-body .map-credit{order:-2;margin:7px 0 13px}
+}
+@media(max-height:435px) and (orientation:landscape){
+  #swivel {height:40px;font-size:15px;padding-inline:10px}
+  body[data-view=intro] #stop-body .map-credit{font-size:10px}
+  body[data-view=intro] #mission-screen.home-view #stop-reading .stop-links a:nth-child(n){font-size:12px;padding-inline:2px}
+}
 </style>
 </head>
 <body data-view="intro">
@@ -1825,6 +1870,10 @@ body[data-view=intro] #stop-reading #stop-dates {margin:clamp(10px,1.9vh,20px) 0
     <span><strong>USS Enterprise</strong><small>NCC-1701-D</small></span>
   </a>
   <div class="toolbar">
+    <button id="swivel" type="button" hidden title="Drag to look around or turn to face the rear of the bridge">
+      <svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9C-1 10 0 17 11 17s14-6 6-8M7 13l4 4-4 4"/><circle cx="12" cy="6" r="2.5"/></svg>
+      <span>Look around</span>
+    </button>
     <button class="pill" id="back" type="button" hidden>Exit flight</button>
     <div class="toolbar-buttons">
       <button class="pill" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings">
@@ -1855,7 +1904,7 @@ body[data-view=intro] #stop-reading #stop-dates {margin:clamp(10px,1.9vh,20px) 0
         <div class="hud-controls"><label id="movement-label">Movement &amp; installation</label><div class="hud-movement" role="group" aria-labelledby="movement-label"><button type="button" aria-pressed="true" data-move="hold">Hold</button><button type="button" aria-pressed="false" data-move="toggle">Tap to start</button></div><small id="move-instruction">Hold to move. Release to stop.</small></div>
         <button class="pill" id="sound-toggle" type="button" aria-pressed="false">Sound off</button>
       <button class="pill" id="reset" type="button">Reset view</button>
-        <small>Drag or pinch in Ship view to orbit or zoom. In flight, drag to bank. Select a project planet on the bridge to beam down. On a landing site, tap an objective for a guided approach, drag to look, or explore the apron with WASD or a tap on the ground.</small>
+        <small>Drag or pinch in Ship view to orbit or zoom. On the bridge, drag or use the arrow keys to swivel. Choose Face forward to return to the viewscreen. In flight, drag to bank. Select a project planet on the bridge to beam down. On a landing site, tap an objective for a guided approach, drag to look, or explore the apron with WASD or a tap on the ground.</small>
         <small>Gas giant imagery adapted from the <a href="https://svs.gsfc.nasa.gov/12021/">Hubble Jupiter maps</a> by NASA’s Goddard Space Flight Center and the Space Telescope Science Institute.</small>
       </section>
     </div>
@@ -2047,7 +2096,7 @@ const profile = {
   description: 'I’ve worked with startups to build products from the ground up, from UI/UX and visual design to frontend interfaces and APIs. I typically build with React, React Native, and Node.js.',
   story: 'I first learned to code in fifth grade and have worked on side projects and startups ever since. I’ve been building for the web professionally since 2016.',
   links: [
-    { label: 'Résumé', link: './simple.html' },
+    { label: 'Boring Resume', link: './simple.html' },
     { label: 'GitHub', link: 'https://github.com/BDesBrisay' },
     { label: 'LinkedIn', link: 'https://www.linkedin.com/in/bryce-desbrisay-b36818108/' },
     { label: 'Contact me', link: 'https://docs.google.com/forms/d/e/1FAIpQLSd4W-KoHfJJ1VwsNyBj380TZw-xtKdOA7IvnRpelT2bkZcOVg/viewform?usp=sf_link' }
@@ -2450,7 +2499,7 @@ function followChart(direct){
   if(sceneConfig.selected===chartIndex){
     updateRoute(chartIndex,false);refreshTracker();
     if(view==='surface')beamUp();
-    else {scene?.chartTransition();reading.focus({preventScroll:true});checkpoint(view);writeRoute(view);}
+    else {scene?.chartTransition();scene?.reset();reading.focus({preventScroll:true});checkpoint(view);writeRoute(view);}
     return;
   }
   travelTo(chartIndex,{direct});
@@ -3599,6 +3648,7 @@ function setView(next) {
   $('intro').hidden=next!=='intro'||!tourEnded;
   $('phase').hidden = next !== 'flight';
   $('surface-scan').hidden = next !== 'bridge' || !scene?.available;
+  $('swivel').hidden=next!=='bridge'||!scene?.available;
   $('back').hidden=next==='intro'&&tourEnded;
   $('back').textContent=exterior?'Bridge view':next==='surface'?'Beam up':next==='flight'?'Exit flight':'Ship view';
   $('landing').hidden=next!=='surface'||!!wash||!!episode;
@@ -3607,11 +3657,10 @@ function setView(next) {
   if(next==='surface')document.body.style.setProperty('--field-photo','url("./starship/worlds/'+currentMission.biome+'.webp")');
   scene?.setView(next);writeRoute(next);soundscape.bed();
   if(exterior){
-    $('next-short').textContent='Engage';
-    $('next-name').textContent='Engage · Mission tour';
-    const first=stops[itinerary.indices[0]];
-    $('next-stop').disabled=!first;
-    $('next-stop').setAttribute('aria-label','Engage · Mission tour'+(first?', first job, '+first.title:''));
+    const label='Enter the bridge';
+    $('next-short').textContent=label;
+    $('next-name').textContent=label;
+    $('next-stop').setAttribute('aria-label',label);
     syncScrollCue();
   }else if(next==='intro')updateLaunch();
   if((next==='intro'&&tourEnded)||next==='flight')revealText(next==='intro'?$('intro-title'):$('flight-title'));
@@ -3675,9 +3724,12 @@ function returnToLaunch(finished=false) {
   (finished?$('closing-contact'):$('stop-title')).focus({preventScroll:true});
 }
 
+function boardBridge(){
+  startAt({...homeRoute,course:itinerary.id});
+}
 $('back').addEventListener('click',()=>{
   if(view==='surface')leaveSite();
-  else if(view==='intro')startAt({view:'bridge',id:'bio',course:itinerary.id});
+  else if(view==='intro')boardBridge();
   else returnToLaunch();
 });
 $('previous-stop').addEventListener('click', () => travelTo(adjacentStop(sceneConfig.selected,-1)));
@@ -3686,7 +3738,10 @@ function advanceTour(){
   if(next===undefined)returnToLaunch(true);
   else travelTo(next);
 }
-$('next-stop').addEventListener('click',advanceTour);
+$('next-stop').addEventListener('click',()=>{
+  if(view==='intro')boardBridge();
+  else advanceTour();
+});
 $('stop-image').addEventListener('load', event => { event.target.hidden = !event.target.naturalWidth; });
 $('stop-image').addEventListener('error', event => { event.target.hidden = true; });
 
@@ -3705,6 +3760,7 @@ document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || atlas.open || $('locker').open) return;
   if (!$('settings').hidden) toggleSettings(false, true);
   else if(view==='surface')leaveSite();
+  else if(view==='bridge'&&$('swivel').hasAttribute('data-away'))scene?.reset();
   else if (view !== 'intro') returnToLaunch();
 });
 $('reset').addEventListener('click', () => scene?.reset());
@@ -3747,7 +3803,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const gl = new T.WebGLRenderer({ alpha: false, antialias: false, powerPreference: 'high-performance' });
   const canvas = gl.domElement;
   canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label', 'Starship viewport. In Ship view, drag or use the arrow keys to orbit and + or − to zoom. In flight, drag or use WASD to steer.');
+  canvas.setAttribute('aria-label', 'Starship viewport. Drag or use the arrow keys to orbit the ship or swivel on the bridge. In Ship view, use + or − to zoom. In flight, drag or use WASD to steer.');
   $('viewport').append(canvas);
   gl.shadowMap.enabled = true;
   gl.shadowMap.type = T.PCFShadowMap;
@@ -5523,7 +5579,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     block(soot,.29,.15,13.90,x-side*.20,.18,1.12);
     block(tealLED,.023,.019,12.72,x-side*.37,.273,1.15);
     block(copper,.095,.085,10.5,side*2.71,.07,1.8);
-    for (const z of [-4.18,-.84,2.75,6.23]) {
+    for (const z of [-4.18,-2.16,.87,3.76]) {
       const a=[side*6.48,1.1,z+.27], b=[side*6.08,3.54,z], c=[side*4.99,4.04,z];
       beam(pearl,a,b,.49,.39);
       beam(warmGray,b,c,.41,.38);
@@ -5532,10 +5588,8 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
   }
 
-  // The bridge camera stays at the forward console. Only the ceiling cove
-  // and viewer surround extend beyond the edges of the three pilot displays.
   // Sweep a closed molding profile around an ellipse. Grain and highlights follow the bend.
-  function molding(material,rx,rz,cz,profile,start=-Math.PI,end=Math.PI) {
+  function molding(material,rx,rz,cz,profile,start=-Math.PI,end=Math.PI,parent=bridgeWorld,repeat=4) {
     const positions=[],uv=[],indices=[];
     const segments=96,n=profile.length;
     for (let i=0;i<=segments;i++) {
@@ -5543,7 +5597,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       for (let j=0;j<n;j++) {
         const [offset,y]=profile[j];
         positions.push((rx+offset)*Math.sin(a),y,cz+(rz+offset)*Math.cos(a));
-        uv.push(i/segments*4,j/(n-1));
+        uv.push(i/segments*repeat,j/(n-1));
         if (i<segments && j<n-1) {
           const k=i*n+j;
           indices.push(k,k+n,k+1,k+1,k+n,k+n+1);
@@ -5556,7 +5610,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
     geo.computeVertexNormals();
     const mesh=new T.Mesh(geo,material);
-    bridgeWorld.add(mesh);
+    parent.add(mesh);
     return mesh;
   }
   const champagne=bridgeMaterial(0xdaaf91,.65,.13);
@@ -5587,11 +5641,11 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     block(pearl,.18,.10,3.9,side*5.98,3.69,8.88);
     block(pearlLED,.065,.035,3.7,side*5.94,3.63,8.88);
   }
-  const aftLamp=new T.PointLight(0xc3e7ff,25,11,1.65);
-  aftLamp.position.set(-1.1,3.56,7.6);
+  const aftLamp=new T.PointLight(0xffd7bc,14,10,1.79);
+  aftLamp.position.set(-1.4,3.41,6.5);
   bridgeLights.add(aftLamp);
-  const bridgeWash=new T.PointLight(0xfeb987,15,10,1.60);
-  bridgeWash.position.set(3.8,2.90,5.0);
+  const bridgeWash=new T.PointLight(0xf8b078,10,8,1.74);
+  bridgeWash.position.set(3.8,2.59,3.0);
   bridgeLights.add(bridgeWash);
   // A shallow, illuminated service fascia gives the forward wall a sense of scale.
   for (const side of [-1,1]) {
@@ -6000,6 +6054,397 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
 
   batchRigid(bridgeWorld);
+  // Build the command deck once, off the initial path into Ship view.
+  // All rear instruments are drawn on static glass. Only the status lamps
+  // pulse, so reading up front doesn't trigger extra texture uploads.
+  let cabin=null;
+  const deckTime={value:0};
+  const tacticalLight=new T.MeshBasicMaterial({color:0xffba79});
+  function prepareCabin(){
+    if(cabin||activeView!=='bridge'||!running)return;
+    const room=new T.Group();
+    const rng=random(1701);
+    const shell=bridgeMaterial(0xc5906e,.69,.055);
+    const trim=bridgeMaterial(0x613531,.53,.18);
+    const hide=bridgeMaterial(0xc48b6c,.78,.025);
+    const saddle=bridgeMaterial(0x905137,.66,.025);
+    const lift=bridgeMaterial(0x74302e,.51,.16);
+    const night=bridgeMaterial(0x22171b,.78,.06);
+    const cove=new T.MeshBasicMaterial({color:new T.Color(1.5,1.21,.88),side:T.DoubleSide});
+    const lightline=new T.MeshBasicMaterial({color:new T.Color(.99,.44,.12),side:T.DoubleSide});
+    const pedestal=new T.CylinderGeometry(.50,.52,1,48);
+    const plane=new T.PlaneGeometry(1,1);
+    function group(x,y,z,turn,parent=room){
+      const g=new T.Group();g.position.set(x,y,z);g.rotation.y=turn;parent.add(g);return g;
+    }
+    function glass(parent,material,x,y,z,w,h,tilt=0){
+      bridgeObject(plane,material,[w,h,1],[x,y,z],parent).rotation.x=tilt;
+    }
+    function arc(mat,rx,rz,cz,section,angle=Math.PI,repeat=1){
+      return molding(mat,rx,rz,cz,section,-angle,angle,room,repeat);
+    }
+    const ink='#0a0811',apricot='#ffb16e',lilac='#b6a3fa',rose='#ed827c',gold='#ffe1a2',blue='#87b6ff';
+    const colors=[apricot,lilac,rose,blue,gold,'#b37599'];
+    function face(w,h,draw){
+      const [art,c]=textureCanvas(w,h);
+      const fill=(x,y,a,b,color,r=0)=>{
+        c.fillStyle=color;
+        if(!r)c.fillRect(x,y,a,b);
+        else{c.beginPath();c.roundRect(x,y,a,b,r);c.fill();}
+      };
+      const text=(s,x,y,size,color=gold,align='left')=>{
+        c.fillStyle=color;c.font='bold '+size+'px "Arial Narrow",sans-serif';
+        c.textBaseline='middle';c.textAlign=align;c.fillText(s,x,y);
+      };
+      const line=(path,color,width=2)=>{
+        c.strokeStyle=color;c.lineWidth=width;c.beginPath();
+        for(const [x,y] of path)c.lineTo(x,y);
+        c.stroke();
+      };
+      const bars=(x,y,width,count,ht,seed)=>{
+        for(let i=0;i<count;i++){
+          const color=colors[(i+seed)%colors.length];
+          const l=(width-5*count)/count;
+          fill(x+i*(l+5),y,l,ht,color,Math.min(ht/2,4));
+        }
+      };
+      fill(0,0,w,h,ink);
+      draw(c,fill,text,line,bars);
+      const gleam=c.createLinearGradient(0,0,w*.22,h);
+      gleam.addColorStop(0,'#ffdcd71a');gleam.addColorStop(.55,'#cbbafb07');gleam.addColorStop(1,'#a47aff05');
+      fill(0,0,w,h,gleam);
+      const glass=new T.MeshBasicMaterial({map:colorTexture(art),side:T.DoubleSide});
+      if(w>=880){
+        // Scan the existing pixels in linear light, before ASCII or dither.
+        // One program and a shared clock keep the screen textures immutable.
+        glass.onBeforeCompile=shader=>{
+          shader.uniforms.deckTime=deckTime;
+          shader.uniforms.deckSize={value:new T.Vector2(w,h)};
+          shader.fragmentShader='uniform float deckTime; uniform vec2 deckSize;\n'+shader.fragmentShader;
+          shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`
+            #include <color_fragment>
+            vec2 panel=vec2(vMapUv.x,1.0-vMapUv.y)*deckSize;
+            float pulse=0.0;
+            if(deckSize.y>500.0){
+              // An energy pulse follows the nacelle and the engineering stack.
+              if(panel.x>743.0&&panel.x<1030.0&&abs(panel.y-199.0)<13.0)
+                pulse=1.8*exp(-abs(panel.x-727.0-340.0*fract(deckTime*.46))/46.0);
+              if(abs(panel.x-688.0)<14.0&&abs(panel.y-373.0)<41.0)
+                pulse=1.5*pow(.5+.5*sin(panel.y*.22-deckTime*6.0),2.0);
+              if(panel.x>1150.0)pulse=.37*max(0.,sin(panel.y*.062-deckTime*1.8));
+            }else if(deckSize.y>400.0){
+              float sweep=fract(panel.x/deckSize.x-.16*deckTime);
+              pulse=.62*exp(-sweep*12.);
+            }else{
+              vec2 cell=floor(panel/vec2(71.,38.));
+              pulse=.6*pow(.5+.5*sin(dot(cell,vec2(78.2,35.2))+deckTime*2.5),9.);
+            }
+            diffuseColor.rgb*=1.0+pulse;
+          `);
+        };
+      }
+      return glass;
+
+    }
+
+    // A cutaway of the ship, drawn in deck coordinates for the aft status board.
+    const master=face(1536,592,(c,fill,text,line,bars)=>{
+      fill(18,20,1500,552,apricot,62);fill(112,44,1440,499,ink,35);
+      fill(304,4,740,62,ink);
+      text('MASTER SYSTEMS DISPLAY',320,31,40);
+      text('NCC-1701-D',1490,78,31,lilac,'right');
+      for(let j=0;j<9;j++){
+        const y=94+j*43;fill(8,y,108,48,ink);fill(18,y+4,91,39,colors[j%6]);
+        text(String(110+j*31),98,y+26,20,ink,'right');
+      }
+      for(let i=0;i<32;i++)line([[160+i*30,79],[160+i*30,503]],'#212036',1);
+      for(let i=0;i<14;i++)line([[142,95+i*30],[1098,95+i*30]],'#252039',1);
+      function section(points,rows){
+        c.save();c.beginPath();for(const [x,y] of points)c.lineTo(x,y);
+        c.closePath();c.fillStyle='#202a42';c.fill();c.strokeStyle='#eee1ce';c.lineWidth=4;c.stroke();
+        c.clip();
+        for(let j=0;j<rows;j++){
+          const y=123+j*11;
+          fill(162,y,923,1.5,'#aca4c8');
+          for(let i=0;i<56;i++)fill(170+i*17,y+2,12,6,rng()<.28?apricot:'#5a719b');
+        }
+        c.restore();
+      }
+      section([[181,224],[274,196],[356,184],[405,161],[434,160],[450,144],[479,144],[485,154],[539,159],[604,184],[715,211],[723,227],[657,245],[535,254],[509,274],[454,283],[404,265],[355,251],[243,243]],17);
+      section([[494,252],[673,246],[739,329],[886,358],[961,394],[960,406],[642,438],[561,435],[512,420],[503,387],[589,361],[585,324]],30);
+      section([[768,361],[857,228],[918,222],[851,367]],25);
+      section([[697,183],[736,165],[1002,168],[1077,191],[1065,219],[948,229],[729,234],[697,222]],12);
+      fill(745,187,282,25,blue,12);fill(692,187,42,36,rose,16);
+      for(let i=0;i<4;i++)fill(507+i*4,382+i,3,39-i*2,blue);
+      line([[457,144],[457,109],[298,109]],gold,2);text('01   BRIDGE',165,109,20);
+      line([[689,349],[689,480],[838,480]],lilac,3);text('ENGINEERING',850,480,20,lilac);
+      line([[531,401],[377,401],[332,447]],blue);text('DEFLECTOR',189,464,20,blue);
+      line([[889,165],[889,119],[924,119]],rose);text('WARP FIELD',934,119,20,rose);
+      fill(676,332,25,82,blue,10);fill(682,338,13,70,'#fff1df',6);
+      ['STRUCTURE','PROPULSION','LIFE SUPPORT','SENSORS'].forEach((s,i)=>{
+        const y=157+i*93;
+        text(s,1154,y,23,colors[i]);text(['100','098','100','096'][i],1486,y,22,gold,'right');
+        bars(1154,y+24,340,13,25,i);
+      });
+      fill(956,539,92,40,ink);bars(966,543,75,3,29,3);
+      fill(350,528,440,60,ink);text('U.S.S. ENTERPRISE',370,556,30,apricot);
+    });
+    function stationDisplay(name,mode){
+      return face(880,456,(c,fill,text,line,bars)=>{
+        fill(16,18,848,418,mode?lilac:apricot,50);
+        fill(100,42,800,371,ink,24);
+        fill(231,4,440,48,ink);text(name,246,29,30);
+        for(let j=0;j<6;j++){
+          fill(8,80+j*50,100,54,ink);fill(16,86+j*50,81,44,colors[j]);
+          text(String(731+j*35),88,110+j*50,20,ink,'right');
+        }
+        if(mode){
+          c.save();c.translate(302,228);
+          for(let k=0;k<5;k++)for(let i=0;i<12;i++){
+            c.beginPath();c.arc(0,0,19+29*k,i*tau/12+.021,(i+1)*tau/12-.021);
+            c.strokeStyle=colors[(i*3+k)%6];c.lineWidth=22;c.stroke();
+          }
+          for(let i=0;i<8;i++){c.rotate(tau/8);fill(-1,-159,2,318,'#fff9e1');}
+          c.restore();
+        }else{
+          for(let k=0;k<7;k++)line([[138,98+44*k],[475,98+44*k]],'#604770');
+          for(let k=0;k<3;k++){
+            const path=[];
+            for(let i=0;i<340;i++)path.push([140+i,229+55*Math.sin(.046*i+k*2)+64*Math.sin(.019*i+k)+rng()*10]);
+            line(path,colors[k],4);
+          }
+        }
+        for(let i=0;i<7;i++){
+          fill(509,84+i*43,141,33,colors[(i+1)%6],7);
+          text(String(980+i*14),635,103+i*43,19,ink,'right');
+          bars(663,85+i*43,80+Math.floor(105*rng()),7,31,i);
+        }
+      });
+    }
+    const power=face(896,490,(c,fill,text,line,bars)=>{
+      fill(16,14,865,462,blue,52);fill(113,44,790,394,ink,29);
+      fill(174,4,463,52,ink);text('POWER DISTRIBUTION',198,27,36,blue);
+      for(let i=0;i<4;i++){
+        fill(10,80+86*i,113,86,ink);
+        fill(16,86+i*86,99,80,colors[i]);
+        text(String(34+i*4),96,148+i*86,21,ink,'right');
+      }
+      for(let i=0;i<16;i++){
+        const n=5+Math.round(6*Math.sin((i+2)*.42)**2);
+        for(let j=0;j<13;j++)fill(153+i*43,383-j*21,34,15,j<=n?j>8?apricot:blue:'#282338',3);
+      }
+      bars(149,83,729,7,16,0);
+      fill(362,430,367,52,ink);text('MAIN BUS   /   01',384,456,29);
+    });
+    const survey=face(896,490,(c,fill,text,line,bars)=>{
+      fill(16,14,866,461,rose,52);fill(114,42,798,399,ink,29);
+      fill(210,12,456,32,ink);text('LOCAL SPACE',226,27,34,rose);
+      for(let i=0;i<9;i++)fill(4,77+41*i,121,5,ink);
+      const dot=(x,y,r,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,tau);c.fill();};
+      for(let i=0;i<145;i++)dot(143+735*rng(),69+358*rng(),rng()*1.9,blue);
+      for(let i=1;i<6;i++){
+        c.beginPath();c.ellipse(476,240,i*58,i*25,-.345,0,tau);
+        c.strokeStyle=lilac;c.lineWidth=2;c.stroke();
+        const a=i*2.3;
+        dot(476+i*(54*Math.cos(a)+8*Math.sin(a)),240+i*(24*Math.sin(a)-20*Math.cos(a)),9+i,colors[i]);
+      }
+      dot(476,240,28,apricot);dot(476,240,18,gold);
+      bars(624,62,250,6,28,3);bars(156,383,238,8,19,4);
+    });
+    const science=stationDisplay('STELLAR CARTOGRAPHY',1),ops=stationDisplay('OPERATIONS',0);
+    const keys=face(1024,202,(c,fill,text,line,bars)=>{
+      for(let col=0;col<4;col++){
+        const x=col*254+8;
+        fill(x,10,235,180,colors[col],22);fill(x+52,23,195,154,ink,13);
+        for(let j=0;j<4;j++){
+          fill(x+60,28+37*j,76,32,colors[(j+col)%6],10);
+          text(String(210+j*23),x+126,45+37*j,17,ink,'right');
+          bars(x+148,28+37*j,85,3,32,j+2);
+        }
+      }
+    });
+
+
+    // Layers of swept trim follow the same centerline as the overhead cove.
+    const grain=walnut.clone();
+    grain.map=walnut.map.clone();grain.map.wrapS=T.RepeatWrapping;grain.map.needsUpdate=true;
+    const ring=(mat,path)=>arc(mat,6.36,6.56,3.42,path,Math.PI*.51,9);
+    ring(night,[[0,0],[0,4.18]]);
+    ring(shell,[[-.23,.22],[-.13,.54],[-.04,1.39],[-.10,3.22],[-.48,3.68],[-.6,3.97]]);
+    ring(trim,[[-.39,3.45],[-.56,3.61],[-.88,3.87],[-.93,4.18]]);
+    ring(cove,[[-.58,3.59],[-.77,3.74]]);
+    ring(champagne,[[-.78,3.72],[-1.02,3.93],[-1.05,4.19]]);
+    ring(lightline,[[-.28,.22],[-.28,.251]]);
+    ring(night,[[-.49,.21],[-.49,.32],[-.24,.42]]);
+    // Place each console with its local +Z normal toward the observer.
+    function station(parent,w,h,display){
+      block(trim,w+.37,h+.39,.33,0,0,-.21,parent);
+      block(shell,w+.23,h+.25,.23,0,0,-.098,parent);
+      block(soot,w+.09,h+.10,.11,0,0,.005,parent);
+      glass(parent,display,0,0,.066,w,h);
+      const y=-h*.5-.15;
+      block(soot,w+.17,.12,.55,0,y,.17,parent).rotation.x=.21;
+      glass(parent,keys,0,y+.067,.19,w*.98,.48,-Math.PI*.5+.21);
+      block(trim,w+.25,.16,.11,0,y-.046,.478,parent);
+      block(lightline,w*.93,.018,.012,0,y-.068,.538,parent);
+      block(warmGray,w+.15,1.3,.31,0,y-.74,.048,parent);
+      block(night,w-.13,.63,.085,0,y-.50,.215,parent);
+    }
+    const masterGroup=group(0,2.35,8.98,Math.PI);
+    station(masterGroup,5.84,2.130,master);
+    for(const side of [-1,1]){
+      const a=side*.804;
+      const bay=group(5.66*Math.sin(a),2.29,3.42+5.81*Math.cos(a),Math.PI+a);
+      station(bay,3.05,1.75,side>0?science:ops);
+      // Slotted acoustic panels separate each working pair of displays.
+      const inset=group(side*5.42,2.15,5.59,Math.PI+side*1.223);
+      block(shell,1.715,3.47,.28,0,-.257,-.065,inset);
+      block(trim,1.366,2.38,.142,0,.055,.12,inset);
+      block(night,1.229,2.2,.10,0,.063,.177,inset);
+      for(let n=0;n<13;n++)block(anodized,1.145,.077,.16,0,-.892+n*.157,.216,inset).rotation.x=.26;
+      for(const edge of [-.624,.624])block(lightline,.024,2.17,.02,edge,.055,.242,inset);
+      block(cove,1.39,.061,.129,0,1.417,.132,inset);
+      for(const angle of [.53,1.095,1.40]){
+        const rib=group(side*5.9*Math.sin(angle),0,3.42+5.92*Math.cos(angle),Math.PI+side*angle);
+        block(champagne,.23,3.32,.25,0,1.68,0,rib);
+        block(trim,.088,2.66,.055,0,1.89,.129,rib);
+        block(cove,.034,1.95,.016,0,2.10,.161,rib);
+      }
+      // Port and starboard have offset lift vestibules and inset side worktops.
+      const wall=group(side*6.02,0,-.58,-side*Math.PI/2);
+      block(shell,2.83,3.71,.32,0,1.85,-.15,wall);
+      block(night,2.20,3.23,.14,0,1.61,.06,wall);
+      for(const sign of [-1,1]){
+        block(lift,.937,2.89,.082,sign*.477,1.51,.14,wall);
+        block(soot,.037,2.85,.04,sign*.046,1.51,.184,wall);
+        block(copper,.022,2.82,.04,sign*.079,1.51,.185,wall);
+        block(champagne,.184,3.04,.22,sign*1.07,1.53,.16,wall);
+        block(cove,.039,2.60,.021,sign*1.077,1.56,.278,wall);
+      }
+      const sign=face(512,96,(c,fill,text)=>{
+        fill(6,11,94,74,apricot,24);text('01',50,52,45,ink,'center');
+        text(side===1?'TURBOLIFT':'READY ROOM',121,52,43,gold);
+      });
+      glass(wall,sign,0,3.11,.148,1.41,.244);
+      block(soot,.24,.55,.068,-1.286,1.54,.057,wall);
+      glass(wall,keys,-1.286,1.54,.095,.217,.49);
+      block(cove,1.75,.038,.13,0,3.38,.066,wall);
+      const alcove=group(side*5.91,2.24,2.27,-side*Math.PI/2);
+      station(alcove,2.76,1.54,side>0?power:survey);
+      const forward=group(side*5.39,2.15,-2.82,-side*.975);
+      station(forward,2.18,1.37,side>0?science:ops);
+    }
+    const [canvasShadow,pencil]=textureCanvas(96,96);
+    const gradient=pencil.createRadialGradient(48,48,2,48,48,48);
+    gradient.addColorStop(0,'#080309dd');gradient.addColorStop(.48,'#08030983');gradient.addColorStop(1,'#08030900');
+    pencil.fillStyle=gradient;pencil.fillRect(0,0,96,96);
+    const shadow=new T.MeshBasicMaterial({transparent:true,map:colorTexture(canvasShadow),depthWrite:false});
+    function chair(x,z,heading,center=false,base=.295){
+      const set=group(x,base,z,heading);
+      set.scale.set(.94,.917,.95);
+      const up=center?.097:0;
+      glass(set,shadow,0,.006,0,2.03,1.85,-Math.PI/2);
+      function disc(mat,d,h,y){bridgeObject(pedestal,mat,[d,h,d],[0,y,0],set);}
+      disc(night,.734,.082,.046);disc(graphite,.628,.079,.11);disc(copper,.512,.022,.159);
+      disc(night,.28,.33,.296);disc(graphite,.51,.095,.44);
+      block(night,1.04,.184,.86,0,.54,.01,set);
+      const pad=(mat,w,h,d,y,depth,r,rake=.0)=>{
+        const mesh=bridgeObject(new T.RoundedBoxGeometry(w,h,d,4,r),mat,[1,1,1],[0,y,depth],set);
+        mesh.rotation.x=rake;return mesh;
+      };
+      pad(saddle,.964,.204,.83,.62,-.044,.078);
+      pad(trim,.868,.046,.774,.663,-.105,.022);
+      pad(hide,.885,.177,.781,.707,-.117,.076);
+      // Taper the curved bucket into the headrest. The inset pads leave
+      // a seam around each cushion instead of a solid rectangular back.
+      const back=pad(trim,1.06,1.05+up,.356,1.055+up*.5,.27,.156,.161);
+      const p=back.geometry.attributes.position;
+      for(let i=0;i<p.count;i++){
+        const x=p.getX(i),y=p.getY(i);
+        p.setXYZ(i,x*(1-.20*smooth(.03,.51,y)),y,p.getZ(i)-.33*x*x);
+      }
+      back.geometry.computeVertexNormals();
+      pad(saddle,.902,.932+up,.272,1.098+up*.5,.163,.13,.151);
+      pad(hide,.792,.251,.246,.885,.017,.09,.115);
+      pad(hide,.793,.385+up,.237,1.215+up*.5,.086,.112,.179);
+      pad(trim,.792,.028,.199,1.413+up,.155,.014,.17);
+      pad(hide,.762,.176,.236,1.486+up,.157,.079,.12);
+      for(const sign of [-1,1]){
+        const bolster=pad(saddle,.109,.638,.257,1.087,.049,.054,.149);
+        bolster.position.x=sign*.422;bolster.rotation.z=sign*.103;
+      }
+      for(const s of [-1,1]){
+        block(trim,.185,.312,.70,s*.535,.799,-.076,set).rotation.x=-.09;
+        block(shell,.18,.219,.66,s*.545,.807,-.123,set);
+        block(saddle,.213,.125,.712,s*.54,.984,-.062,set);
+        block(soot,.197,.058,.331,s*.54,1.037,-.266,set);
+        glass(set,keys,s*.54,1.069,-.266,.168,.313,-Math.PI/2);
+        block(amberLED,.125,.015,.027,s*.54,.997,-.416,set);
+      }
+    }
+    // Inlaid step edging and low runner lights mark the command platform.
+    for(const side of [-1,1]){
+      block(copper,.044,.022,5.31,side*2.426,.292,3.56,room);
+      block(lightline,.021,.013,4.84,side*2.389,.296,3.56,room);
+      block(night,.202,.152,5.34,side*2.556,.15,3.56,room);
+      block(amberLED,.048,.031,5.18,side*2.645,.173,3.55,room);
+      for(let i=0;i<3;i++)block(anodized,.039,.03,1.86,side*(1.85+i*.14),.297,1.63,room);
+    }
+    chair(0,4.65,0,true);
+    for(const s of [-1,1]){
+      chair(s*1.48,4.8,-s*.165);
+      chair(s*4.58,2.43,-s*Math.PI/2,false,.01);
+    }
+    // Walnut horseshoe behind the command seats. Nose, fascia, glass,
+    // reveal and lower support all share one sweep, without rectangular ends.
+    const rail=(mat,path,n=1)=>arc(mat,3.45,3.08,3.19,path,1.97,n);
+    rail(grain,[[-.18,1.27],[-.30,1.36],[-.354,1.46],[-.35,1.54],[-.31,1.58],
+      [-.246,1.606],[.24,1.611],[.301,1.58],[.33,1.48],[.25,1.29],[-.18,1.27]],5);
+    rail(soot,[[-.323,1.375],[-.346,1.427],[-.353,1.455]]);
+    rail(lightline,[[-.343,1.422],[-.354,1.437]]);
+    rail(screenGlass,[[-.24,1.611],[.24,1.617]]);
+    keys.map.wrapS=T.RepeatWrapping;keys.map.needsUpdate=true;
+    rail(keys,[[-.207,1.615],[.207,1.622]],10);
+    rail(trim,[[-.194,1.29],[-.11,1.18],[.12,1.18],[.25,1.29]]);
+    for(let i=-3;i<=3;i++){
+      const a=i*.483;
+      const post=group(3.45*Math.sin(a),0,3.19+3.08*Math.cos(a),Math.PI+a);
+      block(trim,.35,1.30,.422,0,.671,0,post);
+      block(night,.48,.205,.501,0,.104,0,post);
+      block(graphite,.397,.179,.433,0,1.217,0,post);
+      block(soot,.28,.936,.089,0,.677,.21,post);
+      block(saddle,.251,.778,.078,0,.663,.227,post);
+      block(copper,.072,.68,.04,0,.66,.26,post);
+      block(soot,.338,.09,.535,0,1.089,0,post);
+      block(tacticalLight,.153,.024,.02,0,1.079,.26,post);
+    }
+    for(const side of [-1,1]){
+      const a=side*1.967,pod=group(3.45*Math.sin(a),0,3.19+3.08*Math.cos(a),Math.PI+a);
+      block(trim,.172,.37,.68,0,1.446,0,pod);
+      block(grain,.13,.24,.647,side*.079,1.469,0,pod);
+      block(soot,.491,1.355,.457,-side*.08,.702,0,pod);
+      block(warmGray,.462,1.277,.498,-side*.065,.771,0,pod).rotation.z=side*.08;
+      block(copper,.372,.037,.496,-side*.075,1.18,0,pod);
+      const desk=group(side*3.66,0,-1.33,-side*.77);
+      desk.scale.x=.874;
+      block(night,1.7,1.24,.71,0,.65,0,desk);
+      block(trim,1.87,.72,.774,0,.773,0,desk);
+      block(soot,1.57,.562,.057,0,.776,.387,desk);
+      for(let k=0;k<6;k++)block(anodized,1.36,.032,.066,0,.581+k*.08,.427,desk);
+      block(lightline,1.73,.026,.026,0,1.078,.39,desk);
+      block(trim,2.16,.16,.98,0,1.29,0,desk).rotation.x=.20;
+      glass(desk,keys,0,1.38,.02,2.02,.82,-Math.PI/2+.2);
+      block(grain,2.17,.14,.14,0,1.26,.505,desk);
+    }
+    batchRigid(room);
+    room.visible=true;
+    bridgeWorld.add(room);
+    cabin=room;
+    interiorKey.shadow.needsUpdate=true;
+    invalidate();
+  }
+
+
 
   // The log shares the main viewer plane with the planet. Size the desktop
   // split and phone stack in camera space, then project the four corners.
@@ -6023,12 +6468,12 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
 
   let previousProjection='',glassSettled=false;
-  function updateDisplay() {
+  function updateDisplay(facing) {
     const w=viewportWidth*.5,h=viewportHeight*.5;
     const age=(performance.now()-stateStarted)*.001;
     const reveal=motion.matches?1:smooth(.09,.52,age);
     if(!reveal || departureTimer || document.body.hasAttribute('data-recalling')){missionScreen.hidden=true;return;}
-    missionScreen.style.opacity=String(reveal);
+    missionScreen.style.opacity=String(reveal*facing);
     aperture.style.opacity=missionScreen.style.opacity;
     points.forEach((p,i)=>{p.copy(corners[i]).project(bridgeCamera);p.x=(p.x+1)*w;p.y=(1-p.y)*h;});
     const [a,b,c,d]=points;
@@ -6069,7 +6514,90 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     aperture.style.clipPath='polygon('+coords.join(',')+')';
   }
 
+  // Yaw is unwrapped during a drag. A full turn can pass the aft station
+  // without hitting a stop, and returning always takes the shorter arc.
+  const swivel=$('swivel');
+  const signedTurn=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  let seatYaw=0,seatPitch=0,aimYaw=0,aimPitch=0,seatSpeed=0,seatAngle=0;
+  let turningAway=false;
+  function indicateTurn(away) {
+    if(away===turningAway)return;
+    turningAway=away;
+    swivel.toggleAttribute('data-away',away);
+    swivel.querySelector('span').textContent=away?'Face forward':'Look around';
+    swivel.title=away?'Return to the viewscreen':'Turn around or drag to explore the bridge';
+  }
+  function centerSeat(immediate=false){
+    aimYaw=seatYaw-signedTurn(seatYaw);
+    aimPitch=0;
+    if(immediate){
+      seatYaw=seatPitch=aimYaw=seatSpeed=seatAngle=0;
+      document.body.removeAttribute('data-turned');
+      indicateTurn(false);
+    }
+    glassSettled=false;
+    invalidate();
+  }
+  function turnSeat(dx,dy){
+    aimYaw+=dx*Math.PI/Math.min(750,viewportWidth*.71);
+    aimPitch=clamp(aimPitch+dy*1.2/Math.max(410,viewportHeight),-.40,.31);
+    glassSettled=false;
+    invalidate();
+  }
+  swivel.addEventListener('click',()=>{
+    if(turningAway)centerSeat();
+    else{
+      aimYaw=seatYaw-signedTurn(seatYaw)+Math.PI;
+      aimPitch=0;
+      indicateTurn(true);
+      glassSettled=false;
+      invalidate();
+    }
+  });
+  function updateSeat(dt,reduce,settle){
+    // Faster tracking under the finger, softer braking at the end of a turn.
+    const rate=contacts.size?22:9,decay=Math.exp(-rate*dt);
+    const gap=seatYaw-aimYaw,drive=seatSpeed+rate*gap;
+    seatYaw=reduce?aimYaw:aimYaw+(gap+drive*dt)*decay;
+    seatSpeed=reduce?0:(seatSpeed-drive*dt*rate)*decay;
+    seatPitch=lerp(seatPitch,aimPitch,reduce?1:1-decay);
+    if(Math.abs(seatYaw-aimYaw)<.0002&&Math.abs(seatSpeed)<.002){seatYaw=aimYaw;seatSpeed=0;}
+    if(Math.abs(seatPitch-aimPitch)<.0002)seatPitch=aimPitch;
+    const yaw=signedTurn(seatYaw);
+    seatAngle=Math.abs(yaw);
+    const away=Math.max(seatAngle,Math.abs(seatPitch)*1.8);
+    indicateTurn(away>.065||Math.abs(signedTurn(aimYaw))>.065||Math.abs(aimPitch)>.04);
+    const turned=away>.66;
+    if(turned!==document.body.hasAttribute('data-turned')){
+      document.body.toggleAttribute('data-turned',turned);
+      if(turned&&missionScreen.contains(document.activeElement))swivel.focus({preventScroll:true});
+    }
+    const side=smooth(.12,1.3,seatAngle),aft=smooth(1.6,3.05,seatAngle);
+    const pitch=seatPitch-.086*side-.006*aft+.016*settle;
+    const fov=53+side*(camera.aspect<.94?17:8)+2*aft;
+    if(bridgeCamera.fov!==fov){bridgeCamera.fov=fov;bridgeCamera.updateProjectionMatrix();}
+    bridgeCamera.position.copy(eye);
+    bridgeCamera.position.x-=.115*Math.sin(yaw);
+    bridgeCamera.position.y+=.057*settle;
+    bridgeCamera.position.z+=.115*(1-Math.cos(yaw))-.296*settle;
+    bridgeCamera.rotation.set(pitch,yaw,clamp(seatSpeed,-3,3)*.005-.026*settle,'YXZ');
+    bridgeCamera.updateMatrixWorld();
+    camera.rotation.set((camera.aspect<.94?-.153:-.024)+seatPitch,yaw,0,'YXZ');
+    if(!turned&&(!glassSettled||missionScreen.hidden)){
+      updateDisplay(1-smooth(.32,.66,away));
+      updateWindowProjection();
+      glassSettled=!settle&&!missionScreen.hidden&&seatPitch===aimPitch&&seatYaw===aimYaw;
+    }
+    if(side>0&&!cabin)prepareCabin();
+    if(cabin){
+      cabin.visible=side>0||(interiorKey.castShadow&&interiorKey.shadow.needsUpdate);
+      deckTime.value=elapsed;
+      if(cabin.visible)tacticalLight.color.setRGB(1.7,.51+.24*Math.sin(elapsed*3),.21);
+    }
+  }
+
   function reset() {
+    if(activeView==='bridge')centerSeat();
     site?.overview(stage,true);
     zoomTarget=1;
     yawTarget=0;
@@ -8923,6 +9451,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     if(departFromHero)rememberExterior();
     launchPoseReady=false;
     activeView=next;
+    centerSeat(true);
     canvas.classList.remove('targeting','dragging');
     canvas.dataset.camera=next==='surface'?'surface':next==='bridge'?'bridge':'exterior';
     if(site && (next!=='surface'||site.key!==currentMission?.key||episode||wash)){releaseLanding(site);site=null;}
@@ -8942,6 +9471,10 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
     stageDestination(next==='flight'?targetStop:next==='bridge'&&!document.body.hasAttribute('data-recalling')?sceneConfig.selected:-1);
     if (next==='bridge') {
+      if(!cabin){
+        if(window.requestIdleCallback)window.requestIdleCallback(prepareCabin,{timeout:1250});
+        else setTimeout(prepareCabin,450);
+      }
       glassSettled=false;
       if(last==='surface')stateStarted-=750;
       preparePlanet(sceneConfig.selected);
@@ -9115,22 +9648,11 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       if(cockpitVisible) {
         const settle=reduce?0:1-smooth(0,.81,seconds);
         windowside.intensity=21+6*settle;overhead.intensity=19;
-        bridgeCamera.position.copy(eye);
-        bridgeCamera.position.z-=.296*settle;
-        bridgeCamera.position.y+=.057*settle;
-        bridgeCamera.rotation.set(.016*settle,0,-.026*settle,'YXZ');
-        bridgeCamera.updateMatrixWorld();
         distance=lerp(distance,orbitDistance*zoomTarget,ease);
         camera.position.set(0,compact?.28:.18,distance);
-        camera.rotation.set(camera.aspect<.94?-.153:-.024,0,0,'YXZ');
         if(camera.fov!==53){camera.fov=53;camera.updateProjectionMatrix();}
-        // Once the arrival settles, the viewing glass and its clip are stationary.
-        if(!glassSettled || missionScreen.hidden) {
-          updateDisplay();
-          updateWindowProjection();
-          glassSettled=!settle && !missionScreen.hidden;
-        }
-        if((!reduce && now-lastStationDraw>125)||lastStationDraw<stateStarted){
+        updateSeat(dt,reduce,settle);
+        if(seatAngle<1.85&&((!reduce && now-lastStationDraw>125)||lastStationDraw<stateStarted)){
           for(const instrument of liveStations)instrument.draw(idle,true,0,0);
           lastStationDraw=now;
         }
@@ -9147,7 +9669,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     sun.scale.setScalar(1+portrait*.96);
     sun.quaternion.copy(camera.quaternion);
 
-    if (activeView==='bridge'&&currentPlanet) {
+    if (activeView==='bridge'&&currentPlanet&&seatAngle<.67) {
       currentPlanet.group.getWorldPosition(scanCenter);
       scanProjection.copy(scanCenter).project(camera);
       const radius=2.37*orbitView.scale.x;
@@ -9238,7 +9760,10 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     plane.material = post;
     gl.setRenderTarget(target);
     if(atlas.open)renderChart(now);
-    else gl.render(landed?site.set:world,landed?site.lens:camera);
+    else if(cockpitVisible&&!landed&&seatAngle>2.43){
+      // The closed aft wall completely occludes the skydome and the planet.
+      gl.clear();
+    } else gl.render(landed?site.set:world,landed?site.lens:camera);
     if (!atlas.open && !landed && cockpitVisible) {
       gl.autoClear=false;
       gl.clearDepth();
@@ -9275,7 +9800,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
 
   function hitPlanet(x, y) {
-    if (activeView !== 'bridge' || !currentPlanet) return false;
+    if (activeView !== 'bridge' || !currentPlanet || seatAngle>.22 || Math.abs(seatPitch)>.15) return false;
     const rect = canvas.getBoundingClientRect();
     pointer.set((x-rect.left)/rect.width*2-1, 1-(y-rect.top)/rect.height*2);
     raycaster.setFromCamera(pointer,camera);
@@ -9283,7 +9808,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
   function orbit(deltaX, deltaY) {
     if(activeView==='surface'){site?.look(deltaX,deltaY);return;}
-    if(activeView==='bridge')return;
+    if(activeView==='bridge'){turnSeat(deltaX,deltaY);return;}
     if (activeView==='flight') {
       steer(deltaX*.009,-deltaY*.009);
       if(Math.abs(helmGoalX)>.30)pickSignal(helmGoalX<0?0:1);
@@ -9320,7 +9845,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         if (drag && lastPointer) orbit(event.clientX-lastPointer[0],event.clientY-lastPointer[1]);
         lastPointer = [event.clientX,event.clientY];
       }
-      if (drag && activeView!=='bridge') canvas.classList.add('dragging');
+      if (drag) canvas.classList.add('dragging');
       return;
     }
     canvas.classList.toggle('targeting',activeView==='surface'?Boolean(site?.hit(event.clientX,event.clientY)):hitPlanet(event.clientX,event.clientY));
@@ -9336,6 +9861,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         else reading.focus({preventScroll:true});
       }
     }
+    if(activeView==='bridge'&&drag&&Math.abs(signedTurn(aimYaw))<.15&&Math.abs(aimPitch)<.15)centerSeat();
     contacts.delete(event.pointerId);
     lastPointer = contacts.size === 1 ? [...contacts.values()][0] : undefined;
     if (!contacts.size) canvas.classList.remove('dragging');
@@ -9350,8 +9876,20 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     zoom(Math.exp(clamp(event.deltaY*magnitude,-160,160)*.0014));
   }, { passive: false });
   document.addEventListener('keydown',event => {
-    if(atlas.open)return;
+    if(atlas.open||event.defaultPrevented)return;
     const key = event.key.toLowerCase();
+    if(activeView==='bridge'&&!locker.open&&$('settings').hidden&&!event.ctrlKey&&!event.altKey&&!event.metaKey){
+      if(key==='arrowright'||key==='arrowleft'){
+        event.preventDefault();
+        aimYaw+=key==='arrowright'?-Math.PI/6:Math.PI/6;
+        glassSettled=false;invalidate();
+        return;
+      }
+      if(key==='0'||key==='home'&&event.target===canvas){centerSeat();return;}
+      if(event.target===canvas&&(key==='arrowup'||key==='arrowdown')){
+        event.preventDefault();turnSeat(0,key==='arrowup'?48:-48);return;
+      }
+    }
     if(activeView==='surface' && !wash && !episode && ['w','a','s','d'].includes(key) && $('settings').hidden && !event.altKey && !event.ctrlKey && !event.metaKey && !event.target.matches?.('input, select, textarea, [contenteditable]')){
       event.preventDefault();site?.keys.add(key);return;
     }
@@ -9409,7 +9947,9 @@ function showFallback(show = true) {
   $('flight-deck').hidden=(view==='intro'&&tourEnded)||view==='flight'||!!wash||!!episode;
   $('fallback').hidden = !show;
   document.body.classList.toggle('scene-unavailable', show);
+  if(show)document.body.removeAttribute('data-turned');
   $('surface-scan').hidden = show || view !== 'bridge';
+  $('swivel').hidden=show||view!=='bridge';
   $('settings-toggle').hidden = show;
 
   if (show) toggleSettings(false);
@@ -9630,7 +10170,7 @@ $('log-chart').onclick=()=>{locker.close();openChart()};
 $('homeworld').onclick=()=>{
   locker.close();
   if(view==='intro'||sceneConfig.selected!==0)startAt({view:'bridge',id:'bio',course:itinerary.id});
-  else {reading.scrollTop=0;focusFlightLog()}
+  else {scene?.reset();reading.scrollTop=0;focusFlightLog()}
 };
 $('close-log').onclick=()=>locker.close();
 $('view-entry').onclick=()=>{
@@ -9704,13 +10244,13 @@ updateAssist();barIcons();
 useRoute(routeFor(journal.at?.course),0);
 markRoute();
 const homeRoute={id:'bio',view:'bridge',course:'all'};
-if(!startAt(missionRoute()))startAt(homeRoute);
+if(!startAt(missionRoute()))returnToLaunch();
 document.documentElement.removeAttribute('data-boarding');
 window.addEventListener('hashchange',()=>{
   const route=missionRoute();
   if(atlas.open && route?.view!=='chart')closeChart(false);
   if(route)startAt(route);
-  else if(!location.hash)startAt(homeRoute);
+  else if(!location.hash)returnToLaunch();
 });
 </script>
 <!-- Earth surface imagery by NASA Earth Observatory; Blue Marble texture distributed with the Three.js examples. -->

@@ -12,14 +12,28 @@ export default defineFlow({
     // The first landing should also work with the large panorama unavailable.
     await page.route("**/starship/worlds/alpine.webp", route => route.abort());
     await page.goto("/starship.html");
-    await check("the first view is Homeworld with the bio, links, jobs and star chart", async () => {
-      await expect(page).toHaveURL(/#orbit=bio$/);
+    await check("Homeworld opens in Ship view with the bio, links, jobs and star chart", async () => {
+      await expect(page).toHaveURL(/#ship$/);
+      await expect(page.locator("#viewport canvas")).toHaveAttribute("data-camera","exterior");
       await expect(page.locator("#intro")).toBeHidden();
       await expect(page.locator("#stop-title")).toHaveText("Bryce DesBrisay");
       await expect(page.locator("#tracker")).toHaveAccessibleName(/Jobs log, 0 of 12 visited/);
-      await expect(page.locator("#next-stop")).toHaveAccessibleName("First job, Fulcrum");
+      await expect(page.locator("#flight-deck #next-stop")).toHaveAccessibleName("Enter the bridge");
+      await expect(page.getByRole("button", { name: /Engage · Mission tour/ })).toHaveCount(0);
+      const simple=page.locator(".stop-links a").first();
+      await expect(simple).toHaveText("Boring Resume");
+      await expect(simple).toHaveAttribute("href", /simple\.html$/);
+      const fills=await page.locator(".stop-links a").evaluateAll(links=>links.map(link=>getComputedStyle(link).backgroundColor));
+      expect(new Set(fills).size).toBe(1);
       await expect(page.locator(".stop-links a")).toHaveCount(4);
       await expect(page.getByRole("button", {name:"Star chart"})).toBeVisible();
+    });
+    await page.getByRole("button", { name: "Enter the bridge" }).click();
+    await check("boarding brings up the first job and leaves Ship view in the header", async () => {
+      await expect(page).toHaveURL(/#orbit=bio$/);
+      await expect(page.locator("#next-stop")).toHaveAccessibleName("First job, Fulcrum");
+      await expect(page.locator("header #back")).toHaveAccessibleName("Ship view");
+      await expect(page.getByRole("button", { name: "Enter the bridge" })).toHaveCount(0);
     });
     await page.getByRole("button", { name: "Star chart" }).click();
     await page.getByRole("button", { name: "Mobile", exact: true }).click();

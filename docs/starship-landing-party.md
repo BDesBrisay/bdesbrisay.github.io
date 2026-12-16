@@ -1,8 +1,10 @@
 # The Atlas Expedition
 
-The front page opens directly on **Homeworld** with Bryce’s bio, résumé and contact links. **First job** flies to the first project on the selected course. On the bridge the view stays fixed on the forward console.
+The tour opens on **Homeworld** in [**Ship view**](../starship.html#ship) above Earth. **Boring Resume** opens the printable résumé alongside links to GitHub, LinkedIn and email. Choose **Enter the bridge** in the lower right to take a seat at the forward console. Once aboard, the same button becomes **First job** and starts the selected course.
 
-[**Ship view**](../starship.html#ship) shows the same Homeworld entry and links from outside the ship. Drag or use the arrow keys on the ship to orbit. Pinch, scroll or press + and − to zoom. **Reset view** in Settings restores the original angle. **Engage · Mission tour** flies to the first job on the selected course. **Bridge view** takes you to the Homeworld console. Both Homeworld views offer **Resume** in the Jobs log once you’ve opened a job.
+Outside, drag or use the arrow keys to orbit the ship. Pinch, scroll or press + and − to zoom. **Reset view** in Settings restores the original angle.
+
+On the [**bridge**](../starship.html#orbit=bio), drag across the scene or use the left and right arrow keys to swivel. **Look around** turns you toward the command seats and tactical rail. **Face forward** or Escape brings you back to the same place in the entry. Reduced motion makes the turn instant. **Ship view** in the upper right returns to the exterior. Both Homeworld views offer **Resume** in the Jobs log once you’ve opened a job.
 
 Each project opens on the main viewer beside its planet. The phone layout puts the planet above the entry. Scroll the résumé to read the original description, skills, project links and optional field notes. **Beam down** sends the away team. On phones it floats between the scrollable text and the navigation row. **Next** sends the ship into a pinpoint of light before the approach to the next world. The flight shows the destination and two optional stories. **Read now** skips the flight. The Jobs log jumps directly to any project. [Play the tour](https://bdesbrisay.github.io/starship.html)
 

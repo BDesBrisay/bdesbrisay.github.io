@@ -16,7 +16,7 @@ Visitors only. No accounts.
 
 ## Architecture
 
-Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the page, styles and particle canvas script inline; content comes from `PROFILE.js` and `PROJECTS.js`. `projects/` is a separate static page. The standalone `starship.html` résumé reads the same projects and adds field notes from `starship/missions.json`. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a chronological Jobs log with Homeworld, all twelve projects and separate visit and completion marks. The default page opens on Homeworld at the fixed forward console. Ship view (`#ship`) shares the bio, links, Jobs log and course with the bridge and lets visitors orbit the ship above Earth. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
+Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the page, styles and particle canvas script inline; content comes from `PROFILE.js` and `PROJECTS.js`. `projects/` is a separate static page. The standalone `starship.html` résumé reads the same projects and adds field notes from `starship/missions.json`. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a chronological Jobs log with Homeworld, all twelve projects and separate visit and completion marks. Homeworld opens in Ship view (`#ship`) above Earth. The lower-right **Enter the bridge** button opens the Homeworld console (`#orbit=bio`) with the same bio, links, Jobs log and course. It changes to **First job** once aboard. The bridge lets visitors swivel to see the command seats and tactical rail, then face forward without losing their place in an entry. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
 
 ## Run it locally
 
@@ -70,7 +70,8 @@ A visitor uses the star chart to find mobile work, reads a project immediately a
 
 _Slow._
 
-- the first view is Homeworld with the bio, links, jobs and star chart
+- Homeworld opens in Ship view with the bio, links, jobs and star chart
+- boarding brings up the first job and leaves Ship view in the header
 - the mobile route contains the four projects with mobile experience
 - Ready.net previews the subscriber portal and opens a shareable chart selection
 - the bridge opens at the second mobile project with the full résumé available
@@ -84,13 +85,14 @@ _Slow._
 
 ### `starship-exterior`: Visit Homeworld from outside the ship
 
-Switch between the fixed bridge and the orbiting ship, take the mission tour and revisit a job from the same log on a phone.
+Swivel from the forward console to the command seats, return to the ship, board again to start the first job and revisit a job from the same log on a phone.
 
 _Slow._
 
-- dragging the bridge leaves the résumé and forward console in place
+- Enter the bridge is the bottom-right action outside the scrolling bio
+- dragging turns the chair and Face forward restores the reading position
 - Ship view keeps the badge, Homeworld bio, links, log and chart
-- Engage opens the first project before sending the away team
+- boarding stops at Homeworld until First job starts the flight
 - a phone can resume the last job or board the bridge at Homeworld
 - closing a shared chart restores the open view or gives a new visitor the selected course
 
