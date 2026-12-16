@@ -16,7 +16,7 @@ Visitors only. No accounts.
 
 ## Architecture
 
-Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the page, styles and particle canvas script inline; content comes from `PROFILE.js` and `PROJECTS.js`. `projects/` is a separate static page. The standalone `starship.html` résumé reads the same projects and adds field notes from `starship/missions.json`. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a chronological Jobs log with Homeworld, all twelve projects and separate visit and completion marks. The default page opens on Homeworld. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
+Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the page, styles and particle canvas script inline; content comes from `PROFILE.js` and `PROJECTS.js`. `projects/` is a separate static page. The standalone `starship.html` résumé reads the same projects and adds field notes from `starship/missions.json`. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a chronological Jobs log with Homeworld, all twelve projects and separate visit and completion marks. The default page opens on Homeworld at the fixed forward console. Ship view (`#ship`) shares the bio, links, Jobs log and course with the bridge and lets visitors orbit the ship above Earth. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
 
 ## Run it locally
 
@@ -38,6 +38,7 @@ _Generated from the flows by `builtwright check`. Edit the flows, not this secti
 home  Open the resume
 projects  Browse vibe projects
 starship  Explore the résumé by project
+starship-exterior  Visit Homeworld from outside the ship
 starship-flight  Bank toward a field note
 starship-helm  Collect visits in the Jobs log
 starship-jobs  Play a job on each world
@@ -80,6 +81,18 @@ _Slow._
 - dismissing another course keeps the chosen field note and the original route
 - a link to a specific field note restores that story on the bridge
 - the next matching project stays selected after reload
+
+### `starship-exterior`: Visit Homeworld from outside the ship
+
+Switch between the fixed bridge and the orbiting ship, take the mission tour and revisit a job from the same log on a phone.
+
+_Slow._
+
+- dragging the bridge leaves the résumé and forward console in place
+- Ship view keeps the badge, Homeworld bio, links, log and chart
+- Engage opens the first project before sending the away team
+- a phone can resume the last job or board the bridge at Homeworld
+- closing a shared chart restores the open view or gives a new visitor the selected course
 
 ### `starship-flight`: Bank toward a field note
 

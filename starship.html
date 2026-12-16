@@ -143,15 +143,6 @@
   }
   .primary:hover { background: #ffe4ba; box-shadow: 0 0 32px #ffb96766; }
   .primary .spark { font-size: 1.15em; }
-  .ship-tag {
-    position: fixed; z-index: 2; right: 8%; top: 71%; pointer-events: none;
-    display: flex; align-items: flex-start; gap: 11px; color: #eedaff;
-  }
-  .ship-tag::before {
-    content: ""; display: inline-block; width: 30px; height: 9px;
-    border-top: 1px solid #ddbdff7a; border-left: 1px solid #ddbdff7a; margin-top: 5px;
-  }
-  .ship-tag small { color: #bcb0ce; display: block; margin-top: 6px; letter-spacing: .09em; }
   .mode-buttons {
     display: inline-flex; align-items: stretch; padding: 3px; gap: 2px;
     border: 1px solid var(--line); border-radius: 8px; background: var(--glass);
@@ -228,13 +219,12 @@
     .hero .role { margin-top: 15px; }
     .hero .intro { margin: 5px 0 16px; max-width: 315px; line-height: 1.43; }
     .primary, .hero .launch { min-height: 46px; }
-    .ship-tag { display: none; }
     .veil { background: linear-gradient(0deg, #070510 5%, #070510d9 27%, transparent 68%), linear-gradient(180deg,#070511b8,transparent 21%); }
     #stop-position { margin-top: 5px; }
     .scan-aperture { clip-path: polygon(0 16%,17% 1%,83% 1%,100% 16%,100% 44%,0 44%); }
   }
   @media (max-width: 365px) {
-    body:not([data-view="intro"]) .brand > span:last-child { display: none; }
+    body .brand > span:last-child { display: none; }
   }
   @media (max-height: 535px) and (orientation: landscape) {
     .bar { top: 17px; }
@@ -316,12 +306,6 @@
   .hero .primary {border:none;border-radius:3px;background:#caeeff;box-shadow:0 2px 28px #75bcff20;padding:0 19px}
   .primary .spark {font-size:.85rem}
   .hero .launch {padding:0 0 2px;background:none;border-radius:0;min-height:28px;border:0;border-bottom:1px solid #9fb8cd82;color:#d9e7f1}
-  .ship-tag {inset:auto 5vw 4vh 7vw;display:flex;align-items:center;gap:16px;color:#c7d7e5}
-  .ship-tag::before {width:28px;height:2px;background:#a4d9f3;border:0;margin:0}
-  .route-signature {display:flex;align-items:center;gap:15px}
-  .route-signature strong {font-weight:600;letter-spacing:.12em}
-  .route-signature i {display:block;width:clamp(24px,8vw,120px);height:3px;background:repeating-linear-gradient(90deg,#9fc4d9 0 2px,transparent 2px 9px)}
-  .ship-tag .registry {margin-left:auto;letter-spacing:.16em;color:#b1c6d6}
   .mission-screen {top:0;left:0;transform-origin:0 0;isolation:isolate;background:none;border:none;box-shadow:none;color:white;animation:none}
   .mission-screen:not([hidden]) {animation:none}
   .glass-reading {padding:6px clamp(10px,1.4vw,24px) 8px 6px;scrollbar-color:#6996a7 transparent;text-shadow:0 1px 4px #031019,0 0 12px #09213482}
@@ -353,8 +337,6 @@
   }
   @media(max-width:720px) {
     .flight-deck {display:flex;min-height:54px}
-    .ship-tag {left:7vw;right:7vw;bottom:3vh}
-    .ship-tag .registry {display:none}
     .glass-reading {padding:3px 6px}
     .glass-label {margin-bottom:7px}
   }
@@ -366,7 +348,6 @@
     .hero .role {margin-top:13px}
     .hero .intro {margin:5px 0 14px}
     .hero .actions {gap:13px}
-    .ship-tag {font-size:.59rem;gap:9px}
     .bar {left:4vw;right:4vw;top:max(14px,env(safe-area-inset-top))}
   }
   @media(max-height:550px) and (orientation:landscape) {
@@ -377,7 +358,6 @@
     .hero .role {margin:8px 0 0}
     .hero .intro {font-size:.87rem;line-height:1.25;margin:4px 0 8px}
     .hero .primary {min-height:33px}
-    .ship-tag {bottom:2vh}
     .flight-deck {min-height:36px}
   }
   #world-name{margin:0 0 9px;color:#b8edff;font:600 clamp(.65rem,.84vw,.79rem)/1.28 var(--mono);letter-spacing:.06em}
@@ -523,8 +503,6 @@
     #stop-body {margin-top:3px;padding-top:3px}.record-lead {font-size:.88rem;line-height:1.23;margin:0 0 3px}
     #bridge-order {display:none}
   }
-  #face-forward {position:fixed;z-index:5;left:50%;top:max(23px,env(safe-area-inset-top));transform:translateX(-50%);padding:8px 12px;border:1px solid #8badbe;border-radius:3px;background:#0d2637e8;color:#e2f5fc;font:620 .85rem/1.3 var(--sans)}
-  @media(max-width:720px){#face-forward{top:65px}}
   .bridge-notes {display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;margin:clamp(10px,2vh,19px) 0 2px}
   .bridge-notes > span {color:#a9cbd4;font:600 .63rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em}
   #next-short {display:none}
@@ -589,10 +567,6 @@
   #open-chart:hover .chart-icon {box-shadow:0 0 12px #bceeff70}
   #open-chart:disabled {opacity:.4;cursor:default}
   .flight-deck .route-actions {margin-left:auto}
-  #ship-tag {pointer-events:none}
-  #ship-tag #try-landing {color:#dbedfa;text-decoration:none;pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:34px;border-bottom:1px solid #9bcfdd4d}
-  #ship-tag #try-landing:hover {color:#fff;border-color:#a3ddf3}
-  #ship-tag .route-signature {margin-right:auto}
   .hero #start-chart {gap:10px}
   .scene-unavailable #chart-horizon {display:none}
   @media(max-width:960px) {
@@ -620,7 +594,6 @@
     #chart-fly {padding:8px 13px}
     .chart-world span {font-size:clamp(.67rem,2.9vw,.85rem);top:calc(100% + 6px)}
     #open-chart {font-size:0;gap:0;min-width:34px;justify-content:center}
-    #ship-tag .route-signature i,#ship-tag .route-signature strong {display:none}
   }
   @media(max-height:700px) and (orientation:portrait) {
     .atlas-head .atlas-kicker {display:none}
@@ -648,7 +621,6 @@
     .atlas-actions button {font-size:.8rem;min-height:32px}
     #chart-fly {padding:7px 8px;gap:10px}
     .chart-world span {font-size:.67rem;top:calc(100% + 4px)}
-    #ship-tag {display:none}
   }
 
   /* Keep the sight line clear. The destination and the optional stories share
@@ -1458,16 +1430,16 @@ body #flight-deck #open-chart{border:1px solid var(--wire);border-radius:27px;ba
 #stop-reading .record-heading #stop-type:before{display:none}
 
 /* Align the ship mark and the readable part of the viewer with the console. */
-body[data-view=bridge] .bar .brand{color:var(--lc-amber);background:#110b13ed;gap:9px;min-height:var(--cap);border-radius:26px 5px 5px 26px;padding:4px 15px 4px 5px}
-body[data-view=bridge] .bar .brand strong{font:700 clamp(15px,1.33vw,22px)/.98 var(--head);letter-spacing:.045em;text-transform:uppercase}
-body[data-view=bridge] .bar .brand small{font:500 10px/1.04 var(--hudMono);color:var(--lc-violet);margin-top:4px}
-body[data-view=bridge] .bar .brand .insignia{background:var(--lc-violet);color:var(--ink);box-shadow:none;border:0;width:calc(var(--cap) - 10px);height:calc(var(--cap) - 10px)}
+body:is([data-view=bridge],[data-view=intro]) .bar .brand{color:var(--lc-amber);background:#110b13ed;gap:9px;min-height:var(--cap);border-radius:26px 5px 5px 26px;padding:4px 15px 4px 5px}
+body:is([data-view=bridge],[data-view=intro]) .bar .brand strong{font:700 clamp(15px,1.33vw,22px)/.98 var(--head);letter-spacing:.045em;text-transform:uppercase}
+body:is([data-view=bridge],[data-view=intro]) .bar .brand small{font:500 10px/1.04 var(--hudMono);color:var(--lc-violet);margin-top:4px}
+body:is([data-view=bridge],[data-view=intro]) .bar .brand .insignia{background:var(--lc-violet);color:var(--ink);box-shadow:none;border:0;width:calc(var(--cap) - 10px);height:calc(var(--cap) - 10px)}
 #tracker{pointer-events:auto}
 #mission-screen.more-below #stop-reading{mask-image:linear-gradient(#000 calc(100% - 15px),transparent)}
 #stop-reading #stop-body .description{font:500 clamp(14px,1.11vw,19px)/1.48 var(--ui);color:#ede7ed}
 #flight-log #stop-reading #stop-type:after{display:none}
 @media(max-width:365px){
- body[data-view=bridge] .bar .brand{padding:4px 5px;border-radius:25px}
+ body:is([data-view=bridge],[data-view=intro]) .bar .brand{padding:4px 5px;border-radius:25px}
 }
 
 #flight-log #stop-reading{scrollbar-width:none;scrollbar-gutter:auto}
@@ -1546,7 +1518,7 @@ body #flight-deck .beam-symbol{width:30px;height:30px;stroke-width:2}
 body #flight-deck #beam-down span{display:grid;gap:2px;text-align:left}
 body #flight-deck #beam-down small{font:700 12px/1 var(--head);color:#47222a;letter-spacing:.08em}
 body #flight-deck button:enabled:hover{filter:brightness(1.16)}
-body[data-recalling] :is(.bar,#flight-deck,#mission-screen,#face-forward,.scan-aperture){visibility:hidden!important;pointer-events:none}
+body[data-recalling] :is(.bar,#flight-deck,#mission-screen,.scan-aperture){visibility:hidden!important;pointer-events:none}
 #wrap-actions #onward small{display:block;max-width:22ch;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;text-align:left;color:#482330;font:700 14px/1.18 var(--head);letter-spacing:.05em}
 #wrap-actions #onward .bcopy{display:grid;text-align:left;min-width:0;gap:2px}
 :root[data-hud] #wrap-actions #onward{min-width:0}
@@ -1648,7 +1620,7 @@ body[data-recalling] :is(.bar,#flight-deck,#mission-screen,#face-forward,.scan-a
 </style>
 <style>
 /* The bio is the entry point, including when the portfolio is opened locally. */
-html[data-boarding] :is(#intro,#ship-tag,.bar){visibility:hidden}
+html[data-boarding] :is(#intro,#mission-screen,.bar,#flight-deck){visibility:hidden}
 #mission-screen.home-view #stop-reading .stop-links>a{display:inline-flex;align-items:center;gap:4px;padding:8px 0}
 #mission-screen.home-view #stop-reading .map-credit a{font:inherit;color:inherit}
 #mission-screen.home-view .map-credit{margin-top:10px;font-size:11px;color:#d8cbe4}
@@ -1779,6 +1751,51 @@ html[data-boarding] :is(#intro,#ship-tag,.bar){visibility:hidden}
 
 
 </style>
+<style>
+/* The exterior shares the real Homeworld entry and the helm navigation. */
+body[data-view=bridge] .viewport canvas:not(.targeting){cursor:default}
+body[data-view=intro] .veil {
+  background:linear-gradient(90deg,#050510ee 0%,#070617c9 25%,#07061675 40%,transparent 57%),
+             linear-gradient(0deg,#05031563,transparent 30%);
+}
+body[data-view=intro] #mission-screen {
+  position:fixed;inset:calc(var(--cap) + 2 * var(--edge,16px)) auto calc(var(--cap) + var(--base) + 20px) 5.3vw;
+  width:min(37.5vw,610px)!important;height:auto!important;transform:none!important;opacity:1!important;
+  justify-content:center;pointer-events:none;
+}
+body[data-view=intro] #mission-screen #flight-log {flex:0 1 auto;pointer-events:auto}
+body[data-view=intro] #stop-reading {flex:0 1 auto}
+body[data-view=intro] #stop-reading #stop-title {font-size:clamp(32px,3.4vw,60px)}
+body[data-view=intro] #stop-reading .record-heading {margin-bottom:clamp(12px,2.4vh,28px)}
+body[data-view=intro] #stop-reading #stop-dates {margin:clamp(10px,1.9vh,20px) 0}
+@media(max-width:1160px) {
+  body[data-view=intro] #mission-screen {left:3.8vw;width:41vw!important}
+  body[data-view=intro] #mission-screen.home-view #stop-reading .stop-links a:nth-child(n){flex:1 1 auto;padding:8px 5px;font-size:14px;min-height:40px}
+  body[data-view=intro] #mission-screen.home-view #stop-reading .stop-links a:after{display:none}
+}
+@media(max-aspect-ratio:94/100){
+  body[data-view=intro] .veil {background:linear-gradient(0deg,#070511 0%,#070511f9 44%,#070511bd 56%,transparent 68%)}
+  body[data-view=intro] #mission-screen {inset:41dvh 0 calc(var(--base) + var(--cap) + 9px);margin-inline:auto;width:min(92vw,560px)!important}
+  body[data-view=intro] #stop-reading .record-heading {margin:0 0 10px}
+  body[data-view=intro] #stop-reading #stop-dates {margin:8px 0}
+  body[data-view=intro] #stop-reading #stop-title {font-size:clamp(25px,7.6vw,44px)}
+}
+@media(max-height:540px) and (orientation:landscape){
+  body[data-view=intro] #mission-screen {top:calc(var(--cap) + 16px);bottom:calc(var(--cap) + var(--base) + 10px)}
+  body[data-view=intro] #stop-reading #stop-title {font-size:24px}
+  body[data-view=intro] #stop-reading .record-heading,body[data-view=intro] #stop-reading #stop-dates {margin:4px 0}
+}
+/* Keep the four ways to reach Bryce in the first scroll on short screens. */
+@media(max-height:740px) and (max-aspect-ratio:94/100),(max-height:540px) and (orientation:landscape) {
+  body[data-view=intro] #stop-body {display:flex;flex-direction:column}
+  body[data-view=intro] #mission-screen.home-view #stop-reading .stop-links {order:-1;margin:2px 0 12px;gap:3px}
+  body[data-view=intro] #mission-screen.home-view #stop-reading .stop-links a:nth-child(n){padding-inline:2px;font-size:clamp(12px,3.6vw,14px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  body[data-view=intro] #flight-log {animation:board-log .33s ease-out}
+  @keyframes board-log {from{opacity:0;transform:translateY(6px)}}
+}
+</style>
 </head>
 <body data-view="intro">
 <script>
@@ -1838,7 +1855,7 @@ html[data-boarding] :is(#intro,#ship-tag,.bar){visibility:hidden}
         <div class="hud-controls"><label id="movement-label">Movement &amp; installation</label><div class="hud-movement" role="group" aria-labelledby="movement-label"><button type="button" aria-pressed="true" data-move="hold">Hold</button><button type="button" aria-pressed="false" data-move="toggle">Tap to start</button></div><small id="move-instruction">Hold to move. Release to stop.</small></div>
         <button class="pill" id="sound-toggle" type="button" aria-pressed="false">Sound off</button>
       <button class="pill" id="reset" type="button">Reset view</button>
-        <small>Drag to orbit at launch or bank during flight. In orbit, drag to look around the bridge. Select a project planet to beam down, or use Face forward to return to the résumé. On a landing site, tap an objective for a guided approach, drag to look, or explore the apron with WASD or a tap on the ground.</small>
+        <small>Drag or pinch in Ship view to orbit or zoom. In flight, drag to bank. Select a project planet on the bridge to beam down. On a landing site, tap an objective for a guided approach, drag to look, or explore the apron with WASD or a tap on the ground.</small>
         <small>Gas giant imagery adapted from the <a href="https://svs.gsfc.nasa.gov/12021/">Hubble Jupiter maps</a> by NASA’s Goddard Space Flight Center and the Space Telescope Science Institute.</small>
       </section>
     </div>
@@ -1880,25 +1897,21 @@ html[data-boarding] :is(#intro,#ship-tag,.bar){visibility:hidden}
 </dialog>
 
 <main>
-  <section class="hero" id="intro" aria-labelledby="intro-title">
-    <p class="eyebrow" id="intro-eyebrow">The Atlas Expedition · Interactive résumé</p>
+  <noscript><a class="primary" href="./simple.html">Read Bryce DesBrisay’s résumé</a></noscript>
+  <section class="hero" hidden id="intro" aria-labelledby="intro-title">
+    <p class="eyebrow" id="intro-eyebrow">The Atlas Expedition · End of tour</p>
     <h1 id="intro-title">Bryce <span>DesBrisay</span></h1>
     <p class="role">Full-stack developer &amp; designer</p>
-    <p class="intro" id="intro-copy">From offline inspection cameras to broadband subscriber tools, these are the products I’ve helped build.</p>
+    <p class="intro" id="intro-copy">Thanks for reading. If you’d like to talk about a role or a project, I’d love to hear from you.</p>
     <div class="actions">
-      <a id="closing-contact" class="primary" hidden>Get in touch ↗</a>
-      <a class="primary" href="./simple.html" id="engage" data-portfolio-link><span class="spark" aria-hidden="true">✦</span> <span id="engage-label">Tour my résumé</span></a>
+      <a id="closing-contact" class="primary">Get in touch ↗</a>
+      <a class="pill launch" href="./simple.html" id="engage" data-portfolio-link><span class="spark" aria-hidden="true">✦</span> <span id="engage-label">Revisit my résumé</span></a>
       <button class="pill launch" type="button" id="start-chart"><span class="chart-icon" aria-hidden="true"></span>Explore projects</button>
       <a class="pill launch" href="./simple.html" data-portfolio-link>Printable résumé</a>
     </div>
-    <p id="campaign-saved" hidden></p>
+    <p id="campaign-saved"></p>
   </section>
 
-  <div class="ship-tag caption" id="ship-tag">
-    <div class="route-signature"><strong>Homeworld</strong><i></i><span id="route-length"></span></div><a id="try-landing" href="#mission=fulcrum">Play missions ↗</a>
-  </div>
-
-  <button type="button" id="face-forward" hidden>Face forward ↗</button>
   <section id="mission-screen" class="mission-screen" aria-label="Résumé on the forward viewscreen" hidden>
     <article id="flight-log" aria-labelledby="stop-title">
       <div id="stop-reading" class="glass-reading" tabindex="0" aria-label="Résumé record">
@@ -2006,24 +2019,6 @@ html[data-boarding] :is(#intro,#ship-tag,.bar){visibility:hidden}
 <script id="mission-data" type="application/json">{"fulcrum":{"title":"Breakfast interrupted","biome":"caldera","seed":17,"brief":"A satellite hit the diner","debrief":"At Fulcrum, Bryce works across the stack on agentic document pipelines, chat-driven workflows and orchestration.","record":{"lead":"I build document pipelines and chat workflows for insurance teams.","notes":[{"title":"Document pipelines","text":"I work on the agents that turn insurance documents into structured data for policy operations."},{"title":"Workflow orchestration","text":"My work spans the chat interface and the platform that coordinates the steps behind each workflow."}]},"activity":"claim","action":"Investigate crash","hint":"Record the damage, then check the diner’s policy.","customer":"Milo · diner owner","endings":{"win":{"receipt":"Claim approved","line":"You saved breakfast. Have a waffle. It’s on the house. So’s the satellite."},"left":{"receipt":"Claim open","line":"Today’s special is a very open kitchen."},"partial":{"receipt":"Report saved","line":"Do you know how much extra I pay for a roof?"}}},"greenline":{"title":"Opening bell","biome":"metro","seed":64,"brief":"Trade ORBT","debrief":"Bryce founded greenline.trading and built its rules-based investing platform from the interface to the trading API.","record":{"lead":"I founded and built a platform that turns investing rules into automated trades.","notes":[{"title":"Designing the product","text":"I designed and built greenline.trading end to end, including the interface for working with rules-based strategies."},{"title":"Connecting the market","text":"I connected the product to trading APIs so a strategy could watch the market and execute its rules."}]},"activity":"dip","action":"Trade a stock","hint":"Buy a share low, then sell it higher. This is a simulated market.","customer":"Trading desk","endings":{"win":{"receipt":"Profitable trade","line":"Beautiful timing. The captain wants you to manage the snack budget."},"fair":{"receipt":"Trade closed","line":"You broke even. The accountants are beside themselves."},"high":{"receipt":"Trade closed","line":"We’re calling this a long-term investment. Please don’t check the chart."},"left":{"receipt":"No trade","line":"Cash held. The ship’s accountant just exhaled."},"partial":{"receipt":"Order cancelled","line":"Position cancelled. Nobody tell the accountants."}}},"inspectmind":{"title":"Pier 17","biome":"harbor","seed":73,"brief":"Approach the bridge","debrief":"At InspectMind.AI, Bryce shipped camera capture, offline support, markup tools, AI-generated reports and real-time collaboration.","variants":[{"id":"storm-watch","title":"Storm watch","biome":"harbor","seed":209,"brief":"After a storm, a cracked sample from the seawall needs documenting. Take an offline field capture and deliver it to the harbor team.","steps":[{"label":"Field camera","action":"Capture the seawall sample","result":"The field camera stores the marked seawall sample in its offline record."},{"label":"Report console","action":"Sync the inspection","result":"The inspection arrives at the harbor console with the capture and field note together."}],"reading":"Offline observation · seawall fracture   |   Sync queue · 1"}],"record":{"lead":"I shipped offline photo capture, markup, and reporting tools for field inspectors.","notes":[{"title":"Offline capture","text":"I shipped camera functionality and offline support so inspectors could collect evidence on site."},{"title":"Collaborative reports","text":"I shipped markup tools, real-time collaboration, and AI-generated reports to help teams turn field evidence into a finished inspection."}]},"activity":"camera","action":"Inspect bridge","hint":"Hold Walk to reach the inspection point. Back up for a wider view.","customer":"Field inspector","endings":{"win":{"receipt":"Saved offline","line":"Excellent detail. We can even read the pigeon’s ankle tag."},"left":{"receipt":"No photo","line":"The pigeon says it’s fine. He also lives here."},"partial":{"receipt":"No photo","line":"The witness flew off before I could get a statement."}}},"ready":{"title":"Home for the holidays","biome":"alpine","seed":48,"brief":"Climb the relay tower","debrief":"At Ready.net, Bryce led frontend work on the ISP operations platform and built the web and mobile subscriber portal.","variants":[{"id":"polar-handoff","title":"Polar handoff","biome":"alpine","seed":124,"brief":"A remote research camp is changing uplinks. Acquire its carrier and hand the connection to the subscriber terminal.","steps":[{"label":"Uplink array","action":"Acquire the carrier","result":"The polar array acquires a stable carrier from the camp."},{"label":"Subscriber terminal","action":"Hand off the session","result":"The mobile subscriber session transfers to the camp’s new uplink."}],"reading":"Polar handoff · mobile subscriber   |   carrier P-12"}],"record":{"lead":"I led frontend development for an ISP operations platform and built the subscriber portal for web and mobile.","notes":[{"title":"Subscriber portal","text":"I built the web and mobile portal where subscribers manage their internet subscriptions. It sat alongside the operations tools I built for internet providers."},{"title":"Developer tools","text":"Over four years I helped teams work across a large frontend codebase. I led the shared React component library and established frontend guidelines across repositories."}]},"activity":"tower","action":"Climb the tower","hint":"Hold Climb to go up. Release to stop, or climb down.","customer":"Grandma","endings":{"win":{"receipt":"Wi-Fi online","line":"There you are! I’ve been saying hello to my own reflection for twenty minutes."},"left":{"receipt":"No signal","line":"I’ll mail you a screenshot of Christmas."},"partial":{"receipt":"No dish","line":"Lovely view. Shame you can’t send me a photo."}}},"blazebuddies":{"title":"Night operator","biome":"alpine","seed":188,"brief":"Connect the call","debrief":"For Howlix, Bryce designed the brand and interface and built the encrypted streaming client with his own vanilla JavaScript SPA framework.","record":{"lead":"I designed Howlix and built its encrypted video client with a JavaScript framework I wrote.","notes":[{"title":"Streaming client","text":"I wrote a single-page app framework in vanilla JavaScript, HTML, and CSS to build and style the frontend for encrypted streams and group calls."},{"title":"Visual identity","text":"I designed the Howlix logo and the interface for its peer-to-peer video product, from the visual language to the user experience."}]},"activity":"call","action":"Patch a call","hint":"Patch the caller’s cable to the requested extension.","customer":"Operator","endings":{"win":{"receipt":"Peer to peer","line":"They’ve been saying “you hang up first” for six years."},"left":{"receipt":"On hold","line":"I hope you like the flute. It’s our only hold music."},"partial":{"receipt":"Line open","line":"Hello? Hello? This is going on my bill, isn’t it?"}}},"donedingo":{"title":"One small launch","biome":"caldera","seed":92,"brief":"Prepare for launch","debrief":"Bryce built Donedingo, an OKR and KPI planner, with React, Firebase Auth and Firestore. He wrote unit tests for its database operations.","record":{"lead":"I built a private project planner around objectives, key results, and measurable progress.","notes":[{"title":"Planning interface","text":"For a University of Colorado Boulder course, I built an OKR and KPI planner with a React interface styled using CSS Modules."},{"title":"Data reliability","text":"I used Firebase Auth for accounts and Firestore for data and storage. I wrote unit tests for every database query and mutation."}]},"activity":"tasks","action":"Prep the rocket","hint":"Use the three marked parts of the rocket to finish the checklist.","customer":"Mission control","endings":{"win":{"receipt":"Launch complete","line":"I said pack a little confetti. We’ve lost sight of the moon."},"left":{"receipt":"Launch delayed","line":"Meeting scheduled to discuss scheduling the launch."},"partial":{"receipt":"On standby","line":"Good news. The checklist has its own checklist now."}}},"soapely":{"title":"Last wash of the night","activity":"wash","biome":"metro","seed":123,"brief":"Wash Pip’s car","customer":"Pip","endings":{"clean":{"line":"It’s BLUE?! I’ve been reporting a brown car to the insurance company.","receipt":"+$20 tip"},"partial":{"line":"Great. I’ll park the clean side facing the neighbors.","receipt":"No tip"},"left":{"line":"You washed absolutely nothing. The dirt just gave you a five-star review.","receipt":"No tip"}},"debrief":"For Soapely, Bryce designed the logo, graphics and user experience and built the React frontend and its Apollo and GraphQL data layer.","record":{"lead":"I designed the identity and built the React frontend for an on-demand car detailing service.","notes":[{"title":"Booking experience","text":"I designed the logo, graphics, interface, and user experience for a service that brought car detailing to customers’ driveways."},{"title":"Frontend architecture","text":"I built the entire frontend in React with CSS Modules, and connected the interface to its data through Apollo and GraphQL."}]}},"appearix":{"title":"After hours","biome":"metro","seed":36,"brief":"Find a gig for Saturday","debrief":"At Appearix, Bryce led frontend development, designed the branding and shipped the React Native app to both mobile stores.","record":{"lead":"I built the web interface and shipped the React Native app for a local events platform.","notes":[{"title":"Mobile release","text":"I built a React Native events app and shipped it to both the iOS App Store and Google Play."},{"title":"Design and discovery","text":"I designed the logos, refined the wireframes, and built the React web interface. I also worked with CU Boulder administrators and clubs on event outreach."}]},"activity":"flyer","action":"Find a show","hint":"Scan the Lunar Disco poster on the event board.","customer":"Rae · invited","endings":{"win":{"receipt":"Calendar saved","line":"Twenty other people and you still managed to invite my ex."},"left":{"receipt":"No tickets","line":"I’ll listen through the ceiling."},"partial":{"receipt":"Invite unsent","line":"So we’re going in the group-chat sense."}}},"presearch":{"title":"Under the leaves","biome":"harbor","seed":145,"brief":"Find three lost objects","debrief":"Bryce built the Presearch frontend and an Electron browser and search prototype. His work also included the alternate Dsearch experience.","record":{"lead":"I built the frontend for a decentralized search engine and prototyped a desktop browser.","notes":[{"title":"Search interface","text":"I built the search frontend using the Bing API, Socket.io, React, GraphQL, and Apollo. The project also included an alternative results experience called Dsearch."},{"title":"Desktop browser","text":"I built a combined browser and search-engine prototype in Electron, using vanilla JavaScript, HTML, and CSS."}]},"activity":"crow","action":"Search the trail","hint":"Search the leaf litter for a key, a ring and a spoon.","customer":"Crow handler","endings":{"win":{"receipt":"+1 PRE · demo","line":"You found my keys. The crow would like to speak to his lawyer."},"left":{"receipt":"Empty nest","line":"You searched for “nothing.” Incredible accuracy."},"partial":{"receipt":"Search paused","line":"The crow is appealing the seizure of his personal effects."}}},"magnifyprogress":{"title":"Polling day","biome":"harbor","seed":208,"brief":"Vote on Bill 404","debrief":"At Magnify.Progress, Bryce helped build React Native components, connected the client to GraphQL and contributed to the web and mobile UX.","record":{"lead":"I worked on the web and mobile experiences for a social network focused on local politics.","notes":[{"title":"Mobile app","text":"I helped develop React components and assemble the React Native app for iOS and Android."},{"title":"Product design","text":"I helped shape the user experience, interface, and overall design of the website and mobile app for civic participation."}]},"activity":"vote","action":"Cast a ballot","hint":"Mark your ballot, then submit it at the polling station.","customer":"Election clerk","endings":{"win":{"receipt":"Passed · 51–50","line":"Motion carried. I’ll email the rest of this sentence."},"no":{"receipt":"Rejected · 50–51","line":"Wonderful. Slide one of four hundred and twelve."},"left":{"receipt":"Abstained","line":"We’ll circle back. Every Tuesday. Forever."}}},"realid":{"title":"Club Eclipse","biome":"metro","seed":266,"brief":"Check the guest list","debrief":"For Real Identities, Bryce remodeled the interface and built the website using HTML, CSS, JavaScript and PHP.","record":{"lead":"I redesigned the interface and built the website for an identity verification service.","notes":[{"title":"Interface design","text":"I remodeled the user interface for a service that helps vendors check the integrity of an ID card."},{"title":"Building the site","text":"I assembled the website from scratch using HTML, CSS, JavaScript, and PHP, and designed the interface with search visibility in mind."}]},"activity":"door","action":"Work the door","hint":"Flip the pass. Match the eye count to the guest. One pass is fake.","customer":"Club manager","endings":{"win":{"receipt":"All clear","line":"Good work. Last night we let in a vending machine."},"miss":{"receipt":"Shift over","line":"The fake got in. He’s requesting the robot dance."},"wrong":{"receipt":"Shift over","line":"You bounced the DJ. Enjoy the sound of ice."},"left":{"receipt":"Door unstaffed","line":"Great. Now the line is inside."}}},"harvix":{"title":"The midnight stacks","biome":"alpine","seed":308,"brief":"Find a source","debrief":"Bryce founded Harvix, built its student search frontend, and recruited an international team while developing education and data partnerships.","record":{"lead":"I founded a student research engine, built its search frontend, and recruited an international team.","notes":[{"title":"Student search","text":"I developed the frontend for a research engine designed to put relevant data in front of students immediately."},{"title":"Building the team","text":"I recruited an international team and developed partnerships with WolframAlpha, Seattle Public Schools, and Reddit."}]},"activity":"library","action":"Search the library","hint":"Pick the book that answers the student’s question.","customer":"Student","endings":{"win":{"receipt":"Source found","line":"A source AND a page number? I might actually start this paper tonight."},"left":{"receipt":"No citation","line":"Apparently “I read it somewhere” isn’t a citation."}}}}</script>
 <script id="resume-data" type="application/json">[{"id":"fulcrum","title":"Fulcrum","position":"Senior Software Engineer","dates":"2025 - Present","description":"Fulcrum builds AI-powered workflows for insurance agencies — automating document processing, data extraction, and policy operations end to end. I work across the stack on agentic document pipelines, chat-driven workflows, and the platform that orchestrates them.","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"AI Agents","type":"Technology"},{"title":"Temporal","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://withfulcrum.com"}],"colors":{"background":"#f5a623","primary":"#f5a623"}},{"id":"greenline","title":"greenline.trading","position":"Founder","dates":"2024","description":"greenline.trading is an automated stock investing platform — rules-based strategies that watch the market and execute for you. I designed and built the product end to end.","tags":[{"title":"TypeScript","type":"Language"},{"title":"React.js","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Trading APIs","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://greenline.trading"}],"colors":{"background":"#22c55e","primary":"#22c55e"}},{"id":"inspectmind","image":"./images/inspectmind.png","title":"InspectMind.AI","position":"Senior Software Engineer","dates":"October 2024 - Present","description":"InspectMind is a Y-Combinator AI-powered platform that transforms photos and notes taken on-site into comprehensive, customized reports. As a Senior Software Engineer, I lead various projects and have successfully shipped numerous features, including camera functionality, real-time collaboration, markup tools, AI-generated reports, user authentication, push notifications, offline support, and more.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"DynamoDB","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"React Native","type":"Technology"},{"title":"React Native Web","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"AWS","type":"Technology"},{"title":"Node.js","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"}],"links":[{"label":"Website","link":"https://www.inspectmind.ai"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/inspectmind-ai/id6475725008"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.inspectmindapp&hl=en_US"}],"colors":{"background":"#ce6fd3","primary":"#ce6fd3"}},{"id":"ready","image":"./images/ready.svg","title":"Ready.net","position":"Fullstack Engineer, Platform Frontend Lead","dates":"June 2020 - June 2024","description":"Ready is a Y-Combinator (S20) funded platform specializing in providing internet services to internet service providers. As the Lead Frontend Engineer I built out the entire frontend clients for an enterprise BSS/OSS solution for ISPs, a subscriber facing subscription management portal (both web & mobile app). Built and maintained a large codebase over the span of 4 years. Led various teams and product design efforts for the frontend. Spearheaded the development of developer experience focused tools and libraries such as the shared React.js component library and the creation of frontend guidelines and standard shared across numerous repos.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Apollo","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"Jest","type":"Technology"},{"title":"GCP","type":"Technology"},{"title":"Jenkins","type":"Technology"},{"title":"Node.js","type":"Technology"}],"links":[{"label":"Website","link":"https://ready.net"}],"colors":{"background":"#706FD3","primary":"#706FD3"}},{"id":"blazebuddies","image":"./images/blazebuddies.png","imageStyle":"margin-left: -12px;","title":"Howlix","position":"Founder, Frontend Developer & Designer","dates":"January 2020 - June 2020","description":"Howlix enables peer-to-peer, fully encrypted live streams and group video chats. I put together and styled the frontend client with a homemade single-page-application (SPA) framework using vanilla JavaScript, HTML, & CSS. I designed the logo as well as the overall UI and UX of the site.","tags":[{"title":"Socket.io","type":"Technology"},{"title":"Websockets","type":"Technology"},{"title":"Peer.js","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://howlix.com"}],"colors":{"background":"#4a90e2","primary":"#e7596a"}},{"id":"donedingo","image":"./images/donedingo.png","imageStyle":"margin-left: -12px;","title":"Donedingo","position":"Founder","dates":"October 2019 - December 2019","description":"Donedingo is your private personal project planner based off of OKR and KPI techniques. This was a project for CSCI 3010 at the Univeristy of Colorado, Boulder during the semester of fall 2019. I built this project with a React.js frontend, CSS Modules for style, Firebase Auth for user accounts, Firebase Firestore for the database and storage, and custom unit tests for all database queries and mutations.","tags":[{"title":"React.js","type":"Technology"},{"title":"CSS Modules","type":"Technology"},{"title":"Firebase Auth","type":"Technology"},{"title":"Firebase Firestore","type":"Technology"},{"title":"Backend","type":"Skill"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://donedingo.herokuapp.com"}],"colors":{"background":"#302b63","primary":"#ffaf7b"}},{"id":"soapely","image":"./images/soapely.png","title":"Soapely","position":"Software Developer Consultant","dates":"July 2019 - October 2019","description":"Soapely brings car washes and detailing to your driveway in 30 minutes or less. I desgined the logo, graphics, UI, & UX of the site and built the entire frontend in React.js & CSS Modules with a data layer of Apollo + GraphQL.","tags":[{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"UI/UX","type":"SKill"},{"title":"Graphic Design","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"Frontend","type":"Skill"},{"title":"Firebase Auth","type":"Technology"}],"links":[{"label":"Website","link":"https://soapelyapp.com"}],"colors":{"background":"#58b8bf","primary":"#58b8bf"}},{"id":"appearix","image":"./images/appearix.png","title":"Appearix","position":"Founder, VP Engineering","dates":"December 2018 - January 2020","description":"Appearix is a single place to discover, create, and share events. I designed the logos, modified wireframes, styled the client, and built out the entire frontend interface in React.js, Apollo/GraphQL, CSS Modules. I also built out an entire app using React Native that was deployed to both the iOS app store and the Google Play store. Worked on event outreach with the administration at University of Colorado, Boulder and various clubs there too.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://appearix.com"},{"label":"iOS App Store","link":"https://apps.apple.com/us/app/appearix/id1474876873"}],"colors":{"background":"#4a90e2","primary":"#4a90e2"}},{"id":"presearch","image":"./images/presearch.png","title":"Presearch","position":"Software Developer Consultant","dates":"October 2017 - December 2018","description":"Presearch is an open, decentralized search engine that rewards community members with PRE, Presearch's cryptocurrency token, for their use of the engine. I built an entire frontend for this search engine using the bing API, Socket.io, React.js, CSS Modules, GraphQL, & Apollo. I also setup and built out a browser + search engine prototype in Electron and vanilla Javascript, HTML, and CSS. There is also a version with alternative results called Dsearch.com.","tags":[{"title":"Electron","type":"Technology"},{"title":"React.js","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Socket.io","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://engine.presearch.org"},{"label":"Dsearch.com","link":"https://dsearch.com"}],"colors":{"background":"#127fff","primary":"#127fff"}},{"id":"magnifyprogress","image":"./images/magnifyprogress.png","title":"Magnify.Progress","position":"Frontend Engineer","dates":"July 2017 - July 2018","description":"Magnify Progress is a political social network that allows you to take action today and make a difference in your local politics. Assisted in front-end development of React.js components and assembly of React Native iOS/Android app. Facilitated UX/UI and overall design of website and mobile app.","tags":[{"title":"React.js","type":"Technology"},{"title":"React Native","type":"Technology"},{"title":"GraphQL","type":"Technology"},{"title":"Apollo","type":"Technology"},{"title":"Web Application","type":"Skill"},{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"CSS Modules","type":"Technology"},{"title":"iOS","type":"Skill"},{"title":"Android","type":"Skill"},{"title":"Mobile Application","type":"Skill"},{"title":"SPA","type":"Technology"},{"title":"UI/UX","type":"Skill"},{"title":"Frontend","type":"Skill"}],"links":[{"label":"Website","link":"https://www.magnifyprogress.com/"},{"label":"iOS App Store","link":"https://itunes.apple.com/us/app/magnify-progress/id1345672005"},{"label":"Google Play Store","link":"https://play.google.com/store/apps/details?id=com.magnifyprogress"}],"colors":{"background":"#6090c9","primary":"#847aa0"}},{"id":"realid","image":"./images/realid.png","title":"Real Identities","position":"Freelance Web Developer","dates":"August 2016 - February 2017","description":"Real Identities help vendors check and verify the integrity of an ID card. Remodeled the user interface and assembled entire website from scratch. Used HTML, CSS, Javascript, and PHP in both design and development of website. Created SEO focused design and interface.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"PHP","type":"Language"},{"title":"Frontend","type":"Skill"},{"title":"Backend","type":"Skill"},{"title":"SEO","type":"Skill"},{"title":"Graphic Design","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Web Application","type":"Skill"}],"links":[{"label":"Website","link":"https://realidentities.com"}],"colors":{"background":"#628ba1","primary":"#628ba1"}},{"id":"harvix","title":"\u003ch1 style=\"color: white;\">Har\u003cspan style=\"color: red;\">vix\u003c/span>\u003c/h1>","position":"Founder, Web Developer","dates":"January 2011 - August 2015","description":"Harvix is a research engine designed to provide students with relevant data upfront. I developed the front-end aspects for a new web search engine for students. I recruited and collaborated successfully with an international team while acquiring partnerships with WolframAlpha, Seattle Public Schools, and Reddit. Organized meetings with Sequoia Union High School District about widespread implementation.","tags":[{"title":"JavaScript, HTML, CSS","type":"Language"},{"title":"Web Application","type":"Skill"},{"title":"Recruiting","type":"Skill"},{"title":"Marketing","type":"Skill"},{"title":"UI/UX","type":"Skill"},{"title":"Graphic Design","type":"Skill"}],"links":[{"label":"Website","link":"https://harvix.com"}],"colors":{"background":"#000000","primary":"#ff0000"}}]</script>
 <script>
-if ('noModule' in HTMLScriptElement.prototype) {
-  const launchLink=document.getElementById('engage');
-  const chartLink=document.getElementById('start-chart');
-  chartLink.addEventListener('click',()=>{
-    if(window.openStarshipChart){window.openStarshipChart();return;}
-    window.starshipStartRequested='chart';
-    chartLink.setAttribute('aria-busy','true');
-    chartLink.lastChild.textContent='Opening chart…';
-  });
-  launchLink.addEventListener('click',event=>{
-    if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    if (window.startStarshipTour) { window.startStarshipTour(); return; }
-    window.starshipStartRequested=true;
-    launchLink.setAttribute('aria-busy','true');
-    document.getElementById('engage-label').textContent='Boarding…';
-  });
-}
 if (location.protocol !== 'file:') {
   const abortCatalog=new AbortController(),catalogTimer=setTimeout(()=>abortCatalog.abort(),2500);
   window.starshipCatalogReady=fetch('./starship/missions.json',{signal:abortCatalog.signal,cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(catalogTimer));
@@ -2084,7 +2079,7 @@ let flightDuration = 4800;
 let tourEnded = false;
 let targetStop = -1;
 
-$('route-length').textContent=(stops.length-1)+' field missions';
+
 function address(value) {
   try {
     const url = new URL(value, portfolio);
@@ -2432,7 +2427,7 @@ function animateChart(time){
 function openChart(course=itinerary,index=sceneConfig.selected){
   if(!allStops.length || view==='flight')return;
   if(!atlas.open){
-    chartPreviousHash=location.hash.startsWith('#chart=')?'':location.hash;
+    chartPreviousHash=missionRoute()?.view==='chart'?routeHash(view):location.hash;
     toggleSettings(false);
     atlas.showModal();
     scene?.chartTransition?.();
@@ -2455,7 +2450,7 @@ function followChart(direct){
   if(sceneConfig.selected===chartIndex){
     updateRoute(chartIndex,false);refreshTracker();
     if(view==='surface')beamUp();
-    else {scene?.chartTransition();scene?.faceForward();checkpoint(view);writeRoute(view);}
+    else {scene?.chartTransition();reading.focus({preventScroll:true});checkpoint(view);writeRoute(view);}
     return;
   }
   travelTo(chartIndex,{direct});
@@ -2568,6 +2563,7 @@ function projectComplete(stop){
 function completedProjects(){return stops.slice(1).filter(projectComplete).length;}
 function checkpoint(next,award=false){
   const stop=stops[sceneConfig.selected];
+  if(next==='intro'&&!tourEnded)next='bridge';
   if(!stop || !['bridge','surface'].includes(next))return;
   const variant=variantFor(stop);
   const newer=readJournal();
@@ -2588,21 +2584,13 @@ function checkpoint(next,award=false){
   if(next==='bridge' && bridgeNote)journal.at.note=bridgeNote;
   try{localStorage.setItem(journalKey,JSON.stringify(journal));}catch{}
 }
-const openingCopy=$('intro-copy').textContent,openingEyebrow=$('intro-eyebrow').textContent;
 function updateLaunch(){
-  const cursor=journal.at,stop=cursor?.id&&stops.find(s=>s.id===cursor.id);
   const opened=itinerary.indices.filter(i=>journal.opened.includes(stops[i].id)).length;
-  $('engage-label').textContent=tourEnded?'Revisit my résumé':stop?'Continue my résumé':'Return to Homeworld';
-  $('campaign-saved').hidden=!tourEnded&&!stop;
-  $('closing-contact').hidden=!tourEnded;
-  $('try-landing').hidden=tourEnded || !stops[1];
-  if(stops[1])$('try-landing').href='#mission='+encodeURIComponent(stops[1].id);
-  $('start-chart').hidden=!stops[1];
-  $('engage').className=tourEnded?'pill launch':'primary';
-  $('intro-eyebrow').textContent=tourEnded?'The Atlas Expedition · End of tour':openingEyebrow;
-  $('intro-copy').textContent=tourEnded?'Thanks for reading. If you’d like to talk about a role or a project, I’d love to hear from you.':openingCopy;
+  const completed=itinerary.indices.filter(i=>projectComplete(stops[i])).length;
+  const label=itinerary.id==='all'?'Captain’s log':itinerary.label+' route';
+  $('campaign-saved').textContent=label+' · '+opened+' / '+itinerary.indices.length+' project entries opened · '+completed+' jobs complete';
   $('closing-contact').href=address(profile.links.find(l=>l.label==='Contact me').link);
-  if(tourEnded || stop)$('campaign-saved').textContent=(tourEnded?(itinerary.id==='all'?'Captain’s log':itinerary.label+' route'):stop.title)+' · '+opened+' / '+itinerary.indices.length+' project entries opened'+(tourEnded?' · '+itinerary.indices.filter(i=>projectComplete(stops[i])).length+' jobs complete':'');
+  $('start-chart').hidden=!stops[1];
 }
 const chartCredits=new Set();
 function markRoute(){
@@ -2620,11 +2608,13 @@ function updateBridgeMission(index){
 function missionRoute(){
   const p=new URLSearchParams(location.hash.slice(1));
   if(location.hash==='#landing-party')return {id:'inspectmind',variant:'main',view:'surface'};
+  if(p.has('ship'))return {view:'intro',course:p.get('course')};
   if(p.has('chart'))return {view:'chart',course:p.get('chart'),id:p.get('project')};
   const id=p.get('mission')||p.get('orbit');
   return id?{id,course:p.get('course'),note:Number(p.get('note')),variant:p.get('variant')||'main',view:p.has('mission')?'surface':'bridge'}:null;
 }
 function routeHash(next,note=bridgeNote){
+  if(next==='intro'&&!tourEnded)return '#ship'+(itinerary.id==='all'?'':'&course='+encodeURIComponent(itinerary.id));
   const id=stops[sceneConfig.selected]?.id;
   const p=new URLSearchParams();
   if(next==='bridge' && !id)p.set('orbit','bio');
@@ -3453,8 +3443,16 @@ function beamUp(){
 function startAt(route){
   if(!route)return false;
   interruptDeparture();
+  if(route.view==='intro'){
+    useRoute(routeFor(route.course),0);
+    returnToLaunch();
+    return true;
+  }
+  tourEnded=false;
   const index=route.id==='bio' && route.view==='bridge'?0:stops.findIndex(s=>s.id===route.id);
   if(route.view==='chart'){
+    // A shared chart also needs a navigable scene when it is dismissed.
+    if(sceneConfig.selected<0){useRoute(routeFor(route.course),0);returnToLaunch();}
     if(view==='flight')finishLeg?.();
     openChart(routeFor(route.course),index);return true;
   }
@@ -3471,12 +3469,6 @@ function startAt(route){
   return true;
 }
 $('beam-down').addEventListener('click',beamDown);
-$('try-landing').addEventListener('click',event=>{
-  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  event.preventDefault();
-  useRoute(routes[0],0);
-  travelTo(1,{land:true});
-});
 $('mission-variant').addEventListener('change',e=>openSite(e.target.value));
 for(const el of document.querySelectorAll('[data-site-station]'))el.addEventListener('click',()=>selectStation(el.dataset.siteStation));
 $('site-action').addEventListener('click',()=>{
@@ -3595,43 +3587,51 @@ function setView(next) {
   // Clear the old result before accepting input, including on the wash field.
   delete washJob.dataset.outcome;
   document.body.toggleAttribute('data-washing',!!(episode||wash));
-  $('flight-deck').hidden=next==='intro'||next==='flight'||!!wash||!!episode;
+  const exterior=next==='intro'&&!tourEnded;
+  $('flight-deck').hidden=(next==='intro'&&tourEnded)||next==='flight'||!!wash||!!episode;
   if(next!=='bridge')$('beam-down').hidden=true;
-  missionScreen.hidden=next!=='bridge' || Boolean(scene?.available);
+  missionScreen.hidden=!exterior&&(next!=='bridge'||Boolean(scene?.available));
+  missionScreen.setAttribute('aria-label',exterior?'Homeworld résumé':'Résumé on the forward viewscreen');
   if(!missionScreen.hidden)reading.scrollTop=beamFocus?savedReading:0;
   view = document.body.dataset.view = next;
   if(!document.body.hasAttribute('data-recalling'))checkpoint(next);
   refreshTracker();
-  $('intro').hidden = $('ship-tag').hidden = next !== 'intro';
+  $('intro').hidden=next!=='intro'||!tourEnded;
   $('phase').hidden = next !== 'flight';
   $('surface-scan').hidden = next !== 'bridge' || !scene?.available;
-  $('back').hidden=next==='intro';$('face-forward').hidden=true;
-  $('back').textContent=next==='surface'?'Beam up':next==='flight'?'Exit flight':'Ship view';
+  $('back').hidden=next==='intro'&&tourEnded;
+  $('back').textContent=exterior?'Bridge view':next==='surface'?'Beam up':next==='flight'?'Exit flight':'Ship view';
   $('landing').hidden=next!=='surface'||!!wash||!!episode;
   if(wash||episode)$('back').textContent='Skip job';
   if(next!=='surface'){$('sample-photo').removeAttribute('src');$('sample-photo').hidden=true;}
   if(next==='surface')document.body.style.setProperty('--field-photo','url("./starship/worlds/'+currentMission.biome+'.webp")');
   scene?.setView(next);writeRoute(next);soundscape.bed();
-  if(next==='intro')updateLaunch();
-  if(next==='intro'||next==='flight')revealText(next==='intro'?$('intro-title'):$('flight-title'));
+  if(exterior){
+    $('next-short').textContent='Engage';
+    $('next-name').textContent='Engage · Mission tour';
+    const first=stops[itinerary.indices[0]];
+    $('next-stop').disabled=!first;
+    $('next-stop').setAttribute('aria-label','Engage · Mission tour'+(first?', first job, '+first.title:''));
+    syncScrollCue();
+  }else if(next==='intro')updateLaunch();
+  if((next==='intro'&&tourEnded)||next==='flight')revealText(next==='intro'?$('intro-title'):$('flight-title'));
 }
 
 function focusFlightLog() {
   requestAnimationFrame(()=>{if(view==='bridge') $('stop-title').focus({preventScroll:true});});
 }
 
-function travelTo(index,{direct=false,land=false}={}) {
+function travelTo(index,{direct=false}={}) {
   if (!stops[index] || view === 'flight' || sceneConfig.selected === index) return;
   const record=index?missionFor(stops[index],variantFor(stops[index])):null;
   signalChoice=-1;
-  flightNotes=land?null:record?.notes;
+  flightNotes=record?.notes;
   const arrive = () => {
     clearTimeout(launchTimer);
     finishLeg=null;
     sceneConfig.selected = index;
     showLog(index);
     if(flightNotes && signalChoice>=0)showBridgeNote(flightNotes,signalChoice);
-    if(land){openSite();return;}
     setView('bridge');
     focusFlightLog();
   };
@@ -3649,7 +3649,7 @@ function travelTo(index,{direct=false,land=false}={}) {
       button.querySelector('span').textContent=flightNotes[i].title;
     });
   }
-  $('skip-flight').textContent=land?'Land now →':'Read now →';
+  $('skip-flight').textContent='Read now →';
   $('phase-text').textContent = 'Departing';
   $('announcement').textContent = 'Traveling to ' + destination;
   setView('flight');
@@ -3665,15 +3665,21 @@ function returnToLaunch(finished=false) {
   tourEnded=finished;
   finishLeg=null;
   clearTimeout(launchTimer);
-  sceneConfig.selected = -1;
-  targetStop = -1;
+  sceneConfig.selected=0;
+  currentMission=null;
+  targetStop=-1;
+  savedReading=0;
+  if(!finished)showLog(0);
   $('announcement').textContent = '';
   setView('intro');
-  (finished?$('closing-contact'):$('engage')).focus({preventScroll:true});
+  (finished?$('closing-contact'):$('stop-title')).focus({preventScroll:true});
 }
 
-$('face-forward').addEventListener('click',()=>scene?.faceForward());
-$('back').addEventListener('click',()=>view==='surface'?leaveSite():returnToLaunch());
+$('back').addEventListener('click',()=>{
+  if(view==='surface')leaveSite();
+  else if(view==='intro')startAt({view:'bridge',id:'bio',course:itinerary.id});
+  else returnToLaunch();
+});
 $('previous-stop').addEventListener('click', () => travelTo(adjacentStop(sceneConfig.selected,-1)));
 function advanceTour(){
   const next=adjacentStop(sceneConfig.selected,1);
@@ -3741,7 +3747,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const gl = new T.WebGLRenderer({ alpha: false, antialias: false, powerPreference: 'high-performance' });
   const canvas = gl.domElement;
   canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label', 'Starship viewport. Drag or use arrow keys to look around. In flight, drag or use WASD to steer.');
+  canvas.setAttribute('aria-label', 'Starship viewport. In Ship view, drag or use the arrow keys to orbit and + or − to zoom. In flight, drag or use WASD to steer.');
   $('viewport').append(canvas);
   gl.shadowMap.enabled = true;
   gl.shadowMap.type = T.PCFShadowMap;
@@ -3953,6 +3959,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   key.shadow.normalBias = .04;
   const rim = new T.DirectionalLight(0xb08cff, 3.1);
   rim.position.set(6, 2, -9);
+  const coldLimb=new T.Color(0x8abaff),rimTint=new T.Color();
   const bounce = new T.DirectionalLight(0xa9a7ef, .53);
   bounce.position.set(3, -6, 8);
   world.add(ambient, key, rim, bounce);
@@ -4518,15 +4525,6 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     return { group, surface, atmosphere, clouds };
   }
 
-  const foreground = new T.Group();
-  world.add(foreground);
-  const heroPlanet = makePlanet({ radius: 5.2, kind: 'bands', seed: 14, color: '#d88fff', rings: true });
-  heroPlanet.group.rotation.z = -.26;
-  foreground.add(heroPlanet.group);
-  const moon = makePlanet({ radius: .58, kind: 'ice', seed: 96, color: '#9eafff' });
-  moon.group.position.set(1.9, 5.5, -17);
-  foreground.add(moon.group);
-
   const orbitView = new T.Group();
   world.add(orbitView);
   const companion = makePlanet({ radius: .38, kind: 'rock', seed: 174, color: '#aab3d1' });
@@ -4727,18 +4725,19 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     vertexShader:`varying vec3 shell;void main(){shell=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
     fragmentShader:`varying vec3 shell;uniform float spin;
     void main(){vec3 n=normalize(shell);float bands=.5+.5*sin(14.0*atan(n.y,n.x)+5.2*n.z+spin);
-    float fire=pow(bands,3.)*(.3+.7*abs(n.z)); gl_FragColor=vec4(2.45+fire,.07+.36*fire,.039+.082*fire,1.);}`
+    float fire=pow(bands,3.)*(.3+.7*abs(n.z));
+    float edge=pow(1.-abs(n.z),2.);
+    gl_FragColor=vec4(mix(vec3(2.38+fire,.042+.23*fire,.02+.044*fire),vec3(.58,.012,.01),edge),1.);}`
   });
   const redGlow = new T.MeshBasicMaterial({ color: new T.Color(3.25, .12, .23) });
   const ivoryGlow = new T.MeshBasicMaterial({ color: new T.Color(2.9, 1.93, .88) });
-  const phaser = new T.MeshBasicMaterial({ color: new T.Color(.75,.31,.13) });
 
   function part(geometry, material, position, scale = [1,1,1], rotation = [0,0,0], parent = ship) {
     const object = new T.Mesh(geometry, material);
     object.position.set(...position);
     object.scale.set(...scale);
     object.rotation.set(...rotation);
-    object.castShadow = object.receiveShadow = !material.isMeshBasicMaterial;
+    object.castShadow = object.receiveShadow = material.isMeshStandardMaterial===true;
     parent.add(object);
     return object;
   }
@@ -4749,88 +4748,115 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     return part(Math.max(...scale)<.34?fittingShell:fairingShell,material,position,scale,rotation,parent);
   }
 
+  // Polar plating follows the curvature of the saucer. Small details live
+  // in one mipmapped skin so they resolve into a clean finish in flight.
   function hullPanels() {
-    const [art, context] = textureCanvas(1024, 1024);
-    const rng = random(812);
-    const center = art.width / 2;
-    const toPixel = radius => radius * center / 1.04;
-    context.fillStyle = '#a1adbd';
-    context.fillRect(0, 0, art.width, art.height);
-    context.translate(center, center);
-    function panel(inner, outer, start, end) {
-      context.beginPath();
-      context.arc(0, 0, toPixel(outer), start, end);
-      context.arc(0, 0, toPixel(inner), end, start, true);
-      context.closePath();
+    const [art,c]=textureCanvas(2048,2048),rng=random(812);
+    c.fillStyle='#8399ae';c.fillRect(0,0,2048,2048);
+    c.translate(1024,1024);
+    c.scale(1024/520,1024/520);
+    function arc(r,w,a,b,fill){
+      c.beginPath();c.arc(0,0,r,a,b);c.strokeStyle=fill;c.lineWidth=w;c.stroke();
     }
-    for (let row = 0; row < 18; row++) {
-      const outer = .16 + row * .047, inner = outer - .043;
-      const count = Math.max(12, 22 + row * 5);
-      for (let i = 0; i < count; i++) {
-        const a = (i+row*.47) * tau / count;
-        panel(inner, outer, a, a + tau / count - .002);
-        const v = 163 + Math.floor(rng() * 17);
-        context.fillStyle = `rgb(${v},${v+10},${v+24})`;
-        context.fill();
-        context.strokeStyle = '#43516a51';
-        context.lineWidth = .9;
-        context.stroke();
-        if (rng() < .12) {
-          panel(outer-.012, outer-.005, a+.005, a+tau/count*.31);
-          context.fillStyle = '#d5e3ee85';
-          context.fill();
+    const ring=(r,w,fill)=>arc(r,w,0,tau,fill);
+    function tile(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h);}
+    ring(250,500,'#b0c2d2');
+    for(let band=0;band<25;band++){
+      const r=76+band*16.7,n=24+Math.floor(band/3)*12;
+      for(let j=0;j<n;j++){
+        const step=tau/n,angle=(j+.5*(band%2))*step;
+        const l=164+Math.round(rng()*24);
+        arc(r,16.5,angle,angle+step-.001,'rgb('+l+','+(l+15)+','+(l+26)+')');
+        // Interlocking light and dark tiles at two scales.
+        const inset=(band+j)%2?'#50668139':'#eff7ff43';
+        arc(r+4,6.1,angle,angle+step*.61,inset);
+        arc(r-2,6.1,angle+step*.32,angle+step*.61,inset);
+        arc(r-6,2,angle+step*.45,angle+step*.97,'#f2feff47');
+        if(j%3===0)arc(r,1,angle,angle+step*.22,'#3a4854a6');
+      }
+    }
+    for(const [r,w,tint] of [[114,4,'#536676'],[123,8,'#7290a4'],[138,2,'#536675'],
+      [180,1,'#576477'],[226,2,'#899bab'],[264,1,'#637384'],[309,1,'#62788b'],
+      [361,3,'#768ca2'],[378,1,'#425368'],[397,2,'#416077'],[407,4,'#8aa2b5'],
+      [432,1,'#4d687e'],[453,3,'#60768d'],[472,1,'#586677'],[484,3,'#344257'],[491,4,'#6f8193']])ring(r,w,tint);
+    for(let i=0;i<96;i++){
+      c.save();c.rotate(tau*i/96);
+      tile(122,0,365,i%4===0?1.05:.44,'#3b50677a');
+      tile(399,-3,10,6,'#c7d3d9');
+      if(i%4===0){
+        tile(415,-4,9,8,'#516775');tile(416,-3,7,6,'#bfcdda');
+        tile(457,-3,11,6,'#576679');tile(460,-1,5,2,'#e1dfcb');
+      }
+      c.restore();
+    }
+    // Paired escape hatches and radial cabin rows leave a clear registry field.
+    for(let i=0;i<48;i++){
+      c.save();c.rotate(i*tau/48);
+      const front=Math.min(i,48-i),clear=front<4;
+      if((i%3===1||i%3===2)&&!clear&&Math.abs(i-24)>1) {
+        for(const r of [153,235,325,428])for(const x of [-6,1]){
+          tile(x,-r,5.8,8,'#4a5863');tile(x+.7,-r+.8,4.4,6.4,'#ecd4ac');
+          tile(x+1,-r+2,3.9,1,'#956b4a');
         }
       }
+      for(const r of [168,207,251,286,315,349,415,443,466]){
+        if((clear&&r>222&&r<370)||(Math.abs(i-24)<2&&r<350)||rng()<.28)continue;
+        for(let j=0;j<(r<300?3:5);j++){
+          const x=(j-1)*5+2;
+          tile(x-.5,-r-.5,3.2,6.8,'#c4d3e1');tile(x,-r,2.3,5.6,'#24364b');
+          if(rng()<.41)tile(x+.4,-r+1,1.5,3.8,rng()<.62?'#fff1c1':'#ffffff');
+        }
+      }
+      c.restore();
     }
-    for (const r of [.19,.42,.64,.84,.96,.978]) {
-      context.beginPath();
-      context.arc(0,0,toPixel(r),0,tau);
-      context.lineWidth = r === .84 ? 5 : 2;
-      context.strokeStyle = r === .84 ? '#4b4051' : '#434f675e';
-      context.stroke();
-    }
-    for (let row=0;row<5;row++) {
-      const rad=.40+row*.109;
-      const count=58+row*13;
-      for(let col=0;col<count;col++) {
-        const ang=col*tau/count+.056*row;
-        if(Math.abs(Math.sin(ang))>.85 || rng()<.30) continue;
-        context.save();
-        context.rotate(ang);
-        context.fillStyle=rng()<.29?'#d4efff':'#4b6071';
-        context.fillRect(toPixel(rad),0,4.2,2.1);
-        context.restore();
+    function lettering(label,r,size,spacing) {
+      c.font='900 '+size+'px Arial';c.textAlign='center';c.textBaseline='middle';
+      for(let i=0;i<label.length;i++){
+        c.save();c.rotate((i-(label.length-1)*.5)*spacing/r);
+        // The bow points toward +Z, so the top of each letter faces aft.
+        c.translate(0,-r);c.scale(1,-1);
+        c.fillStyle='#f4e7cf';c.fillText(label[i],0,1);
+        c.fillStyle='#17212c';c.fillText(label[i],0,0);c.restore();
       }
     }
-    // Alternating lifeboat banks, docking hatches and painted aztec patterns.
-    for(let j=0;j<8;j++)for(let i=0;i<74;i++){
-      const a=tau*(i+.5*(j%2))/74,rad=.329+j*.069;
-      if(rad<.54 && Math.abs(Math.cos(a))<.28)continue;
-      context.save();context.rotate(a);context.translate(toPixel(rad),0);
-      context.fillStyle=(i+j)%4?'#69798a7c':'#e4d1ac';
-      if(i%8===1 || i%8===2){context.fillRect(-3,-2.4,7,4.6);context.fillRect(5,-2.4,7,4.6);}
-      else {context.fillStyle=(i+j)%2?'#e6f0f452':'#4c657429';context.beginPath();context.moveTo(0,-4);context.lineTo(14,-4);context.lineTo(14,2);context.lineTo(6,2);context.lineTo(6,6);context.lineTo(0,6);context.fill();}
-      context.restore();
+
+
+    arc(352,3,-Math.PI/2-.49,-Math.PI/2+.49,'#922d39');
+    for(const side of [-1,1]){
+      tile(side*130-12,-116,24,102,'#476075');
+      for(let n=0;n<10;n++)tile(side*130-10,-111+n*9,20,4,'#91aaba');
+      tile(side*114-2,50,4,148,'#9c4548');
     }
-    context.save();
-    context.textAlign = 'center';
-    context.fillStyle = '#232a38';
-    context.font = 'bold 36px Arial';
-    context.fillText('NCC-1701-D', 0, -toPixel(.67));
-    context.font = 'bold 18px Arial';
-    context.fillText('U.S.S. ENTERPRISE', 0, -toPixel(.59));
-    context.strokeStyle = '#a74b61';
-    context.lineWidth = 4;
-    context.beginPath();
-    context.moveTo(-128, -toPixel(.74));
-    context.lineTo(128, -toPixel(.74));
-    context.stroke();
-    context.restore();
+    // Lit pools around the registry and docking ports, baked into the plating.
+    for(const side of [-1,1]){
+      for(const sector of [.51,.79,1.25,1.49,1.91,2.25,2.63]){
+        const a=sector*side-Math.PI*.5;
+        arc(209,76,a-.06,a+.06,'#38557247');
+        arc(209,70,a-.046,a+.046,'#97abbe83');
+        arc(180,4,a-.04,a+.04,'#4c5d71');
+        arc(243,4,a-.03,a+.03,'#405267');
+        for(let k=0;k<5;k++)arc(203+k*7,3,a-.025,a+.025,'#4b5e77b8');
+      }
+    }
+    for(const angle of [0,1.22,-1.22,2.57,-2.57]){
+      c.save();c.rotate(angle);
+      const spot=c.createRadialGradient(0,-344,0,0,-344,120);
+      spot.addColorStop(0,'#fffef4c4');spot.addColorStop(.38,'#f9fdff60');spot.addColorStop(1,'#ffffff00');
+      c.globalCompositeOperation='screen';
+      c.globalAlpha=angle?.52:.92;
+      c.beginPath();c.moveTo(0,-386);c.lineTo(-145,-235);c.lineTo(145,-235);c.closePath();c.fillStyle=spot;c.fill();
+      c.restore();
+    }
+    lettering('NCC-1701-D',317,48,29);
+    lettering('U.S.S. ENTERPRISE',272,20,13);
+    const wash=c.createRadialGradient(0,0,62,0,0,174);
+    wash.addColorStop(0,'#16273cbd');wash.addColorStop(.56,'#26384b38');wash.addColorStop(1,'#26384b00');
+    tile(-180,-180,360,360,wash);
     return colorTexture(art);
   }
 
   const saucerTexture = hullPanels();
-  const saucerMat = new T.MeshStandardMaterial({ map: saucerTexture, bumpMap: saucerTexture, bumpScale: .018, metalness: .41, roughness: .37 });
+  const saucerMat = new T.MeshStandardMaterial({ map: saucerTexture, bumpMap: saucerTexture, bumpScale: .007, metalness: .32, roughness: .42 });
   const saucerProfile = [
     [.001,.77],[.12,.77],[.24,.70],[.43,.66],[.62,.57],[.78,.48],
     [.90,.39],[.96,.34],[.99,.26],[1,.18],[.995,.105],[.976,.034],
@@ -4874,14 +4900,6 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
 
   part(saucerGeometry(), saucerMat, [0,0,0]);
-  ellipsoid(fairing, [0,.712,nose], [.70,.21,.60]);
-  ellipsoid(ceramic, [0,.88,nose-.03], [.46,.15,.36]);
-  ellipsoid(fairing,[0,.62,nose-.69],[.72,.19,.85]);
-  ellipsoid(ceramic,[0,.71,nose-.68],[.58,.14,.70]);
-  part(new T.BoxGeometry(.74,.17,.09),dark,[0,.71,nose-1.27]);
-  for (let slat=0;slat<4;slat++) part(new T.BoxGeometry(.67,.018,.054),metal,[0,.675+slat*.032,nose-1.322]);
-  ellipsoid(dark, [0,.968,nose-.03], [.25,.08,.23]);
-  ellipsoid(ivoryGlow, [0,1.013,nose-.02], [.14,.037,.13]);
   // Recessed impulse banks are visible to the trailing camera.
   for(const sign of [-1,1]){
     const impulse=part(new T.BoxGeometry(.52,.086,.11),dark,[sign*1.30,.343,-.81],[1,1,1],[0,sign*.27,0]);
@@ -4925,6 +4943,61 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
     return g;
   }
+  // Concentric chamfers, alternating inclines and recessed deck bands catch
+  // grazing light even when the ship is only a few hundred pixels across.
+  function deckBand(material,cx,cz,rx,rz,profile,steps=112){
+    const p=[],uv=[],ix=[];
+    for(let i=0;i<=steps;i++){
+      const a=i*tau/steps;
+      profile.forEach(([r,h],j)=>{
+        p.push(cx+r*rx*Math.cos(a),h,cz+r*rz*Math.sin(a));
+        uv.push(i/steps,j/(profile.length-1));
+        if(i&&j){
+          const k=i*profile.length+j,t=k-profile.length;
+          ix.push(t-1,k-1,t,t,k-1,k);
+        }
+      });
+    }
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(p,3));
+    g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+    g.setIndex(ix);g.computeVertexNormals();
+    part(g,material,[0,0,0]);
+  }
+  const bandMaterial=new T.MeshStandardMaterial({color:0x50647b,roughness:.33,metalness:.5,side:T.DoubleSide});
+  deckBand(bandMaterial,0,nose,width,depth,[[.988,.247],[1.001,.221],[1.001,.116],[.993,.095]],160);
+  deckBand(metal,0,nose,width,depth,[[.987,.278],[.997,.252],[1.003,.223],[1.003,.209]],160);
+  deckBand(metal,0,nose,width,depth,[[1.002,.137],[1.001,.106],[.989,.074]],160);
+  // The bridge rises out of a low terraced superstructure with a bay aft.
+  const housingZ=nose-.13;
+  deckBand(bandMaterial,0,housingZ,.815,.82,[[.64,.859],[.79,.822],[.94,.776],[1,.736],[1,.68]],80);
+  deckBand(ceramic,0,housingZ,.809,.818,[[.38,.882],[.74,.841],[.91,.8],[1,.767],[1,.735]],80);
+  deckBand(dark,0,nose,.57,.49,[[.62,.93],[.8,.91],[.97,.87],[1,.806]],64);
+  deckBand(metal,0,nose,.55,.49,[[.11,.955],[.60,.929],[.87,.917],[1,.879]],64);
+  ellipsoid(fairing,[0,.946,nose],[.285,.059,.255]);
+  ellipsoid(ivoryGlow,[0,.999,nose],[.079,.017,.094]);
+  part(loft([[-.30,.635,.14,.055,.04],[-.20,.675,.45,.088,.09],[.25,.72,.54,.11,.14],
+    [.67,.727,.63,.127,.11],[.94,.711,.54,.097,.1],[1.42,.72,.22,.06,.05]]),hullSkin,[0,0,0]);
+  part(new T.BoxGeometry(.83,.134,.10),dark,[0,.68,-.23]);
+  for(let n=0;n<4;n++)part(new T.BoxGeometry(.76,.015,.025),n===0?ivoryGlow:metal,[0,.635+n*.031,-.289]);
+  for(const side of [-1,1]){
+    for(let i=0;i<8;i++){
+      const a=side*(i+.5)*.157;
+      const m=i%3===0?ivoryGlow:i%3===1?ceramic:dark;
+      part(new T.BoxGeometry(.052,.021,.017),m,[.539*Math.sin(a),.855,nose+.465*Math.cos(a)],[1,1,1],[0,a,0]);
+    }
+    part(new T.BoxGeometry(.046,.044,.54),fairing,[side*.456,.804,.215],[1,1,1],[0,side*.24,0]);
+    for(let k=0;k<2;k++){
+      const r=1.15+k*.51;
+      ellipsoid(fairing,[side*r,.437,-.397+k*.255],[.16,.05,.186]);
+      ellipsoid(metal,[side*r,.471,-.397+k*.255],[.133,.021,.154]);
+    }
+  }
+  // Rings and a softly lit lower sensor dome on the underside.
+  deckBand(bandMaterial,0,nose,width,depth,[[.72,-.112],[.717,-.136],[.70,-.143],[.697,-.124]],128);
+  ellipsoid(fairing,[0,-.373,nose],[.786,.104,.638]);
+  ellipsoid(metal,[0,-.429,nose],[.502,.116,.416]);
+  ellipsoid(ivoryGlow,[0,-.519,nose],[.207,.053,.172]);
   const hullSections=[[-4.17,-.85,.035,.035,.036],[-4.01,-.85,.29,.15,.16],
     [-3.65,-.88,.57,.30,.29],[-3.11,-.94,.72,.38,.37],[-2.42,-.98,.80,.42,.45],
     [-1.58,-1.01,.87,.51,.53],[-.70,-1.02,.90,.57,.57],[-.04,-1.04,.82,.49,.51],
@@ -4965,36 +5038,39 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     part(g,hullSkin,[0,0,0]);
   }
 
-  const nacelleProfile = new T.LatheGeometry([
-    new T.Vector2(.02,-2.02),new T.Vector2(.20,-1.91),new T.Vector2(.28,-1.71),
-    new T.Vector2(.345,-1.25),new T.Vector2(.39,-.3),new T.Vector2(.40,.89),
-    new T.Vector2(.34,1.42),new T.Vector2(.18,1.79),new T.Vector2(.02,1.90)
-  ], 48);
+  // Fair the drive casings into the pylons. The inset grille runs between
+  // two titanium lips, with a cage over the three forward collector lobes.
+  const housing=loft([[-4.79,.345,.072,.059,.07],[-4.72,.35,.218,.16,.13],
+    [-4.39,.35,.32,.237,.204],[-3.81,.365,.389,.266,.256],[-2.88,.37,.426,.301,.309],
+    [-1.93,.371,.447,.31,.333],[-1.66,.365,.436,.281,.315],[-1.46,.38,.378,.246,.279],
+    [-1.29,.38,.263,.191,.228],[-1.24,.375,.012,.017,.014]]);
+  const cowling=loft([[-4.65,.464,.081,.055,.058],[-4.19,.563,.192,.056,.11],
+    [-3.52,.613,.243,.058,.128],[-2.63,.641,.257,.055,.179],[-1.94,.644,.303,.074,.13],
+    [-1.61,.608,.278,.068,.11],[-1.39,.572,.21,.048,.089],[-1.25,.559,.075,.021,.046]]);
   for (const side of [-1,1]) {
     strut(side);
-    const x = side*2.16;
-    part(nacelleProfile, hullSkin, [x,.35,-2.84], [1,1,.76], [Math.PI/2,0,0]);
-    part(loft([[-4.60,.46,.045,.04,.035],[-4.27,.51,.18,.07,.10],[-3.57,.56,.24,.066,.16],
-      [-2.28,.59,.255,.064,.17],[-1.67,.56,.24,.06,.14],[-1.41,.53,.095,.042,.04]]),hullSkin,[x,0,0]);
-    ellipsoid(dark, [x+side*.315,.38,-2.83], [.103,.16,1.47]);
-    ellipsoid(blueGlow, [x+side*.372,.395,-2.84], [.065,.071,1.41]);
-    ellipsoid(blueGlow, [x-side*.348,.40,-2.9], [.065,.059,1.32]);
-    ellipsoid(fairing, [x,.36,-1.45], [.34,.27,.28]);
-    ellipsoid(collector, [x,.372,-1.271], [.285,.204,.230]);
-    for(let rail=0;rail<3;rail++){
-      const z=-3.15-rail*.14;
-      part(new T.BoxGeometry(.33,.025,.045),metal,[x,.576-rail*.012,z]);
+    const x=side*2.16;
+    part(housing,hullSkin,[x,0,0]);
+    part(cowling,fairing,[x,0,0]);
+    for(const sign of [-1,1]){
+      ellipsoid(dark,[x+sign*.374,.377,-2.997],[.117,.156,1.574]);
+      ellipsoid(blueGlow,[x+sign*.418,.372,-3.045],[.086,.096,1.466]);
+      ellipsoid(metal,[x+sign*.37,.50,-2.966],[.089,.037,1.423]);
+      ellipsoid(metal,[x+sign*.37,.247,-2.966],[.089,.037,1.423]);
+      for(let i=0;i<3;i++){
+        part(new T.BoxGeometry(.032,.15,.023),fairing,[x+sign*(.48-.01*i),.378,-3.83-.117*i]);
+      }
     }
-    for(let r=0;r<3;r++) {
-      const dx=(r-1)*.157;
-      ellipsoid(collector,[x+dx,.389,-1.18],[.094,.162,.23]);
+    part(loft([[-4.25,.603,.061,.012,.03],[-3.83,.646,.145,.016,.04],[-2.45,.687,.176,.021,.04],
+      [-1.95,.694,.149,.031,.04],[-1.63,.655,.088,.012,.04]]),metal,[x,0,0]);
+    for(let n=0;n<8;n++)part(new T.BoxGeometry(.25,.013,.037),dark,[x,.692-.005*n,-3.02-.093*n]);
+    part(new T.BoxGeometry(.059,.011,.69),red,[x,.716,-2.31],[1,1,1],[-.012,0,0]);
+    ellipsoid(dark,[x,.372,-1.42],[.404,.292,.207]);
+    for(let j=-1;j<=1;j++){
+      ellipsoid(collector,[x+j*.182,.364,-1.268+Math.abs(j)*-.059],[.153,.23-.028*Math.abs(j),.308]);
     }
-    part(new T.BoxGeometry(.48,.022,.045),fairing,[x,.4,-.973]);
-    ellipsoid(dark, [x,.32,-4.55], [.153,.104,.09]);
-    ellipsoid(blueGlow, [x,.33,-4.623], [.096,.048,.035]);
-    for (let slot = 0; slot < 6; slot++) {
-      ellipsoid(dark, [x+side*.354,.42,-3.96 + slot*.44], [.067,.105,.033]);
-    }
+    for(const h of [.308,.418])ellipsoid(fairing,[x,h,-1.043],[.28,.013,.082]);
+    ellipsoid(blueGlow,[x,.346,-4.775],[.129,.052,.035]);
   }
 
   const hullWindows = [], warmWindows = [], darkWindows = [];
@@ -5003,16 +5079,16 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     target.push({ position: [x,y,z], angle, scale: [sx,sy,.028] });
   }
   for (let deck = 0; deck < 3; deck++) {
-    const n = 150 - deck*11;
-    const radius = [1.001,.989,.962][deck];
-    const elevation = [.171,.093,.039][deck];
+    const n = 186 - deck*11;
+    const radius = [1.002,.99,.971][deck];
+    const elevation = [.173,.084,.036][deck];
     for (let s = 0; s < n; s++) {
       if (windowRandom() < .25) continue;
       const a = (s + deck*.33) / n * tau;
       const value = windowRandom();
       addWindow(value < .18 ? warmWindows : value < .65 ? hullWindows : darkWindows,
         Math.cos(a)*width*radius, elevation, nose+Math.sin(a)*depth*radius,
-        Math.atan2(Math.cos(a)/width, Math.sin(a)/depth), .036+windowRandom()*.048, .016+windowRandom()*.015);
+        Math.atan2(Math.cos(a)/width, Math.sin(a)/depth), .025+windowRandom()*.039, .014+windowRandom()*.012);
     }
   }
   for (const side of [-1,1]) {
@@ -5049,11 +5125,6 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     ship.add(mesh);
   }
 
-  for (const side of [-1,1]) {
-    ellipsoid(phaser, [side*.51,.77,nose-.11], [.08,.03,.13]);
-    ellipsoid(redGlow, [side*.44,.82,nose-.41], [.07,.038,.045]);
-  }
-
   // The dorsal emitter strip follows the elliptical deck, with two beveled
   // edges and narrow service breaks at the stern.
   const rails=[],indices=[];
@@ -5087,6 +5158,34 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   for(const part of ship.children){
     if(part.material===blueGlow && part.scale.z>1)part.material=coils;
   }
+  // Freeze rigid parts before adding blinkers, glow sprites and exhaust.
+  // The bridge can use the same routine. Keep local space for shader effects.
+  function batchRigid(root){
+    root.updateMatrixWorld(true);
+    const groups=new Map();
+    root.traverse(mesh=>{
+      if(!mesh.isMesh||mesh.isInstancedMesh||mesh.material.isShaderMaterial)return;
+      if(!groups.has(mesh.material))groups.set(mesh.material,[]);
+      groups.get(mesh.material).push(mesh);
+    });
+    for(const [material,meshes] of groups){
+      if(meshes.length<2)continue;
+      const indexed=meshes.every(m=>m.geometry.index);
+      const pieces=meshes.map(m=>{
+        const g=!indexed&&m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();
+        if(!g.attributes.uv)g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(g.attributes.position.count*2),2));
+        return g.applyMatrix4(m.matrixWorld);
+      });
+      const merged=T.mergeGeometries(pieces);
+      pieces.forEach(g=>g.dispose());
+      if(!merged)continue;
+      meshes.forEach(mesh=>mesh.removeFromParent());
+      const batch=new T.Mesh(merged,material);
+      batch.castShadow=batch.receiveShadow=material.isMeshStandardMaterial===true;
+      root.add(batch);
+    }
+  }
+  batchRigid(ship);
   const navigationLights=new T.Group();
   ship.add(navigationLights);
   const lampBulb=new T.SphereGeometry(1,10,6);
@@ -5115,10 +5214,11 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     };
     glow.position.set(x,y,z);glow.scale.setScalar(size);ship.add(glow);return glow;
   }
+  engineLight(0,-1.04,.706,0x4ea3ff,1.27).material.opacity=.66;
   const engines=[];
   for(const side of [-1,1]){
     const stern=engineLight(side*2.16,.334,-4.72,0x42bfff,.87);
-    const intake=engineLight(side*2.16,.388,-.882,0xff512d,1.46);
+    const intake=engineLight(side*2.16,.388,-.882,0xff4829,1.74);
     engineLight(side*1.30,.365,-.902,0xff3e21,.72).material.opacity=.6;
     engines.push({stern,intake});
   }
@@ -5280,7 +5380,6 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
 
   const raycaster = new T.Raycaster();
   const pointer = new T.Vector2();
-  const anchor = new T.Vector3();
   const nextAnchor = new T.Vector3();
   const cameraOffset = new T.Vector3();
   const spherical = new T.Spherical();
@@ -5341,7 +5440,6 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const soot = bridgeMaterial(0x140e14,.64,.07);
   const anodized = bridgeMaterial(0x392931,.31,.44);
   const leather = bridgeMaterial(0x7c3d2b,.64,.06);
-  const seam = bridgeMaterial(0x243947,.67,.21);
   const copper = bridgeMaterial(0xb57e47,.28,.53);
   const amberLED = new T.MeshBasicMaterial({color:new T.Color(1.64,.68,.22)});
   const pearlLED = new T.MeshBasicMaterial({color:new T.Color(2.10,1.63,1.11)});
@@ -5350,8 +5448,6 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const screenGlass = new T.MeshBasicMaterial({color:0x071219,side:T.DoubleSide});
   const boxShape = new T.BoxGeometry(1,1,1);
   const screwShape = new T.CylinderGeometry(.5,.5,1,12);
-  const glassShape = new T.PlaneGeometry(1,1);
-  const stationTargets = [];
   const liveStations = [];
 
   function bridgeObject(geometry,material,scale,position,parent=bridgeWorld) {
@@ -5398,21 +5494,6 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   block(amberLED,4.82,.018,.020,0,.175,.765);
   block(pearl,13.7,.28,15.8,0,4.23,3.55);
 
-  // Soft grounding under the consoles and crew seats stays fixed in ship coordinates.
-  const [shadowMap,shadowCtx]=textureCanvas(96,96);
-  const falloff=shadowCtx.createRadialGradient(48,48,0,48,48,48);
-  falloff.addColorStop(0,'rgba(0,0,0,.78)');
-  falloff.addColorStop(.52,'rgba(0,0,0,.40)');
-  falloff.addColorStop(1,'rgba(0,0,0,0)');
-  shadowCtx.fillStyle=falloff;
-  shadowCtx.fillRect(0,0,96,96);
-  const contactShade=new T.MeshBasicMaterial({map:colorTexture(shadowMap),transparent:true,depthWrite:false});
-  function floorShade(x,y,z,w,d) {
-    const shade=bridgeObject(glassShape,contactShade,[w,d,1],[x,y,z]);
-    shade.rotation.x=-Math.PI/2;
-  }
-  floorShade(0,.297,1.46,5.65,3.1);
-
   const glassZ=-4.38;
   const viewportFrame=[];
   const screenLoops=[];
@@ -5451,325 +5532,8 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
   }
 
-  function makeInstrument(label,type) {
-    const [atlas,localContext]=textureCanvas(746,320);
-    let ctx=localContext;
-    const tex = colorTexture(atlas);
-    const colors = {helm:'#fabb81',science:'#c9acff',ops:'#ff9868',systems:'#989dfc'};
-    const hue = colors[type];
-    function labelAt(value,x,y,size=17,color='#f2dbbd') {
-      ctx.fillStyle=color;
-      ctx.font='bold '+size+'px monospace';
-      ctx.fillText(value,x,y);
-    }
-    function rule(x1,y1,x2,y2,color,width=1) {
-      ctx.beginPath();
-      ctx.moveTo(x1,y1);
-      ctx.lineTo(x2,y2);
-      ctx.strokeStyle=color;
-      ctx.lineWidth=width;
-      ctx.stroke();
-    }
-    function paint(t, lock, steering, thrust) {
-      if (label==='TACTICAL') {
-        // A side-elevation cutaway of the ship is shared by the wall glass and its reader.
-        ctx.fillStyle='#080910';ctx.fillRect(0,0,746,320);
-        const lilac='#98bbff', cream='#b2eaff', peach='#75a8eb';
-        function cell(x,y,w,h,c,r=4) {
-          ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
-        }
-        cell(14,16,126,14,lilac);cell(147,16,30,14,peach);cell(182,16,64,14,cream);cell(253,17,469,5,'#655474');
-        labelAt('MASTER SYSTEMS DISPLAY',20,62,27,cream);
-        labelAt('NCC–1701–D',543,58,22,lilac);
-        cell(16,75,28,153,lilac,7);cell(16,218,126,13,lilac);cell(16,240,68,16,peach);
-        cell(91,240,51,16,cream);cell(16,263,126,21,'#856f96');
-        const hull=new Path2D();
-        hull.moveTo(76,125);
-        hull.bezierCurveTo(86,116,135,114,170,111);
-        hull.quadraticCurveTo(189,101,202,110);
-        hull.bezierCurveTo(238,111,284,114,305,120);
-        hull.quadraticCurveTo(289,130,251,131);
-        hull.lineTo(229,135);hull.quadraticCurveTo(249,140,279,149);
-        hull.lineTo(348,150);hull.quadraticCurveTo(374,149,405,140);
-        hull.lineTo(449,136);hull.quadraticCurveTo(421,155,389,160);
-        hull.quadraticCurveTo(355,168,305,182);hull.quadraticCurveTo(272,195,244,185);
-        hull.quadraticCurveTo(213,177,209,160);hull.lineTo(187,139);
-        hull.quadraticCurveTo(122,140,76,125);hull.closePath();
-        ctx.save();ctx.clip(hull);
-        ctx.fillStyle='#503b46';ctx.fillRect(60,90,410,115);
-        for(let deckNo=0;deckNo<17;deckNo++){
-          const y=104+deckNo*5;
-          rule(68,y,474,y,'#e2b07e',.9);
-          for(let x=70+deckNo%3*4;x<469;x+=12)rule(x,y,x,y+4,deckNo%3?'#a38391':lilac,.85);
-        }
-        rule(194,124,262,168,'#ffd17c',3);rule(262,168,333,158,'#ffc982',2);
-        ctx.restore();ctx.lineWidth=1.6;ctx.strokeStyle=cream;ctx.stroke(hull);
-        ctx.beginPath();ctx.moveTo(323,156);ctx.lineTo(348,119);ctx.lineTo(384,117);ctx.lineTo(349,153);ctx.closePath();
-        ctx.fillStyle='#635561';ctx.fill();ctx.strokeStyle=lilac;ctx.stroke();
-        cell(307,107,145,14,'#ab8c99',7);cell(313,110,8,8,'#ffaa86',4);
-        cell(327,111,116,3,'#b9d7fb',2);
-        for(const [x,y,tx,ty,id] of [[187,111,148,91,'01'],[263,173,287,208,'02'],[383,109,402,90,'03']]){
-          rule(x,y,tx,ty,'#b09da6');labelAt(id,tx+4,ty+4,13,lilac);
-        }
-        const names=['PRIMARY HULL','DEFLECTOR','WARP DRIVE'];
-        for(let j=0;j<3;j++){
-          const y=98+j*49;
-          labelAt(names[j],489,y,17,lilac);
-          for(let k=0;k<10;k++)cell(490+k*22,y+9,17,7,k<7+(j%2)?cream:'#463746',2);
-        }
-        labelAt('GALAXY CLASS',163,253,22,cream);
-        labelAt(lock?'STANDARD ORBIT':'IMPULSE DRIVE',488,252,18,cream);
-        rule(160,265,718,265,'#8d7397',2);
-        labelAt('U.S.S. ENTERPRISE',163,288,15,lilac);
-        return;
-      }
-
-      ctx.fillStyle='#09243d';
-      ctx.fillRect(0,0,746,320);
-      const glow=ctx.createLinearGradient(0,0,746,320);
-      glow.addColorStop(0,'#124976');
-      glow.addColorStop(.60,'#082844');
-      glow.addColorStop(1,'#071b38');
-      ctx.fillStyle=glow;
-      ctx.fillRect(12,12,722,295);
-      ctx.fillStyle=hue;
-      ctx.fillRect(20,15,91,7);
-      ctx.fillStyle='#eeb38f';
-      ctx.fillRect(117,15,38,7);
-      ctx.fillStyle='#59677e';
-      ctx.fillRect(163,15,558,2);
-      labelAt(label,23,56,28,hue);
-      labelAt(lock?'ORBIT LOCKED':'FLIGHT ACTIVE',511,53,16,lock?'#9ce7c9':'#ffcd9a');
-      rule(22,70,723,70,'#53697a');
-      const left=25, right=474, top=90, bottom=240;
-      for (let i=0;i<=6;i++) rule(left,top+i*25,right,top+i*25,'#22344a');
-      for (let i=0;i<=9;i++) rule(left+i*49,top,left+i*49,bottom,'#253348');
-      if (type==='systems') {
-        // Engineering's dorsal diagram follows the saucer, secondary hull and nacelles.
-        ctx.lineJoin='round';
-        ctx.lineWidth=2;
-        ctx.strokeStyle=hue;
-        ctx.fillStyle='#29333f';
-        const hull=(x,y,rx,ry)=>{
-          ctx.beginPath(); ctx.ellipse(x,y,rx,ry,0,0,tau); ctx.fill(); ctx.stroke();
-        };
-        hull(241,181,27,52);
-        for (const side of [-1,1]) {
-          rule(241+side*16,197,241+side*68,173,hue,5);
-          hull(241+side*71,188,10,46);
-          rule(241+side*71,159,241+side*71,205,'#83ccfc',4);
-        }
-        hull(241,134,80,36);
-        hull(241,134,49,23);
-        hull(241,134,14,7);
-        rule(319,134,354,110,hue);
-        labelAt('01',360,113,13,hue);
-        rule(160,207,120,221,hue);
-        labelAt('02',92,226,13,hue);
-      } else if (label==='HELM / COURSE' || type==='ops') {
-        const route=[[48,218],[109,183],[171,192],[232,150],[288,163],[350,104],[428,128]];
-        for (let i=0;i<route.length;i++) {
-          const [x,y]=route[i];
-          if (i) rule(...route[i-1],x,y,'#718ba6',2);
-          ctx.beginPath(); ctx.arc(x,y,i===3?7:3,0,tau); ctx.fillStyle=i===3?hue:'#a2b4c9'; ctx.fill();
-        }
-        const phase=(t*.18)%1, q=phase*6, i=Math.floor(q);
-        const [x,y]=route[i], end=route[i+1];
-        ctx.beginPath();
-        ctx.arc(lerp(x,end[0],q-i),lerp(y,end[1],q-i),6,0,tau);
-        ctx.strokeStyle='#f1e3c1'; ctx.lineWidth=2; ctx.stroke();
-      } else if (type==='science') {
-        const x=251,y=165;
-        for (const radius of [28,51,71]) {
-          ctx.beginPath();
-          ctx.arc(x,y,radius,0,tau);
-          ctx.strokeStyle='#4e5682';
-          ctx.stroke();
-        }
-        ctx.beginPath();
-        ctx.arc(x,y,67,t*.8-.41,t*.8);
-        ctx.strokeStyle=hue;
-        ctx.lineWidth=5;
-        ctx.stroke();
-        rule(x,y,x+Math.cos(t*.8)*67,y+Math.sin(t*.8)*67,hue,2);
-        ctx.fillStyle='#cbfff1';
-        ctx.fillRect(x+26,y-15,6,6);
-      } else {
-        ctx.beginPath();
-        for (let i=0;i<=108;i++) {
-          const x=left+i*4.12;
-          const wobble=Math.sin(i*.14-t*.8)*.8+Math.sin(i*.49+t*.35)*.19;
-          const pitch=(i-54)*steering*.21;
-          const y=168+wobble*(thrust*19+9)+pitch+Math.sin(i*.048+t*.27)*19;
-          if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-        }
-        ctx.lineWidth=3;
-        ctx.strokeStyle=hue;
-        ctx.stroke();
-      }
-      const calls=type==='science'?['TARGET','SIGNAL','SCAN']:type==='systems'?['DEFLECTOR','DRIVE','POWER']:['IMPULSE','COURSE','ATTITUDE'];
-      for (let i=0;i<3;i++) {
-        const y=111+i*44;
-        labelAt(calls[i],504,y,17);
-        const values=[.14+thrust*.79,.75+Math.sin(t*.72+i)*.10,.49+steering*.34];
-        ctx.fillStyle='#253744';
-        ctx.fillRect(505,y+9,202,6);
-        ctx.fillStyle=hue;
-        ctx.fillRect(505,y+9,202*values[i],6);
-      }
-      labelAt(type==='science'?'LONG-RANGE SENSORS':type==='systems'?'GALAXY CLASS / SYSTEMS':type==='ops'?'SYSTEM CARTOGRAPHY':'NAVIGATION TELEMETRY',23,278,18);
-      for (let i=0;i<12;i++) {
-        ctx.fillStyle=i%5===0?'#c7a5ff':i%3===0?hue:'#516279';
-        ctx.fillRect(505+i*17,263,13,16);
-      }
-    }
-    function draw(t,lock,steering,thrust) {
-      paint(t,lock,steering,thrust);
-      tex.needsUpdate=true;
-    }
-    draw(0,false,0,0);
-    return {tex,draw,label};
-  }
-
-  function station(label,kind,position,heading,size) {
-    const group=new T.Group();
-    group.position.set(...position);
-    group.rotation.y=heading;
-    bridgeWorld.add(group);
-    const [w,h]=size;
-    block(graphite,w+.23,h+.23,.23,0,0,0,group);
-    block(anodized,w+.125,h+.125,.10,0,0,.122,group);
-    block(soot,w+.055,h+.055,.064,0,0,.172,group);
-    const instrument=makeInstrument(label,kind);
-    const surface=bridgeObject(glassShape,new T.MeshBasicMaterial({map:instrument.tex}),[w,h,1],[0,0,.213],group);
-    surface.userData.station=kind==='science'?'science':'helm';
-    surface.userData.instrument=instrument;
-    stationTargets.push(surface);
-    block(pearl,w+.27,.105,.275,0,-h*.5-.167,.045,group);
-    block(graphite,w*.86,.24,.62,0,-h*.5-.325,.288,group);
-    block(warmGray,w*.73,.75,.42,0,-h*.5-.78,-.01,group);
-    block(soot,w*.77,.063,.455,0,-h*.5-1.145,.0,group);
-    const controls=block(anodized,w*.87,.054,.475,0,-h*.5-.199,.414,group);
-    controls.rotation.x=-.10;
-    for (let i=0;i<12;i++) {
-      const x=(i-5.5)*w*.065;
-      block(i%4===0?tealLED:i%3===0?roseLED:amberLED,w*.041,.019,.056,x,-h*.5-.157,.427,group);
-    }
-    for (const x of [-w*.47,w*.47]) {
-      bridgeObject(screwShape,copper,[.05,.025,.05],[x,-h*.5-.165,.264],group);
-    }
-    return group;
-  }
-
-  // Cross sections in height and depth give the conn and ops desks their sloping faces.
-  function deskShell(width,outline,material,parent) {
-    const xyz=[],tri=[];
-    for (const [y,z,span] of outline) xyz.push(-width*span,y,z,width*span,y,z);
-    for (let j=0;j<outline.length;j++) {
-      const k=j*2;
-      const next=(j+1)%outline.length*2;
-      tri.push(k,k+1,next,next,k+1,next+1);
-      if (j>0&&j<outline.length-1) tri.push(0,k,next,1,next+1,k+1);
-    }
-    const geom=new T.BufferGeometry();
-    geom.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
-    geom.setIndex(tri);
-    const hard=geom.toNonIndexed();
-    hard.computeVertexNormals();geom.dispose();
-    parent.add(new T.Mesh(hard,material));
-  }
-  const instrumentFrame=bridgeMaterial(0x344d62,.27,.36);
-  function connDesk(label,kind,x,z,heading,width) {
-    const group=new T.Group();
-    group.position.set(x,0,z);group.rotation.y=heading;bridgeWorld.add(group);
-    deskShell(width,[[.05,-.39,.46],[.78,-.54,.44],[1.34,-.32,.51],[1.0,.42,.55],[.86,.43,.53],[.72,.13,.45],[.05,.13,.36]],pearl,group);
-    deskShell(width,[[1.345,-.335,.512],[1.36,-.302,.512],[1.035,.42,.55],[.999,.43,.552]],soot,group);
-    const panel=makeInstrument(label,kind);
-    liveStations.push(panel);
-    block(pearl,width*.99,.65,.105,0,1.60,-.275,group);
-    block(instrumentFrame,width*.966,.615,.065,0,1.60,-.206,group);
-    const face=bridgeObject(glassShape,new T.MeshBasicMaterial({map:panel.tex}),[width*.95,.587,1],[0,1.60,-.166],group);
-    for(let i=0;i<16;i++) {
-      const cap=block(i%5===0?tealLED:blueGlow,width*.036,.011,.062,(i-7.5)*width*.053,1.17,.128,group);
-      cap.rotation.x=.4;
-    }
-    face.userData.instrument=panel;stationTargets.push(face);
-    const edge=block(copper,width*1.075,.06,.085,0,1.015,.435,group);
-    edge.rotation.x=.12;
-    block(graphite,width*.89,.08,.66,0,.082,-.103,group);
-    floorShade(x,.015,z+.12,width*1.55,2.1);
-    return group;
-  }
-  connDesk('FLIGHT CONTROL','helm',-3.86,.25,.72,2.72);
-  connDesk('SCIENCE STATION','science',3.86,.25,-.72,2.72);
-  connDesk('CONN','helm',-5.23,-2.74,.45,2.04);
-  connDesk('MISSION OPS','ops',5.23,-2.74,-.45,2.04);
-  station('ENGINEERING','systems',[-6.08,2.0,2.99],Math.PI*.46,[3.15,1.40]);
-  station('OPERATIONS','ops',[6.08,2.0,2.99],-Math.PI*.46,[3.15,1.40]);
-
-  function chair(x,z,turn,floor=0) {
-    const group=new T.Group();
-    floorShade(x,floor+.015,z,1.9,1.52);
-    group.position.set(x,floor,z);
-    group.rotation.y=turn;
-    bridgeWorld.add(group);
-    bridgeObject(screwShape,graphite,[.72,.10,.69],[0,.10,0],group);
-    bridgeObject(screwShape,anodized,[.237,.42,.237],[0,.30,0],group);
-    block(graphite,.82,.14,.76,0,.515,0,group);
-    block(leather,.74,.16,.67,0,.617,-.035,group);
-    // Upholstered shell tapers toward the headrest and curls around the shoulders.
-    function cushion(rings,mat) {
-      const pos=[],indices=[],n=32;
-      for(let j=0;j<rings.length;j++) {
-        const [h,halfWidth,depth,center]=rings[j];
-        for(let i=0;i<n;i++) {
-          const t=tau*i/n,c=Math.cos(t),s=Math.sin(t);
-          pos.push(halfWidth*Math.sign(c)*Math.pow(Math.abs(c),.71),h,center+depth*Math.sign(s)*Math.pow(Math.abs(s),.71));
-          if(j) {
-            const k=j*n+i,next=j*n+(i+1)%n;
-            indices.push(k-n,k,next-n,next-n,k,next);
-          }
-        }
-      }
-      const g=new T.BufferGeometry();g.setIndex(indices);
-      g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();
-      group.add(new T.Mesh(g,mat));
-    }
-    cushion([[.56,.03,.02,.19],[.60,.36,.12,.20],[.70,.44,.15,.22],[1.03,.46,.13,.30],[1.29,.39,.105,.35],[1.38,.31,.085,.35],[1.40,.15,.025,.35],[1.401,.002,.002,.35]],leather);
-    cushion([[1.18,.425,.126,.33],[1.188,.424,.126,.332]],seam);
-    for(const side of [-1,1]) {
-      const arm=block(pearl,.155,.24,.55,side*.435,.756,-.04,group);
-      arm.rotation.x=-.12;
-      block(leather,.182,.094,.59,side*.435,.89,-.03,group);
-      block(soot,.117,.018,.22,side*.434,.944,-.16,group);
-      for(let j=0;j<3;j++) block(j===1?roseLED:amberLED,.052,.007,.022,side*.435,.956,-.218+j*.05,group);
-    }
-  }
-  chair(-5.12,-1.58,.31);
-  chair(5.12,-1.58,-.31);
-  chair(-3.35,1.35,-.58);
-  chair(3.35,1.35,.58);
-  chair(-1.44,4.55,-.10,.28);
-  chair(1.44,4.55,.10,.28);
-  chair(0,4.38,0,.28);
-
-  // Varnished wood veneer for the tactical horseshoe.
-  const [veneerMap,veneerCtx]=textureCanvas(512,64);
-  const grain=random(603);
-  veneerCtx.fillStyle='#899aa9';
-  veneerCtx.fillRect(0,0,512,64);
-  for (let row=0;row<165;row++) {
-    const y=grain()*64, phase=grain()*7;
-    veneerCtx.beginPath();
-    for (let x=0;x<=512;x+=8) {
-      const dy=y+Math.sin(x*tau/512+phase)*1.6+Math.sin(x*tau*3/512+phase)*.48;
-      if (x===0) veneerCtx.moveTo(x,dy); else veneerCtx.lineTo(x,dy);
-    }
-    veneerCtx.strokeStyle=row%4===0?'rgba(255,200,133,.15)':'rgba(34,13,8,.15)';
-    veneerCtx.lineWidth=.5+grain()*.7;
-    veneerCtx.stroke();
-  }
-  const veneer=new T.MeshStandardMaterial({map:colorTexture(veneerMap),roughness:.32,metalness:.08});
+  // The bridge camera stays at the forward console. Only the ceiling cove
+  // and viewer surround extend beyond the edges of the three pilot displays.
   // Sweep a closed molding profile around an ellipse. Grain and highlights follow the bend.
   function molding(material,rx,rz,cz,profile,start=-Math.PI,end=Math.PI) {
     const positions=[],uv=[],indices=[];
@@ -5795,35 +5559,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     bridgeWorld.add(mesh);
     return mesh;
   }
-  function rail(material,profile) {
-    return molding(material,4.44,3.57,3.95,profile,-2.09,2.09);
-  }
-  veneer.map.wrapS=T.RepeatWrapping;
-  veneer.side=T.DoubleSide;
-  rail(veneer,[[-.27,1.08],[-.36,1.13],[-.36,1.27],[-.31,1.38],[-.24,1.41],[.21,1.43],[.31,1.39],[.33,1.33],[.28,1.16],[-.27,1.08]]);
-  rail(soot,[[-.28,1.08],[.25,1.16],[.18,1.03],[-.21,.97],[-.28,1.08]]);
-  const railGlass=rail(screenGlass,[[-.14,1.423],[.18,1.443]]);
-  rail(copper,[[-.359,1.18],[-.361,1.20]]);
   const champagne=bridgeMaterial(0xdaaf91,.65,.13);
-  for (let i=-3;i<=3;i++) {
-    const a=i*.586, x=4.44*Math.sin(a), z=3.95+3.57*Math.cos(a);
-    const leg=new T.Group();
-    leg.position.set(x,0,z); leg.rotation.y=a; bridgeWorld.add(leg);
-    block(champagne,.45,.99,.40,0,.61,.06,leg).rotation.x=.14;
-    block(soot,.53,.13,.45,0,.15,.00,leg);
-  }
-  // Input tiles sit in the rail's recessed glass and face the standing operator.
-  for (let i=-31;i<=31;i++) {
-    const a=i*.064;
-    for (let row=0;row<2;row++) {
-      const offset=row?.07:-.055;
-      const tile=block(i%6===0?roseLED:i%3===0?tealLED:amberLED,
-        i%5===0?.18:.095,.009,.047,(4.44+offset)*Math.sin(a),1.445+row*.004,
-        3.95+(3.57+offset)*Math.cos(a));
-      tile.rotation.y=a;
-    }
-  }
-
   // Concentric cove lighting and a softly lit overhead canopy.
   const ceilingLight=new T.MeshBasicMaterial({color:new T.Color(1.14,.94,.74),side:T.DoubleSide});
   molding(champagne,4.85,6.10,2.5,[[-.33,4.04],[-.22,3.91],[.04,3.85],[.27,4.05]]);
@@ -5857,48 +5593,6 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const bridgeWash=new T.PointLight(0xfeb987,15,10,1.60);
   bridgeWash.position.set(3.8,2.90,5.0);
   bridgeLights.add(bridgeWash);
-  block(warmGray,13.5,4.28,.38,0,2.0,11.02);
-  block(deck,13.1,.31,4.5,0,.10,8.90);
-  for (const side of [-1,1]) {
-    block(champagne,.39,4.16,4.5,side*6.53,2.0,9.02);
-    const bay=new T.Group(); bay.position.set(side*4.45,0,9.94);
-    bay.rotation.y=side*.32; bridgeWorld.add(bay);
-    block(pearl,2.87,3.49,.29,0,1.88,0,bay);
-    block(soot,2.29,3.06,.26,0,1.75,-.14,bay);
-    for(const j of [-1,1]) {
-      block(warmGray,1.02,2.85,.13,j*.53,1.76,-.29,bay);
-      block(copper,.021,2.83,.045,j*.1,1.76,-.37,bay);
-    }
-    block(ceilingLight,1.7,.06,.10,0,3.28,-.34,bay);
-  }
-
-  // Aft master systems display, mounted above the raised tactical station.
-  const tactical=makeInstrument('TACTICAL','systems');
-  block(champagne,6.58,2.55,.35,0,2.55,10.76);
-  block(graphite,6.20,2.23,.22,0,2.55,10.48);
-  const aftGlass=bridgeObject(glassShape,new T.MeshBasicMaterial({map:tactical.tex}),[5.99,2.04,1],[0,2.55,10.34]);
-  aftGlass.rotation.y=Math.PI;
-  aftGlass.userData.station='tactical';
-  aftGlass.userData.instrument=tactical;
-  railGlass.userData.instrument=tactical;stationTargets.push(railGlass);
-  stationTargets.push(aftGlass);
-  block(pearl,6.12,.17,.69,0,1.37,10.06);
-  block(soot,5.85,.045,.52,0,1.48,10.03);
-  for(let k=0;k<48;k++) {
-    block(k%7===0?roseLED:k%4===0?tealLED:amberLED,k%5===0?.091:.066,.009,.055,-2.69+k*.115,1.508,10.00+(k%3)*.08);
-  }
-  for(const side of [-1,1]) {
-    const bank=new T.Group();
-    bank.position.set(side*6.04,2.36,8.16);
-    bank.rotation.y=-side*2.08;
-    bridgeWorld.add(bank);
-    block(pearl,2.80,1.42,.29,0,0,0,bank);
-    block(soot,2.60,1.29,.12,0,0,.18,bank);
-    const aux=makeInstrument(side<0?'ENVIRONMENT':'SENSOR ARRAY',side<0?'ops':'science');
-    const glass=bridgeObject(glassShape,new T.MeshBasicMaterial({map:aux.tex}),[2.49,1.08,1],[0,0,.25],bank);
-    glass.userData.instrument=aux;stationTargets.push(glass);
-  }
-
   // A shallow, illuminated service fascia gives the forward wall a sense of scale.
   for (const side of [-1,1]) {
     const x=side*5.46;
@@ -5936,13 +5630,6 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     bridgeCamera.aspect=camera.aspect;
     bridgeCamera.updateProjectionMatrix();
 
-    heroPlanet.group.position.set(widthAt(30)*.83, heightAt(30)*.41, -15);
-    if (compact) {
-      heroPlanet.group.position.set(widthAt(35)*1.18, heightAt(35)*.633, -23);
-      moon.group.position.set(-widthAt(29)*.72, heightAt(29)*.76, -15);
-    } else {
-      moon.group.position.set(widthAt(29)*.075, heightAt(29)*.48, -17);
-    }
   }
 
   function palette() {
@@ -5952,12 +5639,11 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     document.documentElement.style.setProperty('--accent', tint.clone().lerp(new T.Color(0xffffff), .36).getStyle());
     bakeNebula(tint,contrast);
     post.uniforms.palette.value.copy(tint);
-    rim.color.copy(tint).lerp(new T.Color(0x94b2ff), .34);
+    rimTint.copy(tint).lerp(new T.Color(0x94b2ff), .34);
     ambient.groundColor.copy(tint).multiplyScalar(.24);
     atmospheres.forEach(({haze,atmosphereColor})=>haze.material.uniforms.color.value.copy(atmosphereColor).lerp(tint,.08));
   }
 
-  const launchAnchor = new T.Vector3();
   const scanCenter = new T.Vector3();
   const scanProjection = new T.Vector3();
   const flightKeys = new Set();
@@ -6313,29 +5999,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     pivot.rotation.x=Math.PI*.5;
   }
 
-  bridgeWorld.updateMatrixWorld(true);
-  const materialGroups=new Map();
-  bridgeWorld.traverse(mesh=>{
-    if (!mesh.isMesh || stationTargets.includes(mesh)) return;
-    if (!materialGroups.has(mesh.material)) materialGroups.set(mesh.material,[]);
-    materialGroups.get(mesh.material).push(mesh);
-  });
-  for (const [material,parts] of materialGroups) {
-    if (parts.length<2) continue;
-    const copies=parts.map(part=>{
-      const geo=part.geometry.index?part.geometry.toNonIndexed():part.geometry.clone();
-      if (!geo.attributes.uv) geo.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(geo.attributes.position.count*2),2));
-      geo.applyMatrix4(part.matrixWorld);
-      return geo;
-    });
-    const merged=T.mergeGeometries(copies);
-    for (const geo of copies) geo.dispose();
-    if (!merged) continue;
-    for (const part of parts) part.removeFromParent();
-    const batch=new T.Mesh(merged,material);
-    batch.castShadow=batch.receiveShadow=material.isMeshStandardMaterial===true;
-    bridgeWorld.add(batch);
-  }
+  batchRigid(bridgeWorld);
 
   // The log shares the main viewer plane with the planet. Size the desktop
   // split and phone stack in camera space, then project the four corners.
@@ -6343,6 +6007,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const eye=new T.Vector3();
   let textWidth=0,textHeight=0;
   function sizeDisplay(){
+    glassSettled=false;
     const w=viewportWidth,h=viewportHeight,narrow=w/h<.94;
     eye.set(0,2.20,narrow?.39:.93);
     const depth=eye.z-glassZ,span=depth*Math.tan(bridgeCamera.fov*Math.PI/360);
@@ -6357,16 +6022,13 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     missionScreen.style.width=textWidth+'px';missionScreen.style.height=textHeight+'px';
   }
 
-  let previousProjection='';
+  let previousProjection='',glassSettled=false;
   function updateDisplay() {
     const w=viewportWidth*.5,h=viewportHeight*.5;
     const age=(performance.now()-stateStarted)*.001;
     const reveal=motion.matches?1:smooth(.09,.52,age);
     if(!reveal || departureTimer || document.body.hasAttribute('data-recalling')){missionScreen.hidden=true;return;}
-    const facing=1-smooth(.38,.84,Math.abs(signedAngle(roomYaw)));
-    missionScreen.style.visibility=facing?'':'hidden';
-    if(!facing)return;
-    missionScreen.style.opacity=String(reveal*facing);
+    missionScreen.style.opacity=String(reveal);
     aperture.style.opacity=missionScreen.style.opacity;
     points.forEach((p,i)=>{p.copy(corners[i]).project(bridgeCamera);p.x=(p.x+1)*w;p.y=(1-p.y)*h;});
     const [a,b,c,d]=points;
@@ -6376,7 +6038,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     if(Math.abs(det)<1e-6) return;
     const g=(sx*fy-fx*sy)/det,k=(ex*sy-sx*ey)/det;
     // Homography keeps the live, selectable document registered to the four
-    // surveyed glass corners as the viewer leans, including perspective.
+    // surveyed glass corners through the short arrival motion.
     const matrix=[(b.x-a.x+g*b.x)/textWidth,(b.y-a.y+g*b.y)/textWidth,0,g/textWidth,
       (d.x-a.x+k*d.x)/textHeight,(d.y-a.y+k*d.y)/textHeight,0,k/textHeight,
       0,0,1,0,a.x,a.y,0,1];
@@ -6397,13 +6059,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
   }
 
-  let roomYaw=0, roomPitch=0, roomGoalYaw=0, roomGoalPitch=0;
-  let cockpitVisible=false,lastStationDraw=-Infinity,lastLook=0;
-  const signedAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
-  let seatVelocity=0;
-  function centerHead(){roomGoalYaw=roomGoalPitch=0;}
-  let refocusGlass=false;
-  function faceForward(){refocusGlass=true;centerHead();}
+  let cockpitVisible=false,lastStationDraw=-Infinity;
   function updateWindowProjection() {
     if (!cockpitVisible) return;
     const coords=windowClip.map((point,index)=>{
@@ -6419,7 +6075,6 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     yawTarget=0;
     pitchTarget=.095;
     helmGoalX=helmGoalY=0;
-    centerHead();
   }
 
   // Navigation is solved in the destination's frame. The ship and chase camera
@@ -6506,6 +6161,11 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
     const fov=departFromHero?lerp(43,50,glide(p/.204)):50;
     camera.fov=fov+9.5*smooth(.37,.50,p)*(1-capture);camera.updateProjectionMatrix();
+    if(p<.30 && departFromHero) {
+      // Hold Earth in the same world as the parked ship until the chase
+      // camera overtakes them. Never snap to the new planet during the pan.
+      return;
+    }
     if(p<.30 && !firstLeg) {
       orbitView.position.set(-headingSign*8.8,-6.5-32*smooth(.12,.29,p),14);
       orbitView.scale.setScalar(bodyRadius/2.37);
@@ -9262,7 +8922,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     departFromHero=next==='flight' && last==='intro' && launchPoseReady;
     if(departFromHero)rememberExterior();
     launchPoseReady=false;
-    activeView=next;refocusGlass=false;
+    activeView=next;
     canvas.classList.remove('targeting','dragging');
     canvas.dataset.camera=next==='surface'?'surface':next==='bridge'?'bridge':'exterior';
     if(site && (next!=='surface'||site.key!==currentMission?.key||episode||wash)){releaseLanding(site);site=null;}
@@ -9282,11 +8942,11 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
     stageDestination(next==='flight'?targetStop:next==='bridge'&&!document.body.hasAttribute('data-recalling')?sceneConfig.selected:-1);
     if (next==='bridge') {
+      glassSettled=false;
       if(last==='surface')stateStarted-=750;
       preparePlanet(sceneConfig.selected);
       warmStop(adjacentStop(sceneConfig.selected,1));
-      centerHead();roomYaw=roomPitch=seatVelocity=0;
-      if (last!=='flight') reset();
+      if (last!=='flight') {reset();distance=compact?12.1:12.6;}
     } else if (next==='flight') {
       if(last==='surface' && sceneConfig.selected>=0)preparePlanet(sceneConfig.selected);
       flightBeat=-1;laneBank=0;
@@ -9295,13 +8955,15 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       zoomTarget=1;
       if (last==='intro') reset();
     } else {
-      warmStop(0);
+      if(sceneConfig.selected===0)preparePlanet(0);
       camera.up.set(0,1,0);camera.fov=43;camera.updateProjectionMatrix();
       reset();
+      pitch=pitchTarget;yaw=yawTarget;distance=16;
     }
   }
 
   function zoom(factor) {
+    if(activeView==='bridge')return;
     if(activeView==='surface'){site?.zoom(factor);return;}
     zoomTarget=activeView==='intro'
       ? clamp(zoomTarget*factor,.62,1.7) : clamp(zoomTarget*factor,.83,1.18);
@@ -9315,6 +8977,37 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     helmGoalY=clamp(helmGoalY+y,-1,1);
   }
 
+  // Bound the silhouette at neutral zoom. An oblique view can bring the
+  // near engine much closer to the camera than the center of the saucer.
+  const silhouette=[];
+  for(let i=0;i<32;i++){
+    const a=i*tau/32;
+    silhouette.push(new T.Vector3(width*Math.cos(a),.18,nose+depth*Math.sin(a)));
+  }
+  for(const sign of [-1,1]){
+    for(const z of [-4.78,-4.1,-1.4])for(const y of [.05,.68]){
+      silhouette.push(new T.Vector3(sign*(z===-4.78?2.33:2.63),y,z));
+    }
+  }
+  silhouette.push(new T.Vector3(0,-1.59,-.7),new T.Vector3(0,1.02,nose));
+  const localShip=camera.quaternion.clone(),hullPoint=new T.Vector3();
+  function frameExterior(stacked,range,half,span){
+    localShip.copy(camera.quaternion).invert().multiply(ship.quaternion);
+    let left=-Infinity,right=Infinity,top=Infinity,bottom=-Infinity;
+    for(const point of silhouette){
+      const p=hullPoint.copy(point).applyQuaternion(localShip).multiplyScalar(ship.scale.x);
+      const depth=1-p.z/range;
+      left=Math.max(left,(stacked?-.938:-.11)*span*depth-p.x);
+      right=Math.min(right,.938*span*depth-p.x);
+      bottom=Math.max(bottom,(stacked?.21:-.65)*half*depth-p.y);
+      top=Math.min(top,(stacked?.79:.68)*half*depth-p.y);
+    }
+    // Keep the same visual pivot when the visitor deliberately zooms in.
+    const dolly=distance/range;
+    camera.translateX(-clamp(ship.position.x,left,right)*dolly);
+    camera.translateY(-clamp(ship.position.y,bottom,top)*dolly);
+  }
+
   // A single exterior tracking shot carries each flight to orbital capture.
   function updateFlight(now,dt) {
     const seconds=(now-stateStarted)/1000;
@@ -9322,7 +9015,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     const idle=reduce?0:elapsed;
     const inFlight=activeView==='flight';
     const launch=activeView==='intro';
-    const firstLeg=sceneConfig.selected<0;
+    const firstLeg=sceneConfig.selected<0||departFromHero;
     const progress=inFlight?clamp(seconds*1000/flightDuration,0,1):0;
     const transfer=.165;
     const ease=reduce?1:1-Math.exp(-dt*5);
@@ -9349,12 +9042,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     const controlY=helmY*steerBlend;
 
     cockpitVisible=!launch&&!inFlight;
-    foreground.visible=launch || (firstLeg && inFlight && progress<.28);
-    if(foreground.visible) {
-      const departure=launch?0:smooth(0,.28,progress);
-      foreground.position.set(35*departure,12*departure,-25*departure);
-    }
-    orbitView.visible=!launch;
+    orbitView.visible=true;
     // The hull falls below the glare at the vanishing point.
     ship.visible=launch||(inFlight&&(progress<.315||progress>.439));
 
@@ -9368,35 +9056,49 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     const edgeLight=inFlight?smooth(.57,.77,progress):0;
     orbitalFill.intensity=1.38*overLimb;
     rim.intensity=3.55+1.52*edgeLight+.74*thrust;
-    key.intensity=3.42-.93*edgeLight;
-    world.environmentIntensity=.53+.16*edgeLight;
-    if(overLimb && currentPlanet)orbitalFill.color.copy(currentPlanet.atmosphere.atmosphereColor).lerp(horizonWhite,.56);
+    const portrait=launch?1:departFromHero&&inFlight?1-smooth(0,.20,progress):0;
+    // A low, warm key rakes across the superstructure above the blue Earth.
+    key.position.set(-13,12-8*portrait,11-22*portrait);
+    ambient.intensity=.91-.22*portrait;
+    key.intensity=3.42-.93*edgeLight+3.27*portrait;
+    rim.position.set(6,2+portrait,-9-2*portrait);
+    rim.intensity+=portrait*.66;
+    rim.color.copy(rimTint).lerp(coldLimb,portrait);
+    orbitalFill.intensity+=portrait*1.27;
+    world.environmentIntensity=.53+.16*edgeLight-.15*portrait;
+    if(portrait)orbitalFill.color.copy(coldLimb);
+    else if(overLimb && currentPlanet)orbitalFill.color.copy(currentPlanet.atmosphere.atmosphereColor).lerp(horizonWhite,.56);
     navigationLights.visible=reduce||idle%2.35<.20;
     collector.uniforms.spin.value=idle*2.7;
-    heroPlanet.surface.rotation.y=2.52+idle*.018;
-    moon.surface.rotation.y=.32+idle*.023;
-
+    if (currentPlanet) {
+      currentPlanet.surface.rotation.y=currentIndex===0?-1.35+idle*.008:.32+currentIndex*.27+idle*.038;
+      currentPlanet.surface.rotation.x=currentIndex===0?.10:0;
+      currentPlanet.surface.material.uniforms.drift.value=idle*.0023;
+      currentPlanet.clouds?.rotation.set(.10,currentPlanet.surface.rotation.y+.018+idle*.0005,0);
+    }
+    companion.group.visible=!launch && !(inFlight && departFromHero && progress<.30) && (currentIndex===0||currentIndex%3===0);
     if (launch) {
       launchPoseReady=true;
-      const launchDistance=compact?17.5:15.52;
-      const launchX=widthAt(launchDistance)*(compact?-.089:.349);
-      const launchY=(compact?heightAt(launchDistance)*.372:-.17)+.14*Math.sin(idle*.56);
-      const launchScale=compact?Math.min(.94,camera.aspect*1.108):1;
+      const stacked=camera.aspect<.94;
+      const launchDistance=16;
+      const half=heightAt(launchDistance),span=half*camera.aspect;
+      const launchScale=stacked?Math.min(span*.184,half*.083):Math.min(span*.100,half*.301);
+      const launchX=stacked?0:span*.394;
+      const launchY=half*(stacked?.518:.118)+.078*launchScale*Math.sin(idle*.56);
+      // Earth and the ship share the Homeworld textures and rotation.
+      orbitView.position.set(stacked?6:20,-(stacked?7.6:28.3),-23);
+      orbitView.scale.setScalar((stacked?10.8:21.2)/2.37);
+      orbitView.rotation.z=-.31;
       ship.position.set(launchX,launchY,0);
-      ship.rotation.set((compact?.297:.188)+.025*Math.sin(idle*.4),-1.00+.055*Math.sin(idle*.35),(compact?.062:.12)+.028*Math.sin(idle*.48));
+      ship.rotation.set((stacked?.51:.40)+.023*Math.sin(idle*.4),-.937+.048*Math.sin(idle*.27),.092+.024*Math.sin(idle*.48));
       ship.scale.setScalar(launchScale);
-      {
-        launchAnchor.set(launchX,launchY,0);
-        anchor.lerp(launchAnchor,ease);
-        distance=lerp(distance,launchDistance*zoomTarget,ease);
-        yaw=lerp(yaw,yawTarget,ease);
-        pitch=lerp(pitch,pitchTarget,ease);
-        spherical.set(distance,Math.PI/2-pitch,yaw);
-        camera.position.copy(anchor).add(cameraOffset.setFromSpherical(spherical));
-        camera.lookAt(anchor);
-        camera.translateX(-anchor.x);
-        camera.translateY(-anchor.y);
-      }
+      distance=lerp(distance,launchDistance*zoomTarget,ease);
+      yaw=lerp(yaw,yawTarget,ease);
+      pitch=lerp(pitch,pitchTarget,ease);
+      spherical.set(distance,Math.PI/2-pitch,yaw);
+      camera.position.copy(ship.position).add(cameraOffset.setFromSpherical(spherical));
+      camera.lookAt(ship.position);
+      frameExterior(stacked,launchDistance,half,span);
     } else {
       if (inFlight && progress>=.30) preparePlanet(targetStop);
       if(cockpitVisible){
@@ -9407,40 +9109,26 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         orbitView.scale.setScalar((stacked?Math.min(.55,camera.aspect*1.02):Math.min(1.16,camera.aspect*.735))*(1+.23*capture));
       }
       orbitView.rotation.z=.065*Math.sin(idle*.21);
-      if (currentPlanet) {
-        currentPlanet.surface.rotation.y=(currentIndex===0?-1.35+idle*.008:.32+currentIndex*.27+idle*.038);
-        currentPlanet.surface.rotation.x=currentIndex===0?.10:0;
-        currentPlanet.surface.material.uniforms.drift.value=idle*.0023;
-        currentPlanet.clouds?.rotation.set(.10,currentPlanet.surface.rotation.y+.018+idle*.0005,0);
-      }
       companion.group.position.set((compact?2.93:4.65)+Math.sin(idle*.14)*.29,1.02,-1.9);
       companion.surface.rotation.y=idle*.046;
 
       if(cockpitVisible) {
-        if(!contacts.size && Math.abs(roomGoalYaw)<.20 && now-lastLook>1300) {
-          const spring=1-Math.exp(-dt*3.9);
-          roomGoalYaw=lerp(roomGoalYaw,0,spring);roomGoalPitch=lerp(roomGoalPitch,0,spring);
-        }
-        const gap=signedAngle(roomYaw-roomGoalYaw),rate=6.4,fall=Math.exp(-rate*dt),drive=seatVelocity+rate*gap;
-        roomYaw=reduce?roomGoalYaw:roomGoalYaw+(gap+drive*dt)*fall;
-        seatVelocity=reduce?0:(seatVelocity-rate*drive*dt)*fall;
-        roomPitch=lerp(roomPitch,roomGoalPitch,reduce?1:1-Math.exp(-dt*8.9));
         const settle=reduce?0:1-smooth(0,.81,seconds);
         windowside.intensity=21+6*settle;overhead.intensity=19;
-        bridgeCamera.position.copy(eye);bridgeCamera.position.x-=.18*Math.sin(roomYaw);
+        bridgeCamera.position.copy(eye);
         bridgeCamera.position.z-=.296*settle;
         bridgeCamera.position.y+=.057*settle;
-        bridgeCamera.rotation.order='YXZ';bridgeCamera.rotation.set(roomPitch+.016*settle,roomYaw,clamp(seatVelocity,-2,2)*.007-.026*settle);
+        bridgeCamera.rotation.set(.016*settle,0,-.026*settle,'YXZ');
         bridgeCamera.updateMatrixWorld();
-        const lookingAway=Math.abs(roomYaw)>.30 || Math.abs(roomPitch)>.14;
-        if($('face-forward').hidden===lookingAway)$('face-forward').hidden=!lookingAway;
         distance=lerp(distance,orbitDistance*zoomTarget,ease);
         camera.position.set(0,compact?.28:.18,distance);
-        camera.rotation.order='YXZ';camera.rotation.set(roomPitch+(camera.aspect<.94?-.153:-.024),roomYaw,0);
+        camera.rotation.set(camera.aspect<.94?-.153:-.024,0,0,'YXZ');
         if(camera.fov!==53){camera.fov=53;camera.updateProjectionMatrix();}
-        updateDisplay();
-        if(refocusGlass && Math.abs(roomYaw)<.065 && Math.abs(roomPitch)<.06){
-          refocusGlass=false;reading.focus({preventScroll:true});
+        // Once the arrival settles, the viewing glass and its clip are stationary.
+        if(!glassSettled || missionScreen.hidden) {
+          updateDisplay();
+          updateWindowProjection();
+          glassSettled=!settle && !missionScreen.hidden;
         }
         if((!reduce && now-lastStationDraw>125)||lastStationDraw<stateStarted){
           for(const instrument of liveStations)instrument.draw(idle,true,0,0);
@@ -9451,11 +9139,15 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     camera.updateMatrixWorld();
     sky.position.copy(camera.position);
     stars.position.copy(camera.position);
-    sun.position.copy(camera.position);sun.position.x-=28;sun.position.y+=18;sun.position.z-=103;
+    sun.position.copy(camera.position);
+    const sunrise=portrait*(camera.aspect<.94?-.108:.178*camera.aspect);
+    sun.position.x+=-28*(1-portrait)+sunrise*40;
+    sun.position.y+=18+portrait*(camera.aspect<.94?2:-8);
+    sun.position.z-=103;
+    sun.scale.setScalar(1+portrait*.96);
     sun.quaternion.copy(camera.quaternion);
 
     if (activeView==='bridge'&&currentPlanet) {
-      if (Math.abs(signedAngle(roomYaw))<.85) updateWindowProjection();
       currentPlanet.group.getWorldPosition(scanCenter);
       scanProjection.copy(scanCenter).project(camera);
       const radius=2.37*orbitView.scale.x;
@@ -9464,7 +9156,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       scanner.style.left=((scanProjection.x+1)*viewportWidth*.5).toFixed(1)+'px';
       scanner.style.top=((1-scanProjection.y)*viewportHeight*.5).toFixed(1)+'px';
       scanner.style.width=pixels.toFixed(1)+'px';
-      scanner.style.visibility=scanProjection.z>1||Math.abs(signedAngle(roomYaw))>.31?'hidden':'';
+      scanner.style.visibility=scanProjection.z>1?'hidden':'';
     }
 
     jumpLight.visible=inFlight && !reduce && progress>.124 && progress<.486;
@@ -9526,6 +9218,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   function render(now) {
     if (!running) return;
     requestAnimationFrame(render);
+    if(document.hidden || locker.open)return;
     if(motion.matches && activeView!=='flight'){
       if(!paintsDue && !episode?.busy && !wash?.down && !site?.keys.size && !contacts.size && now-lastStillPaint<1000)return;
       if(paintsDue)paintsDue--;
@@ -9590,12 +9283,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
   function orbit(deltaX, deltaY) {
     if(activeView==='surface'){site?.look(deltaX,deltaY);return;}
-    if (activeView==='bridge') {
-      lastLook=performance.now();refocusGlass=false;
-      roomGoalYaw=clamp(roomGoalYaw+deltaX*.0042,-Math.PI+.015,Math.PI-.015);
-      roomGoalPitch=clamp(roomGoalPitch+deltaY*.0021,-.27,.32);
-      return;
-    }
+    if(activeView==='bridge')return;
     if (activeView==='flight') {
       steer(deltaX*.009,-deltaY*.009);
       if(Math.abs(helmGoalX)>.30)pickSignal(helmGoalX<0?0:1);
@@ -9632,7 +9320,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
         if (drag && lastPointer) orbit(event.clientX-lastPointer[0],event.clientY-lastPointer[1]);
         lastPointer = [event.clientX,event.clientY];
       }
-      if (drag) canvas.classList.add('dragging');
+      if (drag && activeView!=='bridge') canvas.classList.add('dragging');
       return;
     }
     canvas.classList.toggle('targeting',activeView==='surface'?Boolean(site?.hit(event.clientX,event.clientY)):hitPlanet(event.clientX,event.clientY));
@@ -9645,7 +9333,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       else if(activeView==='surface')site?.walkTo(event.clientX,event.clientY);
       else if(hitPlanet(event.clientX,event.clientY)) {
         if(sceneConfig.selected>0)beamDown();
-        else {centerHead();reading.focus({preventScroll:true});}
+        else reading.focus({preventScroll:true});
       }
     }
     contacts.delete(event.pointerId);
@@ -9677,6 +9365,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   document.addEventListener('keyup',event=>{flightKeys.delete(event.key.toLowerCase());site?.keys.delete(event.key.toLowerCase());});
   window.addEventListener('blur',()=>{flightKeys.clear();site?.keys.clear();});
   canvas.addEventListener('keydown',event => {
+    if (activeView==='bridge')return;
     if (activeView === 'flight' && steeringKeys[event.key.toLowerCase()]) return;
     const actions = {
       ArrowLeft: () => orbit(-23,0), ArrowRight: () => orbit(23,0),
@@ -9708,21 +9397,21 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   palette();
   setSceneView(view);
   requestAnimationFrame(render);
-  return { available:true,preparedVisit,bankTo,faceForward,previewChart,placeChart,chartTransition,samplePhoto:()=>site?.capture(),surfaceAction:(i,n)=>site?.action(i,n),surfaceOverview:n=>site?.overview(n),setView:setSceneView, resize, palette, zoom, reset };
+  return { available:true,preparedVisit,bankTo,previewChart,placeChart,chartTransition,samplePhoto:()=>site?.capture(),surfaceAction:(i,n)=>site?.action(i,n),surfaceOverview:n=>site?.overview(n),setView:setSceneView, resize, palette, zoom, reset };
 }
 
 function showFallback(show = true) {
   if(show && view==='flight') finishLeg?.();
   if(show && atlas.open)$('chart-fly').hidden=true;
   if(show && scene && view==='surface')beamUp();
-  missionScreen.hidden=view!=='bridge';
+  missionScreen.hidden=view!=='bridge'&&(view!=='intro'||tourEnded);
   missionScreen.style.opacity='1';missionScreen.style.visibility='';
-  $('flight-deck').hidden=view==='intro'||view==='flight'||!!wash||!!episode;
+  $('flight-deck').hidden=(view==='intro'&&tourEnded)||view==='flight'||!!wash||!!episode;
   $('fallback').hidden = !show;
   document.body.classList.toggle('scene-unavailable', show);
   $('surface-scan').hidden = show || view !== 'bridge';
   $('settings-toggle').hidden = show;
-  if(show)$('face-forward').hidden=true;
+
   if (show) toggleSettings(false);
 }
 
@@ -9750,12 +9439,12 @@ try {
   console.warn('Starship viewport could not initialize.', error);
 }
 
-window.openStarshipChart=()=>openChart(routes[0]);
-window.startStarshipTour=()=>{
-  const resume=!tourEnded && journal.at;
-  tourEnded=false;
-  if(!startAt(resume)){useRoute(routes[0],0);travelTo(0,{direct:true});}
-};
+$('start-chart').addEventListener('click',()=>openChart(routes[0]));
+$('engage').addEventListener('click',event=>{
+  if(event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  startAt(homeRoute);
+});
 // Shared controls for the bridge and all twelve away missions.
 const hudRoot=document.documentElement;
 const locker=$('locker'),tracker=$('tracker'),lcTemplate=$('lc-controls').content;
@@ -9840,7 +9529,7 @@ function startDate(index){
 const chronology=allStops.map(startDate).sort((a,b)=>a.rank-b.rank);
 const visited=stop=>journal.visited.includes(stop.id||'bio')||chartCredits.has(stop.id);
 function refreshTracker(){
-  const bridge=view==='bridge';
+  const bridge=view==='bridge'||(view==='intro'&&!tourEnded);
   tracker.hidden=!(bridge||episode||wash);
   if(tracker.hidden)return;
   const host=bridge?$('flight-deck'):document.querySelector('header.bar');
@@ -9889,7 +9578,8 @@ function stopMovement(){
   episode?.stopMotion?.();wash?.release();keyHeld=null;pressed=null;
 }
 function fillLog(){
-  $('log-chart').hidden=view!=='bridge';
+  const readingJobs=view!=='surface';
+  $('log-chart').hidden=!readingJobs;
   const home=$('homeworld');
   home.dataset.visited=String(visited(profile));
   if(!sceneConfig.selected)home.setAttribute('aria-current','page');
@@ -9905,22 +9595,23 @@ function fillLog(){
     const b=document.createElement('button');
     b.type='button';b.dataset.project=stop.id;b.dataset.visited=String(seen);b.dataset.done=String(done);
     if(current)b.setAttribute('aria-current','step');
-    const detail=view==='bridge'?stop.position||m.title:done?badge:m.title;
+    const detail=readingJobs?stop.position||m.title:done?badge:m.title;
     const status=done?'Mission complete, '+badge:seen?'Visited':'Unvisited';
     b.title=[stop.title,stop.dates,status].filter(Boolean).join(' · ');
-    b.setAttribute('aria-label',b.title+(current?', current stop':view==='bridge'?', read project':', play mission'));
+    b.setAttribute('aria-label',b.title+(current?', current stop':readingJobs?', read project':', play mission'));
     b.innerHTML='<span class="when">'+year+'</span>'+
       '<span class="medal">'+icon(symbol)+(done?icon('Check','earned-check'):'')+'</span>'+
       '<span class="job-entry"><strong>'+esc(stop.title)+'</strong><small>'+esc(detail)+'</small></span>'+
-      (current?'<span class="here">Here</span>':icon(view==='bridge'?'ChevronRight':'Play'));
+      (current?'<span class="here">Here</span>':icon(readingJobs?'ChevronRight':'Play'));
     b.onclick=()=>{
       locker.close();
-      if(!current)startAt({id:stop.id,course:itinerary.indices.includes(index)?itinerary.id:'all',view:view==='bridge'?'bridge':'surface',variant:m.variant});
+      if(!current)startAt({id:stop.id,course:itinerary.indices.includes(index)?itinerary.id:'all',view:readingJobs?'bridge':'surface',variant:m.variant});
     };
     list.append(b);
   }
-  $('view-entry').hidden=view==='bridge';
-  $('view-entry').querySelector('span').textContent='Read '+stops[sceneConfig.selected].title+' résumé entry';
+  const resume=readingJobs&&!sceneConfig.selected&&stops.find(stop=>stop.id&&stop.id===journal.at?.id);
+  $('view-entry').hidden=readingJobs&&!resume;
+  $('view-entry').querySelector('span').textContent=resume?'Resume · '+resume.title:'Read '+stops[sceneConfig.selected].title+' résumé entry';
 }
 
 function openLog(){
@@ -9938,11 +9629,15 @@ tracker.onclick=openLog;
 $('log-chart').onclick=()=>{locker.close();openChart()};
 $('homeworld').onclick=()=>{
   locker.close();
-  if(sceneConfig.selected!==0)startAt({view:'bridge',id:'bio',course:itinerary.id});
+  if(view==='intro'||sceneConfig.selected!==0)startAt({view:'bridge',id:'bio',course:itinerary.id});
   else {reading.scrollTop=0;focusFlightLog()}
 };
 $('close-log').onclick=()=>locker.close();
-$('view-entry').onclick=()=>{locker.close();beamUp()};
+$('view-entry').onclick=()=>{
+  locker.close();
+  if(view==='surface')beamUp();
+  else startAt(journal.at);
+};
 locker.addEventListener('click',e=>{
   const r=locker.getBoundingClientRect();
   if(e.target===locker&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))locker.close();
@@ -9969,7 +9664,7 @@ function barIcons(){
   if(!b.querySelector('.hi')){
     const label=b.textContent.trim();
     b.removeAttribute('aria-label');
-    annotate(b,label,label==='Back to bridge'?'CircleArrowUp':label==='Ship view'?'Orbit':label==='Skip job'?'SkipForward':'ArrowLeft');
+    annotate(b,label,label==='Back to bridge'?'CircleArrowUp':label==='Bridge view'?'ChevronRight':label==='Ship view'?'Orbit':label==='Skip job'?'SkipForward':'ArrowLeft');
   }
   applyKit(b,'violet');applyKit($('settings-toggle'),'cyan');
   const btn=$('sound-toggle');
@@ -10007,9 +9702,9 @@ for(const attr of ['data-lcars-classic','data-appearance'])hudRoot.setAttribute(
 updateAssist();barIcons();
 
 useRoute(routeFor(journal.at?.course),0);
-updateLaunch();markRoute();
+markRoute();
 const homeRoute={id:'bio',view:'bridge',course:'all'};
-if(!window.starshipStartRequested&&!startAt(missionRoute()))startAt(homeRoute);
+if(!startAt(missionRoute()))startAt(homeRoute);
 document.documentElement.removeAttribute('data-boarding');
 window.addEventListener('hashchange',()=>{
   const route=missionRoute();
@@ -10017,14 +9712,6 @@ window.addEventListener('hashchange',()=>{
   if(route)startAt(route);
   else if(!location.hash)startAt(homeRoute);
 });
-if (window.starshipStartRequested) {
-  $('engage').removeAttribute('aria-busy');
-  $('start-chart').removeAttribute('aria-busy');
-  $('start-chart').lastChild.textContent='Explore projects';
-  updateLaunch();
-  if(window.starshipStartRequested==='chart')window.openStarshipChart();
-  else window.startStarshipTour();
-}
 </script>
 <!-- Earth surface imagery by NASA Earth Observatory; Blue Marble texture distributed with the Three.js examples. -->
 <script id="earth-weather" type="application/octet-stream">
