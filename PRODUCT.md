@@ -16,7 +16,7 @@ Visitors only. No accounts.
 
 ## Architecture
 
-Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the page, styles and particle canvas script inline; content comes from `PROFILE.js` and `PROJECTS.js`. `projects/` is a separate static page. The standalone `starship.html` résumé reads the same projects and adds field notes from `starship/missions.json`. Its star chart derives routes from project tags and founder roles. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
+Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the page, styles and particle canvas script inline; content comes from `PROFILE.js` and `PROJECTS.js`. `projects/` is a separate static page. The standalone `starship.html` résumé reads the same projects and adds field notes from `starship/missions.json`. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a Career log with Homeworld, all twelve projects and earned badges. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
 
 ## Run it locally
 
@@ -39,6 +39,7 @@ home  Open the resume
 projects  Browse vibe projects
 starship  Explore the résumé by project
 starship-flight  Bank toward a field note
+starship-helm  Read the career log at the helm
 starship-jobs  Play a job on each world
 starship-phone  Browse a short route on a phone
 starship-wash  Wash Pip’s car for Soapely
@@ -89,12 +90,24 @@ _Slow._
 - the shared link selects Ready.net and offers a flight
 - warp produces a bright central point and keeps reading available without inactive controls
 - banking right selects Developer tools in warp
-- the selected story appears on the bridge with the full entry one click away
+- the selected story and the full résumé open together on the bridge
 - the ship approaches the new project before the route controls return
-- the horizon gives way to the bridge before the reading glass opens
+- the horizon gives way to the bridge before the viewer lights up
 - tapping the left signal opens the mobile release story at Appearix
 - the beam clears in under a second and leaves the mission usable
 - beaming back restores the selected story and working navigation
+- Next planet beams the crew up before starting the next flight
+
+### `starship-helm`: Read the career log at the helm
+
+Use the same Career log from orbit and on the ground, read each project and revisit Homeworld.
+
+_Slow._
+
+- each of the twelve project entries opens with its logo and one mission button
+- the complete Ready entry scrolls while the away action stays put
+- the job panel clears both utility buttons at 320 pixels, even after skipping
+- the same log can take the crew straight from a mission to the bio
 
 ### `starship-jobs`: Play a job on each world
 

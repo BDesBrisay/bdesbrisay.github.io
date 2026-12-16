@@ -34,13 +34,15 @@ export default defineFlow({
       await expect(job).toHaveAttribute("data-outcome", "left");
       await expect(page.locator("#wash-line")).toContainText("five-star review");
       await expect(page.locator("#wash-tip")).toHaveText("No tip");
-      await expect(back).toHaveText("View project");
+      await expect(back).toHaveText("Beam me up");
     });
     await back.click();
     await tick();
     await check("the optional project button opens the résumé without marking the wash complete", async () => {
-      await expect(page.locator("#bridge-lead")).toContainText("on-demand car detailing");
-      await expect(page.locator("#beam-down")).toHaveText("Wash the car");
+      await expect(page.locator("#bridge-lead")).toBeHidden();
+      await expect(page.locator("#entry-details")).toContainText("Soapely brings car washes and detailing");
+      await expect(page.locator("#entry-details")).toContainText("Apollo + GraphQL");
+      await expect(page.locator("#beam-down")).toHaveAccessibleName(/Send the away team.*Beam down/i);
     });
     await page.locator("#beam-down").click();
     await tick();
@@ -90,9 +92,10 @@ export default defineFlow({
     await tick(850);
     await check("the project button keeps the original résumé and the earned replay after finishing", async () => {
       await expect(page).toHaveURL(/#orbit=soapely$/);
-      await expect(page.locator("#beam-down")).toHaveText("Wash again");
+      await expect(page.locator("#beam-down")).toHaveAccessibleName(/Send the away team.*Beam down/i);
       await expect(page.locator("#next-stop")).toHaveAccessibleName("Next project, Appearix");
-      await expect(page.locator("#read-more")).toBeInViewport();
+      await expect(page.locator("#entry-details")).toBeInViewport();
+      await expect(page.locator("#flight-deck #tracker")).toHaveAccessibleName(/1 of 12 jobs/);
       expect(errors).toEqual([]);
     });
   },

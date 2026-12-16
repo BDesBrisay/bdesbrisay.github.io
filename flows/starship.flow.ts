@@ -34,20 +34,23 @@ export default defineFlow({
       await expect(page.locator("#route-count")).toHaveText("02 / 4");
       await expect(page.locator("#stop-type")).toHaveText("Mobile / 02");
       await expect(page.locator("#stop-title")).toHaveText("Ready.net");
-      await page.getByRole("button", { name: "Full résumé entry" }).click();
+      await expect(page.locator("#entry-details")).toBeVisible();
+      await expect(page.locator("#bridge-lead")).toBeHidden();
+      await expect(page.locator("#read-more")).toHaveCount(0);
+      await expect(page.locator("#flight-deck #beam-down:visible")).toHaveCount(1);
+      await expect(page.locator("#flight-deck #tracker")).toHaveAccessibleName(/0 of 12 jobs/);
       await expect(page.locator("#entry-details")).toContainText("component library");
     });
-    await page.getByRole("button", { name: "Back to brief" }).click();
-    await page.getByRole("button", { name: "Developer tools" }).click();
+    await page.getByRole("link", { name: "Developer tools" }).click();
     const canvas = page.locator("#viewport canvas");
     await check("the tower is ready while the reader is still on the bridge", async () => {
       await expect(canvas).toHaveAttribute("data-prepared", /^ready:main:/, {timeout: 10000});
       await expect(canvas).toHaveAttribute("data-camera", "bridge");
       await expect(page.locator("#assignment")).toBeHidden();
       await expect(page.locator("#vista-alpine")).toHaveJSProperty("naturalWidth", 640);
-      await expect(page.getByRole("button", { name: "Climb the tower" })).toBeInViewport();
+      await expect(page.getByRole("button", { name: /Send the away team.*Beam down/i })).toBeInViewport();
     });
-    await page.getByRole("button", { name: "Climb the tower" }).click();
+    await page.getByRole("button", { name: /Send the away team.*Beam down/i }).click();
     const climb = page.getByRole("button", { name: "Climb", exact: true });
     const install = page.getByRole("button", { name: "Install", exact: true });
     await check("beaming down starts at ground level and releases the prepared scene", async () => {
@@ -73,12 +76,12 @@ export default defineFlow({
       await expect(page.locator("#onward")).toContainText("Appearix");
       await expect(page.locator("#mission-screen")).toBeHidden();
     });
-    await page.getByRole("button", { name: "View project" }).click();
+    await page.getByRole("button", { name: "Beam me up" }).click();
     await page.getByRole("button", { name: "Star chart" }).click();
     await page.getByRole("button", { name: "Founder", exact: true }).click();
     await page.keyboard.press("Escape");
     await check("dismissing another course keeps the chosen field note and the original route", async () => {
-      await expect(page.locator(".bridge-notes [aria-pressed=true]")).toHaveText("Developer tools");
+      await expect(page.locator(".bridge-notes [aria-current=location]")).toHaveText("Developer tools");
       await expect(page.locator("#bridge-lead")).toContainText("shared React component library");
       await expect(page.locator("#stop-type")).toHaveText("Mobile / 02");
       await expect(page.locator("#route-label")).toHaveText("Mobile");
@@ -87,9 +90,10 @@ export default defineFlow({
     await page.reload();
     await check("a link to a specific field note restores that story on the bridge", async () => {
       await expect(page.locator("#bridge-lead")).toContainText("shared React component library");
-      await page.locator(".bridge-notes [aria-pressed=true]").click();
+      await page.locator(".bridge-notes [aria-current=location]").click();
       await expect(page).toHaveURL(/#course=mobile&orbit=ready$/);
-      await expect(page.locator("#bridge-lead")).toContainText("subscriber portal");
+      await expect(page.locator("#bridge-lead")).toBeHidden();
+      await expect(page.locator("#entry-details")).toContainText("subscriber facing");
     });
     await page.getByRole("button", { name: /Next project, Appearix/ }).click();
     await page.reload();

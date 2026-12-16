@@ -38,7 +38,7 @@ export default defineFlow({
     await press("Show coverage");
     await check("correct the diner report, find the clause and show the owner", async () => {
       await expect(ticket).toHaveText("Claim approved");
-      await expect(page.locator("#job-count span")).toHaveText("1 / 12 jobs");
+      await expect(page.locator(".bar #tracker")).toHaveAccessibleName(/1 of 12 jobs/);
       await expect(onward).toContainText("greenline.trading");
       await expect(page.locator("#flight-deck")).toBeHidden();
     });
@@ -90,7 +90,7 @@ export default defineFlow({
       await expect(onward).toContainText("Howlix");
     });
     await next("blazebuddies");
-    const destination = (await page.locator("#job-title").innerText()).split(" ").pop()!;
+    const destination = (await page.locator("#job-title").textContent())!.split(" ").pop()!;
     await press("Pick up plug");
     await press(destination === "Lab" ? "Bridge" : "Lab");
     await expect(page.locator("#job-hint")).toContainText("Try the "+destination);
@@ -102,9 +102,16 @@ export default defineFlow({
     await press("Fuel engines");
     await press("Seal hatch");
     await expect(page.locator(".flight-list .check")).toHaveCount(2);
+    await expect(page.locator(".flight-list input:checked")).toHaveCount(2);
+    await expect(page.locator(".flight-list .check b").first()).toHaveCSS("text-decoration-line","line-through");
     await expect(button("Launch")).toHaveCount(0);
     await press("Load confetti");
     await expect(page.locator(".flight-list .check")).toHaveCount(3);
+    await expect(page.locator(".flight-list input:checked")).toHaveCount(3);
+    await expect(page.locator("#job-bar .lc-frame #job-tag")).toHaveText(/DoneDingo\s*\/\s*Preflight 3\/3/i);
+    const rows=await page.locator(".flight-list span").evaluateAll(rows=>rows.map(row=>row.getBoundingClientRect().top));
+    expect(rows[0]).toBeLessThan(rows[1]);
+    expect(rows[1]).toBeLessThan(rows[2]);
     await press("Launch");
     await check("launch is separate and available only once all three tasks are done", async () => {
       await expect(ticket).toHaveText("Launch rocket · 3/3");
@@ -176,8 +183,8 @@ export default defineFlow({
     await page.getByRole("button",{name:/Cite page/}).click();
     await check("cite the right textbook to finish the tour", async () => {
       await expect(ticket).toContainText(book+" · p.");
-      await expect(page.locator("#job-count span")).toHaveText("10 / 12 jobs");
-      await expect(onward).toHaveText("Finish tour →");
+      await expect(page.locator(".bar #tracker")).toHaveAccessibleName(/10 of 12 jobs/);
+      await expect(onward).toHaveAccessibleName("Finish tour");
       expect(errors).toEqual([]);
     });
     await onward.click();

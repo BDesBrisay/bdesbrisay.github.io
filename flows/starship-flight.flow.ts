@@ -57,11 +57,12 @@ export default defineFlow({
     });
     await page.locator("#skip-flight").click();
     await page.clock.fastForward(1200);
-    await check("the selected story appears on the bridge with the full entry one click away", async () => {
+    await check("the selected story and the full résumé open together on the bridge", async () => {
       await expect(page.locator("#bridge-lead")).toContainText("shared React component library");
       await expect(page).toHaveURL(/#course=mobile&orbit=ready&note=2$/);
-      await expect(page.locator(".bridge-notes [aria-pressed=true]")).toHaveText("Developer tools");
-      await expect(page.locator("#read-more")).toBeVisible();
+      await expect(page.locator(".bridge-notes [aria-current=location]")).toHaveText("Developer tools");
+      await expect(page.locator("#entry-details")).toBeVisible();
+      await expect(page.locator("#stop-image")).toBeVisible();
     });
     await page.locator("#next-stop").click();
     await page.locator("#signal-left").click();
@@ -73,7 +74,7 @@ export default defineFlow({
       await expect(page.locator("#open-chart")).toBeHidden();
     });
     await page.clock.fastForward(1550);
-    await check("the horizon gives way to the bridge before the reading glass opens", async () => {
+    await check("the horizon gives way to the bridge before the viewer lights up", async () => {
       await expect(scene).toHaveAttribute("data-passage", "viewscreen", { timeout: 2500 });
       await expect(scene).toHaveAttribute("data-camera", "bridge");
       await expect(page.locator("#mission-screen")).toBeHidden();
@@ -82,7 +83,7 @@ export default defineFlow({
     await check("tapping the left signal opens the mobile release story at Appearix", async () => {
       await expect(page.locator("#bridge-lead")).toContainText("iOS App Store", { timeout: 9500 });
       await expect(page.locator("#stop-title")).toHaveText("Appearix");
-      await expect(page.locator(".bridge-notes [aria-pressed=true]")).toHaveText("Mobile release");
+      await expect(page.locator(".bridge-notes [aria-current=location]")).toHaveText("Mobile release");
       await expect(page.locator("#next-stop")).toBeVisible();
     });
     const transit = async (direction: string) => {
@@ -101,7 +102,7 @@ export default defineFlow({
       await expect(page.getByRole("button", { name: "Scan Lunar Disco" })).toBeInViewport();
     });
     await page.getByRole("button", { name: "Skip job" }).click();
-    await page.getByRole("button", { name: "View project" }).click();
+    await page.getByRole("button", { name: "Beam me up" }).click();
     await check("beaming back restores the selected story and working navigation", async () => {
       await transit("beam-out");
       await expect(page.locator("#bridge-lead")).toContainText("iOS App Store");
@@ -111,6 +112,20 @@ export default defineFlow({
       await page.clock.fastForward(32);
       await expect(scene).not.toHaveAttribute("data-passage", /.+/);
       await expect(scene).toHaveAttribute("data-camera", "surface");
+      expect(errors).toEqual([]);
+    });
+    await check("Next planet beams the crew up before starting the next flight", async () => {
+      await page.emulateMedia({ reducedMotion:"no-preference" });
+      await page.getByRole("button", { name: "Skip job" }).click();
+      await page.getByRole("button", {name:/Next planet/i}).click();
+      await page.clock.fastForward(32);
+      await page.clock.fastForward(200);
+      await expect(scene).toHaveAttribute("data-passage","beam-out");
+      await expect(page.locator("#flight-deck")).toBeHidden();
+      await page.clock.fastForward(490);
+      await page.clock.fastForward(32);
+      await expect(page.locator("body")).toHaveAttribute("data-view","flight");
+      await expect(page.locator("#skip-flight")).toBeInViewport();
       expect(errors).toEqual([]);
     });
   },
