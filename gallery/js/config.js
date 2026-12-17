@@ -74,7 +74,7 @@ export const GALLERY_CONFIG = {
 export const PROFILE_EXHIBIT = {
   type: 'profile',
   id: 'profile',
-  image: '../images/bryceProfile3.jpg',
+  image: '../images/bryceProfile4.png',
   title: 'Bryce DesBrisay',
   position: 'Fullstack Developer & Designer',
   location: 'Remote, based in the SF Bay Area',

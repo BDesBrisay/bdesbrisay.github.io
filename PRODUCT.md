@@ -37,6 +37,7 @@ _Generated from the flows by `builtwright check`. Edit the flows, not this secti
 ```
 home  Open the resume
 projects  Browse vibe projects
+resume-portrait  See Bryce's portrait across the résumés
 starship  Explore the résumé by project
 starship-exterior  Visit Homeworld from outside the ship
 starship-flight  Bank toward a field note
@@ -63,6 +64,16 @@ A visitor lands on the home page and sees who Bryce is, his links and the work t
 From the home page a visitor opens the Vibe Projects showcase.
 
 - the projects page opens and has a heading
+
+### `resume-portrait`: See Bryce's portrait across the résumés
+
+The home page, Starship, Planet Bryce, the printable résumé and earlier layouts display the same headshot.
+
+- the homepage displays the new headshot
+- Starship displays the headshot in Ship view on a phone
+- the Homeworld bridge displays the same headshot
+- Planet Bryce displays the headshot on its title screen
+- the printable résumé and older layouts display the same headshot
 
 ### `starship`: Explore the résumé by project
 
