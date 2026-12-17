@@ -1,0 +1,67 @@
+resume-portrait {
+  display: inline-grid;
+  position: relative;
+  flex: none;
+  vertical-align: middle;
+}
+
+resume-portrait[hidden],
+resume-portrait > :not(img) + button {
+  display: none;
+}
+
+resume-portrait > img {
+  display: block;
+}
+
+resume-portrait > button {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+resume-portrait > button > span {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  padding-inline: 4px;
+  border: 1px solid #ffffff85;
+  border-radius: 999px;
+  background: #151922;
+  font: 600 14px/1 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+resume-portrait[show-label] > button > span {
+  right: auto;
+  bottom: -26px;
+  left: 50%;
+  padding-inline: 9px;
+  font-size: 11px;
+  transform: translateX(-50%);
+}
+
+resume-portrait > button:hover > span {
+  background: #333d54;
+}
+
+resume-portrait > button:focus-visible {
+  outline: 2px solid #82b9ff;
+  outline-offset: 3px;
+}
+
+@media print {
+  resume-portrait > button {
+    display: none;
+  }
+}

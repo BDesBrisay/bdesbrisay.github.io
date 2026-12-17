@@ -37,7 +37,7 @@ _Generated from the flows by `builtwright check`. Edit the flows, not this secti
 ```
 home  Open the resume
 projects  Browse vibe projects
-resume-portrait  See Bryce's portrait across the résumés
+resume-portrait  Switch portraits across the résumés
 starship  Explore the résumé by project
 starship-exterior  Visit Homeworld from outside the ship
 starship-flight  Bank toward a field note
@@ -65,15 +65,16 @@ From the home page a visitor opens the Vibe Projects showcase.
 
 - the projects page opens and has a heading
 
-### `resume-portrait`: See Bryce's portrait across the résumés
+### `resume-portrait`: Switch portraits across the résumés
 
-The home page, Starship, Planet Bryce, the printable résumé and earlier layouts display the same headshot.
+The smiling photo opens by default, and a visitor can switch photos and keep their choice across the résumé layouts.
 
-- the homepage displays the new headshot
-- Starship displays the headshot in Ship view on a phone
-- the Homeworld bridge displays the same headshot
-- Planet Bryce displays the headshot on its title screen
-- the printable résumé and older layouts display the same headshot
+- the homepage opens with the smiling portrait and a switch
+- the alternate photo stays selected after reloading
+- Starship keeps the selected photo in Ship view and on the bridge
+- project records still show the project logo without a photo switch
+- the Planet Bryce title screen switches photos without starting the tour
+- the printable résumé and earlier layouts can switch photos
 
 ### `starship`: Explore the résumé by project
 

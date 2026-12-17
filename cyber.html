@@ -9,6 +9,8 @@
 <meta property="og:description" content="Interactive particle resume with ASCII, dither, and 3D render modes. Fullstack developer & designer, SF Bay Area." />
 <meta property="og:type" content="website" />
 <title>BRYCE.EXE — Particle Resume</title>
+<link rel="stylesheet" href="./resume-portrait.css">
+<script src="./resume-portrait.js" defer></script>
 <style>
   :root {
     --bg: #030805;
@@ -209,6 +211,9 @@
     object-fit: cover;
     border: 1px solid var(--accent);
     box-shadow: 0 0 44px rgba(var(--accent-rgb), .35);
+    animation: fadeDown 1.4s .1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .hero-inner resume-portrait > button {
     animation: fadeDown 1.4s .1s cubic-bezier(.2,.8,.2,1) both;
   }
   .avatar-fallback {
@@ -741,7 +746,7 @@
 <script>
 const PROFILE = {
   name: "Bryce DesBrisay",
-  image: "./images/bryceProfile4.png",
+  image: "./images/bryceProfile5.png",
   particleName: "BRYCE DESBRISAY",
   tagline: "Fullstack Developer & Designer",
   location: "Remote, based in the SF Bay Area",
@@ -1992,7 +1997,7 @@ const PROFILE = {
     sec.innerHTML =
       '<div class="hero-inner">' +
       "<h1 class=\"sr-only\">" + esc(profile.name) + " — " + esc(profile.tagline) + "</h1>" +
-      avatarHtml +
+      '<resume-portrait show-label>' + avatarHtml + '</resume-portrait>' +
       '<div class="name-slot" id="name-slot" aria-hidden="true"></div>' +
       '<div class="hero-sub" id="hero-sub">' + esc(profile.tagline) + "</div>" +
       '<div class="hero-loc" id="hero-loc">' + esc(profile.location) + "</div>" +

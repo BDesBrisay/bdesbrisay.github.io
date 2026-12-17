@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#0a0813">
 <meta name="description" content="Explore Bryce DesBrisay’s software and design work from the bridge of the Enterprise. Read the résumé, fly between projects, or beam down for an interactive field note.">
 <title>Bryce DesBrisay | The Atlas Expedition</title>
+<link rel="stylesheet" href="./resume-portrait.css">
+<script src="./resume-portrait.js" defer></script>
 <style>
   :root {
     color-scheme: dark;
@@ -1984,6 +1986,9 @@ body[data-view=bridge][data-turned] #mission-screen,body[data-turned] .scan-aper
       <div id="stop-reading" class="glass-reading" tabindex="0" aria-label="Résumé record">
         <div class="record-heading"><p id="stop-type" class="glass-label"></p><p id="world-name"></p></div>
         <div class="identity-line">
+          <template id="homeworld-portrait">
+            <resume-portrait><img class="stop-image portrait" src="./images/bryceProfile5.png" alt=""></resume-portrait>
+          </template>
           <img class="stop-image" id="stop-image" alt="" hidden>
           <div><h2 id="stop-title" tabindex="-1"></h2><p id="stop-position"></p></div>
         </div>
@@ -2106,11 +2111,13 @@ const missionCatalog=hostedCatalog && typeof hostedCatalog==='object' && !Array.
 const $ = id => document.getElementById(id);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const portfolio = new URL('./', location.protocol === 'file:' ? 'https://bdesbrisay.github.io/' : location.href);
+const homeworldPortrait = $('homeworld-portrait').content.firstElementChild.cloneNode(true);
+const homeworldPhoto = homeworldPortrait.querySelector('img');
+homeworldPhoto.src = address(homeworldPhoto.getAttribute('src'));
 const profile = {
   title: 'Bryce DesBrisay',
   position: 'Full-stack developer & designer',
   dates: 'Remote · San Francisco Bay Area',
-  image: './images/bryceProfile4.png',
   experienceStartYear: 2016,
   learningStartYear: 2011,
   links: [
@@ -2204,6 +2211,11 @@ function showLog(index) {
   updateBridgeMission(index);
   const title = $('stop-title');
   const logo = $('stop-image');
+  if (bio) {
+    if (!homeworldPortrait.isConnected) logo.before(homeworldPortrait);
+  } else {
+    homeworldPortrait.remove();
+  }
   const content = $('stop-body');
   updateRoute(index,false);
   title.textContent = stop.title;
@@ -2216,7 +2228,6 @@ function showLog(index) {
   $('mission-screen').classList.toggle('home-view',bio);
   $('world-name').textContent=bio?'Sol · Earth':destinationFor(stop)[1];
   $('mission-screen').style.setProperty('--world-ink',stop.colors?.primary || '#6ee5ff');
-  logo.classList.toggle('portrait', bio);
   if (image) {
     logo.src=address(image);
     if(logo.complete && logo.naturalWidth)logo.hidden=false;

@@ -18,7 +18,8 @@ const mobile = isMobileUI();
 
 await runIntro(config);
 
-const exhibits = buildExhibits(PROJECTS, PROFILE_EXHIBIT, config);
+const profileImage = document.querySelector('#intro-title .intro-photo')?.src || PROFILE_EXHIBIT.image;
+const exhibits = buildExhibits(PROJECTS, { ...PROFILE_EXHIBIT, image: profileImage }, config);
 const stops = buildSphereStops(exhibits, config);
 const eggs = buildEasterEggList();
 const tourPathPoints = sampleTourPathPoints(stops, config, 12);
