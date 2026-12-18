@@ -13,7 +13,7 @@ export default defineFlow({
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.clock.setFixedTime(new Date("2026-07-01T12:00:00Z"));
-    await page.goto("/starship.html");
+    await page.goto("/");
     const paragraph = page.locator("#stop-body p");
     const homeBio = "I started coding in fifth grade, about 15 years ago, and have spent the last 10 building software professionally. " +
       "I specialize in building startups from the ground up, handling everything from graphic and product design to full-stack web and mobile development.";
@@ -104,7 +104,7 @@ export default defineFlow({
     });
     await page.setViewportSize({ width: 375, height: 812 });
     await page.clock.setFixedTime(new Date("2027-07-01T12:00:00Z"));
-    await page.goto("/starship.html#ship");
+    await page.goto("/#ship");
     await check("both experience counts advance with the calendar on mobile", async () => {
       await expect(paragraph).toContainText("about 16 years ago");
       await expect(paragraph).toContainText("the last 11 building software professionally");
@@ -132,7 +132,7 @@ export default defineFlow({
       expect(await links()).toEqual(contacts);
     });
     await check("closing a shared chart restores the open view or gives a new visitor the selected course", async () => {
-      const url = "/starship.html#chart=mobile&project=ready";
+      const url = "/#chart=mobile&project=ready";
       await page.goto(url);
       await page.locator("#close-chart").click();
       await expect(page).toHaveURL(/#orbit=bio$/);

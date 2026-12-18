@@ -2,9 +2,9 @@ import { defineFlow, expect } from "builtwright";
 
 export default defineFlow({
   title: "Browse vibe projects",
-  description: "From the home page a visitor opens the Vibe Projects showcase.",
+  description: "From the particle résumé a visitor opens the Vibe Projects showcase.",
   run: async ({ page, check }) => {
-    await page.goto("/");
+    await page.goto("/particles.html");
     await page.locator("a.side-projects").click();
     await check("the projects page opens and has a heading", async () => {
       await expect(page).toHaveURL(/\/projects\/$/);

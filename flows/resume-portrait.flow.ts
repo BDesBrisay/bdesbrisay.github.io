@@ -15,9 +15,9 @@ export default defineFlow({
   run: async ({ page, check }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.addInitScript(() => localStorage.setItem("resume-portrait", "alternate"));
-    await page.goto("/index.html", { waitUntil: "domcontentloaded" });
+    await page.goto("/particles.html", { waitUntil: "domcontentloaded" });
 
-    await check("the homepage displays the smiling portrait without a switch", async () => {
+    await check("the particle résumé displays the smiling portrait without a switch", async () => {
       const portrait = page.getByRole("img", { name: "Bryce DesBrisay", exact: true });
       await expectSmilingPortrait(page, portrait);
       await expect(portrait).toHaveCSS("opacity", "1");
@@ -31,7 +31,7 @@ export default defineFlow({
     });
 
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/starship.html", { waitUntil: "domcontentloaded" });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
     const starshipPortrait = page.locator("#stop-image");
     await check("Starship displays the smiling portrait in Ship view and on the bridge", async () => {
       await expectSmilingPortrait(page, starshipPortrait);

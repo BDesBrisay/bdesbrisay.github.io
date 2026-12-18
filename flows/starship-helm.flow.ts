@@ -10,7 +10,7 @@ export default defineFlow({
     page.on("pageerror", e => faults.push(e.message));
     await page.emulateMedia({reducedMotion:"reduce"});
     await page.setViewportSize({width:390, height:844});
-    await page.goto("/starship.html#orbit=fulcrum");
+    await page.goto("/#orbit=fulcrum");
     const tracker=page.locator("#tracker");
     await check("each of the twelve project entries opens with its logo and one mission button", async () => {
       await expect(page.locator("#flight-deck #tracker")).toBeInViewport();

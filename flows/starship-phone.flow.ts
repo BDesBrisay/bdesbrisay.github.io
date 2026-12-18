@@ -6,7 +6,7 @@ export default defineFlow({
   run: async ({ page, check }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/starship.html#chart=founder");
+    await page.goto("/#chart=founder");
     await check("the founder chart keeps both the first and last ventures in reach", async () => {
       await expect(page.locator('[data-world="greenline"]')).toBeInViewport();
       await expect(page.locator('[data-world="harvix"]')).toBeInViewport();

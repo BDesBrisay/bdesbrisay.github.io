@@ -4,7 +4,7 @@ The source of truth for what this product is, how it's built and how to run it. 
 
 ## What it is
 
-Bryce DesBrisay's personal site at https://bdesbrisay.github.io. The home page is an interactive particle resume: a hero with his photo, name, tagline and links, then a scroll-through timeline of past jobs. `/projects/` is the Vibe Projects showcase of side projects. Many subfolders are standalone mini-sites and experiments (andor-collection, gallery, spanish, tracker, starship, and more). It's for recruiters, collaborators and anyone curious about Bryce's work.
+Bryce DesBrisay's personal site at https://bdesbrisay.github.io. The homepage is the interactive Starship résumé. The particle résumé and its scroll-through work timeline are available at `/particles.html`. `/projects/` is the Vibe Projects showcase of side projects. Many subfolders are standalone mini-sites and experiments (andor-collection, gallery, spanish, tracker, starship, and more). It's for recruiters, collaborators and anyone curious about Bryce's work.
 
 ## Direction
 
@@ -16,7 +16,7 @@ Visitors only. No accounts.
 
 ## Architecture
 
-Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the page, styles and particle canvas script inline; content comes from `PROFILE.js` and `PROJECTS.js`. `projects/` is a separate static page. The standalone `starship.html` résumé reads the same projects and adds field notes from `starship/missions.json`. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a chronological Jobs log with Homeworld, all twelve projects and separate visit and completion marks. Homeworld opens in Ship view (`#ship`) above Earth. The lower-right **Enter the bridge** button opens the Homeworld console (`#orbit=bio`) with the same bio, links, Jobs log and course. It changes to **Next planet / Fulcrum** on the default course. Both views show a single bio paragraph with year counts based on 2011 and 2016. The bridge lets visitors swivel to see the command seats and tactical rail, then face forward without losing their place in an entry. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
+Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the Starship résumé and reads project entries from `PROJECTS.js` and field notes from `starship/missions.json`. The old `/starship.html` URL redirects to the homepage with its query and fragment intact. `particles.html` holds the particle résumé and its canvas script inline. `projects/` is a separate static page. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a chronological Jobs log with Homeworld, all twelve projects and separate visit and completion marks. Homeworld opens in Ship view (`#ship`) above Earth. The lower-right **Enter the bridge** button opens the Homeworld console (`#orbit=bio`) with the same bio, links, Jobs log and course. It changes to **Next planet / Fulcrum** on the default course. Both views show a single bio paragraph with year counts based on 2011 and 2016. The bridge lets visitors swivel to see the command seats and tactical rail, then face forward without losing their place in an entry. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
 
 ## Run it locally
 
@@ -35,7 +35,8 @@ No build step and no framework. Edit content in `PROFILE.js` / `PROJECTS.js`, no
 _Generated from the flows by `builtwright check`. Edit the flows, not this section._
 
 ```
-home  Open the resume
+home  Open the Starship homepage
+particles  Open the particle résumé
 projects  Browse vibe projects
 resume-portrait  See the smiling portrait across the résumés
 starship  Explore the résumé by project
@@ -47,9 +48,16 @@ starship-phone  Browse a short route on a phone
 starship-wash  Wash Pip’s car for Soapely
 ```
 
-### `home`: Open the resume
+### `home`: Open the Starship homepage
 
-A visitor lands on the home page and sees who Bryce is, his links and the work timeline.
+The site opens on Homeworld, and older Starship bookmarks still open the same entries.
+
+- the homepage opens Starship in Ship view
+- older Starship links keep their destination and query parameters
+
+### `particles`: Open the particle résumé
+
+A visitor opens the particle résumé and sees who Bryce is, his links and the work timeline.
 
 - the page renders in standards mode, not quirks mode
 - the hero shows the name and tagline
@@ -61,7 +69,7 @@ A visitor lands on the home page and sees who Bryce is, his links and the work t
 
 ### `projects`: Browse vibe projects
 
-From the home page a visitor opens the Vibe Projects showcase.
+From the particle résumé a visitor opens the Vibe Projects showcase.
 
 - the projects page opens and has a heading
 
@@ -69,7 +77,7 @@ From the home page a visitor opens the Vibe Projects showcase.
 
 All seven résumé layouts show the smiling photo. The alternate is available as a separate image file.
 
-- the homepage displays the smiling portrait without a switch
+- the particle résumé displays the smiling portrait without a switch
 - the alternate portrait is available as an image file
 - Starship displays the smiling portrait in Ship view and on the bridge
 - Planet Bryce displays the smiling portrait on its title screen

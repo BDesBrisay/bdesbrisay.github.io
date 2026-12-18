@@ -17,7 +17,7 @@ export default defineFlow({
     const departure = new Date("2026-01-01T12:00:00Z");
     await page.clock.install({ time: departure });
     await page.clock.pauseAt(new Date(departure.getTime() + 1000));
-    await page.goto("/starship.html#chart=mobile&project=ready");
+    await page.goto("/#chart=mobile&project=ready");
     await page.clock.fastForward(100);
     await check("the shared link selects Ready.net and offers a flight", async () => {
       await expect(page.locator("#chart-name")).toHaveText("Ready.net");

@@ -1,34 +1,22 @@
 import { defineFlow, expect } from "builtwright";
 
 export default defineFlow({
-  title: "Open the resume",
-  description: "A visitor lands on the home page and sees who Bryce is, his links and the work timeline.",
+  title: "Open the Starship homepage",
+  description: "The site opens on Homeworld, and older Starship bookmarks still open the same entries.",
   run: async ({ page, check }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    await check("the page renders in standards mode, not quirks mode", async () => {
-      expect(await page.evaluate(() => document.compatMode)).toBe("CSS1Compat");
+    await check("the homepage opens Starship in Ship view", async () => {
+      await expect(page).toHaveURL(/\/#ship$/);
+      await expect(page.getByRole("heading", { name: "Bryce DesBrisay" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Enter the bridge" })).toBeVisible();
     });
-    await check("the hero shows the name and tagline", async () => {
-      await expect(page.locator("h1")).toContainText("Bryce DesBrisay");
-      await expect(page.locator(".hero-sub").first()).toContainText(/developer/i);
-    });
-    await check("no stray text sits before the page content", async () => {
-      const first = await page.evaluate(() => (document.body.innerText || "").trimStart().slice(0, 1));
-      expect(first).not.toBe("'");
-    });
-    await check("the work timeline lists past jobs", async () => {
-      expect(await page.locator("main h2").count()).toBeGreaterThan(3);
-    });
-    await check("no placeholder copy is visible in the timeline", async () => {
-      await expect(page.locator("main")).not.toContainText(/placeholder/i);
-    });
-    await check("the Vibe Projects link goes to the projects page", async () => {
-      await expect(page.locator("a.side-projects")).toHaveAttribute("href", "./projects/");
-    });
-    await check("no script errors on load", async () => {
-      expect(errors).toEqual([]);
+
+    await page.goto("/starship.html?source=bookmark#course=mobile&orbit=ready&note=2");
+    await check("older Starship links keep their destination and query parameters", async () => {
+      await expect(page).toHaveURL(/\/\?source=bookmark#course=mobile&orbit=ready&note=2$/);
+      await expect(page.getByRole("heading", { name: "Ready.net", exact: true })).toBeVisible();
+      await expect(page.locator("#bridge-lead")).toContainText("shared React component library");
     });
   },
 });

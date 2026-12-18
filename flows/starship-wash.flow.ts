@@ -14,7 +14,7 @@ export default defineFlow({
     await page.setViewportSize({ width: 900, height: 600 });
     await page.clock.install({ time: start });
     await page.clock.pauseAt(new Date(+start + 1000));
-    await page.goto("/starship.html#mission=soapely");
+    await page.goto("/#mission=soapely");
     const tick = async (ms = 550) => { await page.clock.fastForward(32); await page.clock.fastForward(ms); };
     const back = page.locator("#back");
     const field = page.locator("#wash-field");

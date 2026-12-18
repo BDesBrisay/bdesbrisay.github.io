@@ -12,7 +12,7 @@ export default defineFlow({
     await page.emulateMedia({ reducedMotion: "reduce" });
     const start = new Date("2026-12-15T09:00:00Z");
     await page.clock.install({ time: start });
-    await page.goto("/starship.html#mission=fulcrum");
+    await page.goto("/#mission=fulcrum");
     const button = (name: string) => page.getByRole("button", {name, exact: true});
     const press = (name: string) => button(name).click({timeout: 5000});
     const walkTo = async (action: string) => {
@@ -118,7 +118,7 @@ export default defineFlow({
       await expect(ticket).toHaveText("Launch rocket · 3/3");
     });
     // A direct hash change can skip the intermediate bridge entirely.
-    await page.goto("/starship.html#mission=soapely");
+    await page.goto("/#mission=soapely");
     await page.locator("#wash-field").click({ position:{ x:195, y:422 }, timeout:5000 });
     await check("opening the wash directly from the launch ending accepts a first spray", async () => {
       await expect(page.locator("#wash-job")).not.toHaveAttribute("data-outcome", "won");

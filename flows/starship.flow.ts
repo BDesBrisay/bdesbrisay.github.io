@@ -11,7 +11,7 @@ export default defineFlow({
     await page.emulateMedia({ reducedMotion: "reduce" });
     // The first landing should also work with the large panorama unavailable.
     await page.route("**/starship/worlds/alpine.webp", route => route.abort());
-    await page.goto("/starship.html");
+    await page.goto("/");
     await check("Homeworld opens in Ship view with the bio, links, jobs and star chart", async () => {
       await expect(page).toHaveURL(/#ship$/);
       await expect(page.locator("#viewport canvas")).toHaveAttribute("data-camera","exterior");

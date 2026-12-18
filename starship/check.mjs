@@ -65,7 +65,7 @@ for(const [id,mission] of Object.entries(catalog)){
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
 else{
   if(process.argv.includes('--sync-offline')){
-    const html=new URL('starship.html',root);
+    const html=new URL('index.html',root);
     let source=await readFile(html,'utf8');
     for(const [id,value] of [['resume-data',projects],['mission-data',catalog]]){
       const block=new RegExp('(<script id="'+id+'" type="application/json">)[\\s\\S]*?(</script>)');
