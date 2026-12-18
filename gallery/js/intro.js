@@ -1,3 +1,5 @@
+import { PROFILE_EXHIBIT } from './config.js';
+
 export function runIntro(config) {
   return new Promise((resolve) => {
     const titleEl = document.getElementById('intro-title');
@@ -13,8 +15,8 @@ export function runIntro(config) {
 
     function startGame() {
       titleEl.classList.add('hidden');
-      document.removeEventListener('keydown', startFromIntro);
-      titleEl.removeEventListener('click', startFromIntro);
+      document.removeEventListener('keydown', onKey);
+      titleEl.removeEventListener('click', startGame);
 
       const seen = localStorage.getItem(config.intro.tutorialStorageKey);
       if (!seen && tutorialEl) {
@@ -29,13 +31,14 @@ export function runIntro(config) {
       }
     }
 
-    function startFromIntro(event) {
-      if (event.target instanceof Element && event.target.closest('resume-portrait')) return;
-      if (['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(event.key)) return;
-      startGame();
-    }
+    function onKey() { startGame(); }
 
-    document.addEventListener('keydown', startFromIntro);
-    titleEl.addEventListener('click', startFromIntro);
+    document.addEventListener('keydown', onKey);
+    titleEl.addEventListener('click', startGame);
+
+    const photo = titleEl.querySelector('.intro-photo');
+    if (photo && PROFILE_EXHIBIT.image) {
+      photo.src = PROFILE_EXHIBIT.image;
+    }
   });
 }

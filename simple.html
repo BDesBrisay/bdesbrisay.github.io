@@ -4,8 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Bryce DesBrisay — Resume</title>
-<link rel="stylesheet" href="./resume-portrait.css">
-<script src="./resume-portrait.js" defer></script>
 <script src="./PROFILE.js"></script>
 <script src="./PROJECTS.js"></script>
 <style>
@@ -109,7 +107,7 @@
 
   const header = document.createElement('header');
   header.innerHTML = `
-    <resume-portrait><img class="avatar" src="${profile.picture || './images/bryceProfile5.png'}" alt="Bryce DesBrisay profile photo" loading="lazy" decoding="async" width="96" height="96" /></resume-portrait>
+    <img class="avatar" src="${profile.picture || './images/bryceProfile5.png'}" alt="Bryce DesBrisay profile photo" loading="lazy" decoding="async" width="96" height="96" />
     <div>
       <h1 class="name">${profile.name || ''}</h1>
       <p class="title">${profile.title || ''}</p>

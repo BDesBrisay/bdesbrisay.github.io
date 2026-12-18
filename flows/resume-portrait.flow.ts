@@ -1,73 +1,55 @@
-import type { Locator } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { defineFlow, expect } from "builtwright";
 
-const smilingPhoto = /\/images\/bryceProfile5\.png$/;
-const alternatePhoto = /\/images\/bryceProfile6\.png$/;
-
-async function expectPortrait(portrait: Locator, source: RegExp) {
+async function expectSmilingPortrait(page: Page, portrait: Locator) {
   await expect(portrait).toBeVisible();
-  await expect(portrait).toHaveAttribute("src", source);
+  await expect(portrait).toHaveAttribute("src", /\/images\/bryceProfile5\.png$/);
   await expect(portrait).toHaveJSProperty("naturalWidth", 512);
   await expect(portrait).toHaveJSProperty("naturalHeight", 512);
+  await expect(page.getByRole("button", { name: /switch photo/i })).toHaveCount(0);
 }
 
 export default defineFlow({
-  title: "Switch portraits across the résumés",
-  description: "The smiling photo opens by default, and a visitor can switch photos and keep their choice across the résumé layouts.",
+  title: "See the smiling portrait across the résumés",
+  description: "All seven résumé layouts show the smiling photo. The alternate is available as a separate image file.",
   run: async ({ page, check }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript(() => localStorage.setItem("resume-portrait", "alternate"));
     await page.goto("/index.html", { waitUntil: "domcontentloaded" });
-    const portrait = page.locator("resume-portrait img");
-    const showAlternate = page.getByRole("button", { name: "Switch photo to alternate portrait" });
-    const showSmiling = page.getByRole("button", { name: "Switch photo to smiling portrait" });
 
-    await check("the homepage opens with the smiling portrait and a switch", async () => {
-      await expectPortrait(portrait, smilingPhoto);
+    await check("the homepage displays the smiling portrait without a switch", async () => {
+      const portrait = page.getByRole("img", { name: "Bryce DesBrisay", exact: true });
+      await expectSmilingPortrait(page, portrait);
       await expect(portrait).toHaveCSS("opacity", "1");
       await expect(portrait).toBeInViewport();
-      await expect(showAlternate).toBeVisible();
     });
-    await check("the alternate photo stays selected after reloading", async () => {
-      await showAlternate.getByText("Switch photo", { exact: true }).click();
-      await expectPortrait(portrait, alternatePhoto);
-      await page.reload({ waitUntil: "domcontentloaded" });
-      await expectPortrait(portrait, alternatePhoto);
+
+    await check("the alternate portrait is available as an image file", async () => {
+      const response = await page.request.get("/images/bryceProfile6.png");
+      await expect(response).toBeOK();
+      expect(response.headers()["content-type"]).toContain("image/png");
     });
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/starship.html", { waitUntil: "domcontentloaded" });
-    await check("Starship keeps the selected photo in Ship view and on the bridge", async () => {
-      await expectPortrait(portrait, alternatePhoto);
-      await expect(showSmiling).toBeInViewport();
+    const starshipPortrait = page.locator("#stop-image");
+    await check("Starship displays the smiling portrait in Ship view and on the bridge", async () => {
+      await expectSmilingPortrait(page, starshipPortrait);
+      await expect(starshipPortrait).toBeInViewport();
       await page.getByRole("button", { name: "Enter the bridge" }).click();
-      await expectPortrait(portrait, alternatePhoto);
-      await showSmiling.click();
-      await expectPortrait(portrait, smilingPhoto);
-    });
-    await page.goto("/starship.html#orbit=fulcrum", { waitUntil: "domcontentloaded" });
-    await check("project records still show the project logo without a photo switch", async () => {
-      await expect(page.getByRole("img", { name: "Fulcrum logo" })).toBeVisible();
-      await expect(portrait).toHaveCount(0);
+      await expectSmilingPortrait(page, starshipPortrait);
     });
 
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/gallery/", { waitUntil: "domcontentloaded" });
-    await check("the Planet Bryce title screen switches photos without starting the tour", async () => {
-      await expectPortrait(portrait, smilingPhoto);
-      await page.keyboard.press("Tab");
-      await expect(showAlternate).toBeFocused();
-      await page.keyboard.press("Enter");
-      await expectPortrait(portrait, alternatePhoto);
-      await expect(page.getByText("Click or press any key to start")).toBeVisible();
+    await check("Planet Bryce displays the smiling portrait on its title screen", async () => {
+      await expectSmilingPortrait(page, page.getByRole("img", { name: "Bryce DesBrisay", exact: true }));
     });
 
-    await check("the printable résumé and earlier layouts can switch photos", async () => {
+    await check("the printable résumé and older layouts display the smiling portrait", async () => {
       for (const path of ["/simple.html", "/cyber.html", "/scroll.html", "/legacy/index/index-old.html"]) {
         await page.goto(path, { waitUntil: "domcontentloaded" });
-        await expectPortrait(portrait, alternatePhoto);
-        await showSmiling.click();
-        await expectPortrait(portrait, smilingPhoto);
-        await showAlternate.click();
+        await expectSmilingPortrait(page, page.locator('img[src*="/bryceProfile"]'));
       }
     });
   },

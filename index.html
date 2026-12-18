@@ -6,8 +6,6 @@
 <meta name="theme-color" content="#060609" />
 <meta name="description" content="Bryce DesBrisay — Fullstack Developer & Designer. Interactive particle resume and work timeline." />
 <title>Bryce DesBrisay — Particle Resume</title>
-<link rel="stylesheet" href="./resume-portrait.css">
-<script src="./resume-portrait.js" defer></script>
 <style>
   :root {
     --bg: #060609;
@@ -126,9 +124,6 @@
     object-fit: cover;
     border: 2px solid rgba(255,255,255,.18);
     box-shadow: 0 0 44px rgba(120,150,255,.25), 0 18px 50px rgba(0,0,0,.5);
-    animation: fadeDown 1.4s .1s cubic-bezier(.2,.8,.2,1) both;
-  }
-  .hero-inner resume-portrait > button {
     animation: fadeDown 1.4s .1s cubic-bezier(.2,.8,.2,1) both;
   }
   .avatar-fallback {
@@ -1447,7 +1442,7 @@ const PROFILE = {
     sec.innerHTML = `
       <div class="hero-inner">
         <h1 class="sr-only">${esc(profile.name)} — ${esc(profile.tagline)}</h1>
-        <resume-portrait show-label>${avatarHtml}</resume-portrait>
+        ${avatarHtml}
         <div class="name-slot" id="name-slot" aria-hidden="true"></div>
         <div class="hero-sub">${esc(profile.tagline)}</div>
         <div class="hero-loc">${esc(profile.location)}</div>
