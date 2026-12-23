@@ -3,6 +3,7 @@ import { defineFlow, expect } from "builtwright";
 export default defineFlow({
   title: "Play a job on each world",
   slow: true,
+  timeout: 180000,
   description: "Play the campaign in order, trade a share, skip a shift and continue from the planet to the next project.",
   run: async ({ page, check }) => {
     const errors: string[] = [];
@@ -79,14 +80,23 @@ export default defineFlow({
       await expect(ticket).toHaveText("Saved offline");
     });
     await next("ready");
-    await button("Climb").press("Space",{delay:1400});
     const altitude = async () => Number((await page.locator("#job-tag").innerText()).match(/(\d+) m\s*\//i)?.[1]);
+    // Hold until the altitude shows the move happened: with a fixed hold, a stalled page could release Descend
+    // late and land on the ground. Starting high leaves room for that.
+    const holdUntil = async (action: string, there: (metres: number) => boolean) => {
+      await button(action).focus();
+      await page.keyboard.down("Space");
+      await expect.poll(async () => there(await altitude()), {timeout: 15000, intervals: [50]}).toBe(true);
+      await page.keyboard.up("Space");
+    };
+    await holdUntil("Climb", metres => metres >= 11);
     const height = await altitude();
-    await button("Descend").press("Space",{delay:710});
+    await holdUntil("Descend", metres => metres < height);
     const lower = await altitude();
     await press("Skip job");
     await check("reversing partway down and leaving gets a specific reaction", async () => {
       expect(lower).toBeLessThan(height);
+      expect(lower).toBeGreaterThan(0);
       await expect(ticket).toHaveText("No dish");
       await expect(onward).toHaveAttribute("title",/Howlix$/);
     });

@@ -3,6 +3,7 @@ import { defineFlow, expect } from "builtwright";
 export default defineFlow({
   title: "Explore the résumé by project",
   slow: true,
+  timeout: 180000,
   description: "A visitor uses the star chart to find mobile work, reads a project immediately and follows the same route through the bridge and landing site.",
   run: async ({ page, check }) => {
     await page.setViewportSize({ width: 960, height: 640 });
