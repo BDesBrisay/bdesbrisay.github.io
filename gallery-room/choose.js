@@ -1,9 +1,9 @@
-// The picking tray at gallery.html?choose. It shows five works for the room you are in, keeps your
+// The picking tray at gallery.html?choose. It shows every work made for the room you are in, keeps your
 // choice and notes in this browser, and turns them into text you can paste back.
 import { el } from './label.js';
-import { WORKS } from './works.js';
+import { WORKS, LETTERS } from './works.js';
 
-const KEY = 'gallery-choices', LETTERS = 'ABCDE';
+const KEY = 'gallery-choices';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 export const saved = load();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* private window: keep it for this visit */ } };
@@ -21,7 +21,7 @@ export function openTray({ items, swap, showing }) {
   function draw() {
     tray.hidden = !WORKS[id]; if (tray.hidden) return;
     const n = showing(id), work = WORKS[id][n], own = saved[id] || { notes: {} };
-    chips.forEach((b, i) => { b.setAttribute('aria-pressed', i === n); b.classList.toggle('picked', own.pick === i); b.classList.toggle('noted', !!own.notes[i]); b.setAttribute('aria-label', `${LETTERS[i]}: ${WORKS[id][i].title}`); b.title = WORKS[id][i].title; const src = `./gallery-room/options/${id}-${i}.webp`; if (!b.firstChild.src.endsWith(src.slice(1))) { b.firstChild.style.visibility = ''; b.firstChild.src = src; } });
+    row.style.setProperty('--n', WORKS[id].length); chips.forEach((b, i) => { b.hidden = !WORKS[id][i]; if (b.hidden) return; b.setAttribute('aria-pressed', i === n); b.classList.toggle('picked', own.pick === i); b.classList.toggle('noted', !!own.notes[i]); b.setAttribute('aria-label', `${LETTERS[i]}: ${WORKS[id][i].title}`); b.title = WORKS[id][i].title; const src = `./gallery-room/options/${id}-${i}.webp`; if (!b.firstChild.src.endsWith(src.slice(1))) { b.firstChild.style.visibility = ''; b.firstChild.src = src; } });
     name.textContent = `${LETTERS[n]}. ${work.title}`; pick.textContent = own.pick === n ? 'Picked' : 'Pick this one'; pick.setAttribute('aria-pressed', own.pick === n);
     if (document.activeElement !== note) note.value = own.notes[n] || '';
     copy.textContent = `Copy my picks (${items.filter(i => saved[i.id]?.pick !== undefined).length} of ${items.length})`;
@@ -38,6 +38,6 @@ export function openTray({ items, swap, showing }) {
     out.value = lines.join('\n');
     try { await navigator.clipboard.writeText(out.value); copy.textContent = 'Copied. Paste it to Claude.'; setTimeout(draw, 2600); } catch { out.hidden = false; out.focus(); out.select(); }
   };
-  addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea')) return; const n = '12345'.indexOf(e.key); if (n >= 0) go(n); });
+  addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea')) return; const n = '123456789'.indexOf(e.key); if (n >= 0 && WORKS[id]?.[n]) go(n); });
   return { room(next) { if (id !== next) { note.blur(); out.hidden = true; } id = next; draw(); } };
 }

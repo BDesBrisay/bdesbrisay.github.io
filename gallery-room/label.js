@@ -49,33 +49,64 @@ const linkRow = links => {
   return row;
 };
 
-export function words(item, exhibit, heading = 'h2') {
+// The first sentence stands on the wall. The rest waits until someone asks for it.
+const opening = text => { const m = text.match(/^[\s\S]*?[.!?](?=\s+[A-Z])/); return m ? [m[0], text.slice(m[0].length).trim()] : [text, '']; };
+
+export function words(item, exhibit, heading = 'h2', more) {
   const box = el('div', 'words'), head = el('header'), rest = el('div', 'rest');
+  const title = el(heading, 'title'); title.id = `title-${item.id}`; title.setAttribute('aria-label', item.title);
+  const lines = exhibit.lines && exhibit.lines.replace('|', '') === item.title.replace(' ', '') ? exhibit.lines.split('|') : [item.title];
+  lines.forEach((line, i) => { if (i && item.title.includes(' ')) title.append(' '); title.append(el('span', '', line)); });
+  const who = el('div', 'who'), post = el('div');
   if (item.image && item.id !== 'profile') {
     const img = el('img', `mark ${item.id}`);
-    img.src = item.image; img.alt = ''; head.append(img);
+    img.src = item.image; img.alt = ''; who.append(img);
   }
-  const title = el(heading, 'title', item.title); title.id = `title-${item.id}`;
-  head.append(title, el('p', 'role', item.position), el('p', 'dates', item.dates));
-  const about = el('p', 'about');
-  if (item.html) about.innerHTML = item.html; else about.textContent = item.description;
+  post.append(el('p', 'role', item.position), el('p', 'dates', item.dates)); who.append(post); head.append(title, who);
+  const about = el('p', 'about'), [first, others] = opening(item.html || item.description), put = (e, text) => { if (item.html) e.innerHTML = text; else e.textContent = text; return e; };
+  about.append(put(el('span', 'lead'), first)); if (others) about.append(' ', put(el('span', 'more'), others));
   rest.append(about);
-  const facts = el('dl'), fact = (name, ...value) => { const dd = el('dd'); dd.append(...value); facts.append(el('dt', '', name), dd); };
+  const facts = el('dl', 'more'), fact = (name, ...value) => { const dd = el('dd'); dd.append(...value); facts.append(el('dt', '', name), dd); };
   if (item.tags?.length) fact('Built with', item.tags.map(t => t.title).join(', '));
   if (exhibit.title) { const c = el('cite', '', exhibit.title); fact('Artwork', c, el('br'), `${exhibit.medium}. ${exhibit.note}`); }
   rest.append(facts);
-  const links = (item.links || []).filter(l => l.link);
-  if (links.length) rest.append(linkRow(links));
+  const links = (item.links || []).filter(l => l.link), row = linkRow(links);
+  if (more) { const b = el('button', 'unfold', 'Read more'); b.type = 'button'; b.onclick = more; row.prepend(b); }
+  if (row.childNodes.length) rest.append(row);
   box.append(head, rest);
   return box;
 }
 
-export function makeWall(item, exhibit) {
-  const wall = el('article', `wall ${exhibit.layout}`), slot = el('div', 'slot');
+// Sets a name the way a sign painter would: every line is drawn out until it fills the same measure.
+// Archivo runs from 62 to 125 percent wide; past that, a short line simply grows.
+export function fitTitle(title, measure, { size, most = 1.5 }) {
+  const lines = [...title.children]; if (!lines.length) return;
+  title.style.fontSize = `${size}px`;
+  const set = (e, wide, px) => { e.style.fontStretch = `${wide}%`; e.style.fontSize = `${px}px`; return e.offsetWidth; };
+  for (const e of lines) { e.style.display = 'inline-block'; e.style.whiteSpace = 'nowrap'; }
+  for (const e of lines) {
+    let lo = 62, hi = 125, px = size;
+    const least = set(e, lo, px), full = set(e, hi, px);
+    if (least > measure) { px *= measure / least; hi = lo; } else if (full < measure) { px *= Math.min(most, measure / full); lo = hi; }
+    for (let i = 0; i < 9 && hi > lo; i++) { const mid = (lo + hi) / 2; if (set(e, mid, px) > measure) hi = mid; else lo = mid; if (hi - lo < .15) break; }
+    set(e, lo, px);
+  }
+  for (const e of lines) { e.style.display = ''; }
+}
+
+// Where things go, in shares of the wall. words: [left, top, width]; a negative top counts up from the floor.
+// hang: [left, top, width, height], or nothing when the art takes the whole wall.
+export function makeWall(item, exhibit, more) {
+  const wall = el('article', 'wall'), slot = el('div', 'slot'), box = words(item, exhibit, 'h2', more), pc = v => `${v * 100}%`;
   wall.setAttribute('aria-labelledby', `title-${item.id}`);
-  if (exhibit.wide) wall.classList.add('wide');
+  if (!exhibit.hang) wall.classList.add('mural');
   if (exhibit.neon) wall.classList.add('neon');
-  wall.append(slot, words(item, exhibit));
+  const [x, y, w] = exhibit.words, set = (e, o) => { for (const k in o) e.style.setProperty(`--${k}`, o[k]); };
+  set(box, { x: pc(x), y: y < 0 ? 'auto' : pc(y), b: y < 0 ? pc(-y) : 'auto', m: w });
+  if (exhibit.hang) { const [a, b, c, d] = exhibit.hang; set(slot, { x: pc(a), y: pc(b), w: pc(c), h: pc(d) }); }
+  if (exhibit.ink) wall.style.setProperty('--ink', exhibit.ink);
+  wall.append(slot, box);
+  if (exhibit.egg) { const b = el('button', 'egg'), [a, c] = exhibit.egg.at; b.type = 'button'; b.setAttribute('aria-label', exhibit.egg.name); set(b, { x: pc(a), y: pc(c) }); wall.append(b); }
   return { wall, slot };
 }
 
@@ -106,16 +137,17 @@ export function paintWords(wall, W, H, neon) {
   const walker = document.createTreeWalker(wall, NodeFilter.SHOW_TEXT), range = document.createRange();
   if (glow) { glow.fillStyle = '#000'; glow.fillRect(0, 0, n.width, n.height); glow.scale(1.5, 1.5); }
   while (walker.nextNode()) {
-    const node = walker.currentNode, s = getComputedStyle(node.parentElement), lit = neon && node.parentElement.classList.contains('title'), x = lit ? glow : ctx;
+    const node = walker.currentNode, s = getComputedStyle(node.parentElement), lit = neon && node.parentElement.closest('.title'), x = lit ? glow : ctx;
     // Small print turns to smudges in a dark floor, so only neon rooms reflect all of it.
     if (!node.parentElement.offsetParent || !neon && node.parentElement.closest('.rest, .hang')) continue;
-    x.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+    const wide = parseFloat(s.fontStretch) || 100, name = wide < 69 ? 'extra-condensed' : wide < 81 ? 'condensed' : wide < 94 ? 'semi-condensed' : wide < 106 ? 'normal' : wide < 119 ? 'semi-expanded' : 'expanded';
+    x.font = `${s.fontStyle} ${s.fontWeight} ${name} ${s.fontSize} ${s.fontFamily}`;
     if ('letterSpacing' in x) x.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
     const m = x.measureText('Hg'), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
     for (const word of node.data.matchAll(/\S+/g)) {
       range.setStart(node, word.index); range.setEnd(node, word.index + word[0].length);
       const r = range.getBoundingClientRect(), left = r.left - origin.left, base = r.top - origin.top + (r.height - up - down) / 2 + up;
-      if (!lit) { x.fillStyle = '#fff'; x.globalAlpha = .9; x.fillText(word[0], left, base); continue; }
+      if (!lit) { x.fillStyle = s.color; x.globalAlpha = .9; x.save(); x.translate(left, base); x.scale(r.width / (x.measureText(word[0]).width || 1), 1); x.fillText(word[0], 0, 0); x.restore(); continue; }
       const size = parseFloat(s.fontSize);
       // Red holds the glass, green the light it throws on the wall behind it.
       x.globalCompositeOperation = 'lighter';

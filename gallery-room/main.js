@@ -5,8 +5,8 @@ import { Matter } from './matter.js';
 import { Lab } from './light.js';
 import { Post } from './post.js';
 import * as PROPS from './props.js';
-import { WORKS, PICKS } from './works.js';
-import { readResume, words, makeWall, makeSalon, paintWords, el } from './label.js';
+import { WORKS, PICKS, LETTERS } from './works.js';
+import { readResume, words, makeWall, makeSalon, paintWords, fitTitle, el } from './label.js';
 import { clamp, mix, smooth, dispose, mesh, frameGeometry, texture } from './kit.js';
 
 const $ = id => document.getElementById(id);
@@ -16,7 +16,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const wrap = i => ((i % count) + count) % count;
 const asked = new URLSearchParams(location.search), choosing = asked.has('choose'), tray = choosing ? await import('./choose.js') : null, shown = {};
 // gallery.html?fulcrum=C hangs a particular one.
-for (const [id, letter] of asked) { const n = 'ABCDE'.indexOf(letter); if (letter && WORKS[id]?.[n]) shown[id] = n; }
+for (const [id, letter] of asked) { const n = LETTERS.indexOf(letter); if (letter && WORKS[id]?.[n]) shown[id] = n; }
 // Which of a project's five works hangs in its room.
 const option = id => shown[id] ?? tray?.saved[id]?.pick ?? PICKS[id] ?? 0;
 // A work can ask for its own light or place on the wall.
@@ -88,35 +88,40 @@ function tidy(keep) {
 // Builds the whole set for one slide: room, words, artwork, furniture.
 async function setUp(index) {
   const item = slides[index], exhibit = curation(item), piece = await art(index), size = measure(exhibit), { W, H, k } = size;
-  const made = item.id === 'all' ? makeSalon(items, EXHIBITS, i => visit(i), picture) : makeWall(item, exhibit);
+  const made = item.id === 'all' ? makeSalon(items, EXHIBITS, i => visit(i), picture) : makeWall(item, exhibit, () => setMode('label'));
   const { wall, slot } = made;
-  const sign = el('button', 'sign', items[0].title); sign.type = 'button'; sign.onclick = () => visit(0); if (index && index < items.length) wall.prepend(sign);
-  if (exhibit.split && !tall) wall.style.gridTemplateColumns = exhibit.split;
-  for (const [name, v] of Object.entries({ w: size.w, h: size.h, base: k * (tall ? exhibit.layout === 'poster' ? .12 : .5 : exhibit.base ?? (exhibit.layout === 'centre' ? .8 : exhibit.layout === 'salon' ? .5 : .78)) })) wall.style.setProperty(`--${name}`, v);
+  const sign = el('button', 'sign', items[0].title); sign.type = 'button'; sign.onclick = () => visit(0); if (index && index < items.length && exhibit.hang && !exhibit.neon) { sign.style.left = `${exhibit.words[0] * 100}%`; wall.prepend(sign); }
+  for (const [name, v] of Object.entries({ w: size.w, h: size.h, base: k * (tall ? exhibit.lift ?? .5 : .5) })) wall.style.setProperty(`--${name}`, v);
+  if (exhibit.egg) wall.querySelector('.egg').onclick = () => flick(item.id, exhibit.egg.to);
   wall.style.opacity = 0; wall.style.visibility = 'hidden';
   walls.append(wall);
   await Promise.all([...wall.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
 
-  // Long descriptions are set a little smaller rather than running off the wall.
-  const copy = wall.querySelector('.words');
-  const edges = getComputedStyle(wall), space = size.h - parseFloat(edges.paddingTop) - parseFloat(edges.paddingBottom);
-  for (let fit = 1; fit > .88 && !compact && exhibit.layout !== 'poster' && copy.scrollHeight > space; fit -= .03) wall.style.setProperty('--fit', fit.toFixed(2));
+  const copy = wall.querySelector('.words'), title = wall.querySelector('.title'), salon = item.id === 'all', unit = Math.min(size.w, size.h * 1.95) / 100;
+  if (!salon) {
+    const measure = copy.offsetWidth;
+    fitTitle(title, measure, exhibit.neon ? { size: unit * 4, most: 6 } : tall ? { size: size.w * .165 } : { size: unit * (exhibit.type || 9) });
+    // Long descriptions are set a little smaller rather than running off the wall.
+    if (!compact) { wall.classList.add('open'); for (let fit = 1; fit > .78 && copy.offsetHeight > size.h * .86; fit -= .03) wall.style.setProperty('--fit', fit.toFixed(2)); wall.classList.remove('open'); }
+  }
 
   const room = new Room(exhibit.room, size, mirror, matter), group = room.group, glows = [];
   const place = e => { const x = (e.offsetLeft + e.offsetWidth / 2 - size.w / 2) / k, y = H - (e.offsetTop + e.offsetHeight / 2) / k; return { x, y, w: e.offsetWidth / k, h: e.offsetHeight / k }; };
-  const at = place(slot);
+  const at = place(slot), mural = piece.mural;
   if (piece.salon) piece.hang(wall, place);
-  const s = piece.salon ? 1 : Math.min(at.w / piece.w, at.h / piece.h) * (tall ? Math.max(.8, exhibit.size || 1) : exhibit.size || 1);
+  // A mural is built to the wall it is on, and leaves room for the words.
+  if (mural) await piece.arrange({ W, H, narrow: tall, words: place(copy), title: place(title) });
+  const s = piece.salon || mural ? 1 : Math.min(at.w / piece.w, at.h / piece.h) * (tall ? Math.max(.8, exhibit.size || 1) : exhibit.size || 1);
   if (!piece.salon && !tall && exhibit.shift) { at.x += exhibit.shift[0] * at.w; at.y += exhibit.shift[1] * at.h; }
-  at.s = s; at.w = piece.salon ? at.w : piece.w * s; at.h = piece.salon ? at.h : piece.h * s; at.front = (piece.front || .05) * s;
+  at.s = s; if (!piece.salon && !mural) { at.w = piece.w * s; at.h = piece.h * s; } at.front = (piece.front || .05) * s;
   Object.assign(slot.dataset, { w: Math.round(at.w * k), h: Math.round(at.h * k) });
-  piece.group.position.set(piece.salon ? 0 : at.x, piece.salon ? 0 : at.y, 0); piece.group.scale.setScalar(s);
-  piece.arrange?.({ up: (H - at.y) / s, down: at.y / s, narrow: tall });
+  const own = piece.salon || mural; piece.group.position.set(own ? 0 : at.x, own ? 0 : at.y, 0); piece.group.scale.setScalar(s);
+  if (!mural) piece.arrange?.({ up: (H - at.y) / s, down: at.y / s, narrow: tall });
   group.add(piece.group);
   const print = paintWords(wall, W, H, exhibit.neon); group.add(print.group);
   exhibit.dress((thing, { x = 0, z = 1, y = 0, turn = 0 }) => { thing.position.set(x * W / 2, y, z); thing.rotation.y = turn; group.add(thing); }, PROPS, { W, H, narrow: tall, at, art: exhibit.art, glow: g => glows.push(g) });
   const hit = new THREE.Mesh(new THREE.PlaneGeometry(at.w, at.h), new THREE.MeshBasicMaterial()); hit.visible = false; hit.position.set(at.x, at.y, at.front); group.add(hit);
-  for (const g of piece.glows || []) { const here = q => [at.x + q[0] * s, at.y + q[1] * s, q[2] * s]; glows.push({ ...g, at: here(g.at), size: g.size.map(v => v * s), ...(g.aim && { aim: here(g.aim) }) }); }
+  for (const g of piece.glows || []) { const here = q => own ? q : [at.x + q[0] * s, at.y + q[1] * s, q[2] * s]; glows.push({ ...g, at: here(g.at), size: g.size.map(v => v * s), ...(g.aim && { aim: here(g.aim) }) }); }
   const set = { index, item, exhibit, art: piece, room, size, at, wall, slot, print, hit, x: 0, plan: room.plan(at, glows) };
   set.job = await lab.start(group, set.plan); room.shared.tLight.value = set.job.light.texture;
   show(set, 0); return set;
@@ -186,12 +191,13 @@ function poseFor(m, set = current) {
     const px = x + (box.x + box.w / 2 - size.w / 2) / k, py = size.H - (box.y + box.h / 2) / k;
     return { x: px, y: py, z, tx: px, ty: py, t: size.tanV };
   }
-  if (m === 'close') return { x: x + at.x, y: at.y, z: at.front + set.exhibit.look * at.s / (2 * size.tanV), tx: x + at.x, ty: at.y, t: size.tanV };
+  // Some works have a place worth going to first: focus counts up from the middle, in shares of the height.
+  if (m === 'close') { const y = at.y + (set.art.focus || 0) * at.h, cx = x + at.x + (set.art.aside || 0) * at.w; return { x: cx, y, z: at.front + set.exhibit.look * at.s / (2 * size.tanV), tx: cx, ty: y, t: size.tanV }; }
   return { x, y: EYE, z: BACK, tx: x, ty: size.mid, t: size.tanV };
 }
 function wordsBox({ wall }) {
   let l = 1e9, t = 1e9, r = 0, b = 0;
-  for (const e of wall.querySelectorAll('header, .rest')) { if (!e.offsetWidth) continue; let x = 0, y = 0, q = e; while (q && q !== wall) { x += q.offsetLeft; y += q.offsetTop; q = q.offsetParent; } l = Math.min(l, x); t = Math.min(t, y); r = Math.max(r, x + e.offsetWidth); b = Math.max(b, y + e.offsetHeight); }
+  for (const e of wall.querySelectorAll('header, .who, .rest')) { if (!e.offsetWidth) continue; let x = 0, y = 0, q = e; while (q && q !== wall) { x += q.offsetLeft; y += q.offsetTop; q = q.offsetParent; } l = Math.min(l, x); t = Math.min(t, y); r = Math.max(r, x + e.offsetWidth); b = Math.max(b, y + e.offsetHeight); }
   return { x: l, y: t, w: r - l, h: b - t };
 }
 function goTo(next, seconds) { from = { ...cam }; pose = next; travel = 0; travelTime = still.matches ? .001 : seconds; dirty = true; }
@@ -204,12 +210,12 @@ function setMode(next) {
   if (moving || !current || next === mode || current.item.id === 'all') return;
   const was = mode; mode = next;
   current.art.mode?.(next);
-  root.classList.toggle('reading', next === 'label');
+  root.classList.toggle('reading', next === 'label'); current.wall.classList.toggle('open', next === 'label');
   $('aside').classList.remove('on');
   if (still.matches) blink();
   const over = next === 'label' && compact;
   sheet.hidden = !over;
-  if (over) { sheet.replaceChildren(words(current.item, current.exhibit, 'h1')); sheet.querySelector('[id]')?.removeAttribute('id'); sheet.scrollTop = 0; sheet.focus({ preventScroll: true }); }
+  if (over) { sheet.replaceChildren(words(current.item, current.exhibit, 'h1')); fitTitle(sheet.querySelector('.title'), sheet.querySelector('.words').offsetWidth, { size: Math.min(76, W0 * .165) }); sheet.querySelector('[id]')?.removeAttribute('id'); sheet.scrollTop = 0; sheet.focus({ preventScroll: true }); }
   if (!(compact && (over || was === 'label' && next === 'room'))) goTo(poseFor(next), 1.35);
   sync();
   if (!over) (next === 'room' ? was === 'label' ? $('read') : $('look') : $('back')).focus({ preventScroll: true });
@@ -221,7 +227,7 @@ async function visit(index, direction) {
   if (index === current?.index) { setMode('room'); return; }
   moving = true;
   if (mode !== 'room') {
-    current.art.mode?.('room'); mode = 'room'; root.classList.remove('reading'); sheet.hidden = true;
+    current.art.mode?.('room'); mode = 'room'; root.classList.remove('reading'); current.wall.classList.remove('open'); sheet.hidden = true;
     goTo(poseFor('room'), .7); await rest();
   }
   const forward = wrap(index - current.index), dir = direction || (forward <= count / 2 ? 1 : -1), old = current;
@@ -354,16 +360,24 @@ function resize() {
 }
 let stale = false, settle;
 // Changes the picture on the wall without leaving the room.
-async function swap(id, n) {
+async function swap(id, n, level = 1) {
   if (moving || !current || current.item.id !== id) return;
   const was = option(id); moving = true; shown[id] = n;
   const wall = slides.length - 1, old = standby.get(wall); if (old) { standby.delete(wall); old.then(strike).catch(() => {}); }  // it shows the old pick
-  try { await art(current.index); await rebuild(false); tidy([current.index, ...standby.keys()].map(piece)); } catch (error) { console.error(error); shown[id] = was; tell('That piece did not load. Try another one.'); }
+  try { await art(current.index); await rebuild(false, level); tidy([current.index, ...standby.keys()].map(piece)); } catch (error) { console.error(error); shown[id] = was; tell('That piece did not load. Try another one.'); }
   moving = false; if (stale) await rebuild(); sync();
 }
-async function rebuild(all = true) {
+// The hidden switch: the lights go down, and something else is hanging there when they come back.
+async function flick(id, to) {
+  if (moving || !current || current.item.id !== id) return;
+  const fade = (a, b, ms) => new Promise(done => { const from = performance.now(); (function step() { const t = still.matches ? 1 : clamp((performance.now() - from) / ms), v = mix(a, b, smooth(0, 1, t)); rigs[rig].dim(v); current.art.lit?.(v); show(current, Math.max(.0, v)); dirty = true; if (t < 1) requestAnimationFrame(step); else done(); })(); });
+  if (mode !== 'room') setMode('room');
+  await fade(1, 0, 170); await swap(id, option(id) === to ? PICKS[id] ?? 0 : to, 0); await fade(0, 1, 900);
+  current.wall.querySelector('.egg')?.focus({ preventScroll: true });
+}
+async function rebuild(all = true, level = 1) {
   if (all) { stale = false; clear(true); } const { index, x } = current, old = current, set = await setUp(index);
-  strike(old); stand(set, x); show(set, 1); current = set; rigs[rig].aim(set); rigs[rig].dim(1); set.art.lit?.(1); if (lab.ok) lab.step(set.job, lite ? 1 : 4); reflect(set, rigs[rig]); set.art.mode?.(mode);
+  strike(old); stand(set, x); show(set, level); current = set; rigs[rig].aim(set); rigs[rig].dim(level); set.art.lit?.(level); if (lab.ok) lab.step(set.job, lite ? 1 : 4); reflect(set, rigs[rig]); set.art.mode?.(mode); set.wall.classList.toggle('open', mode === 'label');
   if (mode === 'label' && !sheet.hidden !== compact) { mode = 'room'; sheet.hidden = true; root.classList.remove('reading'); }
   pose = poseFor(mode === 'label' && compact ? 'room' : mode); travel = 1; dirty = true; sync(); prepare();
 }
@@ -387,7 +401,9 @@ function place(dt) {
   let dx = pointer.sx * .5 * far, dy = pointer.sy * .22 * far, ax = 0, ay = 0, plane = 0;
   if (near) {
     const { at } = current, seenH = 2 * tanV * Math.max(.01, cam.z - at.front), seenW = seenH * W0 / H0;
-    ax = pointer.sx * Math.max(0, at.w / 2 + .1 * at.s - seenW / 2) * near; ay = pointer.sy * Math.max(0, at.h / 2 + .1 * at.s - seenH / 2) * near;
+    // The pointer reaches from edge to edge, wherever the view started.
+    const reach = (p, size, seen, off) => { const far = Math.max(0, size / 2 + .1 * at.s - seen / 2), mid = clamp(off, -far, far); return p > 0 ? p * (far - mid) : p * (far + mid); };
+    ax = reach(pointer.sx, at.w, seenW, (current.art.aside || 0) * at.w) * near; ay = reach(pointer.sy, at.h, seenH, (current.art.focus || 0) * at.h) * near;
     dx += pointer.sx * .07 * near; dy += pointer.sy * .05 * near; plane = at.front * near;
   }
   camera.position.set(cam.x + ax + dx, cam.y + ay + dy, cam.z);
@@ -451,6 +467,7 @@ function showFlat() {
     section.append(img, words(item, ex)); page.append(section);
   }
   document.body.append(page);
+  document.fonts.ready.then(() => { for (const t of page.querySelectorAll('.title')) fitTitle(t, t.parentElement.offsetWidth, { size: 64 }); });
 }
 
 // ---------- opening ----------
@@ -462,7 +479,7 @@ async function open() {
   if (tray) panel = tray.openTray({ items, swap, showing: option });
   const start = readHash();
   resize(); goal = start.index; sync(start.index);
-  await Promise.all(['400 16px "Schibsted Grotesk"', '700 34px "Schibsted Grotesk"', 'italic 500 16px "Schibsted Grotesk"', '300 60px Commissioner', '400 16px Commissioner', '600 16px Commissioner'].map(f => document.fonts.load(f).catch(() => {})));
+  await Promise.all(['400 16px "Schibsted Grotesk"', '700 34px "Schibsted Grotesk"', 'italic 500 16px "Schibsted Grotesk"', '300 60px Commissioner', '820 60px Archivo', '400 16px Archivo', '600 16px Archivo', '400 24px Newsreader', 'italic 400 18px Newsreader'].map(f => document.fonts.load(f).catch(() => {})));
   const set = await setUp(start.index);
   stand(set, 0); current = set; rigs[0].aim(set); if (lab.ok) lab.step(set.job, lite ? 1 : 6); reflect(set, rigs[0]);
   Object.assign(cam, poseFor('room')); pose = { ...cam };

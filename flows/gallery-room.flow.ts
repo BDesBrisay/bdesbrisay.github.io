@@ -39,7 +39,7 @@ export default defineFlow({
     await standing("profile");
     await check("the first room has the portrait, and the same bio and links as Starship", async () => {
       const year = new Date().getFullYear();
-      await expect(page.locator("#status")).toContainText("Self-Portrait as Source");
+      await expect(page.locator("#status")).toContainText("Self-Portrait in ASCII");
       await expect(wall.getByRole("heading")).toHaveText("Bryce DesBrisay");
       await expect(wall).toContainText(`about ${year - 2011} years ago`);
       await expect(wall).toContainText(`the last ${year - 2016} building software`);
@@ -47,11 +47,24 @@ export default defineFlow({
       await expect(page.locator("#ticks button")).toHaveCount(14);
       await expect(wall).toHaveCSS("opacity", "1");
     });
+    await check("the light switch swaps the portrait for the computer, and back", async () => {
+      const button = page.getByRole("button", { name: "Light switch" }), work = (name: string) => expect(html).toHaveAttribute("data-work", name, { timeout: 30000 });
+      await work("portrait");
+      await button.click();
+      await work("crt");
+      await button.click();
+      await work("portrait");
+      await expect(wall).toHaveCSS("opacity", "1");
+    });
     const width = async () => (await wall.locator(".about").boundingBox())!.width, far = await width();
-    await page.getByRole("button", { name: "Read the label" }).click();
-    await check("reading the label brings the words closer", async () => {
+    await expect(wall.getByText("I specialize in building startups")).toBeHidden();
+    await wall.getByRole("button", { name: "Read more" }).click();
+    await check("the wall says one sentence until a visitor asks for more, then the words come closer", async () => {
       await standing("profile", "label");
-      await expect(async () => expect(await width()).toBeGreaterThan(far * 1.1)).toPass({ timeout: 10000 });
+      await expect(wall.getByText("I specialize in building startups")).toBeVisible();
+      await expect(async () => expect(await width()).toBeGreaterThan(far * 1.02)).toPass({ timeout: 10000 });
+      // It stops where the whole text still fits, however large the name is.
+      for (const part of [wall.getByRole("heading"), wall.getByRole("link", { name: "Contact me" })]) await expect(part).toBeInViewport({ ratio: .99 });
     });
     await page.keyboard.press("Escape");
     await standing("profile");
@@ -110,8 +123,8 @@ export default defineFlow({
     await standing("fulcrum");
     const tray = page.locator("#tray"), note = tray.getByLabel("Note about this artwork");
     const hung = (name: string) => expect(html).toHaveAttribute("data-work", name, { timeout: 30000 });
-    await check("the picking page flips through five artworks for a room and remembers the choice", async () => {
-      await expect(tray.locator(".chip")).toHaveCount(5);
+    await check("the picking page flips through every artwork for a room and remembers the choice", async () => {
+      await expect(tray.locator(".chip:visible")).toHaveCount(5);
       await page.keyboard.press("4");
       await hung("erasure");
       await tray.getByRole("button", { name: "Pick this one" }).click();
@@ -126,7 +139,7 @@ export default defineFlow({
     await page.goto("/gallery.html#fulcrum");
     await check("a visitor does not see the picking tray or an unpublished choice", async () => {
       await standing("fulcrum");
-      await hung("mobile");
+      await hung("birds");
       await expect(tray).toHaveCount(0);
     });
 

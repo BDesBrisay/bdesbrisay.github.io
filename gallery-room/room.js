@@ -202,6 +202,8 @@ export class Room {
 // What each spot throws: a soft pool, a framed rectangle, a tall window, a row of portholes.
 const GOBO = {
   pool(x) { const g = x.createRadialGradient(256, 256, 0, 256, 256, 256); for (let i = 0; i <= 32; i++) { const t = i / 32, v = Math.round(255 * Math.exp(-t * t * 3.6) * (1 - t ** 4)); g.addColorStop(t, `rgb(${v},${v},${v})`); } x.fillStyle = g; x.fillRect(0, 0, 512, 512); },
+  // Wide and even, for a wall that is all picture.
+  wash(x) { x.filter = 'blur(46px)'; x.fillStyle = '#fff'; x.beginPath(); x.ellipse(256, 256, 190, 176, 0, 0, 7); x.fill(); },
   frame(x) { x.filter = 'blur(26px)'; x.fillStyle = '#fff'; x.fillRect(104, 128, 304, 256); x.filter = 'blur(70px)'; x.globalAlpha = .5; x.fillRect(90, 90, 332, 330); },
   window(x) {
     x.filter = 'blur(5px)'; x.fillStyle = '#fff'; for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) x.fillRect(118 + i * 96, 52 + j * 104, 84, 94);

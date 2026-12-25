@@ -98,7 +98,12 @@ export class Matter {
       // Stored already gamma-coded, so the shader that reads it squares it back; the alpha channel is roughness.
       if (wrap) { t.texture.wrapS = t.texture.wrapT = THREE.RepeatWrapping; t.texture.repeat.set(1 / w, 1 / h); }
       t.texture.anisotropy = 16; t.texture.userData.keep = true;
-      material.uniforms.part.value = part; r.setRenderTarget(t); r.render(this.scene, this.camera); return t;
+      // A whole wall is baked in strips, waiting for each: one long job would make the browser give up on the page.
+      material.uniforms.part.value = part; const strips = Math.ceil(nx * ny / 1.2e6), auto = r.autoClear, gl = r.getContext(), dot = new Uint8Array(4);
+      if (strips < 4) { r.setRenderTarget(t); r.render(this.scene, this.camera); return t; }
+      t.texture.generateMipmaps = false; t.scissorTest = true; r.autoClear = false;
+      for (let i = 0; i < strips; i++) { const y = Math.floor(ny * i / strips), h = Math.floor(ny * (i + 1) / strips) - y; t.scissor.set(0, y, nx, h); if (i === strips - 1) t.texture.generateMipmaps = true; r.setRenderTarget(t); r.render(this.scene, this.camera); gl.readPixels(0, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, dot); }
+      t.scissorTest = false; r.autoClear = auto; return t;
     });
     // Its average colour, for light bouncing off it.
     const dot = new THREE.WebGLRenderTarget(8, 8, { depthBuffer: false }), b = new Uint8Array(256), tone = [0, 0, 0];

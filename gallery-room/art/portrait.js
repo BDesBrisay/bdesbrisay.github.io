@@ -1,45 +1,42 @@
-// Self-Portrait as Source: the résumé photo, set in the text of PROJECTS.js.
+// Self-Portrait in ASCII: the résumé photo, typed. Nothing lies under the characters. Each one is chosen
+// because its own shape comes closest to the patch of picture it stands on.
 import * as THREE from 'three';
-import { canvas, texture, mesh, breathe, frameGeometry, clamp } from '../kit.js';
+import { canvas, texture, mesh, breathe, clamp, mix, smooth } from '../kit.js';
+import { hang, printed, soften } from '../media.js';
 
-export async function build({ item, items, small }) {
-  const w = 2.5, h = 2.5;
-  const photo = new Image();
-  photo.src = item.image;
-  await photo.decode();
-  const source = await fetch('./PROJECTS.js').then(r => r.text()).catch(() => JSON.stringify(items));
-  const text = source.slice(source.indexOf('const PROJECTS')).replace(/\s+/g, ' ');
+const GLYPHS = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)), FONT = 'Menlo, Consolas, "DejaVu Sans Mono", monospace', NX = 3, NY = 5;
 
-  const size = small ? 2048 : 3584, cols = small ? 150 : 208, cw = size / cols, ch = cw * 1.68, rows = Math.ceil(size / ch);
-  const [tiny, t] = canvas(cols, rows);
-  t.imageSmoothingQuality = 'high';
-  t.drawImage(photo, 0, 0, cols, rows);
-  const px = t.getImageData(0, 0, cols, rows).data;
-
-  const [c, ctx] = canvas(size, size);
-  ctx.fillStyle = '#0e0d0c'; ctx.fillRect(0, 0, size, size);
-  // A dim underpainting carries the face from across the room; the characters carry it up close.
-  ctx.globalAlpha = .56; ctx.filter = `blur(${size / 400}px)`;
-  ctx.drawImage(photo, 0, 0, size, size);
-  ctx.globalAlpha = 1; ctx.filter = 'none';
-  ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
-  let i = 0;
-  for (let y = 0; y < rows; y++) {
-    for (let x = 0; x < cols; x++) {
-      const p = (y * cols + x) * 4, r = px[p], g = px[p + 1], b = px[p + 2];
-      const light = (r * .3 + g * .59 + b * .11) / 255, lift = 1.14 + .22 * light;
-      const char = text[i++ % text.length];
-      if (char === ' ') continue;
-      ctx.font = `${light > .5 ? 700 : 500} ${ch * .96}px Menlo, Consolas, monospace`;
-      ctx.fillStyle = `rgb(${clamp(r * lift + 20, 0, 255)},${clamp(g * lift + 18, 0, 255)},${clamp(b * lift + 20, 0, 255)})`;
-      ctx.fillText(char, (x + .5) * cw, (y + .5) * ch);
+export async function build(tools) {
+  const { item, small } = tools, photo = new Image(); photo.src = item.image; await photo.decode();
+  // The photo, cropped to the figure: left, top, width and height as shares of it.
+  const crop = [.075, .055, .80, .945], ratio = crop[2] / crop[3] * photo.naturalWidth / photo.naturalHeight, h = 2.6, w = h * ratio;
+  const COLS = 146, tall = 1.92, ROWS = Math.round(COLS / ratio / tall), [c, x] = canvas(COLS * NX, ROWS * NY);
+  x.imageSmoothingQuality = 'high'; x.drawImage(photo, crop[0] * photo.naturalWidth, crop[1] * photo.naturalHeight, crop[2] * photo.naturalWidth, crop[3] * photo.naturalHeight, 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height).data, light = new Float32Array(c.width * c.height);
+  // The studio backdrop is a plain cool grey. Whatever is not backdrop gets typed.
+  for (let i = 0; i < light.length; i++) {
+    const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], l = (r * .3 + g * .59 + b * .11) / 255, warm = (r - b) / 255;
+    const backdrop = smooth(.055, -.005, warm) * smooth(.34, .46, l);
+    light[i] = (1 - backdrop) * clamp(.10 + ((l - .10) / .72) ** 1.12 * .98 || .10);
+  }
+  // Lift the small differences, so the eyes and the smile survive being typed.
+  const wide = soften(light.slice(), c.width, c.height, 13); for (let i = 0; i < light.length; i++) if (light[i] > .02) light[i] = clamp(light[i] + (light[i] - wide[i]) * (wide[i] > .3 ? 1.15 : .35), .055, 1);
+  // How much ink each character puts in each part of its cell.
+  const S = 10, [gc, gx] = canvas(NX * S, NY * S), shapes = []; let most = 0;
+  for (const char of GLYPHS) {
+    gx.fillStyle = '#000'; gx.fillRect(0, 0, gc.width, gc.height); gx.fillStyle = '#fff'; gx.textAlign = 'center'; gx.textBaseline = 'middle'; gx.font = `700 ${NY * S * .86}px ${FONT}`; gx.fillText(char, gc.width / 2, gc.height * .53);
+    const p = gx.getImageData(0, 0, gc.width, gc.height).data, v = new Float32Array(NX * NY); for (let j = 0; j < gc.height; j++) for (let i = 0; i < gc.width; i++) v[Math.floor(j / S) * NX + Math.floor(i / S)] += p[(j * gc.width + i) * 4] / 255 / S / S;
+    const sum = v.reduce((a, b) => a + b) / v.length; most = Math.max(most, sum); shapes.push({ char, v, sum });
+  }
+  const size = small ? 14 : 28, [out, y] = canvas(COLS * size, ROWS * size * tall); y.fillStyle = '#0c0b0a'; y.fillRect(0, 0, out.width, out.height); y.textAlign = 'center'; y.textBaseline = 'middle'; y.font = `700 ${size * tall * .86}px ${FONT}`;
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const want = []; let mean = 0; for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const l = light[(row * NY + j) * c.width + col * NX + i]; want.push(l * most); mean += l / NX / NY; }
+      if (mean < .03) continue;
+      let best = 0, least = 1e9; shapes.forEach((s, k) => { let e = (s.sum - mean * most) ** 2 * 26 + ((row * 7 + col * 13 + k * 31) % 17) * .00016; for (let i = 0; i < want.length; i++) e += (s.v[i] - want[i]) ** 2 * .55; if (e < least) { least = e; best = k; } });
+      const k = mix(.62, 1, smooth(.15, .8, mean)); y.fillStyle = `rgb(${255 * k},${240 * k},${214 * k})`; y.fillText(shapes[best].char, (col + .5) * size, (row + .53) * size * tall);
     }
     await breathe();
   }
-  const group = new THREE.Group();
-  group.add(mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: texture(c, { anisotropy: 16 }), roughness: .7 }), { cast: false, at: [0, 0, .05] }));
-  const frame = frameGeometry(w, h, [[0, .045], [.004, .07], [.03, .07], [.034, .066], [.034, 0]]);
-  group.add(mesh(frame, new THREE.MeshStandardMaterial({ color: '#1c1a18', roughness: .5 })));
-
-  return { group, w: w + .07, h: h + .07, front: .06, animated: false };
+  return { ...hang(tools, printed(tools, out, { size: [w, h], rough: .7, tooth: .5, ink: 0 }), w, h, { frame: 'box', wood: 'black' }), focus: .24, animated: false };
 }

@@ -78,6 +78,26 @@ export function house({ w = .3, h = .26, d = .24, color = '#20284a', roof = '#14
   g.add(mesh(rbox(.045, .13, .045, .004), paint(roof, .6), { at: [w * .24, h + w * .27, -d * .2] }));
   return g;
 }
+// A small wooden house with somebody home: boards, a proper roof, framed windows, a door and a chimney.
+export function cottage({ w = .5, h = .34, d = .42, wall = '#e8e2d4', roof = '#3b4654', door = '#a8402c', lamp = '#ffb14e', seed = 1 } = {}) {
+  const r = rng(seed), peak = w * r.range(.40, .56), gable = new THREE.Shape([[-w / 2, 0], [w / 2, 0], [w / 2, h], [0, h + peak], [-w / 2, h]].map(p => new THREE.Vector2(...p))), g = group(mesh(new THREE.ExtrudeGeometry(gable, { depth: d, bevelEnabled: false }).translate(0, 0, -d / 2), paint(wall, .8))), front = d / 2;
+  const boards = [], trim = [], slates = [], a = Math.atan2(peak, w / 2), slope = Math.hypot(peak, w / 2) + .045;
+  for (let y = .03; y < h + peak - .03; y += .026) { const half = y < h ? w / 2 : (1 - (y - h) / peak) * w / 2; boards.push(rbox(half * 2, .004, .006, .001).translate(0, y, front + .002)); }
+  for (const s of [-1, 1]) {
+    trim.push(rbox(.018, h, .018, .003).translate(s * (w / 2 - .006), h / 2, front + .004));
+    for (let k = 0; k < 9; k++) slates.push(rbox(slope / 9 + .012, .008, d + .07, .002).rotateZ(.05).translate(slope * ((k + .5) / 9) - .0, .006, 0).rotateZ(-a).applyMatrix4(new THREE.Matrix4().makeScale(1, 1, 1)).translate(0, h + peak, 0).applyMatrix4(s < 0 ? new THREE.Matrix4().makeRotationY(Math.PI) : new THREE.Matrix4()));
+  }
+  const glow = new THREE.MeshBasicMaterial({ color: new THREE.Color(lamp).multiplyScalar(r.range(1.5, 2.6)) }), panes = [], windowAt = (x, y, a, b) => { panes.push(new THREE.PlaneGeometry(a, b).translate(x, y, front + .007)); for (const [tx, ty, tw, th] of [[0, b / 2, a + .024, .012], [0, -b / 2, a + .034, .014], [-a / 2, 0, .012, b], [a / 2, 0, .012, b], [0, 0, .005, b], [0, 0, a, .005]]) trim.push(rbox(tw, th, .014, .002).translate(x + tx, y + ty, front + .010)); };
+  const side = r() < .5 ? -1 : 1, dx = side * w * .24; g.add(mesh(rbox(.085, .17, .012, .003), paint(door, .5), { at: [dx, .085, front + .006] })); trim.push(rbox(.014, .18, .016, .002).translate(dx - .05, .09, front + .008), rbox(.014, .18, .016, .002).translate(dx + .05, .09, front + .008), rbox(.114, .014, .018, .002).translate(dx, .182, front + .008), rbox(.13, .018, .06, .003).translate(dx, .009, front + .03));
+  windowAt(-side * w * .2, h * .52, w * .26, h * .34); windowAt(0, h + peak * .30, w * .17, w * .17); if (w > .5) windowAt(dx, h * .80, .06, .06);
+  g.add(mesh(merge(boards), paint(wall, .85)), mesh(merge(trim), paint('#f4efe4', .6)), mesh(merge(slates), paint(roof, .6)), mesh(merge(panes), glow, { cast: false }), mesh(new THREE.SphereGeometry(.009, 12, 8), glow, { cast: false, at: [dx + side * .075, .165, front + .02] }));
+  g.add(mesh(merge([rbox(.065, .22, .065, .004).translate(-side * w * .24, h + peak * .75, -d * .15), rbox(.08, .018, .08, .004).translate(-side * w * .24, h + peak * .75 + .11, -d * .15)]), paint('#8a4a38', .8)));
+  return g;
+}
+export function pine({ h = .7, seed = 1 } = {}) {
+  const r = rng(seed), parts = [], n = 7; for (let k = 0; k < n; k++) { const t = k / n, c = new THREE.ConeGeometry(h * .24 * (1 - t * .82), h * .26, 13, 1), p = c.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) < 0) { const q = 1 + (i % 2 ? .12 : -.16); p.setX(i, p.getX(i) * q); p.setZ(i, p.getZ(i) * q); } c.computeVertexNormals(); parts.push(c.rotateY(r() * 6).translate(0, h * (.24 + t * .72), 0)); }
+  return group(mesh(merge(parts), paint('#1d4038', .9)), mesh(new THREE.CylinderGeometry(h * .025, h * .03, h * .16, 8), wood('#4a3324'), { at: [0, h * .08, 0] }));
+}
 // Twin site lamps on a tripod, tipped toward the wall behind them.
 export function worklamp({ h = 1.15, color = '#e2741d' } = {}) {
   const legs = [0, 2.1, 4.2].map(a => bar([Math.cos(a) * .36, .01, Math.sin(a) * .36], [0, .52, 0], .012)), body = paint(color, .45), g = group(mesh(merge([...legs, bar([0, .3, 0], [0, h, 0], .015), bar([-.3, h, 0], [.3, h, 0], .012)]), steel('#33322f')));
@@ -88,6 +108,10 @@ export function worklamp({ h = 1.15, color = '#e2741d' } = {}) {
   }
   g.add(mesh(tube([[0, .5, 0], [.05, .2, .08], [.25, .012, .2], [.7, .012, .1], [1.1, .012, .45], [1.9, .012, .5]].map(p => new THREE.Vector3(...p)), .008, 90, 7), paint('#d8641a', .6)));
   return g;
+}
+export function lightswitch({ on = true } = {}) {
+  const plate = paint('#d9d0c0', .5), lever = mesh(rbox(.020, .052, .020, .005), paint('#efe8da', .35), { at: [0, on ? .012 : -.012, .018] }); lever.rotation.x = on ? -.55 : .55;
+  return group(mesh(rbox(.105, .16, .012, .006), plate, { at: [0, 0, .006] }), mesh(rbox(.03, .064, .005, .002), paint('#3a3530', .7), { at: [0, 0, .0125] }), lever, mesh(merge([-1, 1].map(s => new THREE.CylinderGeometry(.005, .005, .003, 14).rotateX(Math.PI / 2).translate(0, s * .055, .0135))), steel('#8d8578')));
 }
 export function cone({ h = .5 } = {}) {
   const at = t => .155 * (1 - t) + .022 * t, orange = paint('#e2571b', .55), white = paint('#e9e6df', .4), g = group(mesh(rbox(.38, .028, .38, .02), orange, { at: [0, .014, 0] }));
