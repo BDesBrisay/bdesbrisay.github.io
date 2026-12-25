@@ -4,7 +4,7 @@ The source of truth for what this product is, how it's built and how to run it. 
 
 ## What it is
 
-Bryce DesBrisay's personal site at https://bdesbrisay.github.io. The homepage is the interactive Starship résumé. The particle résumé and its scroll-through work timeline are available at `/particles.html`. `/projects/` is the Vibe Projects showcase of side projects. Many subfolders are standalone mini-sites and experiments (andor-collection, gallery, spanish, tracker, starship, and more). It's for recruiters, collaborators and anyone curious about Bryce's work.
+Bryce DesBrisay's personal site at https://bdesbrisay.github.io. The homepage is the interactive Starship résumé. The particle résumé and its scroll-through work timeline are available at `/particles.html`. `/gallery.html` is the same résumé as a slideshow of gallery rooms: every project gets its own set, with an original artwork and the words on the wall, and the last room hangs all of it together. (`/gallery/` is a different page, Planet Bryce.) `/projects/` is the Vibe Projects showcase of side projects. Many subfolders are standalone mini-sites and experiments (andor-collection, gallery, spanish, tracker, starship, and more). It's for recruiters, collaborators and anyone curious about Bryce's work.
 
 ## Direction
 
@@ -16,7 +16,7 @@ Visitors only. No accounts.
 
 ## Architecture
 
-Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the Starship résumé and reads project entries from `PROJECTS.js` and field notes from `starship/missions.json`. The old `/starship.html` URL redirects to the homepage with its query and fragment intact. `particles.html` holds the particle résumé and its canvas script inline. `projects/` is a separate static page. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a chronological Jobs log with Homeworld, all twelve projects and separate visit and completion marks. Homeworld opens in Ship view (`#ship`) above Earth. The lower-right **Enter the bridge** button opens the Homeworld console (`#orbit=bio`) with the same bio, links, Jobs log and course. It changes to **Next planet / Fulcrum** on the default course. Both views show a single bio paragraph with year counts based on 2011 and 2016. The bridge lets visitors swivel to see the command seats and tactical rail, then face forward without losing their place in an entry. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
+Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the Starship résumé and reads project entries from `PROJECTS.js` and field notes from `starship/missions.json`. The old `/starship.html` URL redirects to the homepage with its query and fragment intact. `particles.html` holds the particle résumé and its canvas script inline. `projects/` is a separate static page. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a chronological Jobs log with Homeworld, all twelve projects and separate visit and completion marks. Homeworld opens in Ship view (`#ship`) above Earth. The lower-right **Enter the bridge** button opens the Homeworld console (`#orbit=bio`) with the same bio, links, Jobs log and course. It changes to **Next planet / Fulcrum** on the default course. Both views show a single bio paragraph with year counts based on 2011 and 2016. The bridge lets visitors swivel to see the command seats and tactical rail, then face forward without losing their place in an entry. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. `gallery.html` is the slideshow of rooms, drawn with a vendored copy of three.js. `gallery-room/exhibits.js` designs the rooms: layout, colours, floor, lights, furniture and the first artwork. `works.js` lists five artworks for every project, with a size for each, and `PICKS` there says which one visitors see. `/gallery.html?choose` opens a tray that flips through the five, keeps picks and notes in that browser and copies them as text; `/gallery.html?fulcrum=C#fulcrum` hangs one of them without the tray. Each file in `gallery-room/art/` makes one artwork in code, with shared helpers in `media.js`. `room.js` builds the rooms, `props.js` holds the furniture, `matter.js` draws the materials on the graphics card and `light.js` traces the soft light in each room while visitors look at it. `label.js` writes the words from `PROFILE_V3` and `PROJECTS.js` as real HTML, which `main.js` keeps glued to the 3D wall. The photographs in `gallery-room/photos/` are rendered by `gallery-room/darkroom/`, which the gallery itself never loads. The pictures in `gallery-room/options/` are screenshots used by the tray, the last room and the page shown without WebGL, so retake one when its artwork changes. A new project without an exhibit borrows Presearch's room until it gets its own. Pushing to `master` deploys.
 
 ## Run it locally
 
@@ -26,7 +26,7 @@ Nothing else. `npm test` runs the Python preview-server tests in `tests/`.
 
 ## Conventions
 
-No build step and no framework. Edit content in `PROFILE.js` / `PROJECTS.js`, not in the markup. Subfolder mini-sites are self-contained.
+No build step and no framework. Edit content in `PROFILE.js` / `PROJECTS.js`, not in the markup. The short bio is the exception: Starship keeps its own copy in `index.html`, so change it there and in `PROFILE_V3` together. Subfolder mini-sites are self-contained.
 
 <!-- builtwright:behavior:start -->
 
@@ -35,6 +35,7 @@ No build step and no framework. Edit content in `PROFILE.js` / `PROJECTS.js`, no
 _Generated from the flows by `builtwright check`. Edit the flows, not this section._
 
 ```
+gallery-room  Page through the résumé, a room at a time
 home  Open the Starship homepage
 particles  Open the particle résumé
 projects  Browse vibe projects
@@ -47,6 +48,28 @@ starship-jobs  Play a job on each world
 starship-phone  Browse a short route on a phone
 starship-wash  Wash Pip’s car for Soapely
 ```
+
+### `gallery-room`: Page through the résumé, a room at a time
+
+`/gallery.html` is a slideshow of rooms, each staged around one project's artwork with the words on the wall. A visitor can read the label, look closely or go to another room.
+
+_Slow._
+
+- the first room has the portrait, and the same bio and links as Starship
+- reading the label brings the words closer
+- previous, next and every other control sit on one rail under the room
+- the next room holds the newest project
+- one turn of the wheel moves one room
+- the arrow keys go both ways, and before the first room comes the last: all the work on one wall
+- a picture on that wall opens its own room
+- the needle in the haystack can be found
+- a press before the first room has loaded is kept, not lost
+- a shared link opens a close view, where the misprint can be spotted
+- the picking page flips through five artworks for a room and remembers the choice
+- a visitor does not see the picking tray or an unpublished choice
+- on a phone the longest label opens over the room and scrolls
+- no script errors or missing files along the way
+- without WebGL the pictures and labels become a plain page
 
 ### `home`: Open the Starship homepage
 
