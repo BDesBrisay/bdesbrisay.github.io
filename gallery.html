@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bryce DesBrisay | Gallery</title>
+<meta name="description" content="Bryce DesBrisay's résumé as a gallery: a room for every project, each staged around one original artwork.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="./favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Commissioner:wght@300&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
+<link rel="stylesheet" href="./gallery-room/gallery.css">
+<script type="importmap">{"imports":{"three":"./gallery-room/vendor/three.module.min.js"}}</script>
+<script src="./PROFILE.js"></script>
+<script src="./PROJECTS.js"></script>
+</head>
+<body>
+<main id="stage" aria-roledescription="slideshow">
+  <canvas id="view" aria-hidden="true"></canvas>
+  <div id="walls"></div>
+  <div id="veil"></div>
+  <section id="sheet" tabindex="-1" aria-label="Label" hidden></section>
+  <p id="aside" role="status"></p>
+</main>
+
+<nav id="bar" aria-label="Gallery">
+  <button id="prev" class="step" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4 7.5 12l8 8"/></svg><span></span></button>
+  <div id="actions">
+    <button id="back" type="button" hidden>Step back</button>
+    <button id="read" type="button">Read the label</button>
+    <button id="look" type="button">Look closely</button>
+  </div>
+  <div id="ticks" role="group" aria-label="Go to a room"></div>
+  <button id="every" type="button">All the work</button>
+  <button id="next" class="step" type="button"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 4 8 8-8 8"/></svg></button>
+</nav>
+
+<p id="status" class="hidden-text" role="status"></p>
+<noscript><p class="plain-note">This gallery needs JavaScript. The <a href="./simple.html">plain résumé</a> covers the same work.</p></noscript>
+<p id="trouble" class="plain-note" hidden>The gallery did not load. Try again, or read the <a href="./simple.html">plain résumé</a>.</p>
+<script type="module" src="./gallery-room/main.js" onerror="document.getElementById('trouble').hidden = false"></script>
+</body>
+</html>
