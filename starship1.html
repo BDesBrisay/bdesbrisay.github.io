@@ -5200,9 +5200,10 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
 
   // ---- U.S.S. Enterprise, Galaxy class ----
-  // One unit is about 64 m, so the ship is ten units long and 7.24 across.
-  const nose = 1.81, width = 3.62, depth = 2.79;
-  const engineX = 2.14, engineY = -.40, engineTail = -5.36, engineFront = -.93;
+  // One unit is about 64 m. Proportions are measured from views of the studio
+  // model: 7.24 across and 9.7 long, with the hull hung well aft of the saucer.
+  const nose = 1.81, width = 3.62, depth = 2.86;
+  const engineX = 1.915, engineY = -.376, engineTail = -5.01, engineFront = -1.23;
 
   {
   // A saucer skin, seen from above or below. Small details live in one
@@ -5239,57 +5240,58 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       tile(150,0,340,i%6===0?.9:.4,'#44597066');
       c.restore();
     }
-    // Escape hatches sit in pairs along three rings, cabins between them.
+    // Escape hatches run in ranks along two rings, windows between them. The
+    // windows are tall slots, so each one points at the centre of the saucer.
     for(let i=0;i<72;i++){
       c.save();c.rotate((i+.5)*tau/72);
       const from=Math.min(i+.5,71.5-i),letters=from<11;
-      for(const r of under?[196,300,414]:[214,408,448]){
-        if(letters&&(under?r===300:r<400&&r>230))continue;
-        if(i%6===5)continue;
-        for(const x of [-6.4,1.2]){
-          tile(x,-r-3.4,5.4,6.8,'#5d6f80');tile(x+.7,-r-2.7,4,5.4,'#d6dcdc');
-          tile(x+.7,-r-.4,4,.7,'#8796a4');
+      for(const r of under?[392,428,462]:[262,384,418]){
+        if(i%6===5||(r===262&&(i%6>2||letters)))continue;
+        for(const x of [-10,0,10]){
+          const w=r>300?7.6:5.4;
+          tile(x*w/7.6-w/2-.6,-r-4.4,w+1.2,8.8,'#74879a');tile(x*w/7.6-w/2,-r-3.7,w,7.4,'#dcddd2');
         }
       }
-      for(const r of under?[166,232,262,340,372,444,470]:[190,242,266,288,336,360,384,430,468]){
-        if((letters&&r>(under?250:234)&&r<374)||rng()<.34)continue;
-        for(let j=0;j<4;j++){
-          if(rng()<.2)continue;
-          const x=j*3.6-7,lit=rng();
-          tile(x-.35,-r-.35,2.7,2.3,'#c4d3e1');tile(x,-r,2,1.6,'#2c3c50');
-          if(lit<.46)tile(x+.1,-r+.1,1.8,1.4,lit<.3?'#fff1c8':'#ffffff');
+      for(const r of under?[336,350,238,190]:[448,461,474,486,366,296,225,150]){
+        const dense=under?r>300:r>440;
+        if((letters&&r<300)||rng()<(dense?.08:.5))continue;
+        for(let j=0;j<(dense?7:4);j++){
+          if(rng()<.22)continue;
+          const x=j*(dense?4.6:3.4)-(dense?14:5);
+          tile(x,-r,1.5,dense?6.4:5,'#26323f');
+          if(rng()<.3)tile(x+.1,-r+.3,1.3,dense?5.6:4.3,rng()<.6?'#fff1c8':'#ffffff');
         }
       }
       c.restore();
     }
+    // Pale thruster and docking plates.
+    for(const a of under?[2.72,-2.72]:[2.62,-2.62,.09,-.09]){c.save();c.rotate(a);tile(-7,-(a*a<1?300:278)-12,14,24,'#d8c88f');c.restore();}
     function lettering(label,r,size,spacing) {
       c.font='900 '+size+'px "Arial Narrow",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';
       for(let i=0;i<label.length;i++){
-        c.save();c.rotate((i-(label.length-1)*.5)*spacing/r*(under?-1:1));
-        // The bow points toward +Z, so the top of each letter faces aft. The
-        // underside is not mirrored by the camera, so its letters turn instead.
-        c.translate(0,-r);c.scale(under?-1:1,-1);
+        c.save();c.rotate((i-(label.length-1)*.5)*spacing/r);
+        // The bow points toward +Z. On top the letters stand on the bow; below
+        // they hang from it, as they do on the studio model.
+        c.translate(0,-r);c.scale(1,under?1:-1);
         c.fillStyle='#e9eef0';c.fillText(label[i],0,.8);
         c.fillStyle='#1b232c';c.fillText(label[i],0,0);c.restore();
       }
     }
     if(!under){
       // Landing apron behind the main shuttlebay.
-      c.beginPath();c.moveTo(-88,150);c.lineTo(-66,316);c.lineTo(66,316);c.lineTo(88,150);c.closePath();
-      c.fillStyle='#a3b3c1';c.fill();c.strokeStyle='#71859a';c.lineWidth=1;c.stroke();
-      for(const x of [-34,0,34])tile(x-.7,158,1.4,150,'#d9c98d');
-      for(let k=0;k<6;k++)tile(-60+k*2,176+k*24,120-k*4,.8,'#7c8fa2');
+      tile(-74,300,148,46,'#c3cfd8');tile(-74,344,148,1.2,'#71859a');
+      for(const x of [-52,0,52])tile(x-.8,304,1.6,36,'#d3b45a');
     }
     for(const angle of under?[]:[0,1.22,-1.22]){
       c.save();c.rotate(angle);
-      const spot=c.createRadialGradient(0,-344,0,0,-344,120);
+      const spot=c.createRadialGradient(0,-236,0,0,-236,90);
       spot.addColorStop(0,'#fffef4a0');spot.addColorStop(.38,'#f9fdff48');spot.addColorStop(1,'#ffffff00');
       c.globalCompositeOperation='screen';c.globalAlpha=angle?.4:.8;
-      c.beginPath();c.moveTo(0,-386);c.lineTo(-145,-235);c.lineTo(145,-235);c.closePath();c.fillStyle=spot;c.fill();
+      c.beginPath();c.moveTo(0,-330);c.lineTo(-110,-160);c.lineTo(110,-160);c.closePath();c.fillStyle=spot;c.fill();
       c.restore();
     }
-    lettering('NCC-1701-D',under?322:326,under?44:50,under?28:31);
-    if(!under)lettering('U.S.S. ENTERPRISE',280,19,13);
+    lettering('NCC-1701-D',under?205:212,under?34:44,under?22:27);
+    if(!under)lettering('U.S.S. ENTERPRISE',176,15,10.5);
     return colorTexture(art);
   }
 
@@ -5381,8 +5383,8 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
 
   // ---- Saucer ----
-  const upper=curve([[0,.70],[.2,.688],[.35,.655],[.5,.60],[.65,.525],[.8,.425],[.9,.345],[.96,.288],[.985,.252]]);
-  const lower=curve([[0,-.335],[.2,-.322],[.35,-.288],[.5,-.222],[.65,-.135],[.8,-.035],[.9,.036],[.96,.076],[.985,.098]]);
+  const upper=curve([[0,.58],[.2,.575],[.35,.558],[.5,.522],[.65,.467],[.8,.392],[.9,.325],[.96,.279],[.985,.252]]);
+  const lower=curve([[0,-.21],[.15,-.205],[.3,-.178],[.45,-.13],[.6,-.062],[.72,.008],[.8,.040],[.9,.068],[.96,.086],[.985,.098]]);
   const saucerY=(x,z,under)=>(under?lower:upper)(Math.min(.985,Math.hypot(x/width,(z-nose)/depth)))[0];
   function saucerShell(rows,material,steps=192){
     const positions=[],uv=[],index=[];
@@ -5425,76 +5427,102 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
   const roof=(rx,h)=>[[-rx+.002,h+.012],[-rx*.6,h+.009],[-.09,h],[-.034,h-.004]];
   const step=(rx,h,drop)=>[...roof(rx,h),[-.012,h-.014],[0,h-.032],[.012,h-drop+.02],[.05,h-drop]];
-  // Decks 4 and 3, then deck 2, then the bridge itself.
-  terrace(hullSkin,nose-.05,1.10,.90,1.28,step(.90,.752,.20));
-  terrace(shadeSkin,nose-.05,1.115,.915,1.295,[[0,.672],[.006,.668],[.006,.652],[0,.648]]);
-  terrace(hullSkin,nose-.02,.72,.62,.93,step(.62,.835,.10));
-  terrace(graphite,nose-.02,.735,.635,.945,[[0,.790],[.006,.787],[.006,.774],[0,.771]]);
-  terrace(shadeSkin,nose+.02,.40,.36,.50,step(.36,.893,.07));
-  terrace(hullSkin,nose+.03,.255,.235,.30,step(.235,.944,.06));
-  ellipsoid(hullSkin,[0,.944,nose+.04],[.175,.044,.17]);
-  ellipsoid(ivoryGlow,[0,.981,nose+.04],[.042,.012,.042]);
-  // Main shuttlebay: a wide curved door in the aft face of the terrace.
-  const bay=Math.PI*1.5,bayTop=.728,bayFoot=.578;
-  terrace(graphite,nose-.05,1.105,.9,1.285,[[-.02,bayTop+.012],[.022,bayTop+.012],[.03,bayTop],[.03,bayFoot-.02],[.05,bayFoot-.03]],bay-.60,bay+.60,40);
-  terrace(ceramic,nose-.05,1.105,.9,1.285,[[.034,bayTop-.018],[.038,bayTop-.05],[.034,bayTop-.053],[.040,bayTop-.092],[.036,bayTop-.095],[.044,bayFoot]],bay-.53,bay+.53,40);
-  terrace(ivoryGlow,nose-.05,1.105,.9,1.285,[[.033,bayTop-.003],[.036,bayTop-.012]],bay-.53,bay+.53,40);
+  // One low deck covers the middle of the saucer: round in front, waisted, and
+  // flaring aft to the main shuttlebay. It stays level while the hull falls away.
+  const deckTop=.622;
+  {
+    const side=[[0,.80],[.24,.77],[.47,.66],[.66,.46],[.76,.18],[.77,-.10],[.69,-.38],[.58,-.62],[.52,-.86],[.52,-1.10],[.56,-1.36],[.62,-1.60],[.635,-1.72]];
+    const spline=new T.CatmullRomCurve3(side.map(p=>new T.Vector3(p[0],0,p[1]))).getPoints(48);
+    const outline=[...spline,...steps(.55,0,8).map(x=>({x,z:-1.735}))];
+    const loop=[...outline,...outline.slice(1,-1).reverse().map(p=>({x:-p.x,z:p.z})),outline[0]];
+    const positions=[],index=[],n=loop.length;
+    const tiers=[[1.075,null],[1.03,-.022],[1.012,-.006],[.985,0],[.6,.004],[.001,.006]];
+    tiers.forEach(([k,lift],j)=>loop.forEach((p,i)=>{
+      const aft=p.z<-1.65,kz=aft?1+(k-1)*.12:k,x=p.x*k,z=nose+p.z*kz;
+      positions.push(x,lift===null?saucerY(x,z)-.004:deckTop+lift,z);
+      if(i&&j){const q=j*n+i;index.push(q-n-1,q-n,q-1,q-n,q,q-1);}
+    }));
+    const g=shell(positions,index);
+    if(g.attributes.normal.getY(n*4+3)<0){index.reverse();g.setIndex(index);g.computeVertexNormals();}
+    part(closeSeam(g,tiers.length,n),hullSkin,[0,0,0]);
+  }
+  // The bridge module: two shallow ovals and a lit dome.
+  terrace(shadeSkin,nose-.03,.37,.43,.46,[...roof(.37,.655),[-.012,.648],[0,.636],[.02,.618]]);
+  terrace(hullSkin,nose-.03,.275,.32,.34,[...roof(.275,.690),[-.012,.682],[0,.672],[.012,.650]]);
+  ellipsoid(hullSkin,[0,.692,nose-.03],[.17,.030,.20]);
+  ellipsoid(ivoryGlow,[0,.717,nose-.03],[.038,.008,.045]);
+  for(const side of [-1,1]){
+    ellipsoid(hullSkin,[side*.90,saucerY(.90,nose),nose-.02],[.085,.035,.13]);
+    ellipsoid(redGlow,[side*.985,saucerY(.985,nose)+.004,nose-.02],[.012,.012,.02]);
+  }
+  // Main shuttlebay in the aft face of that deck.
+  part(new T.BoxGeometry(1.12,.105,.05),graphite,[0,.558,nose-1.722]);
+  for(let i=0;i<5;i++)part(new T.BoxGeometry(1.02,.0135,.012),ceramic,[0,.523+i*.0155,nose-1.751]);
+  part(new T.BoxGeometry(1.02,.006,.012),ivoryGlow,[0,.602,nose-1.751]);
   // Saucer impulse engines, set into the aft shoulders.
   for(const side of [-1,1]){
-    const x=side*1.62,z=nose-depth*Math.sqrt(1-(1.62/width)**2)+.13;
-    const turn=side*Math.PI-side*Math.atan2(1.62/width/width,Math.sqrt(1-(1.62/width)**2)/depth);
-    const pod=new T.Group();pod.position.set(x,.272,z);pod.rotation.y=turn;ship.add(pod);
-    part(new T.BoxGeometry(.74,.115,.30),shadeSkin,[0,.0,-.05],[1,1,1],[.12,0,0],pod);
-    part(new T.BoxGeometry(.64,.076,.03),dark,[0,-.004,.10],[1,1,1],[0,0,0],pod);
-    for(let i=0;i<8;i++)part(new T.BoxGeometry(.062,.046,.02),redGlow,[(i-3.5)*.075,-.004,.112],[1,1,1],[0,0,0],pod);
+    const x=side*1.80,z=nose-depth*Math.sqrt(1-(1.80/width)**2)+.12;
+    const turn=side*Math.PI-side*Math.atan2(1.80/width/width,Math.sqrt(1-(1.80/width)**2)/depth);
+    const pod=new T.Group();pod.position.set(x,.245,z);pod.rotation.y=turn;ship.add(pod);
+    part(new T.BoxGeometry(.62,.105,.32),shadeSkin,[0,.0,-.06],[1,1,1],[.12,0,0],pod);
+    part(new T.BoxGeometry(.54,.066,.03),dark,[0,-.004,.10],[1,1,1],[0,0,0],pod);
+    for(let i=0;i<8;i++)part(new T.BoxGeometry(.054,.036,.02),redGlow,[(i-3.5)*.064,-.004,.112],[1,1,1],[0,0,0],pod);
   }
   // Underside: the captain's yacht and the lower sensor platform.
-  terrace(graphite,nose,.60,.62,.62,[[.03,-.312],[.012,-.322],[0,-.324]].reverse().map(([r,h])=>[r,h]));
-  ellipsoid(hullSkin,[0,-.322,nose],[.585,.052,.60]);
-  ellipsoid(shadeSkin,[0,-.352,nose+.02],[.34,.038,.40]);
-  ellipsoid(ivoryGlow,[0,-.384,nose+.13],[.06,.012,.05]);
+  ellipsoid(graphite,[0,-.198,nose],[.345,.032,.455]);
+  ellipsoid(hullSkin,[0,-.204,nose],[.325,.046,.435]);
+  ellipsoid(shadeSkin,[0,-.236,nose+.02],[.17,.022,.21]);
+  ellipsoid(ivoryGlow,[0,-.254,nose+.12],[.035,.007,.035]);
 
   // ---- Engineering hull ----
   // The neck, hull and pylons are one blended surface. It is described as a
   // field, zero on the skin, and meshed once at startup.
-  const body=curve([[1.45,-.70,-1.36,.68],[1.0,-.645,-1.44,.745],[.5,-.585,-1.54,.83],[-.2,-.545,-1.62,.895],
-    [-1,-.535,-1.625,.915],[-1.8,-.55,-1.55,.885],[-2.6,-.575,-1.40,.80],[-3.3,-.60,-1.215,.675],[-3.9,-.62,-1.05,.53],[-4.5,-.635,-.92,.38]]);
-  const spine=curve([[.6,1.02,-1.24,.60],[.32,.96,-1.36,.63],[.05,.86,-1.50,.61],[-.2,.82,-1.72,.545],[-.42,.86,-2.12,.50],[-.62,.94,-2.72,.53],[-.85,1.0,-3.4,.60]]);
+  const chine=-1.12;
+  // Half width at the chine, height above it, depth below it.
+  const body=curve([[.0,.52,.17,.16],[-.32,.70,.215,.20],[-.55,.90,.30,.275],[-.9,1.04,.375,.335],[-1.4,1.09,.42,.35],
+    [-2.0,1.05,.385,.345],[-2.3,1.00,.34,.29],[-2.6,.93,.29,.12],[-2.9,.85,.235,.052],[-3.5,.70,.145,.045],[-4.2,.58,.075,.042],[-4.8,.52,.05,.04]]);
+  // The neck, from the flare under the saucer to the ridge down the back.
+  const spine=curve([[.20,1.15,-1.02,1.22],[.09,1.02,-1.09,1.14],[.0,.62,-1.22,.84],[-.10,.34,-1.36,.60],[-.22,.13,-1.49,.44],
+    [-.38,.01,-1.62,.335],[-.55,-.08,-1.76,.30],[-.70,-.13,-2.10,.33],[-.84,-.17,-2.70,.40],[-1.0,-.20,-3.5,.50],[-1.2,-.22,-3.9,.55]]);
   const arm=[];
   {
-    const path=curve([[0,.20,-.86,-2.98,.90,.10],[.25,.92,-.905,-2.87,.82,.088],[.5,1.42,-.885,-2.71,.74,.076],[.75,1.86,-.765,-2.50,.68,.068],[1,2.12,-.54,-2.30,.64,.062]]);
-    for(let i=0;i<=20;i++)arm.push(path(i/20));
+    const path=curve([[0,.30,-1.105,-3.62,.90,.046],[.25,.85,-1.11,-3.80,.73,.044],[.45,1.25,-1.11,-3.93,.60,.043],[.62,1.55,-1.085,-3.90,.60,.045],
+      [.75,1.74,-1.00,-3.82,.62,.048],[.87,1.875,-.84,-3.72,.65,.050],[1,1.915,-.47,-3.58,.68,.052]]);
+    for(let i=0;i<=24;i++)arm.push(path(i/24));
   }
   const blend=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;};
   const bodyAt=new Map(),spineAt=new Map();
   const cached=(map,f,v)=>{const key=Math.round(v*1e5);let r=map.get(key);if(!r){r=f(v);if(map.size>6000)map.clear();map.set(key,r);}return r;};
   function hullField(x,y,z){
     x=Math.abs(x);
-    const [top,bottom,w]=cached(bodyAt,body,z);
-    const middle=bottom+(top-bottom)*.56,h=y>middle?top-middle:middle-bottom,n=y>middle?2.7:2.2;
-    const across=x/w,up=Math.abs(y-middle)/h;
-    let d=(Math.pow(Math.pow(across,n)+Math.pow(up,n),1/n)-1)*Math.min(w,h);
-    d=-blend(-d,-(z-1.03-.10*(y+1.04)),.10);
-    d=-blend(-d,-(-4.16-.55*(y+.62)-z),.10);
+    // A lens in section: two shallow curves that meet at a crisp chine.
+    const [w,rise,drop]=cached(bodyAt,body,z),u=x/w,arc=u*u,lift=y-chine;
+    const above=(lift-rise*(1-Math.pow(u,1.7)))/Math.sqrt(1+Math.pow(1.7*rise/w,2));
+    const below=(-lift-drop*(1-arc))/Math.sqrt(1+Math.pow(1.8*drop/w,2));
+    let d=Math.max(-blend(-above,-below,.035),(x-w-.22)*.8);
+    d=-blend(-d,-(z+.30-.12*(y-chine)),.05);
+    d=-blend(-d,4.53+z,.04);
     const [front,back,sw]=cached(spineAt,spine,y);
-    const half=(front-back)*.5,run=(z-(front+back)*.5)/half,m=2.5;
-    let s=(Math.pow(Math.pow(x/sw,m)+Math.pow(Math.abs(run),m),1/m)-1)*sw;
-    s=-blend(-s,-(y-(.392+.235*(z+.6))),.07);
-    s=-blend(-s,y+1.02,.2);
-    d=blend(d,s,.26);
-    if(x>.25&&y<-.3&&z<-1.2){
+    const half=(front-back)*.5,run=(z-(front+back)*.5)/half,m=2.15;
+    let s=(Math.pow(Math.pow(x/sw,m)+Math.pow(Math.abs(run),m),1/m)-1)*Math.min(sw,.6);
+    s=-blend(-s,-(y-.16),.03);
+    s=-blend(-s,y+1.06,.05);
+    d=blend(d,s,.20);
+    // Nothing passes the plane of the deflector until well above its rim.
+    d=-blend(-d,-(z+.30-.12*(y-chine)-Math.max(0,y-chine-.20)*1.6),.03);
+    if(x>.25&&y<-.4&&z<-1.9){
       let best=1e9,at=0;
-      for(let i=0;i<20;i++){
+      for(let i=0;i<24;i++){
         const a=arm[i],b=arm[i+1],dx=b[0]-a[0],dy=b[1]-a[1];
         const t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy),0,1),ex=x-a[0]-dx*t,ey=y-a[1]-dy*t,e=ex*ex+ey*ey;
         if(e<best){best=e;at=i+t;}
       }
-      const i=Math.min(19,Math.floor(at)),t=at-i,a=arm[i],b=arm[i+1],zc=a[2]+(b[2]-a[2])*t,chord=a[3]+(b[3]-a[3])*t,thick=a[4]+(b[4]-a[4])*t;
-      best=(Math.pow(best/thick/thick+Math.pow(Math.abs(z-zc)/chord,2.6),.45)-1)*thick;
-      d=blend(d,best,.20);
+      const i=Math.min(23,Math.floor(at)),t=at-i,a=arm[i],b=arm[i+1],zc=a[2]+(b[2]-a[2])*t,chord=a[3]+(b[3]-a[3])*t,thick=a[4]+(b[4]-a[4])*t;
+      best=(Math.pow(best/thick/thick+Math.pow(Math.abs(z-zc)/chord,6),.42)-1)*thick;
+      d=blend(d,best,.10);
     }
-    // The well that holds the navigational deflector.
-    if(z>.6)d=Math.max(d,-Math.max((Math.sqrt(x*x/.36+(y+1.045)*(y+1.045)/.105625)-1)*.35,.95+.10*(y+1.045)-z));
+    // The tail and both pylons share one straight trailing edge.
+    if(z<-4.2)d=-blend(-d,4.528+z,.02);
     return d;
   }
   // Forward differences: returns the field here and leaves its slope in out.
@@ -5504,13 +5532,13 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
   {
     // Surface nets over the starboard half, mirrored to port.
-    const h=.046,ox=-h/2,oy=-1.70,oz=-4.42,nx=27,ny=50,nz=124;
+    const h=.044,ox=-h/2,oy=-1.56,oz=-4.70,nx=29,ny=42,nz=136;
     const value=new Float32Array((nx+1)*(ny+1)*(nz+1)),at=(i,j,k)=>i+(nx+1)*(j+(ny+1)*k);
     // Most of the box is empty or solid. A coarse look at each block settles
     // those, and only blocks near the skin are sampled in full.
     const size=4;
     for(let K=0;K<=nz;K+=size)for(let J=0;J<=ny;J+=size)for(let I=0;I<=nx;I+=size){
-      const middle=hullField(ox+(I+1.5)*h,oy+(J+1.5)*h,oz+(K+1.5)*h),near=Math.abs(middle)<.26;
+      const middle=hullField(ox+(I+1.5)*h,oy+(J+1.5)*h,oz+(K+1.5)*h),near=Math.abs(middle)<.30;
       for(let k=K;k<Math.min(K+size,nz+1);k++)for(let j=J;j<Math.min(J+size,ny+1);j++)for(let i=I;i<Math.min(I+size,nx+1);i++)
         value[at(i,j,k)]=near?hullField(ox+i*h,oy+j*h,oz+k*h):middle;
     }
@@ -5562,17 +5590,17 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   // Beyond the blend, the pylons are swept along the same path, so their
   // thin leading and trailing edges stay clean.
   for(const side of [-1,1]){
-    const positions=[],index=[],around=44,first=arm.findIndex(a=>a[0]>1.0);
-    for(let i=first;i<=20;i++){
-      const [x,y,z,chord,thick]=arm[i],p=arm[Math.max(0,i-1)],q=arm[Math.min(20,i+1)];
+    const positions=[],index=[],around=44,first=arm.findIndex(a=>a[0]>1.10);
+    for(let i=first;i<=24;i++){
+      const [x,y,z,chord,thick]=arm[i],p=arm[Math.max(0,i-1)],q=arm[Math.min(24,i+1)];
       const run=Math.hypot(q[0]-p[0],q[1]-p[1]),nx=-(q[1]-p[1])/run,ny=(q[0]-p[0])/run;
       for(let j=0;j<=around;j++){
-        const a=j/around*tau,c=Math.cos(a),s=Math.sin(a),e=Math.sign(c)*Math.pow(Math.abs(c),2/2.6)*chord,o=s*thick;
+        const a=j/around*tau,c=Math.cos(a),s=Math.sin(a),e=Math.sign(c)*Math.pow(Math.abs(c),2/6)*chord,o=s*thick;
         positions.push(side*(x+nx*o),y+ny*o,z+e);
         if(i>first&&j){const k=(i-first)*(around+1)+j,l=k-around-1;side>0?index.push(l-1,k-1,l,l,k-1,k):index.push(l-1,l,k-1,l,k,k-1);}
       }
     }
-    part(closeSeam(shell(positions,index),21-first,around+1),hullSkin,[0,0,0]);
+    part(closeSeam(shell(positions,index),25-first,around+1),hullSkin,[0,0,0]);
   }
   // Find the skin beside a point on the centre plane. Starboard is positive.
   function hullSide(y,z,reach=1.2){
@@ -5586,27 +5614,29 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     fragmentShader:`varying vec2 p;void main(){
       float r=length(p),a=atan(p.y,p.x);
       float px=fwidth(r)*1.5;
-      vec3 well=mix(vec3(.05,.42,1.5),vec3(.45,1.9,3.3),smoothstep(.70,.82,r)*(1.-smoothstep(.86,1.,r)));
-      float vane=smoothstep(.0,.35,abs(sin(a*18.)))*.35+.65;well*=mix(1.,vane,1.-smoothstep(.0,.06,px));
-      float ribs=.5+.5*cos(r*74.);ribs=mix(ribs,.5,smoothstep(.02,.08,px));
-      vec3 copper=mix(vec3(.20,.060,.028),vec3(.62,.22,.085),ribs)*(.55+.6*smoothstep(-.7,.6,p.y));
-      copper+=vec3(.05,.16,.34)*smoothstep(.42,.7,r);
-      vec3 heart=mix(vec3(1.5,.50,.12),vec3(3.2,1.9,.8),1.-smoothstep(.0,.13,r));
-      vec3 c=mix(copper,well,smoothstep(.70-px,.70+px,r));
-      c=mix(heart,c,smoothstep(.15-px,.15+px,r));
-      c*=1.-.8*smoothstep(.60,.70,r)*(1.-smoothstep(.70,.715,r));
+      // Lit vanes ring a copper dish; a bright oval marks the emitter.
+      vec3 well=mix(vec3(.03,.16,1.0),vec3(.20,.80,3.0),smoothstep(.72,.84,r)*(1.-smoothstep(.90,1.,r)));
+      float vane=smoothstep(.0,.35,abs(sin(a*22.)))*.45+.55;well*=mix(1.,vane,1.-smoothstep(.0,.06,px));
+      float ribs=.5+.5*cos(r*88.);ribs=mix(ribs,.5,smoothstep(.02,.08,px));
+      vec3 copper=mix(vec3(.17,.050,.024),vec3(.50,.17,.065),ribs)*(.6+.55*smoothstep(-.7,.6,p.y));
+      copper+=vec3(.03,.10,.34)*smoothstep(.45,.72,r);
+      vec2 q=vec2(max(abs(p.x)-.13,0.)*1.05,p.y*.92);float oval=length(q);
+      float line=smoothstep(.17-px,.19+px,oval)*(1.-smoothstep(.24-px,.27+px,oval));
+      vec3 c=mix(copper,well,smoothstep(.72-px,.72+px,r));
+      c=mix(c,vec3(.55,1.5,3.4),line);
+      c*=1.-.8*smoothstep(.62,.72,r)*(1.-smoothstep(.72,.735,r));
       gl_FragColor=vec4(c,1.);}`});
   {
-    const dish=new T.Group();dish.position.set(0,-1.045,1.03);dish.rotation.x=.10;ship.add(dish);
+    const dish=new T.Group();dish.position.set(0,chine,-.262);dish.rotation.x=.12;ship.add(dish);
     const bowl=[],ring=[],bi=[],ri=[],around=72;
     const rings=[[0,.02],[.15,.03],[.16,-.02],[.4,-.055],[.68,-.02],[.71,-.07],[.98,-.02],[1,0]];
     rings.forEach(([r,z],j)=>{for(let i=0;i<=around;i++){const a=i/around*tau;bowl.push(Math.cos(a)*r,Math.sin(a)*r,z);
       if(i&&j){const k=j*(around+1)+i;bi.push(k-around-2,k-1,k-around-1,k-around-1,k-1,k);}}});
-    const lipRows=[[.985,-.02],[.99,.05],[1.03,.078],[1.08,.066],[1.13,.02],[1.17,-.06]];
-    lipRows.forEach(([r,z],j)=>{for(let i=0;i<=around;i++){const a=i/around*tau;ring.push(Math.cos(a)*r*.57,Math.sin(a)*r*.305,z);
+    const lipRows=[[.985,-.03],[.99,.035],[1.015,.05],[1.04,.04],[1.06,.0],[1.08,-.08]];
+    lipRows.forEach(([r,z],j)=>{for(let i=0;i<=around;i++){const a=i/around*tau;ring.push(Math.cos(a)*r*.57,Math.sin(a)*r*.178,z*.6);
       if(i&&j){const k=j*(around+1)+i;ri.push(k-around-2,k-1,k-around-1,k-around-1,k-1,k);}}});
     // The shader reads object coordinates, so the ellipse lives in the scale.
-    part(shell(bowl,bi),deflector,[0,0,.04],[.57,.305,1],[0,0,0],dish);
+    part(shell(bowl,bi),deflector,[0,0,.012],[.57,.178,.5],[0,0,0],dish);
     part(shell(ring,ri),shadeSkin,[0,0,0],[1,1,1],[0,0,0],dish);
   }
   // Main impulse engine at the back of the neck, then two shuttlebays.
@@ -5615,44 +5645,45 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
   function neckBack(y,x=0){let a=-1,b=-4.4;for(let i=0;i<22;i++){const m=(a+b)*.5;hullField(x,y,m)<0?a=m:b=m;}return a;}
   {
-    const y=.03,z=neckBack(y);
-    const rake=Math.atan2(neckBack(y+.07)-neckBack(y-.07),.14);
-    const block=new T.Group();block.position.set(0,y,z+.03);block.rotation.x=rake;ship.add(block);
-    part(new T.BoxGeometry(.70,.215,.16),shadeSkin,[0,0,.035],[1,1,1],[0,0,0],block);
-    part(new T.BoxGeometry(.62,.145,.03),dark,[0,0,-.045],[1,1,1],[0,0,0],block);
-    for(let row=0;row<2;row++)for(let i=0;i<7;i++)part(new T.BoxGeometry(.070,.046,.02),redGlow,[(i-3)*.084,(row-.5)*.064,-.057],[1,1,1],[0,0,0],block);
-    for(const side of [-1,1]){
-      const doors=new T.Group(),out=new T.Vector3(),across=new T.Vector3(),rise=new T.Vector3(),at=[side*.17,-.33,neckBack(-.33,.17)];
+    // The main impulse engine glows from a slot at the foot of the neck.
+    function mount(x,y,sink){
+      const g=new T.Group(),out=new T.Vector3(),across=new T.Vector3(),rise=new T.Vector3(),at=[x,y,neckBack(y,Math.abs(x))];
       hullNormal(...at,out);out.normalize();across.crossVectors(out,T.Object3D.DEFAULT_UP).normalize();rise.crossVectors(across,out).normalize();
-      doors.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(across,rise,out.clone().negate()));
-      doors.position.set(...at).addScaledVector(out,-.028);ship.add(doors);
-      part(new T.BoxGeometry(.27,.135,.075),graphite,[0,0,0],[1,1,1],[0,0,0],doors);
-      for(let i=0;i<4;i++)part(new T.BoxGeometry(.225,.022,.012),ceramic,[0,-.040+i*.027,-.038],[1,1,1],[0,0,0],doors);
-      part(new T.BoxGeometry(.225,.008,.012),ivoryGlow,[0,.058,-.038],[1,1,1],[0,0,0],doors);
+      g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(across,rise,out.clone().negate()));
+      g.position.set(...at).addScaledVector(out,-sink);ship.add(g);return g;
     }
-    // Aft shuttlebay and cargo doors on the fantail.
-    const tail=new T.Group();tail.position.set(0,-.80,neckBack(-.80)+.012);
-    tail.rotation.x=Math.atan2(neckBack(-.77)-neckBack(-.83),.06);ship.add(tail);
-    part(new T.BoxGeometry(.50,.15,.05),graphite,[0,0,0],[1,1,1],[0,0,0],tail);
-    for(let i=0;i<4;i++)part(new T.BoxGeometry(.43,.024,.012),ceramic,[0,-.045+i*.030,-.028],[1,1,1],[0,0,0],tail);
-    part(new T.BoxGeometry(.43,.009,.014),ivoryGlow,[0,.062,-.028],[1,1,1],[0,0,0],tail);
+    const drive=mount(0,-.47,.02);
+    part(new T.BoxGeometry(.46,.125,.13),shadeSkin,[0,0,.015],[1,1,1],[0,0,0],drive);
+    part(new T.BoxGeometry(.41,.080,.03),dark,[0,0,-.045],[1,1,1],[0,0,0],drive);
+    for(let i=0;i<7;i++)part(new T.BoxGeometry(.048,.052,.02),redGlow,[(i-3)*.056,0,-.055],[1,1,1],[0,0,0],drive);
+    for(const side of [-1,1]){
+      const doors=mount(side*.36,-.07,.024);
+      part(new T.BoxGeometry(.25,.10,.075),graphite,[0,0,0],[1,1,1],[0,0,0],doors);
+      for(let i=0;i<4;i++)part(new T.BoxGeometry(.21,.016,.012),ceramic,[0,-.030+i*.019,-.038],[1,1,1],[0,0,0],doors);
+      part(new T.BoxGeometry(.21,.006,.012),ivoryGlow,[0,.042,-.038],[1,1,1],[0,0,0],doors);
+    }
   }
 
   // ---- Warp nacelles ----
   // z, centre height, half width, rise, drop.
-  const casing=curve([[-1.22,-.405,.375,.215,.225],[-1.6,-.40,.418,.235,.262],[-2.2,-.40,.432,.238,.285],[-3,-.40,.425,.234,.282],
-    [-3.8,-.395,.395,.224,.250],[-4.5,-.385,.345,.205,.195],[-5.05,-.365,.275,.165,.130],[-5.36,-.345,.20,.10,.075]]);
-  const boxy=2.9;
+  // Constant section with a round, blunt stern; a narrower nose carries the
+  // gold band and the ramscoop.
+  const casing=z=>{
+    const tail=clamp((-4.62-z)/.39,0,1),k=Math.sqrt(Math.max(1e-6,1-tail*tail)),bow=smooth(-2.16,-2.02,z);
+    return [engineY,(.40-.055*bow)*(.45*k+.55*Math.pow(k,1.6)),(.235-.028*bow)*k,(.245-.030*bow)*k];
+  };
+  const boxy=2.35;
   function casingPoint(z,a,inset=0){
     const [y,w,up,down]=casing(z),c=Math.cos(a),s=Math.sin(a);
     const r=Math.pow(Math.pow(Math.abs(c),boxy)+Math.pow(Math.abs(s),boxy),-1/boxy);
     return [c*r*(w-inset),y+s*r*((s>0?up:down)-inset),z];
   }
-  const grille=[-.10,.62],recess=z=>.048*smooth(-4.95,-4.72,z)*(1-smooth(-1.72,-1.62,z));
+  // The field grille is a thin slot that fans out behind the gold band.
+  const fan=z=>.17+.42*smooth(-2.72,-2.34,z),recess=z=>.030*smooth(-4.99,-4.90,z)*(1-smooth(-2.10,-2.05,z));
   function skinStrip(from,to,count,pointAt,zs){
     const positions=[],index=[];
     zs.forEach((z,i)=>{for(let j=0;j<=count;j++){
-      positions.push(...pointAt(z,from+(to-from)*j/count));
+      {const a=typeof from==='function'?from(z):from,b=typeof to==='function'?to(z):to;positions.push(...pointAt(z,a+(b-a)*j/count));}
       if(i&&j){const k=i*(count+1)+j;index.push(k-count-2,k-count-1,k-1,k-count-1,k,k-1);}
     }});
     // Face away from the nacelle's axis whichever way the strip was drawn.
@@ -5660,34 +5691,32 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     for(let i=0;i<index.length;i+=3){
       const a=index[i]*3,b=index[i+1]*3,c=index[i+2]*3,p=positions;
       const ux=p[b]-p[a],uy=p[b+1]-p[a+1],uz=p[b+2]-p[a+2],vx=p[c]-p[a],vy=p[c+1]-p[a+1],vz=p[c+2]-p[a+2];
-      turn+=(uy*vz-uz*vy)*p[a]+(uz*vx-ux*vz)*(p[a+1]+.4)+(ux*vy-uy*vx)*(p[a+2]+3);
+      turn+=(uy*vz-uz*vy)*p[a]+(uz*vx-ux*vz)*(p[a+1]-engineY)+(ux*vy-uy*vx)*(p[a+2]+3.3);
     }
     if(turn<0)index.reverse();
     return shell(positions,index);
   }
-  const nacelleZ=steps(-1.22,-5.36,64),coilZ=steps(-1.62,-4.95,54);
+  const nacelleZ=[...steps(-2.02,-4.62,52),...steps(-4.66,-5.005,14)];
   const lipSkin=plated({color:0xc4d0dc,metalness:.24,roughness:.5,side:T.DoubleSide}),lipParts=[];
   const casingParts=[
-    skinStrip(grille[1],Math.PI-grille[1],26,(z,a)=>casingPoint(z,a),nacelleZ),
-    skinStrip(Math.PI-grille[0],tau+grille[0],30,(z,a)=>casingPoint(z,a),nacelleZ)
+    skinStrip(fan,z=>Math.PI-fan(z),26,(z,a)=>casingPoint(z,a),nacelleZ),
+    skinStrip(z=>Math.PI+fan(z),z=>tau-fan(z),30,(z,a)=>casingPoint(z,a),nacelleZ)
   ];
   // Bevelled lips drop from the casing to the coils on each side.
-  for(const [a,b,k] of [[grille[0],0,0],[grille[1],0,1],[Math.PI-grille[0],0,1],[Math.PI-grille[1],0,0]])
-    lipParts.push(skinStrip(k?1:0,k?0:1,1,(z,t)=>casingPoint(z,a,recess(z)*t),nacelleZ));
-  const coilParts=[skinStrip(...grille,8,(z,a)=>casingPoint(z,a,recess(z)),nacelleZ),
-    skinStrip(Math.PI-grille[1],Math.PI-grille[0],8,(z,a)=>casingPoint(z,a,recess(z)),nacelleZ)];
-  const tailCap=skinStrip(0,tau,40,(t,a)=>{const p=casingPoint(-5.36,a),y=casing(-5.36)[0];
-    return [p[0]*t,y+(p[1]-y)*t,-5.36-.05*(1-t*t)];},[1,.8,.5,.2,.001]);
+  for(const edge of [z=>-fan(z),fan,z=>Math.PI+fan(z),z=>Math.PI-fan(z)])
+    lipParts.push(skinStrip(0,1,1,(z,t)=>casingPoint(z,edge(z),recess(z)*t),nacelleZ));
+  const coilParts=[skinStrip(z=>-fan(z),fan,8,(z,a)=>casingPoint(z,a,recess(z)),nacelleZ),
+    skinStrip(z=>Math.PI-fan(z),z=>Math.PI+fan(z),8,(z,a)=>casingPoint(z,a,recess(z)),nacelleZ)];
   // The field grille shades its own fine subdivisions, so their pitch stays
   // clean at a distance and the nacelles need no extra draw calls.
   const coils=new T.ShaderMaterial({
     vertexShader:`varying vec3 coil;void main(){coil=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`varying vec3 coil;void main(){
-      float ridge=.5+.5*cos(coil.z*96.);
-      float contrast=1.-smoothstep(.35,1.6,fwidth(coil.z)*96.);
-      float ends=smoothstep(-4.93,-4.70,coil.z)*(1.-smoothstep(-1.78,-1.66,coil.z));
-      float hot=1.-smoothstep(.02,.13,abs(coil.y+.335));
-      vec3 blue=mix(vec3(.03,.30,1.05),vec3(.30,1.55,3.0),hot*(.60+.40*ridge*contrast));
+      float ridge=.5+.5*cos(coil.y*260.);
+      float contrast=1.-smoothstep(.35,1.6,fwidth(coil.y)*260.);
+      float ends=smoothstep(-5.0,-4.93,coil.z)*(1.-smoothstep(-2.10,-2.06,coil.z));
+      float hot=1.-smoothstep(.02,.13,abs(coil.y+.376));
+      vec3 blue=mix(vec3(.05,.20,1.25),vec3(.26,.95,3.2),hot*(.60+.40*ridge*contrast));
       blue*=mix(1.,.55+.45*smoothstep(.10,.3,ridge),contrast);
       gl_FragColor=vec4(mix(vec3(.16,.20,.25),blue,ends),1.);
     }`
@@ -5704,24 +5733,38 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
     return closeSeam(shell(positions,index),rows+1,around+1);
   })();
-  // A tapered ridge plate along the top, and the hood over the collector.
-  const ridge=skinStrip(-1,1,10,(z,t)=>{
-    const [y,,up]=casing(z),k=smooth(-5.2,-4.3,z)*(1-smooth(-1.9,-1.25,z)),w=.09+.115*k;
-    return [t*w,y+up-.02+.062*k*(1-Math.pow(Math.abs(t),5)),z];},steps(-1.2,-5.25,48));
-  const hood=skinStrip(-1,1,14,(z,t)=>{
-    const u=clamp((z+1.42)/.40,0,1),[y,w,up]=casing(Math.min(z,-1.22)),reach=.90*(1-.50*u*u);
-    const x=t*w*reach,lift=Math.pow(Math.max(0,1-Math.pow(Math.abs(x/w),2.9)),1/2.9);
-    return [x,y+up*lift*(1-.34*u*u)+.012-.06*clamp((-1.40-z)/.15,0,1),z];},steps(-1.02,-1.55,14));
+  // The nose: a grey cowl over the ramscoop, open in front and at the sides.
+  const noseAt=(z,a,grow=0)=>{
+    const t=clamp((z+1.62)/.42,0,1),k=Math.sqrt(1-.55*t*t),c=Math.cos(a),q=Math.sin(a),e=Math.pow(Math.pow(Math.abs(c),2.3)+Math.pow(Math.abs(q),2.3),-1/2.3);
+    return [c*e*(.298+grow)*k,engineY+q*e*(.182+grow)*k,z];
+  };
+  const collar=skinStrip(0,tau,48,(z,a)=>noseAt(z,a,.012),steps(-1.60,-1.86,4));
+  // The hood's edge curves back from the crown to the sides.
+  const hood=(z,reach,edge)=>Math.PI*.5-(Math.PI*.5-edge)*Math.sqrt(Math.max(0,1-((z+1.62)/reach)**2));
+  const rake=(reach)=>Array.from({length:15},(_,i)=>-1.62+reach*Math.sin(i/14*Math.PI*.5));
+  const cowl=skinStrip(z=>hood(z,.32,.42),z=>Math.PI-hood(z,.32,.42),20,(z,a)=>noseAt(z,a,.012),rake(.32));
+  const keelCowl=skinStrip(z=>Math.PI+hood(z,.20,.55),z=>tau-hood(z,.20,.55),16,(z,a)=>noseAt(z,a,.012),rake(.20));
+  const gold=new T.MeshStandardMaterial({color:0xc08a2c,metalness:.55,roughness:.38});
+  const bands=skinStrip(0,tau,48,(z,a)=>{
+    const wave=.010*Math.cos((z+1.85)*tau/.043),c=Math.cos(a),q=Math.sin(a),e=Math.pow(Math.pow(Math.abs(c),2.3)+Math.pow(Math.abs(q),2.3),-1/2.3);
+    return [c*e*(.326+wave),engineY+q*e*(.200+wave),z];},steps(-1.85,-2.03,34));
   for(const side of [-1,1]){
     for(const g of casingParts)part(g,hullSkin,[side*engineX,0,0]);
     for(const g of lipParts)part(g,lipSkin,[side*engineX,0,0]);
     for(const g of coilParts)part(g,coils,[side*engineX,0,0]);
-    part(tailCap,graphite,[side*engineX,0,0]);
-    part(ridge,graphite,[side*engineX,0,0]);
-    part(hood,shadeSkin,[side*engineX,0,0]);
-    part(collectorCap,collector,[side*engineX,-.412,-1.235],[.362,.198,.315]);
-    part(skinStrip(0,tau,48,(t,a)=>casingPoint(-1.215-.05*t,a,.012-.018*t),[0,.35,1]),graphite,[side*engineX,0,0]);
-    ellipsoid(blueGlow,[side*engineX,engineY+.055,engineTail-.03],[.055,.018,.03]);
+    part(collar,shadeSkin,[side*engineX,0,0]);
+    part(cowl,shadeSkin,[side*engineX,0,0]);
+    part(keelCowl,shadeSkin,[side*engineX,0,0]);
+    part(bands,gold,[side*engineX,0,0]);
+    part(skinStrip(0,tau,48,(t,a)=>casingPoint(-2.02,a,.06*t),[0,1]),lipSkin,[side*engineX,0,0]);
+    part(collectorCap,collector,[side*engineX,engineY,-1.61],[.292,.176,.38]);
+    // The pylon meets the casing in a low fairing.
+    ellipsoid(hullSkin,[side*engineX,engineY-.215,-3.62],[.13,.055,.80]);
+    // Vents and thruster quads near the stern.
+    for(const n of [-1,1]){
+      ellipsoid(graphite,[side*engineX+n*.055,engineY+.232,-4.42],[.022,.008,.14]);
+      part(new T.BoxGeometry(.05,.012,.09),gold,[side*engineX+n*.235,engineY+.195,-4.72],[1,1,1],[.18,0,-n*.52]);
+    }
   }
 
   // ---- Markings ----
@@ -5738,24 +5781,27 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     }
     const mesh=part(shell(positions,index,uv),material,[0,0,0]);mesh.castShadow=false;mesh.renderOrder=1;return mesh;
   }
-  const pennant=flip=>decal(1024,96,c=>{
-    // A long red stripe with the arrowhead at its forward end.
-    if(flip){c.translate(1024,0);c.scale(-1,1);}
-    c.fillStyle='#b3323c';c.beginPath();c.moveTo(0,50);c.lineTo(860,34);c.lineTo(860,64);c.lineTo(0,56);c.fill();
-    c.fillStyle='#c9a24b';c.beginPath();c.ellipse(930,48,58,36,0,0,tau);c.fill();
-    c.fillStyle='#b3323c';c.beginPath();c.ellipse(930,48,50,29,0,0,tau);c.fill();
-    c.fillStyle='#f1ede0';c.beginPath();c.moveTo(972,48);c.quadraticCurveTo(930,30,898,28);c.quadraticCurveTo(918,46,900,70);c.quadraticCurveTo(935,64,972,48);c.fill();
+  const pennant=decal(1024,96,c=>{
+    // Twin red lines run aft from the arrowhead.
+    c.fillStyle='#b3323c';c.fillRect(60,36,800,7);c.fillRect(60,54,800,7);c.fillRect(60,36,8,25);
+    c.beginPath();c.ellipse(905,48,56,34,0,0,tau);c.fill();
+    c.fillStyle='#c9a24b';c.beginPath();c.ellipse(905,48,45,24,0,0,tau);c.fill();
+    c.fillStyle='#f4f1e8';c.beginPath();c.moveTo(985,48);c.quadraticCurveTo(915,22,866,14);c.quadraticCurveTo(896,46,868,82);c.quadraticCurveTo(915,72,985,48);c.fill();
   });
-  const registry=decal(1024,128,c=>{
+  const titled=text=>decal(1024,128,c=>{
     c.font='900 104px "Arial Narrow",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';
-    c.fillStyle='#1b232c';c.fillText('NCC-1701-D',512,68,960);
+    c.fillStyle='#1b232c';c.fillText(text,512,68,980);
   });
+  const registry=titled('NCC-1701-D'),named=titled('ENTERPRISE');
   for(const side of [-1,1]){
     // From starboard the bow is on the viewer's left; from port, on the right.
     const along=(u,from,to)=>side<0?from+(to-from)*u:to+(from-to)*u;
-    patch(pennant(side>0),40,4,(u,v)=>{const z=along(u,-3.05,.30),y=-.93-.17*v;return [side*(hullSide(y,z,1.05)+.007),y,z];});
-    patch(registry,16,3,(u,v)=>{
-      const z=along(u,-2.75,-1.75),p=casingPoint(z,-.30-.36*v,-.007);return [side*(engineX+p[0]),p[1],p[2]];});
+    patch(pennant,40,4,(u,v)=>{const p=casingPoint(-4.05+1.85*u,Math.PI*.5+(v-.5)*.62,-.006);return [side*engineX+p[0],p[1],p[2]];});
+    patch(registry,12,3,(u,v)=>{
+      // On the outside of each pylon, where it turns up to the nacelle.
+      const z=along(u,-3.72,-3.14),i=22.5-2.2*v,k=Math.floor(i),t=i-k,a=arm[k],b=arm[k+1],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);
+      return [side*(a[0]+dx*t+dy/l*.060),a[1]+dy*t-dx/l*.060,z];});
+    patch(named,14,3,(u,v)=>{const z=along(u,-.78,-.40),y=-.60-.05*v;return [side*(hullSide(y,z,1.2)+.006),y,z];});
   }
 
   // ---- Windows ----
@@ -5772,27 +5818,23 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       addWindow(x*width*r,y,nose+z*depth*r,facing.set(x/width,0,z/depth).normalize().setY(tilt),.034+windowRandom()*.02,.015);
     }
   }
-  // Terrace decks above the saucer.
-  for(const [rx,front,aft,cz,y,n] of [[1.106,.906,1.286,nose-.05,.694,76],[.726,.626,.936,nose-.02,.812,50],[.262,.242,.307,nose+.03,.918,22]]){
-    for(let s=0;s<n;s++){
-      if(windowRandom()<.22)continue;
-      const a=(s+.5)/n*tau;if(rx>1&&Math.abs(a-bay)<.66)continue;
-      const c=Math.cos(a),q=Math.sin(a),p=q>0?2.1:2.7,k=Math.pow(Math.pow(Math.abs(c),p)+Math.pow(Math.abs(q),p),-1/p);
-      addWindow(c*k*rx,y,cz+q*k*(q>0?front:aft),facing.set(c/rx,.1,q/(q>0?front:aft)),.032,.014);
-    }
+  for(let s=0;s<22;s++){
+    const a=(s+.5)/22*tau,c=Math.cos(a),q=Math.sin(a);
+    if(windowRandom()<.3)continue;
+    addWindow(c*.285,.664,nose-.03+q*.345,facing.set(c/.28,.1,q/.34),.026,.011);
   }
   // Rows of cabins follow the decks of the neck and engineering hull.
-  for(const y of [-.12,-.21,-.33,-.45,-.68,-.80,-1.16,-1.27,-1.41]){
+  for(const y of [-.04,-.10,-.16,-.22,-.28,-.34,-.40,-.46,-.54,-.70,-.78,-.86,-.94,-1.01,-1.085,-1.165,-1.22,-1.28,-1.34,-1.40]){
     let run=0;
-    for(let z=.86;z>-4.0;z-=.066){
-      if(run<=0)run=windowRandom()<.55?-(3+Math.floor(windowRandom()*7)):2+Math.floor(windowRandom()*7);
+    for(let z=.6;z>-3.6;z-=.052){
+      if(run<=0)run=windowRandom()<.55?-(2+Math.floor(windowRandom()*6)):2+Math.floor(windowRandom()*6);
       if(run<0){run++;continue;}
       run--;
-      const x=hullSide(y,z,1.05);if(x<.12)continue;
+      const x=hullSide(y,z,1.25);if(x<.05)continue;
       hullNormal(x,y,z,facing);facing.normalize();
-      if(facing.x<.35)continue;
-      if(y<-.7&&y>-1.12&&z<-1.75)continue;
-      addWindow(x,y,z,facing);addWindow(-x,y,z,facing.setX(-facing.x));
+      if(Math.abs(facing.y)>.985||(z<-2.4&&y<-1.03))continue;
+      if(y<-.57&&y>-.68&&z>-.85&&z<-.35)continue;
+      addWindow(x,y,z,facing,.016,.034);addWindow(-x,y,z,facing.setX(-facing.x),.016,.034);
     }
   }
   for(const [windows,material] of [
@@ -5830,7 +5872,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     part(shell(positions,index),emitter,[0,0,0]);
   }
   for(const under of [false,true]){
-    const r0=under?.70:.745,gap=under?.62:.52,lift=under?-1:1;
+    const r0=under?.615:.69,gap=under?.62:.42,lift=under?-1:1;
     strip(176,(t,j)=>{
       const a=-Math.PI*.5+gap+t*(tau-gap*2),r=r0+[0,.004,.013,.017][j];
       return [Math.cos(a)*width*r,(under?lower:upper)(r)[0]+lift*[0,.013,.013,0][j],nose+Math.sin(a)*depth*r];
@@ -5898,12 +5940,12 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     };
     glow.position.set(x,y,z);glow.scale.setScalar(size);ship.add(glow);return glow;
   }
-  engineLight(0,-1.05,1.13,0x4ea3ff,1.5).material.opacity=.42;
+  engineLight(0,-1.12,-.20,0x4a7dff,1.15).material.opacity=.42;
   const engines=[];
   for(const side of [-1,1]){
-    const stern=engineLight(side*engineX,engineY+.05,engineTail-.04,0x42bfff,.42);
-    const intake=engineLight(side*engineX,engineY,engineFront+.04,0xff4829,1.25);
-    engineLight(side*1.66,.27,-.80,0xff3e21,.62).material.opacity=.5;
+    const stern=engineLight(side*engineX,engineY,engineTail-.04,0x4a86ff,.2);
+    const intake=engineLight(side*engineX,engineY,engineFront+.04,0xff4829,1.0);
+    engineLight(side*1.86,.24,-.80,0xff3e21,.5).material.opacity=.5;
     engines.push({stern,intake});
   }
   const orbitalFill=new T.DirectionalLight(0xb5d9ff,0);orbitalFill.position.set(4,-7,3);world.add(orbitalFill);
@@ -5921,7 +5963,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   for(const side of [-1,1]) {
     const x=side*engineX;
     const pane=new T.PlaneGeometry(.64,2.36);
-    const streak=part(pane,plume,[x,engineY+.05,engineTail-1.12],[1,1,1],[Math.PI/2,0,0],exhaust);
+    const streak=part(pane,plume,[x,engineY,engineTail-1.12],[1,1,1],[Math.PI/2,0,0],exhaust);
     streak.castShadow=streak.receiveShadow=false;
     const cross=streak.clone();
     cross.rotation.set(Math.PI/2,0,Math.PI/2,'ZXY');
@@ -6044,7 +6086,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   camera.add(jumpLight);
   const projected=new T.Vector3();
   function projectEngine(uniform,x,z){
-    projected.set(x,engineY+.05,z).multiplyScalar(ship.scale.x).applyQuaternion(ship.quaternion).add(ship.position).project(camera);
+    projected.set(x,engineY,z).multiplyScalar(ship.scale.x).applyQuaternion(ship.quaternion).add(ship.position).project(camera);
     uniform.value.set(projected.x,projected.y).multiply(jumpUniforms.span.value).multiplyScalar(.5);
   }
   function lightJump(progress,bank){
@@ -15962,11 +16004,11 @@ fill(676,328,25,92,'#0d2142',10);fill(682,333,13,82,blue,6);
     silhouette.push(new T.Vector3(width*Math.cos(a),.18,nose+depth*Math.sin(a)));
   }
   for(const sign of [-1,1]){
-    for(const z of [engineTail,-4.4,-1.3])for(const y of [-.68,-.16]){
-      silhouette.push(new T.Vector3(sign*(z===engineTail?2.34:2.57),y,z));
+    for(const z of [engineTail,-4.4,-1.5])for(const y of [-.62,-.14]){
+      silhouette.push(new T.Vector3(sign*(z===engineTail?2.14:2.32),y,z));
     }
   }
-  silhouette.push(new T.Vector3(0,-1.63,-.7),new T.Vector3(0,.99,nose));
+  silhouette.push(new T.Vector3(0,-1.47,-1.3),new T.Vector3(0,.73,nose));
   const localShip=camera.quaternion.clone(),hullPoint=new T.Vector3();
   function frameExterior(stacked,range,half,span){
     localShip.copy(camera.quaternion).invert().multiply(ship.quaternion);
