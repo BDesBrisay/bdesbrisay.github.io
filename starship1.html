@@ -5199,11 +5199,17 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     return part(Math.max(...scale)<.34?fittingShell:fairingShell,material,position,scale,rotation,parent);
   }
 
-  // Polar plating follows the curvature of the saucer. Small details live
-  // in one mipmapped skin so they resolve into a clean finish in flight.
-  function hullPanels() {
-    const [art,c]=textureCanvas(2048,2048),rng=random(812);
-    c.fillStyle='#8399ae';c.fillRect(0,0,2048,2048);
+  // ---- U.S.S. Enterprise, Galaxy class ----
+  // One unit is about 64 m, so the ship is ten units long and 7.24 across.
+  const nose = 1.81, width = 3.62, depth = 2.79;
+  const engineX = 2.14, engineY = -.40, engineTail = -5.36, engineFront = -.93;
+
+  {
+  // A saucer skin, seen from above or below. Small details live in one
+  // mipmapped texture so they resolve into a clean finish in flight.
+  function hullPanels(under) {
+    const [art,c]=textureCanvas(2048,2048),rng=random(under?417:812);
+    c.fillStyle='#8c9fb1';c.fillRect(0,0,2048,2048);
     c.translate(1024,1024);
     c.scale(1024/520,1024/520);
     function arc(r,w,a,b,fill){
@@ -5216,100 +5222,79 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       const r=76+band*16.7,n=24+Math.floor(band/3)*12;
       for(let j=0;j<n;j++){
         const step=tau/n,angle=(j+.5*(band%2))*step;
-        const l=164+Math.round(rng()*24);
-        arc(r,16.5,angle,angle+step-.001,'rgb('+l+','+(l+15)+','+(l+26)+')');
+        const l=168+Math.round(rng()*18);
+        arc(r,16.9,angle,angle+step-.0006,'rgb('+l+','+(l+14)+','+(l+23)+')');
         // Interlocking light and dark tiles at two scales.
-        const inset=(band+j)%2?'#50668139':'#eff7ff43';
+        const inset=(band+j)%2?'#5a728a30':'#eff7ff3a';
         arc(r+4,6.1,angle,angle+step*.61,inset);
         arc(r-2,6.1,angle+step*.32,angle+step*.61,inset);
-        arc(r-6,2,angle+step*.45,angle+step*.97,'#f2feff47');
-        if(j%3===0)arc(r,1,angle,angle+step*.22,'#3a4854a6');
+        arc(r-6,2,angle+step*.45,angle+step*.97,'#f2feff38');
+        if(j%3===0)arc(r,.8,angle,angle+step*.22,'#3a485480');
       }
     }
-    for(const [r,w,tint] of [[114,4,'#536676'],[123,8,'#7290a4'],[138,2,'#536675'],
-      [180,1,'#576477'],[226,2,'#899bab'],[264,1,'#637384'],[309,1,'#62788b'],
-      [361,3,'#768ca2'],[378,1,'#425368'],[397,2,'#416077'],[407,4,'#8aa2b5'],
-      [432,1,'#4d687e'],[453,3,'#60768d'],[472,1,'#586677'],[484,3,'#344257'],[491,4,'#6f8193']])ring(r,w,tint);
-    for(let i=0;i<96;i++){
-      c.save();c.rotate(tau*i/96);
-      tile(122,0,365,i%4===0?1.05:.44,'#3b50677a');
-      tile(399,-3,10,6,'#c7d3d9');
-      if(i%4===0){
-        tile(415,-4,9,8,'#516775');tile(416,-3,7,6,'#bfcdda');
-        tile(457,-3,11,6,'#576679');tile(460,-1,5,2,'#e1dfcb');
-      }
+    for(const [r,w,tint] of [[180,.8,'#64758a'],[226,1.2,'#8597a9'],[264,.8,'#6b7c8d'],[309,.8,'#6b8194'],
+      [432,.8,'#5c7689'],[472,.8,'#66768a'],[491,2,'#75899b']])ring(r,w,tint);
+    for(let i=0;i<72;i++){
+      c.save();c.rotate(tau*i/72);
+      tile(150,0,340,i%6===0?.9:.4,'#44597066');
       c.restore();
     }
-    // Paired escape hatches and radial cabin rows leave a clear registry field.
-    for(let i=0;i<48;i++){
-      c.save();c.rotate(i*tau/48);
-      const front=Math.min(i,48-i),clear=front<4;
-      if((i%3===1||i%3===2)&&!clear&&Math.abs(i-24)>1) {
-        for(const r of [153,235,325,428])for(const x of [-6,1]){
-          tile(x,-r,5.8,8,'#4a5863');tile(x+.7,-r+.8,4.4,6.4,'#ecd4ac');
-          tile(x+1,-r+2,3.9,1,'#956b4a');
+    // Escape hatches sit in pairs along three rings, cabins between them.
+    for(let i=0;i<72;i++){
+      c.save();c.rotate((i+.5)*tau/72);
+      const from=Math.min(i+.5,71.5-i),letters=from<11;
+      for(const r of under?[196,300,414]:[214,408,448]){
+        if(letters&&(under?r===300:r<400&&r>230))continue;
+        if(i%6===5)continue;
+        for(const x of [-6.4,1.2]){
+          tile(x,-r-3.4,5.4,6.8,'#5d6f80');tile(x+.7,-r-2.7,4,5.4,'#d6dcdc');
+          tile(x+.7,-r-.4,4,.7,'#8796a4');
         }
       }
-      for(const r of [168,207,251,286,315,349,415,443,466]){
-        if((clear&&r>222&&r<370)||(Math.abs(i-24)<2&&r<350)||rng()<.28)continue;
-        for(let j=0;j<(r<300?3:5);j++){
-          const x=(j-1)*5+2;
-          tile(x-.5,-r-.5,3.2,6.8,'#c4d3e1');tile(x,-r,2.3,5.6,'#24364b');
-          if(rng()<.41)tile(x+.4,-r+1,1.5,3.8,rng()<.62?'#fff1c1':'#ffffff');
+      for(const r of under?[166,232,262,340,372,444,470]:[190,242,266,288,336,360,384,430,468]){
+        if((letters&&r>(under?250:234)&&r<374)||rng()<.34)continue;
+        for(let j=0;j<4;j++){
+          if(rng()<.2)continue;
+          const x=j*3.6-7,lit=rng();
+          tile(x-.35,-r-.35,2.7,2.3,'#c4d3e1');tile(x,-r,2,1.6,'#2c3c50');
+          if(lit<.46)tile(x+.1,-r+.1,1.8,1.4,lit<.3?'#fff1c8':'#ffffff');
         }
       }
       c.restore();
     }
     function lettering(label,r,size,spacing) {
-      c.font='900 '+size+'px Arial';c.textAlign='center';c.textBaseline='middle';
+      c.font='900 '+size+'px "Arial Narrow",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';
       for(let i=0;i<label.length;i++){
-        c.save();c.rotate((i-(label.length-1)*.5)*spacing/r);
-        // The bow points toward +Z, so the top of each letter faces aft.
-        c.translate(0,-r);c.scale(1,-1);
-        c.fillStyle='#f4e7cf';c.fillText(label[i],0,1);
-        c.fillStyle='#17212c';c.fillText(label[i],0,0);c.restore();
+        c.save();c.rotate((i-(label.length-1)*.5)*spacing/r*(under?-1:1));
+        // The bow points toward +Z, so the top of each letter faces aft. The
+        // underside is not mirrored by the camera, so its letters turn instead.
+        c.translate(0,-r);c.scale(under?-1:1,-1);
+        c.fillStyle='#e9eef0';c.fillText(label[i],0,.8);
+        c.fillStyle='#1b232c';c.fillText(label[i],0,0);c.restore();
       }
     }
-
-
-    arc(352,3,-Math.PI/2-.49,-Math.PI/2+.49,'#922d39');
-    for(const side of [-1,1]){
-      tile(side*130-12,-116,24,102,'#476075');
-      for(let n=0;n<10;n++)tile(side*130-10,-111+n*9,20,4,'#91aaba');
-      tile(side*114-2,50,4,148,'#9c4548');
+    if(!under){
+      // Landing apron behind the main shuttlebay.
+      c.beginPath();c.moveTo(-88,150);c.lineTo(-66,316);c.lineTo(66,316);c.lineTo(88,150);c.closePath();
+      c.fillStyle='#a3b3c1';c.fill();c.strokeStyle='#71859a';c.lineWidth=1;c.stroke();
+      for(const x of [-34,0,34])tile(x-.7,158,1.4,150,'#d9c98d');
+      for(let k=0;k<6;k++)tile(-60+k*2,176+k*24,120-k*4,.8,'#7c8fa2');
     }
-    // Lit pools around the registry and docking ports, baked into the plating.
-    for(const side of [-1,1]){
-      for(const sector of [.51,.79,1.25,1.49,1.91,2.25,2.63]){
-        const a=sector*side-Math.PI*.5;
-        arc(209,76,a-.06,a+.06,'#38557247');
-        arc(209,70,a-.046,a+.046,'#97abbe83');
-        arc(180,4,a-.04,a+.04,'#4c5d71');
-        arc(243,4,a-.03,a+.03,'#405267');
-        for(let k=0;k<5;k++)arc(203+k*7,3,a-.025,a+.025,'#4b5e77b8');
-      }
-    }
-    for(const angle of [0,1.22,-1.22,2.57,-2.57]){
+    for(const angle of under?[]:[0,1.22,-1.22]){
       c.save();c.rotate(angle);
       const spot=c.createRadialGradient(0,-344,0,0,-344,120);
-      spot.addColorStop(0,'#fffef4c4');spot.addColorStop(.38,'#f9fdff60');spot.addColorStop(1,'#ffffff00');
-      c.globalCompositeOperation='screen';
-      c.globalAlpha=angle?.52:.92;
+      spot.addColorStop(0,'#fffef4a0');spot.addColorStop(.38,'#f9fdff48');spot.addColorStop(1,'#ffffff00');
+      c.globalCompositeOperation='screen';c.globalAlpha=angle?.4:.8;
       c.beginPath();c.moveTo(0,-386);c.lineTo(-145,-235);c.lineTo(145,-235);c.closePath();c.fillStyle=spot;c.fill();
       c.restore();
     }
-    lettering('NCC-1701-D',317,48,29);
-    lettering('U.S.S. ENTERPRISE',272,20,13);
-    const wash=c.createRadialGradient(0,0,62,0,0,174);
-    wash.addColorStop(0,'#16273cbd');wash.addColorStop(.56,'#26384b38');wash.addColorStop(1,'#26384b00');
-    tile(-180,-180,360,360,wash);
+    lettering('NCC-1701-D',under?322:326,under?44:50,under?28:31);
+    if(!under)lettering('U.S.S. ENTERPRISE',280,19,13);
     return colorTexture(art);
   }
 
-  const saucerTexture = hullPanels();
-  const saucerMat = new T.MeshStandardMaterial({ map: saucerTexture, bumpMap: saucerTexture, bumpScale: .007, metalness: .32, roughness: .42 });
-  // Each plate polishes differently: its shade also drives gloss, and faint
-  // soot follows the seams, so highlights break up as the ship turns.
+  // Each plate polishes differently: its shade also drives gloss, so
+  // highlights break up as the ship turns.
   function plateSheen(material,mean,amount){
     material.onBeforeCompile=shader=>{
       shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
@@ -5318,316 +5303,544 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     };
     material.customProgramCacheKey=()=>'plate-sheen'+mean+'/'+amount;
   }
-  plateSheen(saucerMat,.47,1.5);
-  const saucerProfile = [
-    [.001,.77],[.12,.77],[.24,.70],[.43,.66],[.62,.57],[.78,.48],
-    [.90,.39],[.96,.34],[.99,.26],[1,.18],[.995,.105],[.976,.034],
-    [.91,-.012],[.73,-.11],[.54,-.21],[.32,-.36],[.14,-.41],[.001,-.4]
-  ];
-  const nose = 1.54;
-  const width = 3.62;
-  const depth = 2.61;
-  function saucerGeometry() {
-    const positions = [], uv = [], indices = [];
-    const segments = 128;
-    const stripe = segments+1;
-    for (const [radius, height] of saucerProfile) {
-      for (let s = 0; s <= segments; s++) {
-        const theta = s / segments * tau;
-        const x = Math.cos(theta) * radius;
-        const z = Math.sin(theta) * radius;
-        positions.push(x * width, height, nose + z * depth);
-        uv.push(.5 + x/2.08, .5 + z/2.08);
-      }
-    }
-    for (let row = 0; row < saucerProfile.length-1; row++) {
-      for (let s = 0; s < segments; s++) {
-        const a = row * stripe + s, b = a + stripe;
-        indices.push(a,a+1,b,a+1,b+1,b);
-      }
-    }
-    const geometry = new T.BufferGeometry();
-    geometry.setAttribute('position', new T.Float32BufferAttribute(positions,3));
-    geometry.setAttribute('uv', new T.Float32BufferAttribute(uv,2));
-    geometry.setIndex(indices);
-    geometry.computeVertexNormals();
-    const normals = geometry.attributes.normal;
-    for (let i = 0; i < saucerProfile.length; i++) {
-      const first = i * stripe, last = first + segments;
-      const average = new T.Vector3().fromBufferAttribute(normals,first).add(new T.Vector3().fromBufferAttribute(normals,last)).normalize();
-      normals.setXYZ(first,...average);
-      normals.setXYZ(last,...average);
-    }
-    return geometry;
-  }
+  const saucerSkins=[false,true].map(under=>{
+    const map=hullPanels(under);
+    const material=new T.MeshStandardMaterial({map,bumpMap:map,bumpScale:.006,metalness:under?.16:.28,roughness:under?.64:.46});
+    plateSheen(material,.47,1.3);return material;
+  });
 
-  part(saucerGeometry(), saucerMat, [0,0,0]);
-  // Recessed impulse banks are visible to the trailing camera.
-  for(const sign of [-1,1]){
-    const impulse=part(new T.BoxGeometry(.52,.086,.11),dark,[sign*1.30,.343,-.81],[1,1,1],[0,sign*.27,0]);
-    for(let i=0;i<7;i++)part(new T.BoxGeometry(.044,.043,.018),redGlow,[(i-3)*.063,0,-.062],[1,1,1],[0,0,0],impulse);
-  }
-  // Cylindrical plating follows the secondary hull and nacelles all the way around.
-  const [plates,plateCtx]=textureCanvas(1024,512);
-  const plateSeed=random(922);
-  plateCtx.fillStyle='#a7b7c8';plateCtx.fillRect(0,0,1024,512);
-  for(let row=0;row<22;row++){
-    for(let col=-1;col<32;col++) {
-      const l=161+Math.floor(plateSeed()*28),x=col*32+(row%2)*16,y=row*24;
-      plateCtx.fillStyle='rgb('+l+','+(l+10)+','+(l+18)+')';
-      plateCtx.fillRect(x+1,y+1,31,23);
-      if(plateSeed()>.7){plateCtx.fillStyle='#d3e1ea';plateCtx.fillRect(x+5,y+4,14,2);}
+  // Curved parts have no single flattening, so their plates are projected
+  // from the side, top and front and follow the hull without stretching.
+  const [plates,plateCtx]=textureCanvas(1024,1024);
+  {
+    const rng=random(922),block=(x,y,w,h,color)=>{
+      plateCtx.fillStyle=color;
+      for(const dx of [0,-1024])for(const dy of [0,-1024])plateCtx.fillRect(x+dx,y+dy,w,h);
+    };
+    block(0,0,1024,1024,'#b4c4d1');
+    for(let row=0;row<16;row++)for(let col=0;col<8;col++){
+      const x=col*128+(row%2)*64,y=row*64,l=170+Math.floor(rng()*17);
+      block(x,y,127,63,'rgb('+l+','+(l+14)+','+(l+23)+')');
+      const tint=(row+col)%2?'#4f698430':'#f4faff3a';
+      block(x+8,y+8,70,22,tint);block(x+44,y+30,72,24,tint);block(x+84,y+6,32,14,tint);
+      if(rng()>.6)block(x+12,y+42,20,9,'#4c60752e');
+      if(rng()>.76)block(x+90,y+36,16,10,'#e2e9ec90');
     }
   }
-  const plateMap=colorTexture(plates);
-  const hullSkin=new T.MeshStandardMaterial({map:plateMap,bumpMap:plateMap,bumpScale:.009,metalness:.41,roughness:.31});
-  plateSheen(hullSkin,.42,1.4);
-  // Each hull station defines a cross section of the engineering hull. Its
-  // asymmetric keel and sloped dorsal spine give the ship a continuous silhouette.
-  function loft(stations) {
-    const positions=[],uv=[],index=[],sides=64;
-    for(let i=0;i<stations.length;i++){
-      const [z,y,w,up,down]=stations[i];
-      for(let j=0;j<=sides;j++){
-        const a=j/sides*tau,s=Math.sin(a),c=Math.cos(a);
-        positions.push(c*w,y+s*(s>0?up:down),z);
-        uv.push(j/sides,i/(stations.length-1));
-        if(i && j){const n=i*(sides+1)+j;index.push(n-sides-2,n-sides-1,n,n-sides-2,n,n-1);}
+  const plateMap=colorTexture(plates);plateMap.wrapS=plateMap.wrapT=T.RepeatWrapping;
+  function plated(options){
+    const material=new T.MeshStandardMaterial(options);
+    material.onBeforeCompile=shader=>{
+      shader.uniforms.plating={value:plateMap};
+      shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 hullAt,hullFacing;')
+        .replace('#include <begin_vertex>','#include <begin_vertex>\nhullAt=position;hullFacing=normal;');
+      shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 hullAt,hullFacing;uniform sampler2D plating;')
+        .replace('#include <color_fragment>',`#include <color_fragment>
+          vec3 facing=pow(abs(normalize(hullFacing)),vec3(6.));facing/=facing.x+facing.y+facing.z;
+          vec3 plate=texture2D(plating,hullAt.zy*.8).rgb*facing.x+texture2D(plating,hullAt.zx*.8).rgb*facing.y+texture2D(plating,hullAt.xy*.8).rgb*facing.z;
+          diffuseColor.rgb*=plate;`)
+        .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+          roughnessFactor=clamp(roughnessFactor+(.52-dot(plate,vec3(.2126,.7152,.0722)))*1.1,.2,.86);`);
+    };
+    material.customProgramCacheKey=()=>'hull-plating';
+    return material;
+  }
+  const hullSkin=plated({color:0xffffff,metalness:.22,roughness:.53});
+  const shadeSkin=plated({color:0x9db0c4,metalness:.3,roughness:.5});
+  const graphite=plated({color:0x59687a,metalness:.34,roughness:.5});
+
+  // Smooth curves through a table of stations: row[0] is the position.
+  function curve(rows){
+    const n=rows.length,k=rows[0].length;
+    return at=>{
+      let i=1;while(i<n-1&&(rows[i][0]-at)*(rows[n-1][0]-rows[0][0])<0)i++;
+      const a=rows[i-1],b=rows[i],p=rows[Math.max(0,i-2)],q=rows[Math.min(n-1,i+1)];
+      const h=b[0]-a[0],t=clamp((at-a[0])/h,0,1),t2=t*t,t3=t2*t,out=[];
+      for(let j=1;j<k;j++){
+        const ma=(b[j]-p[j])/((b[0]-p[0])||1)*h,mb=(q[j]-a[j])/((q[0]-a[0])||1)*h;
+        out.push((2*t3-3*t2+1)*a[j]+(t3-2*t2+t)*ma+(3*t2-2*t3)*b[j]+(t3-t2)*mb);
       }
-    }
+      return out;
+    };
+  }
+  function shell(positions,index,uv){
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
-    g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(index);g.computeVertexNormals();
-    const normals=g.attributes.normal,v=new T.Vector3(),other=new T.Vector3();
-    for(let i=0;i<stations.length;i++){
-      const a=i*(sides+1),b=a+sides;
-      v.fromBufferAttribute(normals,a).add(other.fromBufferAttribute(normals,b)).normalize();
-      normals.setXYZ(a,v.x,v.y,v.z);normals.setXYZ(b,v.x,v.y,v.z);
+    g.setAttribute('uv',new T.Float32BufferAttribute(uv||new Float32Array(positions.length/3*2),2));
+    g.setIndex(index);g.computeVertexNormals();return g;
+  }
+  // Average the normals on either side of the seam where a ring closes.
+  function closeSeam(g,rows,stride){
+    const n=g.attributes.normal,a=new T.Vector3(),b=new T.Vector3();
+    for(let r=0;r<rows;r++){
+      const i=r*stride,j=i+stride-1;
+      a.fromBufferAttribute(n,i).add(b.fromBufferAttribute(n,j)).normalize();
+      n.setXYZ(i,a.x,a.y,a.z);n.setXYZ(j,a.x,a.y,a.z);
     }
     return g;
   }
-  // Concentric chamfers, alternating inclines and recessed deck bands catch
-  // grazing light even when the ship is only a few hundred pixels across.
-  function deckBand(material,cx,cz,rx,rz,profile,steps=112){
-    const p=[],uv=[],ix=[];
-    for(let i=0;i<=steps;i++){
-      const a=i*tau/steps;
+
+  // ---- Saucer ----
+  const upper=curve([[0,.70],[.2,.688],[.35,.655],[.5,.60],[.65,.525],[.8,.425],[.9,.345],[.96,.288],[.985,.252]]);
+  const lower=curve([[0,-.335],[.2,-.322],[.35,-.288],[.5,-.222],[.65,-.135],[.8,-.035],[.9,.036],[.96,.076],[.985,.098]]);
+  const saucerY=(x,z,under)=>(under?lower:upper)(Math.min(.985,Math.hypot(x/width,(z-nose)/depth)))[0];
+  function saucerShell(rows,material,steps=192){
+    const positions=[],uv=[],index=[];
+    for(const [r,h] of rows)for(let s=0;s<=steps;s++){
+      const a=s/steps*tau,x=Math.cos(a)*r,z=Math.sin(a)*r;
+      positions.push(x*width,h,nose+z*depth);uv.push(.5+x/2.08,.5+z/2.08);
+    }
+    for(let r=0;r<rows.length-1;r++)for(let s=0;s<steps;s++){
+      const a=r*(steps+1)+s,b=a+steps+1;index.push(a,a+1,b,a+1,b+1,b);
+    }
+    return part(closeSeam(shell(positions,index,uv),rows.length,steps+1),material,[0,0,0]);
+  }
+  const steps=(from,to,n)=>Array.from({length:n+1},(_,i)=>from+(to-from)*i/n);
+  const crown=steps(.001,.96,30).map(r=>[r,upper(r)[0]]);
+  // The rim rolls over two decks with a recessed sensor strip between them.
+  const lip=[[.975,.271],[.986,.255],[.994,.238],[.9985,.22],[1,.202],[.9995,.19]];
+  const chin=[[.9995,.158],[1,.146],[.9985,.128],[.994,.112],[.986,.098],[.975,.088]];
+  saucerShell([...crown,...lip],saucerSkins[0]);
+  saucerShell([[.9995,.19],[.9925,.187],[.9925,.161],[.9995,.158]],graphite);
+  saucerShell([...chin,...steps(.96,.001,30).map(r=>[r,lower(r)[0]])],saucerSkins[1]);
+
+  // Terraced decks: rounded in front, broad and square-shouldered aft.
+  function terrace(material,cz,rx,front,aft,profile,from=0,to=tau,count=96){
+    const positions=[],index=[];
+    for(let i=0;i<=count;i++){
+      const a=from+(to-from)*i/count,cs=Math.cos(a),sn=Math.sin(a),n=sn>0?2.1:2.7;
+      const reach=Math.pow(Math.pow(Math.abs(cs),n)+Math.pow(Math.abs(sn),n),-1/n);
       profile.forEach(([r,h],j)=>{
-        p.push(cx+r*rx*Math.cos(a),h,cz+r*rz*Math.sin(a));
-        uv.push(i/steps,j/(profile.length-1));
-        if(i&&j){
-          const k=i*profile.length+j,t=k-profile.length;
-          ix.push(t-1,k-1,t,t,k-1,k);
-        }
+        positions.push(cs*reach*(rx+r),h,cz+sn*reach*((sn>0?front:aft)+r));
+        if(i&&j){const k=i*profile.length+j,t=k-profile.length;index.push(t-1,k-1,t,t,k-1,k);}
       });
     }
-    const g=new T.BufferGeometry();
-    g.setAttribute('position',new T.Float32BufferAttribute(p,3));
-    g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
-    g.setIndex(ix);g.computeVertexNormals();
-    part(g,material,[0,0,0]);
+    // Hard edges between decks: every triangle keeps its own normal ring.
+    const g=shell(positions,index);
+    if(to-from===tau)for(let j=0;j<profile.length;j++){
+      const n=g.attributes.normal,a=j,b=count*profile.length+j,v=new T.Vector3().fromBufferAttribute(n,a).add(new T.Vector3().fromBufferAttribute(n,b)).normalize();
+      n.setXYZ(a,v.x,v.y,v.z);n.setXYZ(b,v.x,v.y,v.z);
+    }
+    return part(g,material,[0,0,0]);
   }
-  const bandMaterial=new T.MeshStandardMaterial({color:0x50647b,roughness:.33,metalness:.5,side:T.DoubleSide});
-  deckBand(bandMaterial,0,nose,width,depth,[[.988,.247],[1.001,.221],[1.001,.116],[.993,.095]],160);
-  deckBand(metal,0,nose,width,depth,[[.987,.278],[.997,.252],[1.003,.223],[1.003,.209]],160);
-  deckBand(metal,0,nose,width,depth,[[1.002,.137],[1.001,.106],[.989,.074]],160);
-  // The bridge rises out of a low terraced superstructure with a bay aft.
-  const housingZ=nose-.13;
-  deckBand(bandMaterial,0,housingZ,.815,.82,[[.64,.859],[.79,.822],[.94,.776],[1,.736],[1,.68]],80);
-  deckBand(ceramic,0,housingZ,.809,.818,[[.38,.882],[.74,.841],[.91,.8],[1,.767],[1,.735]],80);
-  deckBand(dark,0,nose,.57,.49,[[.62,.93],[.8,.91],[.97,.87],[1,.806]],64);
-  deckBand(metal,0,nose,.55,.49,[[.11,.955],[.60,.929],[.87,.917],[1,.879]],64);
-  ellipsoid(fairing,[0,.946,nose],[.285,.059,.255]);
-  ellipsoid(ivoryGlow,[0,.999,nose],[.079,.017,.094]);
-  part(loft([[-.30,.635,.14,.055,.04],[-.20,.675,.45,.088,.09],[.25,.72,.54,.11,.14],
-    [.67,.727,.63,.127,.11],[.94,.711,.54,.097,.1],[1.42,.72,.22,.06,.05]]),hullSkin,[0,0,0]);
-  part(new T.BoxGeometry(.83,.134,.10),dark,[0,.68,-.23]);
-  for(let n=0;n<4;n++)part(new T.BoxGeometry(.76,.015,.025),n===0?ivoryGlow:metal,[0,.635+n*.031,-.289]);
+  const roof=(rx,h)=>[[-rx+.002,h+.012],[-rx*.6,h+.009],[-.09,h],[-.034,h-.004]];
+  const step=(rx,h,drop)=>[...roof(rx,h),[-.012,h-.014],[0,h-.032],[.012,h-drop+.02],[.05,h-drop]];
+  // Decks 4 and 3, then deck 2, then the bridge itself.
+  terrace(hullSkin,nose-.05,1.10,.90,1.28,step(.90,.752,.20));
+  terrace(shadeSkin,nose-.05,1.115,.915,1.295,[[0,.672],[.006,.668],[.006,.652],[0,.648]]);
+  terrace(hullSkin,nose-.02,.72,.62,.93,step(.62,.835,.10));
+  terrace(graphite,nose-.02,.735,.635,.945,[[0,.790],[.006,.787],[.006,.774],[0,.771]]);
+  terrace(shadeSkin,nose+.02,.40,.36,.50,step(.36,.893,.07));
+  terrace(hullSkin,nose+.03,.255,.235,.30,step(.235,.944,.06));
+  ellipsoid(hullSkin,[0,.944,nose+.04],[.175,.044,.17]);
+  ellipsoid(ivoryGlow,[0,.981,nose+.04],[.042,.012,.042]);
+  // Main shuttlebay: a wide curved door in the aft face of the terrace.
+  const bay=Math.PI*1.5,bayTop=.728,bayFoot=.578;
+  terrace(graphite,nose-.05,1.105,.9,1.285,[[-.02,bayTop+.012],[.022,bayTop+.012],[.03,bayTop],[.03,bayFoot-.02],[.05,bayFoot-.03]],bay-.60,bay+.60,40);
+  terrace(ceramic,nose-.05,1.105,.9,1.285,[[.034,bayTop-.018],[.038,bayTop-.05],[.034,bayTop-.053],[.040,bayTop-.092],[.036,bayTop-.095],[.044,bayFoot]],bay-.53,bay+.53,40);
+  terrace(ivoryGlow,nose-.05,1.105,.9,1.285,[[.033,bayTop-.003],[.036,bayTop-.012]],bay-.53,bay+.53,40);
+  // Saucer impulse engines, set into the aft shoulders.
   for(const side of [-1,1]){
-    for(let i=0;i<8;i++){
-      const a=side*(i+.5)*.157;
-      const m=i%3===0?ivoryGlow:i%3===1?ceramic:dark;
-      part(new T.BoxGeometry(.052,.021,.017),m,[.539*Math.sin(a),.855,nose+.465*Math.cos(a)],[1,1,1],[0,a,0]);
-    }
-    part(new T.BoxGeometry(.046,.044,.54),fairing,[side*.456,.804,.215],[1,1,1],[0,side*.24,0]);
-    for(let k=0;k<2;k++){
-      const r=1.15+k*.51;
-      ellipsoid(fairing,[side*r,.437,-.397+k*.255],[.16,.05,.186]);
-      ellipsoid(metal,[side*r,.471,-.397+k*.255],[.133,.021,.154]);
-    }
+    const x=side*1.62,z=nose-depth*Math.sqrt(1-(1.62/width)**2)+.13;
+    const turn=side*Math.PI-side*Math.atan2(1.62/width/width,Math.sqrt(1-(1.62/width)**2)/depth);
+    const pod=new T.Group();pod.position.set(x,.272,z);pod.rotation.y=turn;ship.add(pod);
+    part(new T.BoxGeometry(.74,.115,.30),shadeSkin,[0,.0,-.05],[1,1,1],[.12,0,0],pod);
+    part(new T.BoxGeometry(.64,.076,.03),dark,[0,-.004,.10],[1,1,1],[0,0,0],pod);
+    for(let i=0;i<8;i++)part(new T.BoxGeometry(.062,.046,.02),redGlow,[(i-3.5)*.075,-.004,.112],[1,1,1],[0,0,0],pod);
   }
-  // Rings and a softly lit lower sensor dome on the underside.
-  deckBand(bandMaterial,0,nose,width,depth,[[.72,-.112],[.717,-.136],[.70,-.143],[.697,-.124]],128);
-  ellipsoid(fairing,[0,-.373,nose],[.786,.104,.638]);
-  ellipsoid(metal,[0,-.429,nose],[.502,.116,.416]);
-  ellipsoid(ivoryGlow,[0,-.519,nose],[.207,.053,.172]);
-  const hullSections=[[-4.17,-.85,.035,.035,.036],[-4.01,-.85,.29,.15,.16],
-    [-3.65,-.88,.57,.30,.29],[-3.11,-.94,.72,.38,.37],[-2.42,-.98,.80,.42,.45],
-    [-1.58,-1.01,.87,.51,.53],[-.70,-1.02,.90,.57,.57],[-.04,-1.04,.82,.49,.51],
-    [.48,-1.05,.67,.36,.39],[.57,-1.05,.53,.28,.31],[.59,-1.05,.01,.01,.01]];
-  part(loft(hullSections),hullSkin,[0,0,0]);
-  const neckSections=[[-3.62,-.60,.07,.06,.13],[-3.24,-.54,.37,.14,.21],
-    [-2.45,-.47,.53,.25,.32],[-1.80,-.34,.60,.41,.48],[-1.14,-.14,.59,.66,.72],
-    [-.61,-.055,.54,.77,.83],[.03,-.12,.43,.62,.70],[.60,-.24,.17,.29,.40],[.75,-.24,.01,.01,.01]];
-  part(loft(neckSections),hullSkin,[0,0,0]);
-  part(new T.BoxGeometry(.52,.16,.058),dark,[0,-.81,-4.032]);
-  for(let row=0;row<4;row++)part(new T.BoxGeometry(.44,.014,.018),metal,[0,-.85+row*.031,-4.066]);
-  const bronze=new T.MeshStandardMaterial({color:0x9c6245,metalness:.68,roughness:.33});
-  ellipsoid(dark,[0,-1.044,.49],[.675,.374,.116]);
-  ellipsoid(bronze,[0,-1.044,.554],[.603,.321,.098]);
-  ellipsoid(dark,[0,-1.044,.589],[.531,.258,.079]);
-  const deflector=new T.ShaderMaterial({vertexShader:`varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`varying vec2 p;void main(){float r=length(p);float rim=.5+.5*cos(r*47.);
-    vec3 light=mix(vec3(.012,.10,.36),vec3(.20,1.35,2.92),exp(-r*3.)+.26*rim);
-    gl_FragColor=vec4(light,1.);}`});
-  ellipsoid(deflector,[0,-1.045,.621],[.465,.206,.055]);
-  ellipsoid(ivoryGlow,[0,-1.041,.678],[.084,.028,.026]);
-  // Swept, airfoil-section pylons flare smoothly into the engineering hull.
-  function strut(side) {
-    const positions=[],uv=[],indices=[],span=32,chord=18;
-    for(let i=0;i<=span;i++){
-      const t=i/span,bend=t*t*(3-2*t);
-      const x=side*(.51+1.65*t),y=-.86+.23*t+1.00*bend;
-      const z=-2.65+.43*Math.sin(Math.PI*t)-.41*t;
-      const halfChord=.70-.23*t+.082*Math.sin(t*Math.PI),thick=.13-.062*t;
-      for(let j=0;j<=chord;j++){
-        const a=j/chord*tau;
-        positions.push(x,y+thick*Math.sin(a),z+halfChord*Math.cos(a));uv.push(t,j/chord);
-        if(i&&j){const n=i*(chord+1)+j;indices.push(n-chord-2,n-1,n,n-chord-2,n,n-chord-1);}
+  // Underside: the captain's yacht and the lower sensor platform.
+  terrace(graphite,nose,.60,.62,.62,[[.03,-.312],[.012,-.322],[0,-.324]].reverse().map(([r,h])=>[r,h]));
+  ellipsoid(hullSkin,[0,-.322,nose],[.585,.052,.60]);
+  ellipsoid(shadeSkin,[0,-.352,nose+.02],[.34,.038,.40]);
+  ellipsoid(ivoryGlow,[0,-.384,nose+.13],[.06,.012,.05]);
+
+  // ---- Engineering hull ----
+  // The neck, hull and pylons are one blended surface. It is described as a
+  // field, zero on the skin, and meshed once at startup.
+  const body=curve([[1.45,-.70,-1.36,.68],[1.0,-.645,-1.44,.745],[.5,-.585,-1.54,.83],[-.2,-.545,-1.62,.895],
+    [-1,-.535,-1.625,.915],[-1.8,-.55,-1.55,.885],[-2.6,-.575,-1.40,.80],[-3.3,-.60,-1.215,.675],[-3.9,-.62,-1.05,.53],[-4.5,-.635,-.92,.38]]);
+  const spine=curve([[.6,1.02,-1.24,.60],[.32,.96,-1.36,.63],[.05,.86,-1.50,.61],[-.2,.82,-1.72,.545],[-.42,.86,-2.12,.50],[-.62,.94,-2.72,.53],[-.85,1.0,-3.4,.60]]);
+  const arm=[];
+  {
+    const path=curve([[0,.20,-.86,-2.98,.90,.10],[.25,.92,-.905,-2.87,.82,.088],[.5,1.42,-.885,-2.71,.74,.076],[.75,1.86,-.765,-2.50,.68,.068],[1,2.12,-.54,-2.30,.64,.062]]);
+    for(let i=0;i<=20;i++)arm.push(path(i/20));
+  }
+  const blend=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;};
+  const bodyAt=new Map(),spineAt=new Map();
+  const cached=(map,f,v)=>{const key=Math.round(v*1e5);let r=map.get(key);if(!r){r=f(v);if(map.size>6000)map.clear();map.set(key,r);}return r;};
+  function hullField(x,y,z){
+    x=Math.abs(x);
+    const [top,bottom,w]=cached(bodyAt,body,z);
+    const middle=bottom+(top-bottom)*.56,h=y>middle?top-middle:middle-bottom,n=y>middle?2.7:2.2;
+    const across=x/w,up=Math.abs(y-middle)/h;
+    let d=(Math.pow(Math.pow(across,n)+Math.pow(up,n),1/n)-1)*Math.min(w,h);
+    d=-blend(-d,-(z-1.03-.10*(y+1.04)),.10);
+    d=-blend(-d,-(-4.16-.55*(y+.62)-z),.10);
+    const [front,back,sw]=cached(spineAt,spine,y);
+    const half=(front-back)*.5,run=(z-(front+back)*.5)/half,m=2.5;
+    let s=(Math.pow(Math.pow(x/sw,m)+Math.pow(Math.abs(run),m),1/m)-1)*sw;
+    s=-blend(-s,-(y-(.392+.235*(z+.6))),.07);
+    s=-blend(-s,y+1.02,.2);
+    d=blend(d,s,.26);
+    if(x>.25&&y<-.3&&z<-1.2){
+      let best=1e9,at=0;
+      for(let i=0;i<20;i++){
+        const a=arm[i],b=arm[i+1],dx=b[0]-a[0],dy=b[1]-a[1];
+        const t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy),0,1),ex=x-a[0]-dx*t,ey=y-a[1]-dy*t,e=ex*ex+ey*ey;
+        if(e<best){best=e;at=i+t;}
+      }
+      const i=Math.min(19,Math.floor(at)),t=at-i,a=arm[i],b=arm[i+1],zc=a[2]+(b[2]-a[2])*t,chord=a[3]+(b[3]-a[3])*t,thick=a[4]+(b[4]-a[4])*t;
+      best=(Math.pow(best/thick/thick+Math.pow(Math.abs(z-zc)/chord,2.6),.45)-1)*thick;
+      d=blend(d,best,.20);
+    }
+    // The well that holds the navigational deflector.
+    if(z>.6)d=Math.max(d,-Math.max((Math.sqrt(x*x/.36+(y+1.045)*(y+1.045)/.105625)-1)*.35,.95+.10*(y+1.045)-z));
+    return d;
+  }
+  // Forward differences: returns the field here and leaves its slope in out.
+  function hullNormal(x,y,z,out){
+    const e=.003,d=hullField(x,y,z);
+    out.set((hullField(x+e,y,z)-d)/e,(hullField(x,y+e,z)-d)/e,(hullField(x,y,z+e)-d)/e);return d;
+  }
+  {
+    // Surface nets over the starboard half, mirrored to port.
+    const h=.046,ox=-h/2,oy=-1.70,oz=-4.42,nx=27,ny=50,nz=124;
+    const value=new Float32Array((nx+1)*(ny+1)*(nz+1)),at=(i,j,k)=>i+(nx+1)*(j+(ny+1)*k);
+    // Most of the box is empty or solid. A coarse look at each block settles
+    // those, and only blocks near the skin are sampled in full.
+    const size=4;
+    for(let K=0;K<=nz;K+=size)for(let J=0;J<=ny;J+=size)for(let I=0;I<=nx;I+=size){
+      const middle=hullField(ox+(I+1.5)*h,oy+(J+1.5)*h,oz+(K+1.5)*h),near=Math.abs(middle)<.26;
+      for(let k=K;k<Math.min(K+size,nz+1);k++)for(let j=J;j<Math.min(J+size,ny+1);j++)for(let i=I;i<Math.min(I+size,nx+1);i++)
+        value[at(i,j,k)]=near?hullField(ox+i*h,oy+j*h,oz+k*h):middle;
+    }
+    const cell=new Int32Array(nx*ny*nz).fill(-1),cid=(i,j,k)=>i+nx*(j+ny*k),points=[],normals=[],index=[],n=new T.Vector3();
+    const corner=[0,1,2,3,4,5,6,7].map(c=>[c&1,c>>1&1,c>>2]);
+    const edges=[];for(let a=0;a<8;a++)for(const b of [1,2,4])if(!(a&b))edges.push([a,a|b]);
+    for(let k=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+      const v=corner.map(c=>value[at(i+c[0],j+c[1],k+c[2])]);
+      let inside=0;for(const q of v)if(q<0)inside++;
+      if(!inside||inside===8)continue;
+      let x=0,y=0,z=0,count=0;
+      for(const [a,b] of edges)if(v[a]<0!==v[b]<0){
+        const t=v[a]/(v[a]-v[b]),p=corner[a],q=corner[b];count++;
+        x+=p[0]+(q[0]-p[0])*t;y+=p[1]+(q[1]-p[1])*t;z+=p[2]+(q[2]-p[2])*t;
+      }
+      x=ox+(i+x/count)*h;y=oy+(j+y/count)*h;z=oz+(k+z/count)*h;
+      for(let pass=0;pass<2;pass++){
+        const d=hullNormal(x,y,z,n),g=n.length()||1,move=clamp(d/g,-h*.6,h*.6)/g;
+        x-=n.x*move;y-=n.y*move;z-=n.z*move;
+      }
+      if(!i)x=0;
+      hullNormal(x,y,z,n);if(!i)n.x=0;n.normalize();
+      cell[cid(i,j,k)]=points.length/3;points.push(x,y,z);normals.push(n.x,n.y,n.z);
+    }
+    const quad=(a,b,c,d)=>{if(a>=0&&b>=0&&c>=0&&d>=0)index.push(a,b,c,b,d,c);};
+    for(let k=1;k<nz;k++)for(let j=1;j<ny;j++)for(let i=0;i<nx;i++){
+      const a=value[at(i,j,k)]<0;
+      if(a!==value[at(i+1,j,k)]<0)quad(cell[cid(i,j-1,k-1)],cell[cid(i,j,k-1)],cell[cid(i,j-1,k)],cell[cid(i,j,k)]);
+      if(!i)continue;
+      if(a!==value[at(i,j+1,k)]<0)quad(cell[cid(i-1,j,k-1)],cell[cid(i-1,j,k)],cell[cid(i,j,k-1)],cell[cid(i,j,k)]);
+      if(a!==value[at(i,j,k+1)]<0)quad(cell[cid(i-1,j-1,k)],cell[cid(i,j-1,k)],cell[cid(i-1,j,k)],cell[cid(i,j,k)]);
+    }
+    // Wind every triangle to agree with the field's own normal.
+    for(let i=0;i<index.length;i+=3){
+      const a=index[i]*3,b=index[i+1]*3,c=index[i+2]*3,P=points,N=normals;
+      const ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2];
+      if((uy*vz-uz*vy)*(N[a]+N[b]+N[c])+(uz*vx-ux*vz)*(N[a+1]+N[b+1]+N[c+1])+(ux*vy-uy*vx)*(N[a+2]+N[b+2]+N[c+2])<0){
+        const swap=index[i+1];index[i+1]=index[i+2];index[i+2]=swap;
       }
     }
-    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
-    g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(side>0?indices:indices.reverse());g.computeVertexNormals();
+    const half=points.length/3,tris=index.length;
+    for(let i=0;i<half;i++){points.push(-points[i*3],points[i*3+1],points[i*3+2]);normals.push(-normals[i*3],normals[i*3+1],normals[i*3+2]);}
+    for(let i=0;i<tris;i+=3)index.push(index[i]+half,index[i+2]+half,index[i+1]+half);
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(points,3));g.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
+    g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(points.length/3*2),2));g.setIndex(index);
     part(g,hullSkin,[0,0,0]);
   }
-
-  // Fair the drive casings into the pylons. The inset grille runs between
-  // two titanium lips, with a cage over the three forward collector lobes.
-  const housing=loft([[-4.79,.345,.072,.059,.07],[-4.72,.35,.218,.16,.13],
-    [-4.39,.35,.32,.237,.204],[-3.81,.365,.389,.266,.256],[-2.88,.37,.426,.301,.309],
-    [-1.93,.371,.447,.31,.333],[-1.66,.365,.436,.281,.315],[-1.46,.38,.378,.246,.279],
-    [-1.29,.38,.263,.191,.228],[-1.24,.375,.012,.017,.014]]);
-  const cowling=loft([[-4.65,.464,.081,.055,.058],[-4.19,.563,.192,.056,.11],
-    [-3.52,.613,.243,.058,.128],[-2.63,.641,.257,.055,.179],[-1.94,.644,.303,.074,.13],
-    [-1.61,.608,.278,.068,.11],[-1.39,.572,.21,.048,.089],[-1.25,.559,.075,.021,.046]]);
-  for (const side of [-1,1]) {
-    strut(side);
-    const x=side*2.16;
-    part(housing,hullSkin,[x,0,0]);
-    part(cowling,fairing,[x,0,0]);
-    for(const sign of [-1,1]){
-      ellipsoid(dark,[x+sign*.374,.377,-2.997],[.117,.156,1.574]);
-      ellipsoid(blueGlow,[x+sign*.418,.372,-3.045],[.086,.096,1.466]);
-      ellipsoid(metal,[x+sign*.37,.50,-2.966],[.089,.037,1.423]);
-      ellipsoid(metal,[x+sign*.37,.247,-2.966],[.089,.037,1.423]);
-      for(let i=0;i<3;i++){
-        part(new T.BoxGeometry(.032,.15,.023),fairing,[x+sign*(.48-.01*i),.378,-3.83-.117*i]);
+  // Beyond the blend, the pylons are swept along the same path, so their
+  // thin leading and trailing edges stay clean.
+  for(const side of [-1,1]){
+    const positions=[],index=[],around=44,first=arm.findIndex(a=>a[0]>1.0);
+    for(let i=first;i<=20;i++){
+      const [x,y,z,chord,thick]=arm[i],p=arm[Math.max(0,i-1)],q=arm[Math.min(20,i+1)];
+      const run=Math.hypot(q[0]-p[0],q[1]-p[1]),nx=-(q[1]-p[1])/run,ny=(q[0]-p[0])/run;
+      for(let j=0;j<=around;j++){
+        const a=j/around*tau,c=Math.cos(a),s=Math.sin(a),e=Math.sign(c)*Math.pow(Math.abs(c),2/2.6)*chord,o=s*thick;
+        positions.push(side*(x+nx*o),y+ny*o,z+e);
+        if(i>first&&j){const k=(i-first)*(around+1)+j,l=k-around-1;side>0?index.push(l-1,k-1,l,l,k-1,k):index.push(l-1,l,k-1,l,k,k-1);}
       }
     }
-    part(loft([[-4.25,.603,.061,.012,.03],[-3.83,.646,.145,.016,.04],[-2.45,.687,.176,.021,.04],
-      [-1.95,.694,.149,.031,.04],[-1.63,.655,.088,.012,.04]]),metal,[x,0,0]);
-    for(let n=0;n<8;n++)part(new T.BoxGeometry(.25,.013,.037),dark,[x,.692-.005*n,-3.02-.093*n]);
-    part(new T.BoxGeometry(.059,.011,.69),red,[x,.716,-2.31],[1,1,1],[-.012,0,0]);
-    ellipsoid(dark,[x,.372,-1.42],[.404,.292,.207]);
-    for(let j=-1;j<=1;j++){
-      ellipsoid(collector,[x+j*.182,.364,-1.268+Math.abs(j)*-.059],[.153,.23-.028*Math.abs(j),.308]);
-    }
-    for(const h of [.308,.418])ellipsoid(fairing,[x,h,-1.043],[.28,.013,.082]);
-    ellipsoid(blueGlow,[x,.346,-4.775],[.129,.052,.035]);
+    part(closeSeam(shell(positions,index),21-first,around+1),hullSkin,[0,0,0]);
+  }
+  // Find the skin beside a point on the centre plane. Starboard is positive.
+  function hullSide(y,z,reach=1.2){
+    let a=0,b=reach;if(hullField(0,y,z)>0)return 0;
+    for(let i=0;i<22;i++){const m=(a+b)*.5;hullField(m,y,z)<0?a=m:b=m;}
+    return a;
   }
 
-  const hullWindows = [], warmWindows = [], darkWindows = [];
-  const windowRandom = random(472);
-  function addWindow(target, x, y, z, angle, sx, sy) {
-    target.push({ position: [x,y,z], angle, scale: [sx,sy,.028] });
+  // Navigational deflector: a copper dish in a glowing blue well.
+  const deflector=new T.ShaderMaterial({vertexShader:`varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec2 p;void main(){
+      float r=length(p),a=atan(p.y,p.x);
+      float px=fwidth(r)*1.5;
+      vec3 well=mix(vec3(.05,.42,1.5),vec3(.45,1.9,3.3),smoothstep(.70,.82,r)*(1.-smoothstep(.86,1.,r)));
+      float vane=smoothstep(.0,.35,abs(sin(a*18.)))*.35+.65;well*=mix(1.,vane,1.-smoothstep(.0,.06,px));
+      float ribs=.5+.5*cos(r*74.);ribs=mix(ribs,.5,smoothstep(.02,.08,px));
+      vec3 copper=mix(vec3(.20,.060,.028),vec3(.62,.22,.085),ribs)*(.55+.6*smoothstep(-.7,.6,p.y));
+      copper+=vec3(.05,.16,.34)*smoothstep(.42,.7,r);
+      vec3 heart=mix(vec3(1.5,.50,.12),vec3(3.2,1.9,.8),1.-smoothstep(.0,.13,r));
+      vec3 c=mix(copper,well,smoothstep(.70-px,.70+px,r));
+      c=mix(heart,c,smoothstep(.15-px,.15+px,r));
+      c*=1.-.8*smoothstep(.60,.70,r)*(1.-smoothstep(.70,.715,r));
+      gl_FragColor=vec4(c,1.);}`});
+  {
+    const dish=new T.Group();dish.position.set(0,-1.045,1.03);dish.rotation.x=.10;ship.add(dish);
+    const bowl=[],ring=[],bi=[],ri=[],around=72;
+    const rings=[[0,.02],[.15,.03],[.16,-.02],[.4,-.055],[.68,-.02],[.71,-.07],[.98,-.02],[1,0]];
+    rings.forEach(([r,z],j)=>{for(let i=0;i<=around;i++){const a=i/around*tau;bowl.push(Math.cos(a)*r,Math.sin(a)*r,z);
+      if(i&&j){const k=j*(around+1)+i;bi.push(k-around-2,k-1,k-around-1,k-around-1,k-1,k);}}});
+    const lipRows=[[.985,-.02],[.99,.05],[1.03,.078],[1.08,.066],[1.13,.02],[1.17,-.06]];
+    lipRows.forEach(([r,z],j)=>{for(let i=0;i<=around;i++){const a=i/around*tau;ring.push(Math.cos(a)*r*.57,Math.sin(a)*r*.305,z);
+      if(i&&j){const k=j*(around+1)+i;ri.push(k-around-2,k-1,k-around-1,k-around-1,k-1,k);}}});
+    // The shader reads object coordinates, so the ellipse lives in the scale.
+    part(shell(bowl,bi),deflector,[0,0,.04],[.57,.305,1],[0,0,0],dish);
+    part(shell(ring,ri),shadeSkin,[0,0,0],[1,1,1],[0,0,0],dish);
   }
-  for (let deck = 0; deck < 3; deck++) {
-    const n = 186 - deck*11;
-    const radius = [1.002,.99,.971][deck];
-    const elevation = [.173,.084,.036][deck];
-    for (let s = 0; s < n; s++) {
-      if (windowRandom() < .25) continue;
-      const a = (s + deck*.33) / n * tau;
-      const value = windowRandom();
-      addWindow(value < .18 ? warmWindows : value < .65 ? hullWindows : darkWindows,
-        Math.cos(a)*width*radius, elevation, nose+Math.sin(a)*depth*radius,
-        Math.atan2(Math.cos(a)/width, Math.sin(a)/depth), .025+windowRandom()*.039, .014+windowRandom()*.012);
+  // Main impulse engine at the back of the neck, then two shuttlebays.
+  function sternPanel(y,z,tilt,w,h,material,inset=.02){
+    return part(new T.BoxGeometry(w,h,.05),material,[0,y,z-inset],[1,1,1],[tilt,0,0]);
+  }
+  function neckBack(y,x=0){let a=-1,b=-4.4;for(let i=0;i<22;i++){const m=(a+b)*.5;hullField(x,y,m)<0?a=m:b=m;}return a;}
+  {
+    const y=.03,z=neckBack(y);
+    const rake=Math.atan2(neckBack(y+.07)-neckBack(y-.07),.14);
+    const block=new T.Group();block.position.set(0,y,z+.03);block.rotation.x=rake;ship.add(block);
+    part(new T.BoxGeometry(.70,.215,.16),shadeSkin,[0,0,.035],[1,1,1],[0,0,0],block);
+    part(new T.BoxGeometry(.62,.145,.03),dark,[0,0,-.045],[1,1,1],[0,0,0],block);
+    for(let row=0;row<2;row++)for(let i=0;i<7;i++)part(new T.BoxGeometry(.070,.046,.02),redGlow,[(i-3)*.084,(row-.5)*.064,-.057],[1,1,1],[0,0,0],block);
+    for(const side of [-1,1]){
+      const doors=new T.Group(),out=new T.Vector3(),across=new T.Vector3(),rise=new T.Vector3(),at=[side*.17,-.33,neckBack(-.33,.17)];
+      hullNormal(...at,out);out.normalize();across.crossVectors(out,T.Object3D.DEFAULT_UP).normalize();rise.crossVectors(across,out).normalize();
+      doors.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(across,rise,out.clone().negate()));
+      doors.position.set(...at).addScaledVector(out,-.028);ship.add(doors);
+      part(new T.BoxGeometry(.27,.135,.075),graphite,[0,0,0],[1,1,1],[0,0,0],doors);
+      for(let i=0;i<4;i++)part(new T.BoxGeometry(.225,.022,.012),ceramic,[0,-.040+i*.027,-.038],[1,1,1],[0,0,0],doors);
+      part(new T.BoxGeometry(.225,.008,.012),ivoryGlow,[0,.058,-.038],[1,1,1],[0,0,0],doors);
     }
+    // Aft shuttlebay and cargo doors on the fantail.
+    const tail=new T.Group();tail.position.set(0,-.80,neckBack(-.80)+.012);
+    tail.rotation.x=Math.atan2(neckBack(-.77)-neckBack(-.83),.06);ship.add(tail);
+    part(new T.BoxGeometry(.50,.15,.05),graphite,[0,0,0],[1,1,1],[0,0,0],tail);
+    for(let i=0;i<4;i++)part(new T.BoxGeometry(.43,.024,.012),ceramic,[0,-.045+i*.030,-.028],[1,1,1],[0,0,0],tail);
+    part(new T.BoxGeometry(.43,.009,.014),ivoryGlow,[0,.062,-.028],[1,1,1],[0,0,0],tail);
   }
-  for (const side of [-1,1]) {
-    for (let row = 0; row < 3; row++) {
-      for (let i = 0; i < 28; i++) {
-        const z = -1.15-i*.073;
-        let j=1;
-        while(j<hullSections.length-1 && hullSections[j][0]<z)j++;
-        const a=hullSections[j-1],b=hullSections[j],t=clamp((z-a[0])/(b[0]-a[0]),0,1);
-        const cy=lerp(a[1],b[1],t),w=lerp(a[2],b[2],t),wy=-1.03-row*.10;
-        const ry=lerp(a[wy>cy?3:4],b[wy>cy?3:4],t);
-        const x=w*Math.sqrt(Math.max(0,1-((wy-cy)/ry)**2))+.008;
-        addWindow(i%5 ? hullWindows : warmWindows, side*x, -1.03-row*.10, z, side*Math.PI*.5, .043, .019);
+
+  // ---- Warp nacelles ----
+  // z, centre height, half width, rise, drop.
+  const casing=curve([[-1.22,-.405,.375,.215,.225],[-1.6,-.40,.418,.235,.262],[-2.2,-.40,.432,.238,.285],[-3,-.40,.425,.234,.282],
+    [-3.8,-.395,.395,.224,.250],[-4.5,-.385,.345,.205,.195],[-5.05,-.365,.275,.165,.130],[-5.36,-.345,.20,.10,.075]]);
+  const boxy=2.9;
+  function casingPoint(z,a,inset=0){
+    const [y,w,up,down]=casing(z),c=Math.cos(a),s=Math.sin(a);
+    const r=Math.pow(Math.pow(Math.abs(c),boxy)+Math.pow(Math.abs(s),boxy),-1/boxy);
+    return [c*r*(w-inset),y+s*r*((s>0?up:down)-inset),z];
+  }
+  const grille=[-.10,.62],recess=z=>.048*smooth(-4.95,-4.72,z)*(1-smooth(-1.72,-1.62,z));
+  function skinStrip(from,to,count,pointAt,zs){
+    const positions=[],index=[];
+    zs.forEach((z,i)=>{for(let j=0;j<=count;j++){
+      positions.push(...pointAt(z,from+(to-from)*j/count));
+      if(i&&j){const k=i*(count+1)+j;index.push(k-count-2,k-count-1,k-1,k-count-1,k,k-1);}
+    }});
+    // Face away from the nacelle's axis whichever way the strip was drawn.
+    let turn=0;
+    for(let i=0;i<index.length;i+=3){
+      const a=index[i]*3,b=index[i+1]*3,c=index[i+2]*3,p=positions;
+      const ux=p[b]-p[a],uy=p[b+1]-p[a+1],uz=p[b+2]-p[a+2],vx=p[c]-p[a],vy=p[c+1]-p[a+1],vz=p[c+2]-p[a+2];
+      turn+=(uy*vz-uz*vy)*p[a]+(uz*vx-ux*vz)*(p[a+1]+.4)+(ux*vy-uy*vx)*(p[a+2]+3);
+    }
+    if(turn<0)index.reverse();
+    return shell(positions,index);
+  }
+  const nacelleZ=steps(-1.22,-5.36,64),coilZ=steps(-1.62,-4.95,54);
+  const lipSkin=plated({color:0xc4d0dc,metalness:.24,roughness:.5,side:T.DoubleSide}),lipParts=[];
+  const casingParts=[
+    skinStrip(grille[1],Math.PI-grille[1],26,(z,a)=>casingPoint(z,a),nacelleZ),
+    skinStrip(Math.PI-grille[0],tau+grille[0],30,(z,a)=>casingPoint(z,a),nacelleZ)
+  ];
+  // Bevelled lips drop from the casing to the coils on each side.
+  for(const [a,b,k] of [[grille[0],0,0],[grille[1],0,1],[Math.PI-grille[0],0,1],[Math.PI-grille[1],0,0]])
+    lipParts.push(skinStrip(k?1:0,k?0:1,1,(z,t)=>casingPoint(z,a,recess(z)*t),nacelleZ));
+  const coilParts=[skinStrip(...grille,8,(z,a)=>casingPoint(z,a,recess(z)),nacelleZ),
+    skinStrip(Math.PI-grille[1],Math.PI-grille[0],8,(z,a)=>casingPoint(z,a,recess(z)),nacelleZ)];
+  const tailCap=skinStrip(0,tau,40,(t,a)=>{const p=casingPoint(-5.36,a),y=casing(-5.36)[0];
+    return [p[0]*t,y+(p[1]-y)*t,-5.36-.05*(1-t*t)];},[1,.8,.5,.2,.001]);
+  // The field grille shades its own fine subdivisions, so their pitch stays
+  // clean at a distance and the nacelles need no extra draw calls.
+  const coils=new T.ShaderMaterial({
+    vertexShader:`varying vec3 coil;void main(){coil=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec3 coil;void main(){
+      float ridge=.5+.5*cos(coil.z*96.);
+      float contrast=1.-smoothstep(.35,1.6,fwidth(coil.z)*96.);
+      float ends=smoothstep(-4.93,-4.70,coil.z)*(1.-smoothstep(-1.78,-1.66,coil.z));
+      float hot=1.-smoothstep(.02,.13,abs(coil.y+.335));
+      vec3 blue=mix(vec3(.03,.30,1.05),vec3(.30,1.55,3.0),hot*(.60+.40*ridge*contrast));
+      blue*=mix(1.,.55+.45*smoothstep(.10,.3,ridge),contrast);
+      gl_FragColor=vec4(mix(vec3(.16,.20,.25),blue,ends),1.);
+    }`
+  });
+  const collectorCap=(()=>{
+    const positions=[],index=[],rows=18,around=48;
+    for(let r=0;r<=rows;r++){
+      const t=r/rows*Math.PI*.5,reach=Math.sin(t),out=Math.cos(t);
+      for(let i=0;i<=around;i++){
+        const a=i/around*tau,c=Math.cos(a),s=Math.sin(a),k=Math.pow(Math.pow(Math.abs(c),2.7)+Math.pow(Math.abs(s),2.7),-1/2.7);
+        positions.push(c*k*reach,s*k*reach,Math.pow(out,.92));
+        if(r&&i){const q=r*(around+1)+i;index.push(q-around-2,q-1,q-around-1,q-around-1,q-1,q);}
       }
     }
-    const a = side === 1 ? -.14 : Math.PI+.14;
-    const nav = new T.MeshBasicMaterial({ color: side > 0 ? new T.Color(.2,3.0,1.1) : new T.Color(3.0,.14,.08) });
-    ellipsoid(nav, [Math.cos(a)*width,.235,nose+Math.sin(a)*depth],[.062,.039,.050]);
+    return closeSeam(shell(positions,index),rows+1,around+1);
+  })();
+  // A tapered ridge plate along the top, and the hood over the collector.
+  const ridge=skinStrip(-1,1,10,(z,t)=>{
+    const [y,,up]=casing(z),k=smooth(-5.2,-4.3,z)*(1-smooth(-1.9,-1.25,z)),w=.09+.115*k;
+    return [t*w,y+up-.02+.062*k*(1-Math.pow(Math.abs(t),5)),z];},steps(-1.2,-5.25,48));
+  const hood=skinStrip(-1,1,14,(z,t)=>{
+    const u=clamp((z+1.42)/.40,0,1),[y,w,up]=casing(Math.min(z,-1.22)),reach=.90*(1-.50*u*u);
+    const x=t*w*reach,lift=Math.pow(Math.max(0,1-Math.pow(Math.abs(x/w),2.9)),1/2.9);
+    return [x,y+up*lift*(1-.34*u*u)+.012-.06*clamp((-1.40-z)/.15,0,1),z];},steps(-1.02,-1.55,14));
+  for(const side of [-1,1]){
+    for(const g of casingParts)part(g,hullSkin,[side*engineX,0,0]);
+    for(const g of lipParts)part(g,lipSkin,[side*engineX,0,0]);
+    for(const g of coilParts)part(g,coils,[side*engineX,0,0]);
+    part(tailCap,graphite,[side*engineX,0,0]);
+    part(ridge,graphite,[side*engineX,0,0]);
+    part(hood,shadeSkin,[side*engineX,0,0]);
+    part(collectorCap,collector,[side*engineX,-.412,-1.235],[.362,.198,.315]);
+    part(skinStrip(0,tau,48,(t,a)=>casingPoint(-1.215-.05*t,a,.012-.018*t),[0,.35,1]),graphite,[side*engineX,0,0]);
+    ellipsoid(blueGlow,[side*engineX,engineY+.055,engineTail-.03],[.055,.018,.03]);
   }
-  for (const [windows, material] of [
-    [hullWindows, new T.MeshBasicMaterial({ color: new T.Color(.43,1.06,1.86) })],
-    [warmWindows, ivoryGlow],
-    [darkWindows, dark]
-  ]) {
-    const mesh = new T.InstancedMesh(new T.BoxGeometry(1,1,1), material, windows.length);
-    const stamp = new T.Object3D();
-    windows.forEach((window, index) => {
-      stamp.position.set(...window.position);
-      stamp.rotation.y = window.angle;
-      stamp.scale.set(...window.scale);
-      stamp.updateMatrix();
-      mesh.setMatrixAt(index,stamp.matrix);
+
+  // ---- Markings ----
+  // Decals are small patches laid on the real surface, just above the paint.
+  function decal(w,h,draw){
+    const [art,pen]=textureCanvas(w,h);draw(pen);
+    return new T.MeshStandardMaterial({map:colorTexture(art),transparent:true,depthWrite:false,roughness:.5,metalness:.15,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+  }
+  function patch(material,across,down,pointAt){
+    const positions=[],uv=[],index=[];
+    for(let j=0;j<=down;j++)for(let i=0;i<=across;i++){
+      positions.push(...pointAt(i/across,j/down));uv.push(i/across,1-j/down);
+      if(i&&j){const k=j*(across+1)+i;index.push(k-across-2,k-1,k-across-1,k-across-1,k-1,k);}
+    }
+    const mesh=part(shell(positions,index,uv),material,[0,0,0]);mesh.castShadow=false;mesh.renderOrder=1;return mesh;
+  }
+  const pennant=flip=>decal(1024,96,c=>{
+    // A long red stripe with the arrowhead at its forward end.
+    if(flip){c.translate(1024,0);c.scale(-1,1);}
+    c.fillStyle='#b3323c';c.beginPath();c.moveTo(0,50);c.lineTo(860,34);c.lineTo(860,64);c.lineTo(0,56);c.fill();
+    c.fillStyle='#c9a24b';c.beginPath();c.ellipse(930,48,58,36,0,0,tau);c.fill();
+    c.fillStyle='#b3323c';c.beginPath();c.ellipse(930,48,50,29,0,0,tau);c.fill();
+    c.fillStyle='#f1ede0';c.beginPath();c.moveTo(972,48);c.quadraticCurveTo(930,30,898,28);c.quadraticCurveTo(918,46,900,70);c.quadraticCurveTo(935,64,972,48);c.fill();
+  });
+  const registry=decal(1024,128,c=>{
+    c.font='900 104px "Arial Narrow",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';
+    c.fillStyle='#1b232c';c.fillText('NCC-1701-D',512,68,960);
+  });
+  for(const side of [-1,1]){
+    // From starboard the bow is on the viewer's left; from port, on the right.
+    const along=(u,from,to)=>side<0?from+(to-from)*u:to+(from-to)*u;
+    patch(pennant(side>0),40,4,(u,v)=>{const z=along(u,-3.05,.30),y=-.93-.17*v;return [side*(hullSide(y,z,1.05)+.007),y,z];});
+    patch(registry,16,3,(u,v)=>{
+      const z=along(u,-2.75,-1.75),p=casingPoint(z,-.30-.36*v,-.007);return [side*(engineX+p[0]),p[1],p[2]];});
+  }
+
+  // ---- Windows ----
+  const hullWindows=[],warmWindows=[],darkWindows=[],windowRandom=random(472);
+  const facing=new T.Vector3();
+  function addWindow(x,y,z,normal,sx=.036,sy=.017){
+    const v=windowRandom(),target=v<.36?warmWindows:v<.62?hullWindows:darkWindows;
+    target.push({position:[x,y,z],normal:normal.clone().normalize(),scale:[sx,sy,.012]});
+  }
+  for(const [r,y,tilt,n] of [[.9988,.218,.35,250],[.9988,.131,-.35,250]]){
+    for(let s=0;s<n;s++){
+      if(windowRandom()<.24)continue;
+      const a=(s+.5)/n*tau,x=Math.cos(a),z=Math.sin(a);
+      addWindow(x*width*r,y,nose+z*depth*r,facing.set(x/width,0,z/depth).normalize().setY(tilt),.034+windowRandom()*.02,.015);
+    }
+  }
+  // Terrace decks above the saucer.
+  for(const [rx,front,aft,cz,y,n] of [[1.106,.906,1.286,nose-.05,.694,76],[.726,.626,.936,nose-.02,.812,50],[.262,.242,.307,nose+.03,.918,22]]){
+    for(let s=0;s<n;s++){
+      if(windowRandom()<.22)continue;
+      const a=(s+.5)/n*tau;if(rx>1&&Math.abs(a-bay)<.66)continue;
+      const c=Math.cos(a),q=Math.sin(a),p=q>0?2.1:2.7,k=Math.pow(Math.pow(Math.abs(c),p)+Math.pow(Math.abs(q),p),-1/p);
+      addWindow(c*k*rx,y,cz+q*k*(q>0?front:aft),facing.set(c/rx,.1,q/(q>0?front:aft)),.032,.014);
+    }
+  }
+  // Rows of cabins follow the decks of the neck and engineering hull.
+  for(const y of [-.12,-.21,-.33,-.45,-.68,-.80,-1.16,-1.27,-1.41]){
+    let run=0;
+    for(let z=.86;z>-4.0;z-=.066){
+      if(run<=0)run=windowRandom()<.55?-(3+Math.floor(windowRandom()*7)):2+Math.floor(windowRandom()*7);
+      if(run<0){run++;continue;}
+      run--;
+      const x=hullSide(y,z,1.05);if(x<.12)continue;
+      hullNormal(x,y,z,facing);facing.normalize();
+      if(facing.x<.35)continue;
+      if(y<-.7&&y>-1.12&&z<-1.75)continue;
+      addWindow(x,y,z,facing);addWindow(-x,y,z,facing.setX(-facing.x));
+    }
+  }
+  for(const [windows,material] of [
+    [hullWindows,new T.MeshBasicMaterial({color:new T.Color(1.15,1.4,1.75)})],
+    [warmWindows,ivoryGlow],[darkWindows,dark]
+  ]){
+    const mesh=new T.InstancedMesh(new T.BoxGeometry(1,1,1),material,windows.length),stamp=new T.Object3D();
+    const flat=new T.Vector3(),rise=new T.Vector3(),basis=new T.Matrix4();
+    windows.forEach((w,i)=>{
+      // Sills stay level whatever the slope of the hull.
+      flat.crossVectors(T.Object3D.DEFAULT_UP,w.normal).normalize();rise.crossVectors(w.normal,flat);
+      stamp.quaternion.setFromRotationMatrix(basis.makeBasis(flat,rise,w.normal));
+      stamp.position.set(...w.position);stamp.scale.set(...w.scale);stamp.updateMatrix();mesh.setMatrixAt(i,stamp.matrix);
     });
     if(material!==dark){
       // Rooms are lit to different levels, a few of them warmer.
       const lamp=new T.Color();
-      windows.forEach((_,index)=>{
-        const level=.16+1.05*Math.pow(windowRandom(),1.7),warmth=windowRandom();
-        mesh.setColorAt(index,lamp.setRGB(level*(1+.45*warmth),level*(.94+.06*warmth),level*(1-.38*warmth)));
+      windows.forEach((_,i)=>{
+        const level=.22+.8*Math.pow(windowRandom(),1.5),warmth=windowRandom();
+        mesh.setColorAt(i,lamp.setRGB(level*(1+.3*warmth),level*(.96+.04*warmth),level*(1-.28*warmth)));
       });
     }
     ship.add(mesh);
   }
 
-  // The dorsal emitter strip follows the elliptical deck, with two beveled
-  // edges and narrow service breaks at the stern.
-  const rails=[],indices=[];
-  for(let i=0;i<=160;i++){
-    const a=-Math.PI*.42+i/160*Math.PI*1.84;
-    for(const [r,y] of [[.775,.482],[.778,.494],[.787,.491],[.791,.473]]) {
-      rails.push(Math.cos(a)*width*r,y,nose+Math.sin(a)*depth*r);
+  // Phaser strips ride just above the plating: one long arc on each face of
+  // the saucer, a short one under the hull and one on each pylon.
+  const emitter=new T.MeshStandardMaterial({color:0x6d6a68,roughness:.42,metalness:.5,side:T.DoubleSide});
+  function strip(count,pointAt){
+    const positions=[],index=[];
+    for(let i=0;i<=count;i++)for(let j=0;j<4;j++){
+      positions.push(...pointAt(i/count,j));
+      if(i&&j){const k=i*4+j;index.push(k-5,k-4,k-1,k-4,k,k-1);}
     }
-    if(i) for(let j=0;j<3;j++) {
-      const n=(i-1)*4+j;indices.push(n,n+1,n+4,n+1,n+5,n+4);
-    }
+    part(shell(positions,index),emitter,[0,0,0]);
   }
-  const conduit=new T.BufferGeometry();
-  conduit.setAttribute('position',new T.Float32BufferAttribute(rails,3));
-  conduit.setIndex(indices);conduit.computeVertexNormals();
-  const emitter=new T.MeshStandardMaterial({color:0x535359,roughness:.39,metalness:.61,side:T.DoubleSide});
-  part(conduit,emitter,[0,0,0]);
+  for(const under of [false,true]){
+    const r0=under?.70:.745,gap=under?.62:.52,lift=under?-1:1;
+    strip(176,(t,j)=>{
+      const a=-Math.PI*.5+gap+t*(tau-gap*2),r=r0+[0,.004,.013,.017][j];
+      return [Math.cos(a)*width*r,(under?lower:upper)(r)[0]+lift*[0,.013,.013,0][j],nose+Math.sin(a)*depth*r];
+    });
+  }
 
-  // Fine subdivisions are shaded into the glowing warp coils so that their
-  // pitch stays clean at a distance and the nacelles need no extra draw calls.
-  const coils=new T.ShaderMaterial({
-    vertexShader:`varying vec3 coil;void main(){coil=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`varying vec3 coil;void main(){
-      float ridge=.5+.5*cos(coil.z*118.);
-      float contrast=1.-smoothstep(.35,1.6,fwidth(coil.z)*118.);
-      float hot=1.-smoothstep(.08,.93,abs(coil.y));
-      vec3 blue=mix(vec3(.022,.22,.85),vec3(.22,1.74,3.2),hot*(.66+.34*ridge*contrast));
-      gl_FragColor=vec4(blue*1.23,1.);
-    }`
-  });
-  for(const part of ship.children){
-    if(part.material===blueGlow && part.scale.z>1)part.material=coils;
+  for(const side of [-1,1]){
+    const nav=new T.MeshBasicMaterial({color:side>0?new T.Color(.2,3,1.1):new T.Color(3,.14,.08)});
+    ellipsoid(nav,[side*width*.999,.174,nose],[.022,.020,.05]);
+  }
   }
   // Freeze rigid parts before adding blinkers, glow sprites and exhaust.
   // The bridge can use the same routine. Keep local space for shader effects.
@@ -5662,8 +5875,8 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const lampBulb=new T.SphereGeometry(1,10,6);
   for(const side of [-1,1]){
     const lamp=new T.Mesh(lampBulb,new T.MeshBasicMaterial({color:new T.Color(side<0?'#ff554e':'#7cf7ab').multiplyScalar(3.1)}));
-    lamp.position.set(side*width*.987,.267,nose+.05);
-    lamp.scale.set(.046,.034,.052);navigationLights.add(lamp);
+    lamp.position.set(side*width*.965,.292,nose+.05);
+    lamp.scale.set(.030,.018,.036);navigationLights.add(lamp);
   }
   const horizonWhite=new T.Color(0xc3d8e9);
   // Keep the last few metres of engine light attached to the emitters
@@ -5685,12 +5898,12 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     };
     glow.position.set(x,y,z);glow.scale.setScalar(size);ship.add(glow);return glow;
   }
-  engineLight(0,-1.04,.706,0x4ea3ff,1.27).material.opacity=.66;
+  engineLight(0,-1.05,1.13,0x4ea3ff,1.5).material.opacity=.42;
   const engines=[];
   for(const side of [-1,1]){
-    const stern=engineLight(side*2.16,.334,-4.72,0x42bfff,.87);
-    const intake=engineLight(side*2.16,.388,-.882,0xff4829,1.74);
-    engineLight(side*1.30,.365,-.902,0xff3e21,.72).material.opacity=.6;
+    const stern=engineLight(side*engineX,engineY+.05,engineTail-.04,0x42bfff,.42);
+    const intake=engineLight(side*engineX,engineY,engineFront+.04,0xff4829,1.25);
+    engineLight(side*1.66,.27,-.80,0xff3e21,.62).material.opacity=.5;
     engines.push({stern,intake});
   }
   const orbitalFill=new T.DirectionalLight(0xb5d9ff,0);orbitalFill.position.set(4,-7,3);world.add(orbitalFill);
@@ -5706,9 +5919,9 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   });
   const exhaust=new T.Group();ship.add(exhaust);
   for(const side of [-1,1]) {
-    const x=side*2.16;
+    const x=side*engineX;
     const pane=new T.PlaneGeometry(.64,2.36);
-    const streak=part(pane,plume,[x,.34,-5.78],[1,1,1],[Math.PI/2,0,0],exhaust);
+    const streak=part(pane,plume,[x,engineY+.05,engineTail-1.12],[1,1,1],[Math.PI/2,0,0],exhaust);
     streak.castShadow=streak.receiveShadow=false;
     const cross=streak.clone();
     cross.rotation.set(Math.PI/2,0,Math.PI/2,'ZXY');
@@ -5831,7 +6044,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   camera.add(jumpLight);
   const projected=new T.Vector3();
   function projectEngine(uniform,x,z){
-    projected.set(x,.34,z).multiplyScalar(ship.scale.x).applyQuaternion(ship.quaternion).add(ship.position).project(camera);
+    projected.set(x,engineY+.05,z).multiplyScalar(ship.scale.x).applyQuaternion(ship.quaternion).add(ship.position).project(camera);
     uniform.value.set(projected.x,projected.y).multiply(jumpUniforms.span.value).multiplyScalar(.5);
   }
   function lightJump(progress,bank){
@@ -5843,7 +6056,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     u.age.value=smooth(.303,.428,progress);
     u.tilt.value=bank*.088;
     u.span.value.set(Math.max(camera.aspect,1),Math.max(1/camera.aspect,1));
-    projectEngine(u.port,-2.16,-4.61);projectEngine(u.starboard,2.16,-4.61);
+    projectEngine(u.port,-engineX,engineTail);projectEngine(u.starboard,engineX,engineTail);
     u.center.value.addVectors(u.port.value,u.starboard.value).multiplyScalar(.5);
   }
 
@@ -15749,11 +15962,11 @@ fill(676,328,25,92,'#0d2142',10);fill(682,333,13,82,blue,6);
     silhouette.push(new T.Vector3(width*Math.cos(a),.18,nose+depth*Math.sin(a)));
   }
   for(const sign of [-1,1]){
-    for(const z of [-4.78,-4.1,-1.4])for(const y of [.05,.68]){
-      silhouette.push(new T.Vector3(sign*(z===-4.78?2.33:2.63),y,z));
+    for(const z of [engineTail,-4.4,-1.3])for(const y of [-.68,-.16]){
+      silhouette.push(new T.Vector3(sign*(z===engineTail?2.34:2.57),y,z));
     }
   }
-  silhouette.push(new T.Vector3(0,-1.59,-.7),new T.Vector3(0,1.02,nose));
+  silhouette.push(new T.Vector3(0,-1.63,-.7),new T.Vector3(0,.99,nose));
   const localShip=camera.quaternion.clone(),hullPoint=new T.Vector3();
   function frameExterior(stacked,range,half,span){
     localShip.copy(camera.quaternion).invert().multiply(ship.quaternion);
