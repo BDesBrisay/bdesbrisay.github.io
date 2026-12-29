@@ -5203,7 +5203,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   // One unit is about 64 m. Proportions are measured from views of the studio
   // model: 7.24 across and 9.7 long, with the hull hung well aft of the saucer.
   const nose = 1.81, width = 3.62, depth = 2.86;
-  const engineX = 1.915, engineY = -.376, engineTail = -5.01, engineFront = -1.23;
+  const engineX = 1.95, engineY = -.376, engineTail = -5.01, engineFront = -1.23;
 
   {
   // A saucer skin, seen from above or below. Small details live in one
@@ -5223,10 +5223,10 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       const r=76+band*16.7,n=24+Math.floor(band/3)*12;
       for(let j=0;j<n;j++){
         const step=tau/n,angle=(j+.5*(band%2))*step;
-        const l=168+Math.round(rng()*18);
+        const l=172+Math.round(rng()*11);
         arc(r,16.9,angle,angle+step-.0006,'rgb('+l+','+(l+14)+','+(l+23)+')');
         // Interlocking light and dark tiles at two scales.
-        const inset=(band+j)%2?'#5a728a30':'#eff7ff3a';
+        const inset=(band+j)%2?'#5a728a1e':'#eff7ff26';
         arc(r+4,6.1,angle,angle+step*.61,inset);
         arc(r-2,6.1,angle+step*.32,angle+step*.61,inset);
         arc(r-6,2,angle+step*.45,angle+step*.97,'#f2feff38');
@@ -5321,9 +5321,9 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     };
     block(0,0,1024,1024,'#b4c4d1');
     for(let row=0;row<16;row++)for(let col=0;col<8;col++){
-      const x=col*128+(row%2)*64,y=row*64,l=170+Math.floor(rng()*17);
+      const x=col*128+(row%2)*64,y=row*64,l=174+Math.floor(rng()*10);
       block(x,y,127,63,'rgb('+l+','+(l+14)+','+(l+23)+')');
-      const tint=(row+col)%2?'#4f698430':'#f4faff3a';
+      const tint=(row+col)%2?'#4f69841c':'#f4faff24';
       block(x+8,y+8,70,22,tint);block(x+44,y+30,72,24,tint);block(x+84,y+6,32,14,tint);
       if(rng()>.6)block(x+12,y+42,20,9,'#4c60752e');
       if(rng()>.76)block(x+90,y+36,16,10,'#e2e9ec90');
@@ -5383,8 +5383,8 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
 
   // ---- Saucer ----
-  const upper=curve([[0,.58],[.2,.575],[.35,.558],[.5,.522],[.65,.467],[.8,.392],[.9,.325],[.96,.279],[.985,.252]]);
-  const lower=curve([[0,-.21],[.15,-.205],[.3,-.178],[.45,-.13],[.6,-.062],[.72,.008],[.8,.040],[.9,.068],[.96,.086],[.985,.098]]);
+  const upper=curve([[0,.63],[.15,.622],[.25,.592],[.38,.555],[.5,.512],[.62,.462],[.75,.387],[.875,.297],[.95,.238],[.985,.210]]);
+  const lower=curve([[0,-.160],[.1,-.153],[.25,-.105],[.4,-.036],[.5,.014],[.6,.068],[.68,.112],[.73,.124],[.8,.127],[.9,.130],[.985,.137]]);
   const saucerY=(x,z,under)=>(under?lower:upper)(Math.min(.985,Math.hypot(x/width,(z-nose)/depth)))[0];
   function saucerShell(rows,material,steps=192){
     const positions=[],uv=[],index=[];
@@ -5400,10 +5400,10 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const steps=(from,to,n)=>Array.from({length:n+1},(_,i)=>from+(to-from)*i/n);
   const crown=steps(.001,.96,30).map(r=>[r,upper(r)[0]]);
   // The rim rolls over two decks with a recessed sensor strip between them.
-  const lip=[[.975,.271],[.986,.255],[.994,.238],[.9985,.22],[1,.202],[.9995,.19]];
-  const chin=[[.9995,.158],[1,.146],[.9985,.128],[.994,.112],[.986,.098],[.975,.088]];
+  const lip=[[.975,upper(.975)[0]],[.986,.209],[.993,.203],[.998,.195],[1,.187],[.9998,.182]];
+  const chin=[[.9998,.166],[1,.161],[.998,.153],[.993,.145],[.986,.139],[.975,lower(.975)[0]]];
   saucerShell([...crown,...lip],saucerSkins[0]);
-  saucerShell([[.9995,.19],[.9925,.187],[.9925,.161],[.9995,.158]],graphite);
+  saucerShell([[.9998,.182],[.9955,.181],[.9955,.167],[.9998,.166]],graphite);
   saucerShell([...chin,...steps(.96,.001,30).map(r=>[r,lower(r)[0]])],saucerSkins[1]);
 
   // Terraced decks: rounded in front, broad and square-shouldered aft.
@@ -5428,8 +5428,8 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const roof=(rx,h)=>[[-rx+.002,h+.012],[-rx*.6,h+.009],[-.09,h],[-.034,h-.004]];
   const step=(rx,h,drop)=>[...roof(rx,h),[-.012,h-.014],[0,h-.032],[.012,h-drop+.02],[.05,h-drop]];
   // One low deck covers the middle of the saucer: round in front, waisted, and
-  // flaring aft to the main shuttlebay. It stays level while the hull falls away.
-  const deckTop=.622;
+  // flaring aft to the main shuttlebay. It settles with the hull as it goes.
+  const deckTop=z=>.660-.088*smooth(nose-.25,nose-1.75,z);
   {
     const side=[[0,.80],[.24,.77],[.47,.66],[.66,.46],[.76,.18],[.77,-.10],[.69,-.38],[.58,-.62],[.52,-.86],[.52,-1.10],[.56,-1.36],[.62,-1.60],[.635,-1.72]];
     const spline=new T.CatmullRomCurve3(side.map(p=>new T.Vector3(p[0],0,p[1]))).getPoints(48);
@@ -5439,7 +5439,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     const tiers=[[1.075,null],[1.03,-.022],[1.012,-.006],[.985,0],[.6,.004],[.001,.006]];
     tiers.forEach(([k,lift],j)=>loop.forEach((p,i)=>{
       const aft=p.z<-1.65,kz=aft?1+(k-1)*.12:k,x=p.x*k,z=nose+p.z*kz;
-      positions.push(x,lift===null?saucerY(x,z)-.004:deckTop+lift,z);
+      positions.push(x,lift===null?saucerY(x,z)-.004:deckTop(z)+lift,z);
       if(i&&j){const q=j*n+i;index.push(q-n-1,q-n,q-1,q-n,q,q-1);}
     }));
     const g=shell(positions,index);
@@ -5447,47 +5447,48 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     part(closeSeam(g,tiers.length,n),hullSkin,[0,0,0]);
   }
   // The bridge module: two shallow ovals and a lit dome.
-  terrace(shadeSkin,nose-.03,.37,.43,.46,[...roof(.37,.655),[-.012,.648],[0,.636],[.02,.618]]);
-  terrace(hullSkin,nose-.03,.275,.32,.34,[...roof(.275,.690),[-.012,.682],[0,.672],[.012,.650]]);
-  ellipsoid(hullSkin,[0,.692,nose-.03],[.17,.030,.20]);
-  ellipsoid(ivoryGlow,[0,.717,nose-.03],[.038,.008,.045]);
+  terrace(shadeSkin,nose-.03,.37,.43,.46,[...roof(.37,.688),[-.012,.682],[0,.672],[.02,.655]]);
+  terrace(hullSkin,nose-.03,.275,.32,.34,[...roof(.275,.714),[-.012,.708],[0,.700],[.012,.684]]);
+  ellipsoid(hullSkin,[0,.716,nose-.03],[.17,.024,.20]);
+  ellipsoid(ivoryGlow,[0,.737,nose-.03],[.034,.006,.04]);
   for(const side of [-1,1]){
     ellipsoid(hullSkin,[side*.90,saucerY(.90,nose),nose-.02],[.085,.035,.13]);
     ellipsoid(redGlow,[side*.985,saucerY(.985,nose)+.004,nose-.02],[.012,.012,.02]);
   }
   // Main shuttlebay in the aft face of that deck.
-  part(new T.BoxGeometry(1.12,.105,.05),graphite,[0,.558,nose-1.722]);
-  for(let i=0;i<5;i++)part(new T.BoxGeometry(1.02,.0135,.012),ceramic,[0,.523+i*.0155,nose-1.751]);
-  part(new T.BoxGeometry(1.02,.006,.012),ivoryGlow,[0,.602,nose-1.751]);
+  part(new T.BoxGeometry(1.12,.092,.05),graphite,[0,.515,nose-1.722]);
+  for(let i=0;i<5;i++)part(new T.BoxGeometry(1.02,.0112,.012),ceramic,[0,.486+i*.0130,nose-1.751]);
+  part(new T.BoxGeometry(1.02,.006,.012),ivoryGlow,[0,.553,nose-1.751]);
   // Saucer impulse engines, set into the aft shoulders.
   for(const side of [-1,1]){
     const x=side*1.80,z=nose-depth*Math.sqrt(1-(1.80/width)**2)+.12;
     const turn=side*Math.PI-side*Math.atan2(1.80/width/width,Math.sqrt(1-(1.80/width)**2)/depth);
-    const pod=new T.Group();pod.position.set(x,.245,z);pod.rotation.y=turn;ship.add(pod);
-    part(new T.BoxGeometry(.62,.105,.32),shadeSkin,[0,.0,-.06],[1,1,1],[.12,0,0],pod);
-    part(new T.BoxGeometry(.54,.066,.03),dark,[0,-.004,.10],[1,1,1],[0,0,0],pod);
-    for(let i=0;i<8;i++)part(new T.BoxGeometry(.054,.036,.02),redGlow,[(i-3.5)*.064,-.004,.112],[1,1,1],[0,0,0],pod);
+    const pod=new T.Group();pod.position.set(x,.212,z);pod.rotation.y=turn;ship.add(pod);
+    part(new T.BoxGeometry(.60,.078,.34),shadeSkin,[0,.0,-.06],[1,1,1],[.12,0,0],pod);
+    part(new T.BoxGeometry(.53,.050,.03),dark,[0,-.004,.10],[1,1,1],[0,0,0],pod);
+    for(let i=0;i<8;i++)part(new T.BoxGeometry(.054,.026,.02),redGlow,[(i-3.5)*.064,-.004,.112],[1,1,1],[0,0,0],pod);
   }
   // Underside: the captain's yacht and the lower sensor platform.
-  ellipsoid(graphite,[0,-.198,nose],[.345,.032,.455]);
-  ellipsoid(hullSkin,[0,-.204,nose],[.325,.046,.435]);
-  ellipsoid(shadeSkin,[0,-.236,nose+.02],[.17,.022,.21]);
-  ellipsoid(ivoryGlow,[0,-.254,nose+.12],[.035,.007,.035]);
+  ellipsoid(graphite,[0,-.150,nose],[.345,.026,.455]);
+  ellipsoid(hullSkin,[0,-.153,nose],[.325,.036,.435]);
+  ellipsoid(shadeSkin,[0,-.178,nose+.02],[.17,.018,.21]);
+  ellipsoid(ivoryGlow,[0,-.193,nose+.12],[.035,.007,.035]);
 
   // ---- Engineering hull ----
   // The neck, hull and pylons are one blended surface. It is described as a
   // field, zero on the skin, and meshed once at startup.
-  const chine=-1.12;
+  const chine=-1.04;
   // Half width at the chine, height above it, depth below it.
-  const body=curve([[.0,.52,.17,.16],[-.32,.70,.215,.20],[-.55,.90,.30,.275],[-.9,1.04,.375,.335],[-1.4,1.09,.42,.35],
-    [-2.0,1.05,.385,.345],[-2.3,1.00,.34,.29],[-2.6,.93,.29,.12],[-2.9,.85,.235,.052],[-3.5,.70,.145,.045],[-4.2,.58,.075,.042],[-4.8,.52,.05,.04]]);
-  // The neck, from the flare under the saucer to the ridge down the back.
-  const spine=curve([[.20,1.15,-1.02,1.22],[.09,1.02,-1.09,1.14],[.0,.62,-1.22,.84],[-.10,.34,-1.36,.60],[-.22,.13,-1.49,.44],
-    [-.38,.01,-1.62,.335],[-.55,-.08,-1.76,.30],[-.70,-.13,-2.10,.33],[-.84,-.17,-2.70,.40],[-1.0,-.20,-3.5,.50],[-1.2,-.22,-3.9,.55]]);
+  const body=curve([[.0,.46,.16,.10],[-.32,.66,.20,.135],[-.56,.87,.265,.185],[-.9,1.02,.32,.235],[-1.4,1.09,.345,.275],
+    [-2.0,1.05,.305,.312],[-2.28,1.0,.27,.300],[-2.5,.95,.24,.190],[-2.75,.89,.205,.092],[-3.1,.80,.155,.044],[-3.6,.69,.100,.026],[-4.2,.58,.045,.010],[-4.8,.52,.020,.004]]);
+  // The neck: the shoulder behind the saucer runs down into the ridge along
+  // the back of the hull.
+  const spine=curve([[.30,1.05,-.98,1.18],[.20,.98,-1.12,1.12],[.10,.78,-1.30,.98],[.0,.45,-1.47,.74],[-.10,.24,-1.60,.55],[-.22,.08,-1.70,.42],
+    [-.38,-.02,-1.79,.33],[-.52,-.08,-1.92,.30],[-.63,-.11,-2.20,.32],[-.74,-.14,-2.70,.38],[-.86,-.17,-3.3,.47],[-1.0,-.20,-3.9,.55]]);
   const arm=[];
   {
-    const path=curve([[0,.30,-1.105,-3.62,.90,.046],[.25,.85,-1.11,-3.80,.73,.044],[.45,1.25,-1.11,-3.93,.60,.043],[.62,1.55,-1.085,-3.90,.60,.045],
-      [.75,1.74,-1.00,-3.82,.62,.048],[.87,1.875,-.84,-3.72,.65,.050],[1,1.915,-.47,-3.58,.68,.052]]);
+    const path=curve([[0,0,-1.03,-3.62,.90,.042],[.12,.42,-1.032,-3.68,.845,.040],[.25,.85,-1.035,-3.80,.73,.036],[.45,1.28,-1.035,-3.93,.60,.036],[.62,1.60,-1.01,-3.90,.60,.037],
+      [.75,1.80,-.93,-3.82,.62,.039],[.87,1.925,-.78,-3.72,.65,.042],[1,1.95,-.46,-3.58,.68,.046]]);
     for(let i=0;i<=24;i++)arm.push(path(i/24));
   }
   const blend=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25;};
@@ -5500,17 +5501,17 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     const above=(lift-rise*(1-Math.pow(u,1.7)))/Math.sqrt(1+Math.pow(1.7*rise/w,2));
     const below=(-lift-drop*(1-arc))/Math.sqrt(1+Math.pow(1.8*drop/w,2));
     let d=Math.max(-blend(-above,-below,.035),(x-w-.22)*.8);
-    d=-blend(-d,-(z+.30-.12*(y-chine)),.05);
+    d=-blend(-d,-(z+.30-.42*(y-chine)),.05);
     d=-blend(-d,4.53+z,.04);
     const [front,back,sw]=cached(spineAt,spine,y);
-    const half=(front-back)*.5,run=(z-(front+back)*.5)/half,m=2.15;
+    const half=(front-back)*.5,run=(z-(front+back)*.5)/half,m=run>0?2.2:2;
     let s=(Math.pow(Math.pow(x/sw,m)+Math.pow(Math.abs(run),m),1/m)-1)*Math.min(sw,.6);
-    s=-blend(-s,-(y-.16),.03);
-    s=-blend(-s,y+1.06,.05);
+    s=-blend(-s,-(y-.200-.34*(z+1.0)),.16);
+    s=-blend(-s,y-chine-.05,.05);
     d=blend(d,s,.20);
     // Nothing passes the plane of the deflector until well above its rim.
-    d=-blend(-d,-(z+.30-.12*(y-chine)-Math.max(0,y-chine-.20)*1.6),.03);
-    if(x>.25&&y<-.4&&z<-1.9){
+    d=-blend(-d,-(z+.30-.42*(y-chine)-Math.pow(Math.max(0,y-chine-.10),2)*1.8),.05);
+    if(y<-.4&&z<-1.9){
       let best=1e9,at=0;
       for(let i=0;i<24;i++){
         const a=arm[i],b=arm[i+1],dx=b[0]-a[0],dy=b[1]-a[1];
@@ -5532,7 +5533,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   }
   {
     // Surface nets over the starboard half, mirrored to port.
-    const h=.044,ox=-h/2,oy=-1.56,oz=-4.70,nx=29,ny=42,nz=136;
+    const h=.044,ox=-h/2,oy=-1.40,oz=-4.722,nx=29,ny=42,nz=136;
     const value=new Float32Array((nx+1)*(ny+1)*(nz+1)),at=(i,j,k)=>i+(nx+1)*(j+(ny+1)*k);
     // Most of the box is empty or solid. A coarse look at each block settles
     // those, and only blocks near the skin are sampled in full.
@@ -5627,16 +5628,16 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       c*=1.-.8*smoothstep(.62,.72,r)*(1.-smoothstep(.72,.735,r));
       gl_FragColor=vec4(c,1.);}`});
   {
-    const dish=new T.Group();dish.position.set(0,chine,-.262);dish.rotation.x=.12;ship.add(dish);
+    const dish=new T.Group();dish.position.set(0,chine,-.266);dish.rotation.x=.40;ship.add(dish);
     const bowl=[],ring=[],bi=[],ri=[],around=72;
     const rings=[[0,.02],[.15,.03],[.16,-.02],[.4,-.055],[.68,-.02],[.71,-.07],[.98,-.02],[1,0]];
     rings.forEach(([r,z],j)=>{for(let i=0;i<=around;i++){const a=i/around*tau;bowl.push(Math.cos(a)*r,Math.sin(a)*r,z);
       if(i&&j){const k=j*(around+1)+i;bi.push(k-around-2,k-1,k-around-1,k-around-1,k-1,k);}}});
     const lipRows=[[.985,-.03],[.99,.035],[1.015,.05],[1.04,.04],[1.06,.0],[1.08,-.08]];
-    lipRows.forEach(([r,z],j)=>{for(let i=0;i<=around;i++){const a=i/around*tau;ring.push(Math.cos(a)*r*.57,Math.sin(a)*r*.178,z*.6);
+    lipRows.forEach(([r,z],j)=>{for(let i=0;i<=around;i++){const a=i/around*tau;ring.push(Math.cos(a)*r*.57,Math.sin(a)*r*.166,z*.6);
       if(i&&j){const k=j*(around+1)+i;ri.push(k-around-2,k-1,k-around-1,k-around-1,k-1,k);}}});
     // The shader reads object coordinates, so the ellipse lives in the scale.
-    part(shell(bowl,bi),deflector,[0,0,.012],[.57,.178,.5],[0,0,0],dish);
+    part(shell(bowl,bi),deflector,[0,0,.012],[.57,.166,.5],[0,0,0],dish);
     part(shell(ring,ri),shadeSkin,[0,0,0],[1,1,1],[0,0,0],dish);
   }
   // Main impulse engine at the back of the neck, then two shuttlebays.
@@ -5652,12 +5653,12 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(across,rise,out.clone().negate()));
       g.position.set(...at).addScaledVector(out,-sink);ship.add(g);return g;
     }
-    const drive=mount(0,-.47,.02);
-    part(new T.BoxGeometry(.46,.125,.13),shadeSkin,[0,0,.015],[1,1,1],[0,0,0],drive);
-    part(new T.BoxGeometry(.41,.080,.03),dark,[0,0,-.045],[1,1,1],[0,0,0],drive);
-    for(let i=0;i<7;i++)part(new T.BoxGeometry(.048,.052,.02),redGlow,[(i-3)*.056,0,-.055],[1,1,1],[0,0,0],drive);
+    const drive=mount(0,-.40,.045);
+    part(new T.BoxGeometry(.40,.095,.13),shadeSkin,[0,0,.015],[1,1,1],[0,0,0],drive);
+    part(new T.BoxGeometry(.36,.062,.03),dark,[0,0,-.045],[1,1,1],[0,0,0],drive);
+    for(let i=0;i<7;i++)part(new T.BoxGeometry(.042,.040,.02),redGlow,[(i-3)*.049,0,-.055],[1,1,1],[0,0,0],drive);
     for(const side of [-1,1]){
-      const doors=mount(side*.36,-.07,.024);
+      const doors=mount(side*.30,.02,.030);
       part(new T.BoxGeometry(.25,.10,.075),graphite,[0,0,0],[1,1,1],[0,0,0],doors);
       for(let i=0;i<4;i++)part(new T.BoxGeometry(.21,.016,.012),ceramic,[0,-.030+i*.019,-.038],[1,1,1],[0,0,0],doors);
       part(new T.BoxGeometry(.21,.006,.012),ivoryGlow,[0,.042,-.038],[1,1,1],[0,0,0],doors);
@@ -5670,7 +5671,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   // gold band and the ramscoop.
   const casing=z=>{
     const tail=clamp((-4.62-z)/.39,0,1),k=Math.sqrt(Math.max(1e-6,1-tail*tail)),bow=smooth(-2.16,-2.02,z);
-    return [engineY,(.40-.055*bow)*(.45*k+.55*Math.pow(k,1.6)),(.235-.028*bow)*k,(.245-.030*bow)*k];
+    return [engineY,(.375-.045*bow)*(.45*k+.55*Math.pow(k,1.6)),(.200-.022*bow)*k,(.208-.026*bow)*k];
   };
   const boxy=2.35;
   function casingPoint(z,a,inset=0){
@@ -5736,7 +5737,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   // The nose: a grey cowl over the ramscoop, open in front and at the sides.
   const noseAt=(z,a,grow=0)=>{
     const t=clamp((z+1.62)/.42,0,1),k=Math.sqrt(1-.55*t*t),c=Math.cos(a),q=Math.sin(a),e=Math.pow(Math.pow(Math.abs(c),2.3)+Math.pow(Math.abs(q),2.3),-1/2.3);
-    return [c*e*(.298+grow)*k,engineY+q*e*(.182+grow)*k,z];
+    return [c*e*(.285+grow)*k,engineY+q*e*(.158+grow)*k,z];
   };
   const collar=skinStrip(0,tau,48,(z,a)=>noseAt(z,a,.012),steps(-1.60,-1.86,4));
   // The hood's edge curves back from the crown to the sides.
@@ -5747,7 +5748,7 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const gold=new T.MeshStandardMaterial({color:0xc08a2c,metalness:.55,roughness:.38});
   const bands=skinStrip(0,tau,48,(z,a)=>{
     const wave=.010*Math.cos((z+1.85)*tau/.043),c=Math.cos(a),q=Math.sin(a),e=Math.pow(Math.pow(Math.abs(c),2.3)+Math.pow(Math.abs(q),2.3),-1/2.3);
-    return [c*e*(.326+wave),engineY+q*e*(.200+wave),z];},steps(-1.85,-2.03,34));
+    return [c*e*(.312+wave),engineY+q*e*(.174+wave),z];},steps(-1.85,-2.03,34));
   for(const side of [-1,1]){
     for(const g of casingParts)part(g,hullSkin,[side*engineX,0,0]);
     for(const g of lipParts)part(g,lipSkin,[side*engineX,0,0]);
@@ -5757,13 +5758,13 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     part(keelCowl,shadeSkin,[side*engineX,0,0]);
     part(bands,gold,[side*engineX,0,0]);
     part(skinStrip(0,tau,48,(t,a)=>casingPoint(-2.02,a,.06*t),[0,1]),lipSkin,[side*engineX,0,0]);
-    part(collectorCap,collector,[side*engineX,engineY,-1.61],[.292,.176,.38]);
+    part(collectorCap,collector,[side*engineX,engineY,-1.61],[.279,.152,.38]);
     // The pylon meets the casing in a low fairing.
-    ellipsoid(hullSkin,[side*engineX,engineY-.215,-3.62],[.13,.055,.80]);
+    ellipsoid(hullSkin,[side*engineX,engineY-.185,-3.60],[.12,.045,.76]);
     // Vents and thruster quads near the stern.
     for(const n of [-1,1]){
-      ellipsoid(graphite,[side*engineX+n*.055,engineY+.232,-4.42],[.022,.008,.14]);
-      part(new T.BoxGeometry(.05,.012,.09),gold,[side*engineX+n*.235,engineY+.195,-4.72],[1,1,1],[.18,0,-n*.52]);
+      ellipsoid(graphite,[side*engineX+n*.055,engineY+.198,-4.42],[.022,.008,.14]);
+      part(new T.BoxGeometry(.05,.012,.09),gold,[side*engineX+n*.235,engineY+.163,-4.72],[1,1,1],[.18,0,-n*.52]);
     }
   }
 
@@ -5801,40 +5802,40 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
       // On the outside of each pylon, where it turns up to the nacelle.
       const z=along(u,-3.72,-3.14),i=22.5-2.2*v,k=Math.floor(i),t=i-k,a=arm[k],b=arm[k+1],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);
       return [side*(a[0]+dx*t+dy/l*.060),a[1]+dy*t-dx/l*.060,z];});
-    patch(named,14,3,(u,v)=>{const z=along(u,-.78,-.40),y=-.60-.05*v;return [side*(hullSide(y,z,1.2)+.006),y,z];});
+    patch(named,14,3,(u,v)=>{const z=along(u,-.60,-.24),y=-.43-.042*v;return [side*(hullSide(y,z,1.2)+.006),y,z];});
   }
 
   // ---- Windows ----
   const hullWindows=[],warmWindows=[],darkWindows=[],windowRandom=random(472);
   const facing=new T.Vector3();
   function addWindow(x,y,z,normal,sx=.036,sy=.017){
-    const v=windowRandom(),target=v<.36?warmWindows:v<.62?hullWindows:darkWindows;
-    target.push({position:[x,y,z],normal:normal.clone().normalize(),scale:[sx,sy,.012]});
+    const v=windowRandom(),target=v<.20?warmWindows:v<.38?hullWindows:darkWindows;
+    target.push({position:[x,y,z],normal:normal.clone().normalize(),scale:[sx,sy,.007]});
   }
-  for(const [r,y,tilt,n] of [[.9988,.218,.35,250],[.9988,.131,-.35,250]]){
+  for(const [r,y,tilt,n] of [[.9962,.2005,.8,420],[.9962,.1475,-.8,420]]){
     for(let s=0;s<n;s++){
-      if(windowRandom()<.24)continue;
+      if(windowRandom()<.34)continue;
       const a=(s+.5)/n*tau,x=Math.cos(a),z=Math.sin(a);
-      addWindow(x*width*r,y,nose+z*depth*r,facing.set(x/width,0,z/depth).normalize().setY(tilt),.034+windowRandom()*.02,.015);
+      addWindow(x*width*r,y,nose+z*depth*r,facing.set(x/width,0,z/depth).normalize().setY(tilt),.013+windowRandom()*.012,.0075);
     }
   }
   for(let s=0;s<22;s++){
     const a=(s+.5)/22*tau,c=Math.cos(a),q=Math.sin(a);
     if(windowRandom()<.3)continue;
-    addWindow(c*.285,.664,nose-.03+q*.345,facing.set(c/.28,.1,q/.34),.026,.011);
+    addWindow(c*.285,.693,nose-.03+q*.345,facing.set(c/.28,.1,q/.34),.018,.008);
   }
   // Rows of cabins follow the decks of the neck and engineering hull.
-  for(const y of [-.04,-.10,-.16,-.22,-.28,-.34,-.40,-.46,-.54,-.70,-.78,-.86,-.94,-1.01,-1.085,-1.165,-1.22,-1.28,-1.34,-1.40]){
+  for(const y of [.06,.015,-.03,-.075,-.12,-.165,-.21,-.255,-.30,-.345,-.39,-.50,-.56,-.62,-.68,-.74,-.80,-.86,-.92,-.97,-1.012,-1.075,-1.12,-1.165,-1.21,-1.255,-1.295]){
     let run=0;
-    for(let z=.6;z>-3.6;z-=.052){
-      if(run<=0)run=windowRandom()<.55?-(2+Math.floor(windowRandom()*6)):2+Math.floor(windowRandom()*6);
+    for(let z=.6;z>-3.6;z-=.034){
+      if(run<=0)run=windowRandom()<.62?-(3+Math.floor(windowRandom()*9)):2+Math.floor(windowRandom()*4);
       if(run<0){run++;continue;}
       run--;
       const x=hullSide(y,z,1.25);if(x<.05)continue;
       hullNormal(x,y,z,facing);facing.normalize();
-      if(Math.abs(facing.y)>.985||(z<-2.4&&y<-1.03))continue;
-      if(y<-.57&&y>-.68&&z>-.85&&z<-.35)continue;
-      addWindow(x,y,z,facing,.016,.034);addWindow(-x,y,z,facing.setX(-facing.x),.016,.034);
+      if(Math.abs(facing.y)>.985||(z<-2.4&&y<chine+.07))continue;
+      if(y<-.38&&y>-.52&&z>-.72&&z<-.1)continue;
+      addWindow(x,y,z,facing,.0105,.021);addWindow(-x,y,z,facing.setX(-facing.x),.0105,.021);
     }
   }
   for(const [windows,material] of [
@@ -5917,8 +5918,8 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
   const lampBulb=new T.SphereGeometry(1,10,6);
   for(const side of [-1,1]){
     const lamp=new T.Mesh(lampBulb,new T.MeshBasicMaterial({color:new T.Color(side<0?'#ff554e':'#7cf7ab').multiplyScalar(3.1)}));
-    lamp.position.set(side*width*.965,.292,nose+.05);
-    lamp.scale.set(.030,.018,.036);navigationLights.add(lamp);
+    lamp.position.set(side*width*.965,  .222,nose+.05);
+    lamp.scale.set(.018,.011,.022);navigationLights.add(lamp);
   }
   const horizonWhite=new T.Color(0xc3d8e9);
   // Keep the last few metres of engine light attached to the emitters
@@ -5940,12 +5941,12 @@ function makeScene(T, earthImage, gasImage, cloudImage) {
     };
     glow.position.set(x,y,z);glow.scale.setScalar(size);ship.add(glow);return glow;
   }
-  engineLight(0,-1.12,-.20,0x4a7dff,1.15).material.opacity=.42;
+  engineLight(0,-1.04,-.20,0x4a7dff,1.15).material.opacity=.42;
   const engines=[];
   for(const side of [-1,1]){
     const stern=engineLight(side*engineX,engineY,engineTail-.04,0x4a86ff,.2);
     const intake=engineLight(side*engineX,engineY,engineFront+.04,0xff4829,1.0);
-    engineLight(side*1.86,.24,-.80,0xff3e21,.5).material.opacity=.5;
+    engineLight(side*1.86,.21,-.80,0xff3e21,.5).material.opacity=.5;
     engines.push({stern,intake});
   }
   const orbitalFill=new T.DirectionalLight(0xb5d9ff,0);orbitalFill.position.set(4,-7,3);world.add(orbitalFill);
@@ -16004,11 +16005,11 @@ fill(676,328,25,92,'#0d2142',10);fill(682,333,13,82,blue,6);
     silhouette.push(new T.Vector3(width*Math.cos(a),.18,nose+depth*Math.sin(a)));
   }
   for(const sign of [-1,1]){
-    for(const z of [engineTail,-4.4,-1.5])for(const y of [-.62,-.14]){
+    for(const z of [engineTail,-4.4,-1.5])for(const y of [-.58,-.17]){
       silhouette.push(new T.Vector3(sign*(z===engineTail?2.14:2.32),y,z));
     }
   }
-  silhouette.push(new T.Vector3(0,-1.47,-1.3),new T.Vector3(0,.73,nose));
+  silhouette.push(new T.Vector3(0,-1.32,-1.8),new T.Vector3(0,.74,nose));
   const localShip=camera.quaternion.clone(),hullPoint=new T.Vector3();
   function frameExterior(stacked,range,half,span){
     localShip.copy(camera.quaternion).invert().multiply(ship.quaternion);
@@ -16101,7 +16102,7 @@ fill(676,328,25,92,'#0d2142',10);fill(682,333,13,82,blue,6);
       const stacked=camera.aspect<.94;
       const launchDistance=16;
       const half=heightAt(launchDistance),span=half*camera.aspect;
-      const launchScale=stacked?Math.min(span*.184,half*.083):Math.min(span*.100,half*.301);
+      const launchScale=stacked?Math.min(span*.174,half*.079):Math.min(span*.100,half*.301);
       const launchX=stacked?0:span*.394;
       const launchY=half*(stacked?.518:.118)+.078*launchScale*Math.sin(idle*.56);
       // Earth and the ship share the Homeworld textures and rotation.
@@ -16109,7 +16110,7 @@ fill(676,328,25,92,'#0d2142',10);fill(682,333,13,82,blue,6);
       orbitView.scale.setScalar((stacked?10.8:21.2)/2.37);
       orbitView.rotation.z=-.31;
       ship.position.set(launchX,launchY,0);
-      ship.rotation.set((stacked?.51:.40)+.023*Math.sin(idle*.4),-.937+.048*Math.sin(idle*.27),.092+.024*Math.sin(idle*.48));
+      ship.rotation.set((stacked?.42:.30)+.023*Math.sin(idle*.4),-1.13+.048*Math.sin(idle*.27),.092+.024*Math.sin(idle*.48));
       ship.scale.setScalar(launchScale);
       distance=lerp(distance,launchDistance*zoomTarget,ease);
       yaw=lerp(yaw,yawTarget,ease);
