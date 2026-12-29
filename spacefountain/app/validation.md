@@ -1,84 +1,20 @@
-# Validation Examples
+# Validation
 
-## Example A: Reachability Threshold
+`npm run test:run` checks the following.
 
-Inputs:
+| Check | Compared with | Tolerance |
+|---|---|---|
+| Air density and pressure at 0, 11, 20, 50, 100 km | US Standard Atmosphere 1976 | 0.5% or better |
+| Sphere drag at low, middle and free-molecular limits | Stokes, textbook and kinetic theory | 5%, range, range |
+| No tower and no losses | Ballistic flight | 1e-4 m/s |
+| Base thrust | All weight plus anchor tension | 1 in 100,000 |
+| Beam power | Sum of modelled losses | 1 in 100,000 |
+| Halving and doubling the grid | Itself | 1 in 10,000 |
+| Buckling height of the beam model | Greenhill, `(7.837 EI/w)^(1/3)` | 2% |
+| Bench head settling | Static balance | 5 mm |
 
-- `H = 60,000 m`
-- `g = 9.81 m/s^2`
+## By hand
 
-Formula:
+Bench rig: 20 mm steel balls weigh 32.9 g, so 30 a second is 0.986 kg/s. At 1.89 m they arrive at 9.11 m/s and leave at `9.11 exp(-0.05 pi) = 7.79`. Lift is `0.986 x (9.11 + 7.79) = 16.7 N`, the weight of the 1.7 kg head.
 
-- `v0_min = sqrt(2 g H)`
-
-Computation:
-
-- `2 g H = 2 * 9.81 * 60,000 = 1,177,200`
-- `v0_min = sqrt(1,177,200) = 1,085.91 m/s`
-
-Interpretation:
-
-- Any `v0 < 1,085.91 m/s` fails to reach `60 km` in no-drag mode.
-
-## Example B: Turnaround Force
-
-Inputs:
-
-- `mdot = 1,500 kg/s`
-- `v_top = 1,000 m/s`
-- ideal reversal
-
-Formula:
-
-- `F_turn = 2 mdot v_top`
-
-Computation:
-
-- `F_turn = 2 * 1,500 * 1,000 = 3,000,000 N = 3.00 MN`
-
-## Example C: Load Support Margin
-
-Inputs:
-
-- `loadMass = 250,000 kg`
-- `g = 9.81 m/s^2`
-- `F_turn = 3.00 MN`
-
-Formulas:
-
-- `W = M g`
-- `margin = (F_turn - W) / W`
-
-Computation:
-
-- `W = 250,000 * 9.81 = 2,452,500 N`
-- `margin = (3,000,000 - 2,452,500) / 2,452,500 = 0.2232 = 22.32%`
-
-## Example D: Power Ledger
-
-Inputs:
-
-- `mdot = 1,500 kg/s`
-- `v0 = 1,200 m/s`
-- `H = 45,000 m`
-- `etaRec = 0.6`
-- `P_drag = 30 MW`
-- `P_turnLoss = 20 MW`
-
-Formulas:
-
-- `P_in = 0.5 mdot v0^2`
-- `P_grav = mdot g H`
-- `P_rec = etaRec * P_grav`
-- `P_net = P_in - P_rec + P_drag + P_turnLoss`
-
-Computation:
-
-- `P_in = 0.5 * 1,500 * 1,200^2 = 1.08 GW`
-- `P_grav = 1,500 * 9.81 * 45,000 = 662.175 MW`
-- `P_rec = 0.6 * 662.175 = 397.305 MW`
-- `P_net = 1,080 - 397.305 + 30 + 20 = 732.695 MW`
-
-Interpretation:
-
-- Even with recovery, large launch power and losses dominate external power demand.
+None of this has been compared with hardware. The bench rig exists to do that.

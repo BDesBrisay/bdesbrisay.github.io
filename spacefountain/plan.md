@@ -1,5 +1,7 @@
 # Space Fountain Simulator Plan
 
+> This is the plan for version 0.1. Version 1.0 replaced the physics and rendering. See `app/docs/physics.md`.
+
 ## Purpose
 
 Build a static, browser-based Three.js/WebGL simulator that teaches how a space fountain works through:

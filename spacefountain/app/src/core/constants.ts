@@ -1,51 +1,26 @@
-import type { Inputs } from "./types";
+/** Physical constants (SI, CODATA / WGS-84 / US Standard Atmosphere 1976). */
+export const G0 = 9.80665;
+export const R_EARTH = 6_371_000;
+export const OMEGA_EARTH = 7.292115e-5;
+export const MU_0 = 4e-7 * Math.PI;
+export const K_B = 1.380649e-23;
+export const R_GAS = 8.314462618;
+export const M_AIR = 0.0289644;
+export const D_AIR = 3.65e-10;
+export const GAMMA_AIR = 1.4;
+export const SIGMA_SB = 5.670374419e-8;
+export const STEEL_DENSITY = 7850;
+export const STEEL_HEAT = 490;
+export const CURIE_IRON = 1043;
+export const TNT_TON = 4.184e9;
 
-export const G = 9.81;
-export const SAMPLE_COUNT = 160;
-export const SIM_FIXED_DT = 1 / 60;
-export const TARGET_PACKET_COUNT = 2800;
+/** Carbon-fibre truss: longeron modulus, density and a knocked-down working stress. */
+export const CFRP = { E: 150e9, rho: 1600, allowable: 500e6 } as const;
 
-export const INPUT_LIMITS = {
-  H: { min: 1_000, max: 120_000 },
-  v0: { min: 500, max: 10_000 },
-  mdot: { min: 10, max: 8_000 },
-  loadMass: { min: 10_000, max: 1_000_000 },
-  etaRec: { min: 0, max: 0.95 },
-  turnaroundLossFraction: { min: 0, max: 0.95 },
-  pelletRadius: { min: 0.002, max: 0.15 },
-  Cd: { min: 0.05, max: 2.5 },
-  rho: { min: 0.01, max: 1.3 },
-  packetDt: { min: 0.005, max: 0.08 },
-  couplerCount: { min: 4, max: 80 },
-  couplerStrength: { min: 0, max: 1 },
-} as const;
+/** Local gravity falls off with the inverse square of distance from Earth's centre. */
+export function gravity(z: number): number {
+  const k = R_EARTH / (R_EARTH + z);
+  return G0 * k * k;
+}
 
-export const DEFAULT_INPUTS: Inputs = {
-  H: 60_000,
-  v0: 1_300,
-  mdot: 1_800,
-  loadMass: 120_000,
-  etaRec: 0.55,
-  turnaroundMode: "idealReverse",
-  turnaroundLossFraction: 0.18,
-  dragEnabled: false,
-  pelletRadius: 0.025,
-  Cd: 0.65,
-  rho: 1.0,
-  packetDt: 0.02,
-  useRk4: false,
-  distributedCouplersEnabled: false,
-  couplerCount: 24,
-  couplerStrength: 0.45,
-};
-
-export const STATUS_THRESHOLDS = {
-  stable: 0.08,
-  nearLimit: -0.05,
-} as const;
-
-export const UI_COLORS = {
-  stable: "var(--ok)",
-  nearLimit: "var(--amber)",
-  unstable: "var(--danger)",
-} as const;
+export const clamp = (x: number, a: number, b: number): number => Math.min(b, Math.max(a, x));

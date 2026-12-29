@@ -1,27 +1,12 @@
-# Space Fountain Release Notes (v0.1.0)
+# Release notes
 
-## Included
+## 1.0.0
 
-- Full static Three.js simulator shell with cyberpunk command-deck UI.
-- Analytic and drag-integrated motion models.
-- Turnaround mode switching with loss accounting.
-- Energy ledger and formula surfacing panels.
-- Distributed coupler force-density visualization.
-- Presets, warnings, and teach mode.
-- Unit/invariant tests and build tooling.
+New physics core, true-scale 3D worlds, construction and failure simulation, and a buildable bench rig.
 
-## Known Limitations
+Fixed from 0.1.0:
 
-- Packet dynamics are representative and not a full many-body pellet collision model.
-- Drag model is 1D and does not model turbulence transitions.
-- Thermal subsystem is represented via aggregate loss terms.
-- No persisted user profiles; all state is runtime local.
-- No audio narration or guided tutorial steps yet.
-
-## Future Work
-
-- Add optional RK4 integrator toggle in UI with side-by-side diff panel.
-- Add export/import of scenario presets.
-- Add camera path presets for scripted demonstrations.
-- Add detailed thermal budgeting for turnaround hardware.
-- Add optional WebGPU path for larger packet counts.
+- Drag force was used as acceleration without dividing by pellet mass.
+- Drag and turnaround losses were added on top of launch power that already contained them.
+- Recovered power counted only the gravity share of the returning stream.
+- Coupler lift was moved off the head without slowing the pellets.
