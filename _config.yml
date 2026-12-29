@@ -9,3 +9,5 @@ exclude:
   - PRODUCT.md
   - ROADMAP.md
   - tests
+  - lifting/ios
+  - lifting/tests.mjs
