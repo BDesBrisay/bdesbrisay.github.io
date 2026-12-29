@@ -61,7 +61,7 @@ export function stack({ list = ['#d8c7a6', '#3b4a8c', '#c7a884', '#b8482c', '#e2
     const H = sizes[i], w = H * r.range(.6, .9), item = new THREE.Group();
     if (turned && i === list.length - 1) {
       // The last one faces the wall: linen, stretcher bars.
-      item.add(mesh(rbox(w, H, .012, .003), matter.wear('linen', { color: '#cdbd9c' }), { at: [0, H / 2, -.014] }));
+      item.add(mesh(rbox(w, H, .012, .003), matter.wear('linen', { color: '#cdbd9c' }), { at: [0, H / 2, -.018] }), mesh(new THREE.PlaneGeometry(w - .01, H - .01), matter.wear('linen', { color: '#d9caaa' }), { cast: false, at: [0, H / 2, -.0115] }));
       item.add(mesh(merge([rbox(.05, H, .024).translate(-w / 2 + .025, H / 2, 0), rbox(.05, H, .024).translate(w / 2 - .025, H / 2, 0), rbox(w - .1, .05, .024).translate(0, .025, 0), rbox(w - .1, .05, .024).translate(0, H - .025, 0), rbox(.045, H - .1, .02).translate(0, H / 2, 0), rbox(w - .1, .045, .018).translate(0, H / 2, 0)]), wood('#c39b66')));
     } else item.add(mesh(rbox(w, H, .035, .004), i % 3 === 0 ? wood(color) : paint(color, .8), { at: [0, H / 2, 0] }));
     item.position.set(r.range(-.14, .14), 0, foot + i * .056); item.rotation.set(-tilt, r.range(-.02, .02), 0);
@@ -175,9 +175,9 @@ export function litter({ w = 1.8, d = .8, n = 420, seed = 2 } = {}) {
 // A plank on a drum. The big weight sits close, the small one far: both sides pull the same.
 export function lever({ w = 2.1 } = {}) {
   const r = .16, near = w * .16, far = w * .42, big = .17, small = big * Math.cbrt(near / far), tip = .035, g = new THREE.Group(), beam = new THREE.Group();
-  g.add(mesh(new THREE.CylinderGeometry(r, r, .42, 56).rotateX(Math.PI / 2), paint('#1a1a1d', .4), { at: [0, r, 0] }));
+  g.add(mesh(new THREE.CylinderGeometry(r, r, .42, 72).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#c99a4c', metalness: .9, roughness: .34 }), { at: [0, r, 0] }));
   beam.position.y = r * 2 + .018; beam.rotation.z = tip;
-  beam.add(mesh(rbox(w, .036, .34, .008), wood('#e0b06a'), {}), mesh(rbox(big * 2, big * 2, big * 2, .012), paint('#1b2c74', .45), { at: [-near, .018 + big, 0] }), mesh(new THREE.SphereGeometry(small, 48, 32), paint('#c93a22', .3), { at: [far, .018 + small, 0] }));
+  beam.add(mesh(rbox(w, .036, .34, .008), wood('#c98f4c', .4), {}), mesh(rbox(big * 2, big * 2, big * 2, .012), paint('#16286e', .3), { at: [-near, .018 + big, 0] }), mesh(new THREE.SphereGeometry(small, 48, 32), paint('#d23a20', .14), { at: [far, .018 + small, 0] }));
   g.add(beam); return g;
 }
 export function camera({ h = 1.42 } = {}) {
@@ -195,3 +195,39 @@ export function books({ n = 9, seed = 1, color = '#17161a', red = -1 } = {}) {
   return g;
 }
 export { mesh, rbox, merge, bar, wood, paint, steel };
+
+// A fluorescent strip on the ceiling: a white tray, two tubes and their end caps.
+export function strip({ w = 5 } = {}) {
+  const g = new THREE.Group(), tray = paint('#eceeee', .5); g.add(mesh(rbox(w, .045, .20, .008), tray, { at: [0, -.022, 0] }));
+  for (const s of [-1, 1]) { const tube = mesh(new THREE.CylinderGeometry(.016, .016, w - .16, 16).rotateZ(Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color('#eef6ff').multiplyScalar(3.2) }), { at: [0, -.072, s * .05], cast: false, receive: false }); tube.userData.ghost = true; g.add(tube); for (const e of [-1, 1]) g.add(mesh(rbox(.05, .06, .05, .006), tray, { at: [e * (w / 2 - .06), -.066, s * .05] })); }
+  return g;
+}
+
+// A leather club chair, worn where people sit. Faces +z.
+export function club({ color = '#7a3f1f' } = {}) {
+  const hide = matter.wear('hide', { color, bump: 1.2, rough: .95 }), dark = wood('#2c1a10'), brass = paint('#c1923f', .3, .9), g = new THREE.Group(), soft = (w, h, d, r) => rbox(w, h, d, r, 7);
+  const arm = s => { const roll = new THREE.CapsuleGeometry(.085, .52, 12, 28).rotateX(Math.PI / 2).translate(s * .39, .56, .02); return [soft(.15, .42, .70, .05).translate(s * .39, .34, .02), roll]; };
+  const back = [soft(.70, .52, .17, .075).rotateX(-.16).translate(0, .66, -.27), new THREE.CapsuleGeometry(.082, .66, 12, 28).rotateZ(Math.PI / 2).translate(0, .925, -.325)];
+  g.add(mesh(merge([...arm(-1), ...arm(1), ...back, soft(.80, .20, .74, .045).translate(0, .24, 0)]), hide), mesh(soft(.60, .17, .60, .065).translate(0, .42, .06), hide));
+  const studs = []; for (const s of [-1, 1]) for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI; studs.push(new THREE.SphereGeometry(.0065, 8, 6).translate(s * .39 + Math.cos(a) * .066, .56 + Math.sin(a) * .066, .366)); } for (const s of [-1, 1]) for (const q of [-1, 1]) for (let i = 0; i < 9; i++) studs.push(new THREE.SphereGeometry(.0065, 8, 6).translate(s * .39 + q * .066, .20 + i * .042, .368));
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 4 - r; i++) studs.push(new THREE.SphereGeometry(.011, 12, 8).scale(1, 1, .5).translate((i - (3 - r) / 2) * .16, .62 + r * .13, -.180 - r * .021)); g.add(mesh(merge(studs), brass));
+  g.add(mesh(merge([[-.34, .30], [.34, .30], [-.34, -.28], [.34, -.28]].map(([x, z]) => new THREE.CylinderGeometry(.026, .016, .15, 16).translate(x, .075, z))), dark)); return g;
+}
+// A small round table with a reading lamp, an open book and a cup of something.
+export function reading({ h = .56 } = {}) {
+  const g = new THREE.Group(), top = wood('#5a3420'), brass = paint('#c1923f', .3, .9); g.add(mesh(new THREE.CylinderGeometry(.25, .245, .024, 64).translate(0, h, 0), top), mesh(merge([new THREE.CylinderGeometry(.016, .022, h, 20).translate(0, h / 2, 0), new THREE.CylinderGeometry(.13, .15, .020, 48).translate(0, .010, 0)]), brass));
+  g.add(mesh(merge([new THREE.CylinderGeometry(.062, .075, .022, 40).translate(-.08, h + .023, -.06), new THREE.CylinderGeometry(.0075, .0075, .34, 14).translate(-.08, h + .20, -.06)]), brass)); const shade = new THREE.CylinderGeometry(.085, .155, .17, 56, 1, true).translate(-.08, h + .44, -.06); g.add(mesh(shade, new THREE.MeshStandardMaterial({ color: '#ffe0a8', emissive: '#ffb255', emissiveIntensity: 1.7, side: THREE.DoubleSide }), { cast: false }));
+  const book = new THREE.Group(), page = s => { const p = new THREE.PlaneGeometry(.115, .165, 12, 1).rotateX(-Math.PI / 2), a = p.attributes.position; for (let i = 0; i < a.count; i++) { const t = (a.getX(i) / .115 + .5); a.setY(i, .010 + .016 * Math.sin(t * Math.PI * .85 + .25)); a.setX(i, s * t * .115); } p.computeVertexNormals(); return p; }, paper_ = new THREE.MeshStandardMaterial({ color: '#efe6d0', roughness: .9, side: THREE.DoubleSide }); book.add(mesh(merge([page(-1), page(1)]), paper_), mesh(rbox(.245, .006, .175, .002).translate(0, .003, 0), paint('#8c1c17', .6))); book.position.set(.075, h + .012, .085); book.rotation.y = .35; g.add(book); return g;
+}
+// A knotted rug: a red field, a blue border, and more diamonds than anyone has counted.
+export function rug({ w = 3.4, d = 2.1 } = {}) {
+  const W = 2048, H = Math.round(W * d / w), [c, x] = canvas(W, H), r = rng(12), k = W / w; const fill = (m, color) => { x.fillStyle = color; x.fillRect(m * k, m * k, W - 2 * m * k, H - 2 * m * k); }; [[0, '#1c2538'], [.045, '#c9a566'], [.060, '#7c1f1a'], [.10, '#1c2a47'], [.30, '#c9a566'], [.318, '#7c1f1a']].forEach(a => fill(...a));
+  const gem = (X, Y, s, a, b, e) => { for (const [q, col] of [[1, a], [.66, b], [.33, e]]) { x.fillStyle = col; x.beginPath(); for (let i = 0; i < 4; i++) { const t = i * Math.PI / 2; x.lineTo(X + Math.cos(t) * s * q, Y + Math.sin(t) * s * q); } x.fill(); } };
+  const step = .145 * k; for (let i = 0, n = Math.round((W - .4 * k) / step); i <= n; i++) for (const y of [.20 * k, H - .20 * k]) gem(.20 * k + i * (W - .4 * k) / n, y, step * .46, '#b5532e', '#e0c48c', '#7c1f1a'); for (let i = 1, n = Math.round((H - .4 * k) / step); i < n; i++) for (const X of [.20 * k, W - .20 * k]) gem(X, .20 * k + i * (H - .4 * k) / n, step * .46, '#b5532e', '#e0c48c', '#7c1f1a');
+  x.save(); x.beginPath(); x.rect(.33 * k, .33 * k, W - .66 * k, H - .66 * k); x.clip(); for (let j = -1; j < 20; j++) for (let i = -1; i < 30; i++) { const X = i * .15 * k + (j % 2) * .075 * k, Y = j * .13 * k; gem(X, Y, .030 * k, '#a8432f', '#d8b777', '#1c2a47'); }
+  for (const [s, a, b, e] of [[.62, '#1c2a47', '#c9a566', '#8f2a20'], [.36, '#d8b777', '#1c2a47', '#b5532e']]) { x.save(); x.translate(W / 2, H / 2); x.scale(1.5, 1); gem(0, 0, s * k, a, b, e); x.restore(); } for (let i = 0; i < 8; i++) { const t = i / 8 * 6.283; gem(W / 2 + Math.cos(t) * .30 * k, H / 2 + Math.sin(t) * .20 * k, .055 * k, '#e0c48c', '#7c1f1a', '#1c2a47'); } x.restore();
+  // Wool never dyes evenly.
+  for (let y = 0; y < H; y += 3) { x.fillStyle = r() < .5 ? `rgba(255,240,210,${r() * .07})` : `rgba(10,5,0,${r() * .14})`; x.fillRect(0, y, W, 2); } for (let i = 0; i < 9000; i++) { x.fillStyle = r() < .5 ? 'rgba(255,240,210,.07)' : 'rgba(0,0,0,.10)'; x.fillRect(r() * W, r() * H, 3, 7); }
+  const g = new THREE.Group(), wool = matter.wear('weave', { color: '#fff', bump: 1.2, rough: 1.1 }); wool.map = texture(c, { srgb: false, anisotropy: 16 }); wool.map.channel = 1; wool.userData.tone = new THREE.Color('#5a1f1a'); const top = new THREE.PlaneGeometry(w, d, 36, 24); top.setAttribute('uv1', top.attributes.uv.clone()); const uv = top.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w, uv.getY(i) * d); top.rotateX(-Math.PI / 2).translate(0, .010, 0); g.add(mesh(top, wool, { cast: false }), mesh(rbox(w, .009, d, .003).translate(0, .0045, 0), matter.wear('weave', { color: '#1c2538' })));
+  const ends = [], wisp = r; for (const s of [-1, 1]) for (let z = -d / 2 + .01; z < d / 2; z += .013) ends.push(rbox(.055, .004, .005, .001, 2).rotateY(wisp.gauss() * .16).translate(s * (w / 2 + .026), .004, z)); g.add(mesh(merge(ends), matter.wear('weave', { color: '#d9c8a2' }))); return g;
+}

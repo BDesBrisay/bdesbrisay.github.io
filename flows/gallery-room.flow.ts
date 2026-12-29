@@ -4,7 +4,7 @@ export default defineFlow({
   title: "Page through the résumé, a room at a time",
   slow: true,
   timeout: 180000,
-  description: "`/gallery.html` is a slideshow of rooms, each staged around one project's artwork with the words on the wall. A visitor can read the label, look closely or go to another room.",
+  description: "`/gallery.html` is a slideshow of rooms, each staged around one project's artwork with the words on the wall. A visitor can read the plaque, look closely or go to another room.",
   run: async ({ page, check }) => {
     await page.setViewportSize({ width: 960, height: 640 });
     const errors: string[] = [];
@@ -43,7 +43,7 @@ export default defineFlow({
       await expect(wall.getByRole("heading")).toHaveText("Bryce DesBrisay");
       await expect(wall).toContainText(`about ${year - 2011} years ago`);
       await expect(wall).toContainText(`the last ${year - 2016} building software`);
-      await expect(wall.getByRole("link")).toHaveText(["Boring Resume", "GitHub", "LinkedIn", "Contact me"]);
+      await expect(wall.locator(".words > .links").getByRole("link")).toHaveText(["Boring Resume", "GitHub", "LinkedIn", "Contact me"]);
       await expect(page.locator("#ticks button")).toHaveCount(14);
       await expect(wall).toHaveCSS("opacity", "1");
     });
@@ -56,15 +56,17 @@ export default defineFlow({
       await work("portrait");
       await expect(wall).toHaveCSS("opacity", "1");
     });
-    const width = async () => (await wall.locator(".about").boundingBox())!.width, far = await width();
-    await expect(wall.getByText("I specialize in building startups")).toBeHidden();
-    await wall.getByRole("button", { name: "Read more" }).click();
-    await check("the wall says one sentence until a visitor asks for more, then the words come closer", async () => {
+    await check("the whole bio is on the wall from the start, and stays there", async () => {
+      await expect(wall.locator(".words > .about")).toContainText("I specialize in building startups from the ground up");
+      await expect(wall.locator(".words > .about")).toBeInViewport({ ratio: .99 });
+    });
+    const plate = wall.locator(".plate"), width = async () => (await plate.boundingBox())!.width, far = await width();
+    await wall.getByRole("button", { name: "Read the plaque for Bryce DesBrisay" }).click();
+    await check("the plaque comes up close enough to read, all of it on screen", async () => {
       await standing("profile", "label");
-      await expect(wall.getByText("I specialize in building startups")).toBeVisible();
-      await expect(async () => expect(await width()).toBeGreaterThan(far * 1.02)).toPass({ timeout: 10000 });
-      // It stops where the whole text still fits, however large the name is.
-      for (const part of [wall.getByRole("heading"), wall.getByRole("link", { name: "Contact me" })]) await expect(part).toBeInViewport({ ratio: .99 });
+      await expect(async () => expect(await width()).toBeGreaterThan(far * 3)).toPass({ timeout: 10000 });
+      await expect(plate.getByText("Self-Portrait in ASCII")).toBeInViewport({ ratio: .99 });
+      await expect(plate.getByRole("link", { name: "Contact me" })).toBeInViewport({ ratio: .99 });
     });
     await page.keyboard.press("Escape");
     await standing("profile");
@@ -73,13 +75,13 @@ export default defineFlow({
       const rail = page.getByRole("navigation", { name: "Gallery" }), floor = (await page.locator("#view").boundingBox())!, strip = (await rail.boundingBox())!;
       expect(strip.y).toBeGreaterThanOrEqual(floor.y + floor.height - 1);
       expect(strip.y + strip.height).toBeCloseTo(640, 0);
-      for (const name of [/^Previous room/, "Read the label", "Look closely", "All the work", /^Next room/]) await expect(rail.getByRole("button", { name }).first()).toBeInViewport({ ratio: 1 });
+      for (const name of [/^Previous room/, "Read the plaque", "Look closely", "All the work", /^Next room/]) await expect(rail.getByRole("button", { name }).first()).toBeInViewport({ ratio: 1 });
     });
     await check("the next room holds the newest project", async () => {
       await standing("fulcrum");
       await expect(page).toHaveURL(/#fulcrum$/);
       await expect(wall).toHaveCount(1);
-      await expect(wall.locator(".role")).toHaveText("Senior Software Engineer");
+      await expect(wall.locator(".words > .job .role")).toHaveText("Senior Software Engineer");
     });
     await page.mouse.move(480, 200);
     await page.mouse.wheel(0, 120);

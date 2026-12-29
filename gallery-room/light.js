@@ -72,7 +72,7 @@ const TRACE = `precision highp float; precision highp int; precision highp sampl
 // Flat pictures all carry the same grid of points, so the light on them can be smoothed (media.js uses it too).
 export const FLAT = [36, 24], GRID = FLAT.map(n => n + 1);
 // Smooths what is left of the noise: a small blur, then the same blur with its samples spread wider.
-const SETTLE = `precision highp float; precision highp int; precision highp sampler2D; uniform sampler2D tOld, tNrm; uniform vec4 uChart[5]; uniform float uTall; uniform int uSpan;
+const SETTLE = `precision highp float; precision highp int; precision highp sampler2D; uniform sampler2D tOld, tNrm, tPos; uniform vec4 uChart[5]; uniform float uTall; uniform int uSpan;
   float near(int i){ float a = abs(float(i)); return 3. - a * (a > 1.5 ? 1.25 : 1.); }
   void main(){ ivec2 px = ivec2(gl_FragCoord.xy); vec4 me = texelFetch(tOld, px, 0); if (gl_FragCoord.y > uTall) {
       ivec2 top = ivec2(0, int(uTall)); float mark = texelFetch(tNrm, px - top, 0).w;
@@ -81,7 +81,10 @@ const SETTLE = `precision highp float; precision highp int; precision highp samp
         for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) { int c = clamp(col + x * uSpan, 0, ${GRID[0] - 1}), q = clamp(row + y * uSpan, 0, ${GRID[1] - 1}), i = first + q * ${GRID[0]} + c; vec4 v = texelFetch(tOld, ivec2(i % ${WIDE}, i / ${WIDE}) + top, 0); s += vec4(v.rgb / max(v.a, 1.), 1.) * near(x) * near(y); }
         gl_FragColor = vec4(s.rgb / s.a, 1.); return;
       }
-      gl_FragColor = vec4(me.rgb / max(me.a, 1.), 1.); return; }
+      // Anything else: average it with the corners stored beside it, if they are close by and face the same way.
+      vec4 at = texelFetch(tPos, px - top, 0), sum = vec4(me.rgb / max(me.a, 1.), 1.); vec3 n = texelFetch(tNrm, px - top, 0).xyz; int self = (px.y - top.y) * ${WIDE} + px.x;
+      if (at.w > 0.) for (int i = -8; i <= 8; i++) { int j = self + i; if (i == 0 || j < 0) continue; ivec2 q = ivec2(j % ${WIDE}, j / ${WIDE}); vec4 p = texelFetch(tPos, q, 0); if (p.w == 0.) continue; float w = smoothstep(.11, .01, distance(p.xyz, at.xyz)) * smoothstep(.72, .97, dot(n, texelFetch(tNrm, q, 0).xyz)); if (w > 0.) { vec4 v = texelFetch(tOld, q + top, 0); sum += vec4(v.rgb / max(v.a, 1.), 1.) * w; } }
+      gl_FragColor = vec4(sum.rgb / sum.a, 1.); return; }
     ivec4 box = ivec4(0); for (int i = 0; i < 5; i++) { vec4 c = uChart[i]; if (gl_FragCoord.x > c.x && gl_FragCoord.y > c.y && gl_FragCoord.x < c.x + c.z && gl_FragCoord.y < c.y + c.w) box = ivec4(c.xy, c.xy + c.zw - 1.); }
     vec4 s = vec4(0.); for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) { ivec2 q = clamp(px + ivec2(x, y) * uSpan, box.xy, box.zw); vec4 v = texelFetch(tOld, q, 0); float w = near(x) * near(y); s += vec4(v.rgb / max(v.a, 1.), 1.) * w; }
     gl_FragColor = vec4(s.rgb / s.a, 1.); }`;
@@ -90,6 +93,9 @@ const SETTLE = `precision highp float; precision highp int; precision highp samp
 export const LIGHT_MAP = `uniform sampler2D tLight; uniform vec3 uBox; uniform float uLevel; uniform vec3 uLamps[3];
   vec2 inChart(float x, float y, float w, float h, vec2 q){ return (vec2(x, y) + clamp(q * vec2(w, h), vec2(1.), vec2(w, h) - 1.)) / vec2(${WIDE}., ${TALL + EXTRA}.); }
   vec3 roomLight(vec3 p, vec3 n, out vec3 lamp, out vec3 face){
+    #ifdef LINING   // boards, cards and tiles that clad the room: whichever wall they are nearest to is the one that lights them
+      if (uBox.y - p.y < min(p.z, uBox.x * .5 - abs(p.x))) { p.y = uBox.y; n = vec3(0., -1., 0.); } else { n = vec3(0.); if (p.z > uBox.x * .5 - abs(p.x)) p.x = sign(p.x) * uBox.x * .5; else p.x = clamp(p.x, -uBox.x * .5 + .17, uBox.x * .5 - .17); }
+    #endif
     float side = uBox.x * .5 - abs(p.x), deep = p.z / ${DEEP}, u = p.x / uBox.x + .5; lamp = uLamps[1]; face = vec3(0., 1., 0.);
     if (p.y < .03 && n.y > .5) return texture2D(tLight, inChart(${[...CHARTS.floor].map(v => v + '.').join(', ')}, vec2(u, deep))).rgb;
     face = vec3(0., -1., 0.); if (uBox.y - p.y < .02 && n.y < -.5) return texture2D(tLight, inChart(${[...CHARTS.top].map(v => v + '.').join(', ')}, vec2(u, deep))).rgb;
@@ -152,7 +158,7 @@ export class Lab {
     const order = ['back', 'floor', 'left', 'right', 'top'].map(k => new THREE.Vector4(...CHARTS[k]));
     const u = o => Object.fromEntries(Object.entries(o).map(([k, value]) => [k, { value }]));
     this.trace = new THREE.ShaderMaterial({ ...full, fragmentShader: TRACE, uniforms: u({ tTri: null, tNode: null, tPos: null, tNrm: null, tOld: null, tGobo0: null, tGobo1: null, uRoom: new THREE.Vector3(), cBack: new THREE.Color(), cSide: new THREE.Color(), cFloor: new THREE.Color(), cTop: new THREE.Color(), uSky: new THREE.Color(), uChart: order, uFrame: 0, uTris: 0, uRects: 1, uBounce: this.bounces, uTall: TALL, uRect: v3(30), uRectColor: v3(10), uSpotPos: v3(2), uSpotDir: v3(2), uSpotColor: v3(2), uSpotCone: v3(2), uSpotMat: [new THREE.Matrix4(), new THREE.Matrix4()] }) });
-    this.settle = new THREE.ShaderMaterial({ ...full, fragmentShader: SETTLE, uniforms: u({ tOld: null, tNrm: null, uChart: order, uTall: TALL, uSpan: 1 }) });
+    this.settle = new THREE.ShaderMaterial({ ...full, fragmentShader: SETTLE, uniforms: u({ tOld: null, tNrm: null, tPos: null, uChart: order, uTall: TALL, uSpan: 1 }) });
     if (this.ok) { this.worker = new Worker(new URL('./bvh.js', import.meta.url)); this.worker.onmessage = ({ data }) => { this.jobs.get(data.id)?.(data); this.jobs.delete(data.id); }; }
   }
   sort(tris) { const id = ++this.count; return new Promise(resolve => { this.jobs.set(id, resolve); this.worker.postMessage({ id, tris }, [tris.buffer]); }); }
@@ -233,7 +239,7 @@ export class Lab {
   show(job) {
     job.shown = job.passes; const s = this.settle, spans = job.passes < 6 ? [1, 2, 4, 8] : job.passes < 24 ? [1, 2, 4] : job.passes < 90 ? [1, 2] : [1], r = this.renderer;
     this.spare ||= [0, 1].map(() => new THREE.WebGLRenderTarget(WIDE, TALL + EXTRA, { depthBuffer: false, type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }));
-    let from = job.sums[0].texture; this.quad.material = s; s.uniforms.tNrm.value = job.textures.tNrm;
+    let from = job.sums[0].texture; this.quad.material = s; s.uniforms.tNrm.value = job.textures.tNrm; s.uniforms.tPos.value = job.textures.tPos;
     spans.forEach((span, i) => { const to = i === spans.length - 1 ? job.light : this.spare[i % 2]; s.uniforms.tOld.value = from; s.uniforms.uSpan.value = span; r.setRenderTarget(to); r.render(this.scene, this.camera); from = to.texture; });
     this.quad.material = this.trace;
   }

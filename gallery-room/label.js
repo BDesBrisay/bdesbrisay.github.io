@@ -5,6 +5,8 @@ import * as THREE from 'three';
 import { canvas, texture, mesh } from './kit.js';
 
 const LOGOS = { fulcrum: './images/fulcrum.png', greenline: './images/greenline.svg', harvix: './images/harvix.png' };
+// How a name is written on the wall, where that differs from PROJECTS.js.
+const NAMES = { greenline: 'Greenline Trading', inspectmind: 'InspectMind.ai' };
 
 const plain = (html = '') => {
   const t = document.createElement('template');
@@ -22,13 +24,10 @@ export function readResume() {
       .replace('{learning}', year - PROFILE_V3.learningStartYear)
       .replace('{experience}', year - PROFILE_V3.experienceStartYear)
   };
-  const projects = (typeof PROJECTS === 'undefined' ? [] : PROJECTS).map(p => ({
-    ...p,
-    title: plain(p.title),
-    dates: years(p.dates),
-    description: plain(p.description).replace(/ \(Placeholder description[^)]*\)\s*$/, ''),
-    image: p.image || LOGOS[p.id]
-  }));
+  const projects = (typeof PROJECTS === 'undefined' ? [] : PROJECTS).map(p => {
+    const written = plain(p.title), title = NAMES[p.id] || written, text = plain(p.description).replace(/ \(Placeholder description[^)]*\)\s*$/, '');
+    return { ...p, title, dates: years(p.dates), description: text.startsWith(written) ? title + text.slice(written.length) : text, image: p.image || LOGOS[p.id] };
+  });
   return [profile, ...projects].filter(Boolean);
 }
 
@@ -48,67 +47,52 @@ const linkRow = links => {
   }
   return row;
 };
+const linksOf = item => (item.links || []).filter(l => l.link);
+const about = item => { const p = el('p', 'about'); if (item.html) p.innerHTML = item.html; else p.textContent = item.description; return p; };
 
-// The first sentence stands on the wall. The rest waits until someone asks for it.
-const opening = text => { const m = text.match(/^[\s\S]*?[.!?](?=\s+[A-Z])/); return m ? [m[0], text.slice(m[0].length).trim()] : [text, '']; };
-
-export function words(item, exhibit, heading = 'h2', more) {
-  const box = el('div', 'words'), head = el('header'), rest = el('div', 'rest');
-  const title = el(heading, 'title'); title.id = `title-${item.id}`; title.setAttribute('aria-label', item.title);
-  const lines = exhibit.lines && exhibit.lines.replace('|', '') === item.title.replace(' ', '') ? exhibit.lines.split('|') : [item.title];
-  lines.forEach((line, i) => { if (i && item.title.includes(' ')) title.append(' '); title.append(el('span', '', line)); });
-  const who = el('div', 'who'), post = el('div');
-  if (item.image && item.id !== 'profile') {
-    const img = el('img', `mark ${item.id}`);
-    img.src = item.image; img.alt = ''; who.append(img);
-  }
-  post.append(el('p', 'role', item.position), el('p', 'dates', item.dates)); who.append(post); head.append(title, who);
-  const about = el('p', 'about'), [first, others] = opening(item.html || item.description), put = (e, text) => { if (item.html) e.innerHTML = text; else e.textContent = text; return e; };
-  about.append(put(el('span', 'lead'), first)); if (others) about.append(' ', put(el('span', 'more'), others));
-  rest.append(about);
-  const facts = el('dl', 'more'), fact = (name, ...value) => { const dd = el('dd'); dd.append(...value); facts.append(el('dt', '', name), dd); };
-  if (item.tags?.length) fact('Built with', item.tags.map(t => t.title).join(', '));
-  if (exhibit.title) { const c = el('cite', '', exhibit.title); fact('Artwork', c, el('br'), `${exhibit.medium}. ${exhibit.note}`); }
-  rest.append(facts);
-  const links = (item.links || []).filter(l => l.link), row = linkRow(links);
-  if (more) { const b = el('button', 'unfold', 'Read more'); b.type = 'button'; b.onclick = more; row.prepend(b); }
-  if (row.childNodes.length) rest.append(row);
-  box.append(head, rest);
+// The same block in every room: logo, name, one line about it, the job. Only the first room says more.
+export function words(item, exhibit, heading = 'h2') {
+  const box = el('div', item.id === 'profile' ? 'words me' : 'words'), title = el(heading, 'title', item.title), me = item.id === 'profile', job = el('p', 'job');
+  title.id = `title-${item.id}`;
+  if (item.image && !me) { const tile = el('span', `mark ${item.id}`), img = el('img'); img.src = item.image; img.alt = ''; tile.append(img); box.append(tile); }
+  job.append(el('span', 'role', item.position), ' ', el('span', 'dates', item.dates));
+  box.append(title);
+  if (exhibit.tagline) box.append(el('p', 'tagline', exhibit.tagline));
+  box.append(job);
+  if (me) box.append(about(item));
+  const links = linksOf(item); if (links.length) box.append(linkRow(links));
   return box;
 }
 
-// Sets a name the way a sign painter would: every line is drawn out until it fills the same measure.
-// Archivo runs from 62 to 125 percent wide; past that, a short line simply grows.
-export function fitTitle(title, measure, { size, most = 1.5 }) {
-  const lines = [...title.children]; if (!lines.length) return;
-  title.style.fontSize = `${size}px`;
-  const set = (e, wide, px) => { e.style.fontStretch = `${wide}%`; e.style.fontSize = `${px}px`; return e.offsetWidth; };
-  for (const e of lines) { e.style.display = 'inline-block'; e.style.whiteSpace = 'nowrap'; }
-  for (const e of lines) {
-    let lo = 62, hi = 125, px = size;
-    const least = set(e, lo, px), full = set(e, hi, px);
-    if (least > measure) { px *= measure / least; hi = lo; } else if (full < measure) { px *= Math.min(most, measure / full); lo = hi; }
-    for (let i = 0; i < 9 && hi > lo; i++) { const mid = (lo + hi) / 2; if (set(e, mid, px) > measure) hi = mid; else lo = mid; if (hi - lo < .15) break; }
-    set(e, lo, px);
-  }
-  for (const e of lines) { e.style.display = ''; }
+// The plaque: the artwork, then the project and the job behind it. Nobody can read it from across the room.
+export function plaque(item, exhibit, { name = false, links = true } = {}) {
+  const card = el('div', 'plaque'), work = el('div', 'work'), me = item.id === 'profile';
+  if (name) card.append(el('h1', 'called', item.title));
+  if (exhibit.title) { work.append(el('cite', '', exhibit.title), el('p', 'medium', exhibit.medium), el('p', 'note', exhibit.note)); card.append(work); }
+  const job = el('div', 'job'), head = el('p', 'where', me ? item.title : `${item.title}, ${item.position}`); job.append(head, el('p', 'when', me ? item.position : item.dates), about(item)); card.append(job);
+  if (item.tags?.length) card.append(el('p', 'tools', item.tags.map(t => t.title).join(', ')));
+  const list = linksOf(item); if (links && list.length) card.append(linkRow(list));
+  return card;
 }
 
 // Where things go, in shares of the wall. words: [left, top, width]; a negative top counts up from the floor.
 // hang: [left, top, width, height], or nothing when the art takes the whole wall.
-export function makeWall(item, exhibit, more) {
-  const wall = el('article', 'wall'), slot = el('div', 'slot'), box = words(item, exhibit, 'h2', more), pc = v => `${v * 100}%`;
+export function makeWall(item, exhibit, read) {
+  const wall = el('article', 'wall'), slot = el('div', 'slot'), box = words(item, exhibit), pc = v => `${v * 100}%`;
   wall.setAttribute('aria-labelledby', `title-${item.id}`);
   if (!exhibit.hang) wall.classList.add('mural');
   if (exhibit.neon) wall.classList.add('neon');
   const [x, y, w] = exhibit.words, set = (e, o) => { for (const k in o) e.style.setProperty(`--${k}`, o[k]); };
   set(box, { x: pc(x), y: y < 0 ? 'auto' : pc(y), b: y < 0 ? pc(-y) : 'auto', m: w });
   if (exhibit.hang) { const [a, b, c, d] = exhibit.hang; set(slot, { x: pc(a), y: pc(b), w: pc(c), h: pc(d) }); }
-  if (exhibit.ink) wall.style.setProperty('--ink', exhibit.ink);
+  // The plaque is laid out at reading size and scaled down onto its board.
+  const plate = el('div', 'plate'), card = plaque(item, exhibit), open = el('button', 'open-plaque'); card.inert = true; open.type = 'button'; open.setAttribute('aria-label', `Read the plaque for ${item.title}`); open.onclick = read; plate.append(card, open); box.append(plate);
   wall.append(slot, box);
   if (exhibit.egg) { const b = el('button', 'egg'), [a, c] = exhibit.egg.at; b.type = 'button'; b.setAttribute('aria-label', exhibit.egg.name); set(b, { x: pc(a), y: pc(c) }); wall.append(b); }
-  return { wall, slot };
+  return { wall, slot, plate };
 }
+export const CARD = 560;      // how wide the plaque is laid out, in CSS pixels
+export function fitPlaque(plate) { const card = plate.firstElementChild, k = plate.offsetWidth / CARD; card.style.transform = `scale(${k})`; plate.style.height = `${card.offsetHeight * k}px`; }
 
 // The last room: every piece hung together, each one a button back to its own room.
 export function makeSalon(items, exhibits, go, thumb) {
@@ -119,7 +103,7 @@ export function makeSalon(items, exhibits, go, thumb) {
     const li = el('li'), b = el('button'), pic = el('span', 'pic'), img = new Image();
     b.type = 'button'; b.dataset.id = item.id; img.src = thumb(item); img.alt = '';
     pic.append(img);
-    b.append(pic, el('strong', '', item.title), el('span', 'when', i ? [...new Set(item.dates.match(/\d{4}|Present/g))].join(' – ') : item.position));
+    b.append(pic, el('strong', '', item.title), el('span', 'when', i ? [...new Set(item.dates.match(/\d{4}|Present/g))].join(' – ') : 'The artist'));
     b.onclick = () => go(i);
     li.append(b); hang.append(li);
   });
@@ -139,7 +123,7 @@ export function paintWords(wall, W, H, neon) {
   while (walker.nextNode()) {
     const node = walker.currentNode, s = getComputedStyle(node.parentElement), lit = neon && node.parentElement.closest('.title'), x = lit ? glow : ctx;
     // Small print turns to smudges in a dark floor, so only neon rooms reflect all of it.
-    if (!node.parentElement.offsetParent || !neon && node.parentElement.closest('.rest, .hang')) continue;
+    if (!node.parentElement.offsetParent || node.parentElement.closest('.plate, .hang, .links, .about')) continue;
     const wide = parseFloat(s.fontStretch) || 100, name = wide < 69 ? 'extra-condensed' : wide < 81 ? 'condensed' : wide < 94 ? 'semi-condensed' : wide < 106 ? 'normal' : wide < 119 ? 'semi-expanded' : 'expanded';
     x.font = `${s.fontStyle} ${s.fontWeight} ${name} ${s.fontSize} ${s.fontFamily}`;
     if ('letterSpacing' in x) x.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;

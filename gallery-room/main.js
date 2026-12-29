@@ -6,8 +6,8 @@ import { Lab } from './light.js';
 import { Post } from './post.js';
 import * as PROPS from './props.js';
 import { WORKS, PICKS, LETTERS } from './works.js';
-import { readResume, words, makeWall, makeSalon, paintWords, fitTitle, el } from './label.js';
-import { clamp, mix, smooth, dispose, mesh, frameGeometry, texture } from './kit.js';
+import { readResume, words, plaque, makeWall, makeSalon, paintWords, fitPlaque, CARD, el } from './label.js';
+import { clamp, mix, smooth, dispose, mesh, rbox, frameGeometry, texture } from './kit.js';
 
 const $ = id => document.getElementById(id);
 const root = document.documentElement, stage = $('stage'), view = $('view'), walls = $('walls'), sheet = $('sheet');
@@ -45,12 +45,12 @@ renderer.toneMappingExposure = 1.25;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 const lite = Math.min(screen.width, screen.height) < 700;
-let density = Math.min(devicePixelRatio || 1, lite ? 2 : 2.5);
-const least = Math.min(density, 1.25);
-
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#000');
 const camera = new THREE.PerspectiveCamera(45, 1, .04, 40);
 const chip = renderer.getContext().getExtension('WEBGL_debug_renderer_info'), soft = /swiftshader|llvmpipe|software/i.test(chip ? renderer.getContext().getParameter(chip.UNMASKED_RENDERER_WEBGL) : '');
+// Without a graphics card every pixel is drawn by hand, so there are fewer of them.
+let density = soft ? .5 : Math.min(devicePixelRatio || 1, lite ? 2 : 2.5);
+const least = Math.min(density, 1.25);
 const mirror = new Mirror(), post = new Post(renderer, { samples: soft ? 0 : 4 }), rigs = [new Rig(scene), new Rig(scene)], matter = new Matter(renderer, lite || soft), lab = new Lab(renderer, { lite, soft });
 PROPS.supply(matter);
 
@@ -89,45 +89,47 @@ function tidy(keep) {
 async function setUp(index) {
   const item = slides[index], exhibit = curation(item), piece = await art(index), size = measure(exhibit), { W, H, k } = size;
   const made = item.id === 'all' ? makeSalon(items, EXHIBITS, i => visit(i), picture) : makeWall(item, exhibit, () => setMode('label'));
-  const { wall, slot } = made;
-  const sign = el('button', 'sign', items[0].title); sign.type = 'button'; sign.onclick = () => visit(0); if (index && index < items.length && exhibit.hang && !exhibit.neon) { sign.style.left = `${exhibit.words[0] * 100}%`; wall.prepend(sign); }
+  const { wall, slot, plate } = made;
   for (const [name, v] of Object.entries({ w: size.w, h: size.h, base: k * (tall ? exhibit.lift ?? .5 : .5) })) wall.style.setProperty(`--${name}`, v);
+  if (!tall && !compact) wall.style.setProperty('--u', `${Math.min(W0 * .0074, H0 * .0122)}px`);
   if (exhibit.egg) wall.querySelector('.egg').onclick = () => flick(item.id, exhibit.egg.to);
   wall.style.opacity = 0; wall.style.visibility = 'hidden';
   walls.append(wall);
   await Promise.all([...wall.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
 
-  const copy = wall.querySelector('.words'), title = wall.querySelector('.title'), salon = item.id === 'all', unit = Math.min(size.w, size.h * 1.95) / 100;
-  if (!salon) {
-    const measure = copy.offsetWidth;
-    fitTitle(title, measure, exhibit.neon ? { size: unit * 4, most: 6 } : tall ? { size: size.w * .165 } : { size: unit * (exhibit.type || 9) });
-    // Long descriptions are set a little smaller rather than running off the wall.
-    if (!compact) { wall.classList.add('open'); for (let fit = 1; fit > .78 && copy.offsetHeight > size.h * .86; fit -= .03) wall.style.setProperty('--fit', fit.toFixed(2)); wall.classList.remove('open'); }
+  const copy = wall.querySelector('.words'), title = wall.querySelector('.title'), hung = plate && plate.offsetWidth > 0;
+  if (hung) {
+    fitPlaque(plate);
+    // The names are one size in every room. If a plaque hangs too low the whole block moves up, and after that only the plaque gets smaller.
+    const low = () => H - (copy.offsetTop + plate.offsetTop + plate.offsetHeight) / k, clear = exhibit.clear ?? .72, short = clear - low();
+    if (!tall && !compact && short > 0) { copy.style.top = `${Math.max(size.h * .055, copy.offsetTop - short * k)}px`; for (let i = 0, w = plate.offsetWidth; i < 14 && low() < clear; i++) { plate.style.width = `${w *= .975}px`; fitPlaque(plate); } }
+    wall.dataset.low = low().toFixed(2);
   }
 
   const room = new Room(exhibit.room, size, mirror, matter), group = room.group, glows = [];
-  const place = e => { const x = (e.offsetLeft + e.offsetWidth / 2 - size.w / 2) / k, y = H - (e.offsetTop + e.offsetHeight / 2) / k; return { x, y, w: e.offsetWidth / k, h: e.offsetHeight / k }; };
+  const place = (e, inside) => { const x = ((inside?.offsetLeft || 0) + e.offsetLeft + e.offsetWidth / 2 - size.w / 2) / k, y = H - ((inside?.offsetTop || 0) + e.offsetTop + e.offsetHeight / 2) / k; return { x, y, w: e.offsetWidth / k, h: e.offsetHeight / k }; };
   const at = place(slot), mural = piece.mural;
   if (piece.salon) piece.hang(wall, place);
   // A mural is built to the wall it is on, and leaves room for the words.
-  if (mural) await piece.arrange({ W, H, narrow: tall, words: place(copy), title: place(title) });
+  if (mural) await piece.arrange({ W, H, narrow: tall, words: place(copy), title: place(title, copy) });
   const s = piece.salon || mural ? 1 : Math.min(at.w / piece.w, at.h / piece.h) * (tall ? Math.max(.8, exhibit.size || 1) : exhibit.size || 1);
   if (!piece.salon && !tall && exhibit.shift) { at.x += exhibit.shift[0] * at.w; at.y += exhibit.shift[1] * at.h; }
   at.s = s; if (!piece.salon && !mural) { at.w = piece.w * s; at.h = piece.h * s; } at.front = (piece.front || .05) * s;
   Object.assign(slot.dataset, { w: Math.round(at.w * k), h: Math.round(at.h * k) });
   const own = piece.salon || mural; piece.group.position.set(own ? 0 : at.x, own ? 0 : at.y, 0); piece.group.scale.setScalar(s);
   if (!mural) piece.arrange?.({ up: (H - at.y) / s, down: at.y / s, narrow: tall });
-  group.add(piece.group);
+  group.add(piece.group); room.line(piece.group);
   const print = paintWords(wall, W, H, exhibit.neon); group.add(print.group);
+  if (hung) { const p = place(plate, copy); group.add(mesh(rbox(p.w, p.h, .016, .004), matter.wear('satin', { color: '#f3efe6', rough: 1.6, emissive: '#f3efe6', emissiveIntensity: exhibit.card ?? .13 }), { at: [p.x, p.y, .022] })); }
   exhibit.dress((thing, { x = 0, z = 1, y = 0, turn = 0 }) => { thing.position.set(x * W / 2, y, z); thing.rotation.y = turn; group.add(thing); }, PROPS, { W, H, narrow: tall, at, art: exhibit.art, glow: g => glows.push(g) });
   const hit = new THREE.Mesh(new THREE.PlaneGeometry(at.w, at.h), new THREE.MeshBasicMaterial()); hit.visible = false; hit.position.set(at.x, at.y, at.front); group.add(hit);
   for (const g of piece.glows || []) { const here = q => own ? q : [at.x + q[0] * s, at.y + q[1] * s, q[2] * s]; glows.push({ ...g, at: here(g.at), size: g.size.map(v => v * s), ...(g.aim && { aim: here(g.aim) }) }); }
-  const set = { index, item, exhibit, art: piece, room, size, at, wall, slot, print, hit, x: 0, plan: room.plan(at, glows) };
+  const set = { index, item, exhibit, art: piece, room, size, at, wall, slot, plate: hung && plate, print, hit, x: 0, plan: room.plan(at, glows) };
   set.job = await lab.start(group, set.plan); room.shared.tLight.value = set.job.light.texture;
   show(set, 0); return set;
 }
 // What polished things reflect: the lit room, its lamps, and a dim hall where the visitor stands.
-const eyes = new THREE.WebGLCubeRenderTarget(lite ? 128 : 256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), sight = new THREE.CubeCamera(.05, 30, eyes), pmrem = new THREE.PMREMGenerator(renderer);
+const eyes = new THREE.WebGLCubeRenderTarget(soft ? 32 : lite ? 128 : 256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), sight = new THREE.CubeCamera(.05, 30, eyes), pmrem = new THREE.PMREMGenerator(renderer);
 sight.layers.enable(2); scene.add(sight);
 function reflect(set, light) {
   const hall = new THREE.Group(), { W, H, D, rects } = set.plan, panel = (w, h, c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.layers.set(2); hall.add(m); return m; };
@@ -135,9 +137,9 @@ function reflect(set, light) {
   const dim = set.plan.sky.clone().multiplyScalar(1.4); panel(W + 8, H + 6, dim).position.set(0, H / 2, D + 2.6);
   for (const [x, w, k] of [[-W * .42, .9, 1.5], [W * .30, 1.7, .5]]) panel(w, H * .7, set.plan.spots[0].color.clone().multiplyScalar(k)).position.set(x, H * .55, D + 2.4);
   hall.position.x = set.x; scene.add(hall);
-  const was = light.level, shine = mirror.shine.value, before = scene.environment, hidden = coming === set ? current : null; if (hidden) hidden.room.group.visible = false;
+  const was = light.level, shine = mirror.shine.value, before = scene.environment, hidden = coming === set ? current : null; if (hidden) hidden.room.group.visible = false; if (soft) set.room.group.visible = false;   // in software, only the lamps are reflected
   light.dim(1); mirror.shine.value = 0; scene.environment = null; sight.position.set(set.x + set.at.x * .5, 1.7, 2.3); sight.update(renderer, scene);
-  light.dim(was); mirror.shine.value = shine; if (hidden) hidden.room.group.visible = true; hall.removeFromParent(); dispose(hall);
+  light.dim(was); mirror.shine.value = shine; if (hidden) hidden.room.group.visible = true; set.room.group.visible = true; hall.removeFromParent(); dispose(hall);
   const next = pmrem.fromCubemap(eyes.texture); set.env?.dispose(); set.env = next; scene.environment = before && hidden ? before : next.texture; dirty = true;
 }
 function strike(set) {
@@ -186,8 +188,8 @@ let pose = { ...cam }, from = { ...cam }, travel = 1, travelTime = 1, onTravel =
 function poseFor(m, set = current) {
   const { size, x, at } = set;
   if (m === 'label') {
-    // Walk up until the words fill a comfortable measure.
-    const box = wordsBox(set), k = size.k, zoom = Math.max(1.02, Math.min(W0 * .86 / box.w, H0 * .74 / box.h, 1.75)), z = BACK / zoom;
+    // Walk up until the plaque fills the view.
+    const box = plateBox(set), k = size.k, zoom = Math.max(1.02, Math.min(W0 * .92 / box.w, H0 * .90 / box.h, CARD * 1.7 / box.w)), z = BACK / zoom;
     const px = x + (box.x + box.w / 2 - size.w / 2) / k, py = size.H - (box.y + box.h / 2) / k;
     return { x: px, y: py, z, tx: px, ty: py, t: size.tanV };
   }
@@ -195,11 +197,8 @@ function poseFor(m, set = current) {
   if (m === 'close') { const y = at.y + (set.art.focus || 0) * at.h, cx = x + at.x + (set.art.aside || 0) * at.w; return { x: cx, y, z: at.front + set.exhibit.look * at.s / (2 * size.tanV), tx: cx, ty: y, t: size.tanV }; }
   return { x, y: EYE, z: BACK, tx: x, ty: size.mid, t: size.tanV };
 }
-function wordsBox({ wall }) {
-  let l = 1e9, t = 1e9, r = 0, b = 0;
-  for (const e of wall.querySelectorAll('header, .who, .rest')) { if (!e.offsetWidth) continue; let x = 0, y = 0, q = e; while (q && q !== wall) { x += q.offsetLeft; y += q.offsetTop; q = q.offsetParent; } l = Math.min(l, x); t = Math.min(t, y); r = Math.max(r, x + e.offsetWidth); b = Math.max(b, y + e.offsetHeight); }
-  return { x: l, y: t, w: r - l, h: b - t };
-}
+function plateBox({ wall, plate }) { let x = 0, y = 0; const e = plate || wall.querySelector('.words'); for (let q = e; q && q !== wall; q = q.offsetParent) { x += q.offsetLeft; y += q.offsetTop; } return { x, y, w: e.offsetWidth, h: e.offsetHeight }; }
+function reading(set, on, near = false) { set.wall.classList.toggle('open', on); set.wall.classList.toggle('near', near); if (set.plate) set.plate.firstElementChild.inert = !on; }
 function goTo(next, seconds) { from = { ...cam }; pose = next; travel = 0; travelTime = still.matches ? .001 : seconds; dirty = true; }
 const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 const rest = () => new Promise(resolve => arrive.push(resolve));
@@ -210,12 +209,12 @@ function setMode(next) {
   if (moving || !current || next === mode || current.item.id === 'all') return;
   const was = mode; mode = next;
   current.art.mode?.(next);
-  root.classList.toggle('reading', next === 'label'); current.wall.classList.toggle('open', next === 'label');
+  root.classList.toggle('reading', next === 'label'); reading(current, next === 'label', next === 'close');
   $('aside').classList.remove('on');
   if (still.matches) blink();
   const over = next === 'label' && compact;
   sheet.hidden = !over;
-  if (over) { sheet.replaceChildren(words(current.item, current.exhibit, 'h1')); fitTitle(sheet.querySelector('.title'), sheet.querySelector('.words').offsetWidth, { size: Math.min(76, W0 * .165) }); sheet.querySelector('[id]')?.removeAttribute('id'); sheet.scrollTop = 0; sheet.focus({ preventScroll: true }); }
+  if (over) { sheet.replaceChildren(plaque(current.item, current.exhibit, { name: true })); sheet.scrollTop = 0; sheet.focus({ preventScroll: true }); }
   if (!(compact && (over || was === 'label' && next === 'room'))) goTo(poseFor(next), 1.35);
   sync();
   if (!over) (next === 'room' ? was === 'label' ? $('read') : $('look') : $('back')).focus({ preventScroll: true });
@@ -227,7 +226,7 @@ async function visit(index, direction) {
   if (index === current?.index) { setMode('room'); return; }
   moving = true;
   if (mode !== 'room') {
-    current.art.mode?.('room'); mode = 'room'; root.classList.remove('reading'); current.wall.classList.remove('open'); sheet.hidden = true;
+    current.art.mode?.('room'); mode = 'room'; root.classList.remove('reading'); reading(current, false); sheet.hidden = true;
     goTo(poseFor('room'), .7); await rest();
   }
   const forward = wrap(index - current.index), dir = direction || (forward <= count / 2 ? 1 : -1), old = current;
@@ -262,10 +261,12 @@ async function unpack(group) {
   const textures = new Set();
   group.traverse(o => { for (const m of [].concat(o.material || [])) for (const v of [...Object.values(m), ...Object.values(m.uniforms || {}).map(u => u.value)]) if (v?.isTexture && !v.isRenderTargetTexture) textures.add(v); });
   for (const t of textures) { if (moving) return; renderer.initTexture(t); await new Promise(resolve => setTimeout(resolve, 30)); }
-  if (!moving) await renderer.compileAsync(group, camera, scene);
+  // Not compileAsync: it goes on asking after materials that are gone if the set is struck in the meantime, and throws.
+  if (!moving) renderer.compile(group, camera, scene);
 }
 let preparing = 0;
 function prepare() {
+  if (soft) return;   // drawing without a graphics card is slow enough without building rooms nobody has asked for
   const turn = ++preparing, idle = window.requestIdleCallback || (f => setTimeout(f, 300)), queue = [current.index + 1, current.index - 1].map(wrap);
   const step = () => { if (turn === preparing && !moving && queue.length) { ahead(queue.shift()).then(set => unpack(set.room.group)).then(() => idle(step)).catch(() => {}); } };
   setTimeout(() => idle(step), 700);
@@ -345,7 +346,7 @@ addEventListener('pointerup', e => {
 root.addEventListener('pointerleave', () => { if (mode === 'room') { pointer.x = pointer.y = 0; dirty = true; } });
 stage.addEventListener('click', e => {
   if (drag && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8 || e.target.closest('a, button')) return;
-  if (e.target !== view) { if (mode === 'room' && e.target.closest('.words, .rest') && !getSelection().toString()) setMode('label'); return; }
+  if (e.target !== view) { if (mode === 'room' && e.target.closest('.plate, .about') && !getSelection().toString()) setMode('label'); return; }
   const hit = onArt(e);
   if (mode === 'close' && hit) { if (current.art.click?.(hit)) dirty = true; } else if (mode !== 'room') setMode('room'); else if (hit) setMode('close');
 });
@@ -377,7 +378,7 @@ async function flick(id, to) {
 }
 async function rebuild(all = true, level = 1) {
   if (all) { stale = false; clear(true); } const { index, x } = current, old = current, set = await setUp(index);
-  strike(old); stand(set, x); show(set, level); current = set; rigs[rig].aim(set); rigs[rig].dim(level); set.art.lit?.(level); if (lab.ok) lab.step(set.job, lite ? 1 : 4); reflect(set, rigs[rig]); set.art.mode?.(mode); set.wall.classList.toggle('open', mode === 'label');
+  strike(old); stand(set, x); show(set, level); current = set; rigs[rig].aim(set); rigs[rig].dim(level); set.art.lit?.(level); if (lab.ok) lab.step(set.job, lite ? 1 : 4); reflect(set, rigs[rig]); set.art.mode?.(mode); reading(set, mode === 'label', mode === 'close');
   if (mode === 'label' && !sheet.hidden !== compact) { mode = 'room'; sheet.hidden = true; root.classList.remove('reading'); }
   pose = poseFor(mode === 'label' && compact ? 'room' : mode); travel = 1; dirty = true; sync(); prepare();
 }
@@ -464,10 +465,9 @@ function showFlat() {
   for (const item of items) {
     const section = el('section'), img = new Image(), ex = curation(item);
     img.src = picture(item); img.alt = `${ex.title}, the artwork for ${item.title}`; img.className = 'work';
-    section.append(img, words(item, ex)); page.append(section);
+    const text = el('div'); text.append(words(item, { ...ex }), plaque(item, ex, { links: false })); section.append(img, text); page.append(section);
   }
   document.body.append(page);
-  document.fonts.ready.then(() => { for (const t of page.querySelectorAll('.title')) fitTitle(t, t.parentElement.offsetWidth, { size: 64 }); });
 }
 
 // ---------- opening ----------
@@ -479,7 +479,7 @@ async function open() {
   if (tray) panel = tray.openTray({ items, swap, showing: option });
   const start = readHash();
   resize(); goal = start.index; sync(start.index);
-  await Promise.all(['400 16px "Schibsted Grotesk"', '700 34px "Schibsted Grotesk"', 'italic 500 16px "Schibsted Grotesk"', '300 60px Commissioner', '820 60px Archivo', '400 16px Archivo', '600 16px Archivo', '400 24px Newsreader', 'italic 400 18px Newsreader'].map(f => document.fonts.load(f).catch(() => {})));
+  await Promise.all(['400 16px "Hanken Grotesk"', '500 60px "Hanken Grotesk"', '600 16px "Hanken Grotesk"', 'italic 500 16px "Hanken Grotesk"'].map(f => document.fonts.load(f).catch(() => {})));
   const set = await setUp(start.index);
   stand(set, 0); current = set; rigs[0].aim(set); if (lab.ok) lab.step(set.job, lite ? 1 : 6); reflect(set, rigs[0]);
   Object.assign(cam, poseFor('room')); pose = { ...cam };

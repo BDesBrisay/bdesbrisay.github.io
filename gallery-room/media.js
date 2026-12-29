@@ -41,6 +41,12 @@ export async function photograph({ item, small }, name) {
   const t = texture(img, { anisotropy: 16 }); t.needsUpdate = true; return { map: t, ratio: img.naturalWidth / img.naturalHeight };
 }
 
+// Ink that never glares: it takes the light in the room, but not the shine of the lamps.
+export function matte(material, sheen = 0) {
+  material.onBeforeCompile = shader => { shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n reflectedLight.directSpecular *= ${sheen.toFixed(2)}; reflectedLight.indirectSpecular *= ${sheen.toFixed(2)};`); };
+  material.customProgramCacheKey = () => 'matte' + sheen; return material;
+}
+
 // Glass: nothing but its reflections.
 export function glass(w, h, z, rough = .03) {
   const m = mesh(plane(w, h, 1, 1), new THREE.MeshStandardMaterial({ color: '#000', roughness: rough, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), { cast: false, receive: false, at: [0, 0, z] });
@@ -66,7 +72,7 @@ export function hang(tools, material, w, h, { frame = 'box', wood = 'black', mat
     // The board lies just behind the picture; the raised lip around it is the cut edge.
     group.add(mesh(plane(W, H), card, { cast: false, at: [0, 0, z - .0008] }), mesh(frameGeometry(w, h, [[0, z + .0005], [.0035, z + .004], [.007, z]]), card, { cast: false }));
   }
-  group.add(mesh(frameGeometry(W, H, PROFILES[frame]), skin(tools, wood)));
+  const rim = skin(tools, wood); rim.shadowSide = THREE.DoubleSide; group.add(mesh(frameGeometry(W, H, PROFILES[frame]), rim));
   if (frame === 'tray') group.add(mesh(new THREE.BoxGeometry(w - .002, h - .002, z - .006).translate(0, 0, z / 2 - .001), new THREE.MeshStandardMaterial({ color: '#d8d0c2', roughness: .9 })));
   if (pane) group.add(glass(W, H, .045));
   return { group, w: W + border * 2, h: H + border * 2, front: .06 };

@@ -81,6 +81,7 @@ function surface(material, shared, extra = {}) {
         vWorldN = normalize(mat3(modelMatrix) * normal);`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
+        ${extra.lining ? '#define LINING' : ''}
         varying vec3 vRoom; varying vec3 vWorldN; uniform float uX, uGlossy;
         ${LIGHT_MAP}
         ${extra.head || ''}
@@ -96,6 +97,7 @@ function surface(material, shared, extra = {}) {
         reflectedLight.indirectDiffuse = diffuseColor.rgb * stored * uLevel;
         reflectedLight.indirectSpecular *= uGlossy * uLevel;`)
       .replace('#include <opaque_fragment>', `${extra.tail || ''}\n#include <opaque_fragment>`);
+    material.userData.also?.(shader);
   };
   material.customProgramCacheKey = () => 'room' + (extra.key || '');
   return material;
@@ -167,6 +169,8 @@ export class Room {
       add(spread(merge(parts)), paint(spec.battens, 'satin'), false);
     }
   }
+  // Whatever an artwork fixes flat to the walls and ceiling shares their light, which is smoother than its own would be.
+  line(root) { root.traverse(o => { if (!o.userData.lining) return; o.userData.surface = true; if (!o.material.userData.room) surface(o.material, this.shared, { lining: true, glossy: o.userData.lining === true ? .5 : o.userData.lining, key: 'lining' + (o.material.userData.also ? o.material.uuid : '') + (o.material.vertexColors ? 'v' : '') }); }); }
   at(x) { this.x = x; this.group.position.x = x; this.shared.uX.value = x; }
 
   // Every light in the room, in the room's own coordinates: two spots with stencils, and soft lamps out of sight.

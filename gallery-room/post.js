@@ -31,7 +31,7 @@ export class Post {
           gl_FragColor = vec4(c, 1.);
           #include <tonemapping_fragment>
           // The curve is a gentle film stock; print it a little harder.
-          vec3 g = max(gl_FragColor.rgb, 0.); float y = dot(g, vec3(.2126, .7152, .0722)); g = max(mix(vec3(y), g, 1.26), 0.); gl_FragColor.rgb = pow(g, vec3(1.22)) * 1.10;
+          vec3 g = max(gl_FragColor.rgb, 0.); float y = dot(g, vec3(.2126, .7152, .0722)); g = max(mix(vec3(y), g, 1.26), 0.); gl_FragColor.rgb = pow(g, vec3(1.13)) * 1.06;
           #include <colorspace_fragment>
           gl_FragColor.rgb += (h(gl_FragCoord.xy * .731) + h(gl_FragCoord.yx * 1.193) - 1.) * .006;
         }`, { t: null, glow: null, size: new THREE.Vector2(4, 4), half_: new THREE.Vector2(4, 4), edge: .4 });

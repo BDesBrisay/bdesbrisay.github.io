@@ -1,6 +1,7 @@
-// Renewal Season: the whole wall is papered with policy pages. Toward the right they lift, fold and fly off as birds.
+// Renewal Season: policy pages in a strict grid. Column by column they lift, fold in half, and leave as birds,
+// up over the words and out across the ceiling toward whoever is looking.
 import * as THREE from 'three';
-import { mesh, rng, makeNoise, mix, smooth, clamp, breathe, dispose } from '../kit.js';
+import { mesh, rng, mix, smooth, clamp, breathe, dispose } from '../kit.js';
 import { PAGES, page } from '../policy.js';
 
 // Triangles with their own corners, so every crease stays sharp. uv walks over the printed page.
@@ -26,42 +27,43 @@ function sheet(curl, turn) {
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), t = Math.max(0, .5 - y + x * turn - .25); p.setZ(i, t * t * curl); p.setY(i, y + t * t * t * curl * .5); }
   g.computeVertexNormals(); return g;
 }
-export async function build({ still, small }) {
-  const group = new THREE.Group(), papers = [], steel = new THREE.MeshStandardMaterial({ color: '#40352a', roughness: .5, metalness: .5 });
+export async function build({ small }) {
+  const group = new THREE.Group(), papers = [];
   for (let i = 0; i < PAGES.length; i++) { const t = page(PAGES[i], 60 + i); t.anisotropy = 16; t.userData.keep = true; papers.push(t); await breathe(); }
-  let flock = [];
   return {
-    group, mural: true, front: .12, casts: false, animated: false, look: 1.35, aside: -.18,
+    group, mural: true, front: .12, animated: false, look: 1.35, aside: -.2, focus: .06,
     async arrange({ W, H, words, narrow }) {
-      dispose(group); group.clear(); flock = [];
-      const r = rng(77), n = makeNoise(5), skins = ['#ffffff', '#f3ead6', '#e6d9bd', '#fbf6ea'].flatMap(c => papers.map(map => new THREE.MeshStandardMaterial({ map, color: c, side: THREE.DoubleSide, roughness: .88 })));
-      const amber = new THREE.MeshStandardMaterial({ color: '#f0a01e', side: THREE.DoubleSide, roughness: .85 }), shapes = [.10, .34, .62, .95].map(bird), sheets = [0, .12, .35, .8, 1.5].map(c => [sheet(c, .3), sheet(c, -.4)]);
-      const add = (g, m, x, y, z, size, turn) => { const o = mesh(g, m, { at: [x, y, z] }); o.scale.setScalar(size); o.rotation.set(...turn); group.add(o); return o; };
-      // Where the paper gives out: a ragged line leaning up and to the right. Upright, it runs up the wall instead.
-      const size = narrow ? .5 : .50, sx = size * .60, sy = size * .80, edge = narrow ? (x, y) => (y / H - .50) * 2.4 + n(x * .7, y * .6) * .3 : (x, y) => (x / W + .5 - .50 - (y / H - .5) * .10) * 3.1 + n(x * .55 + 4, y * .8) * .42;
-      const inWords = (x, y, m) => Math.abs(x - words.x) < words.w / 2 + m && Math.abs(y - words.y) < words.h / 2 + m;
-      let at = 0; const loose = [];
-      for (let y = H - sy * .42; y > size * .34; y -= sy) for (let x = -W / 2 + sx * .5, c = 0; x < W / 2 - .12; x += sx, c++) {
-        const t = edge(x, y), px = x + r.gauss() * .012, py = Math.min(H - size * .52, y + r.gauss() * .012), z = .006 + r() * .012; at++;
-        if (t > .62 || inWords(px, py, narrow ? .3 : size * .42)) { loose.push([px, py, t]); continue; }
-        if (t > .1 && r() < (t - .1) * 1.35) { loose.push([px, py, t]); continue; }
-        const lift = clamp(Math.floor(smooth(-1.1, .55, t) * 5 * r.range(.6, 1.15)), 0, 4), skin = skins[(at * 7 + c * 3 + r.int(0, 3)) % skins.length];
-        if (t > .28 && r() < .55) add(folded(r.range(.25, 1.15)), skin, px, py, z + .05, size * .96, [r.range(-.25, .25), r.range(-.3, .3), r.gauss() * .2]);
-        else add(sheets[lift][r.int(0, 1)], r() < .018 ? amber : skin, px, py, z, size, [0, 0, r.gauss() * (.010 + .10 * smooth(-.4, .6, t))]);
+      dispose(group); group.clear();
+      const r = rng(77), skins = ['#ffffff', '#fbf6ea', '#f4ecdb'].flatMap(c => papers.map(map => new THREE.MeshStandardMaterial({ map, color: c, side: THREE.DoubleSide, roughness: .9 })));
+      const amber = new THREE.MeshStandardMaterial({ color: '#f0a01e', side: THREE.DoubleSide, roughness: .85 }), thread = new THREE.MeshStandardMaterial({ color: '#b89a6a', roughness: .8 });
+      const add = (g, m, at, size, turn = [0, 0, 0]) => { const o = mesh(g, m, { at }); o.scale.setScalar(size); o.rotation.set(...turn); group.add(o); return o; };
+      const cranes = [.10, .34, .62, .95].map(bird), curls = [0, .10, .30, .70, 1.25, 1.9].map(c => sheet(c, .22));
+      // The grid: the same margin on every side, the same gap between every page.
+      const edge = narrow ? .22 : .30, gap = narrow ? .022 : .028, rows = narrow ? 9 : 9, tall = narrow ? W - edge * 2 : 0;
+      const size = narrow ? ((tall + gap) / 8 - gap) / .72 : (H - edge * 2 + gap) / rows - gap, dx = size * .72 + gap, dy = size + gap, cols = narrow ? 8 : Math.round((W * .535 - edge) / dx);
+      const count = narrow ? Math.floor((H - words.y - words.h / 2 - .35) / dy) : rows, gold = narrow ? ['1,2', '5,4'] : ['2,1', '5,6', '8,3'];
+      for (let j = 0; j < count; j++) for (let i = 0; i < cols; i++) {
+        // How far along each page is, from lying flat (0) to gone (1).
+        const t = narrow ? 1.05 - (j + .5) / count * 1.25 + (i / cols - .5) * .5 : (i + .5) / cols * 1.16 - (j / (rows - 1)) * .20, x = -W / 2 + edge + size * .36 + i * dx, y = H - edge - size / 2 - j * dy, skin = gold.includes(`${i},${j}`) ? amber : skins[(i * 5 + j * 7) % skins.length];
+        if (t > .985) continue;
+        if (t > .86) add(folded(mix(.35, 1.05, (t - .86) / .125)), skin, [x, y, .06 + (t - .86) * 1.1], size, [0, -.18, -.10 * (t - .86) * 8]);
+        else add(curls[clamp(Math.round(smooth(.34, .88, t) * 5), 0, 5)], skin, [x, y, .006], size);
+        if (i % 4 === 0) await breathe();
       }
-      // The ones that got away. They keep to the air above the words.
-      const total = small || narrow ? 46 : 104, placed = [];
-      for (let i = 0, tries = 0; i < total && tries < 4000; tries++) {
-        const t = r() ** 1.15, x = narrow ? r.range(-W * .46, W * .46) : mix(-.03, .485, t) * W + r.gauss() * .05, y = narrow ? mix(H * .52, H * .97, r()) : H * mix(.50, .80, smooth(0, .8, t)) + r.gauss() * H * mix(.30, .13, t);
-        const z = mix(.16, 1.5, smooth(.1, 1, t)) * r.range(.7, 1.2), s = mix(.40, .21, smooth(0, .8, t)) * r.range(.78, 1.12);
-        if (y > H - s * .7 || y < .3 || Math.abs(x) > W / 2 - s * .7 || inWords(x, y, s * .52) || placed.some(p => Math.hypot(p[0] - x, p[1] - y) < (p[2] + s) * .42)) continue;
-        placed.push([x, y, s]); i++;
-        const o = add(shapes[i % 4], r() < .10 ? amber : skins[r.int(0, skins.length - 1)], x, y, z, s, [r.range(.25, .95), r.range(-.6, .30), r.range(-.05, .60)]); flock.push([o, y, o.rotation.z, r() * 7]);
-        // Each one hangs on a thread from the ceiling.
-        group.add(mesh(new THREE.CylinderGeometry(.0014, .0014, H - y, 4), steel, { at: [x, (H + y) / 2, z], cast: false }));
+      // The flock follows one rising curve: out of the grid's upper corner, over the words, toward the viewer.
+      const start = narrow ? new THREE.Vector3(-W * .1, H * .80, .3) : new THREE.Vector3(-W * .02, H * .60, .25), path = new THREE.CatmullRomCurve3(narrow
+        ? [start, new THREE.Vector3(.2, H * .88, .9), new THREE.Vector3(W * .3, H * .93, 1.6), new THREE.Vector3(W * .46, H * .97, 2.6)]
+        : [start, new THREE.Vector3(W * .075, H * .80, .55), new THREE.Vector3(W * .20, H * .90, 1.1), new THREE.Vector3(W * .36, H * .915, 1.9), new THREE.Vector3(W * .50, H * .90, 3.0)]);
+      const total = small || narrow ? 26 : 46, placed = [], at = new THREE.Vector3(), way = new THREE.Vector3();
+      const blocked = (x, y, z, s) => { const k = 9 / (9 - z), sx = x * k, sy = 1.5 + (y - 1.5) * k; return Math.abs(sx - words.x) < words.w / 2 + s && Math.abs(sy - words.y) < words.h / 2 + s * .62; };
+      for (let i = 0, tries = 0; i < total && tries < 5000; tries++) {
+        const t = r() ** .92, loose = mix(.62, .20, smooth(0, .45, t)); path.getPoint(t, at); path.getTangent(t, way);
+        const x = at.x + r.gauss() * loose * .42, y = at.y + r.gauss() * loose * (t < .3 ? .95 : .55), z = Math.max(.2, at.z + r.gauss() * .22), s = mix(.42, .30, t) * r.range(.88, 1.1);
+        if (y > H - s * .55 || Math.abs(x) > W / 2 - s * .6 || blocked(x, y, z, s * .55) || placed.some(p => Math.hypot(p[0] - x, p[1] - y, (p[2] - z) * .6) < (p[3] + s) * .46)) continue;
+        placed.push([x, y, z, s]); i++;
+        add(cranes[i % 4], i % 9 === 4 ? amber : skins[i % skins.length], [x, y, z], s, [r.range(.15, .55), -Math.atan2(way.z, way.x) * .8 + r.range(-.2, .2), Math.atan2(way.y, Math.hypot(way.x, way.z)) * .7 + r.range(-.12, .12)]);
+        group.add(mesh(new THREE.CylinderGeometry(.0007, .0007, H - y, 4), thread, { at: [x, (H + y) / 2, z], cast: false }));
       }
-      await breathe();
-    },
-    update(t) { if (still) return; for (const [o, y, z, phase] of flock) { o.position.y = y + Math.sin(t * .7 + phase) * .012; o.rotation.z = z + Math.sin(t * .5 + phase * 2) * .05; } this.casts = this.animated = flock.length > 0; }
+    }
   };
 }
