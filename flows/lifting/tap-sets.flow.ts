@@ -8,7 +8,7 @@ export default defineFlow({
     await page.getByRole("spinbutton", { name: "Pounds" }).fill("220");
     await page.getByRole("button", { name: "Use this weight" }).click();
     await check("the app says which plates go on each side", async () => {
-      await expect(page.getByText("45 + 35 + 5 + 2.5 a side")).toBeVisible();
+      await expect(page.getByRole("main").getByText("45 + 35 + 5 + 2.5 a side")).toBeVisible();
     });
     for (const n of [1, 2]) await page.getByRole("button", { name: `Log set ${n}: 5 reps` }).click();
     await page.getByRole("button", { name: "Got a different number" }).click();
