@@ -1,38 +1,23 @@
-# Space Fountain App
+# Space Fountain Simulator
 
-Static Three.js + TypeScript simulator for space-fountain momentum support and energy accounting.
+A true-scale 3D simulator of a tower held up by a moving stream of steel pellets. It covers three sizes:
 
-## Setup
+- **Bench rig, 3 m.** A proof of concept you can build. The Parts tab gives a parts list and build order.
+- **Pilot, 1 km.** The full physics at a size where tests are thinkable.
+- **Full size, 100 km.** One scene unit is one metre, from the base to the edge of space.
 
 ```bash
 npm install
-npm run dev
+npm run dev        # development server
+npm run test:run   # physics tests
+npm run build      # type check and production build in dist/
 ```
 
-## Scripts
+## Layout
 
-- `npm run dev`: start development server
-- `npm run build`: typecheck + production build
-- `npm run preview`: preview production build
-- `npm run typecheck`: strict TypeScript validation
-- `npm run lint`: alias to typecheck
-- `npm run test`: run Vitest in watch mode
-- `npm run test:run`: run Vitest once
+- `src/core`: physics, no browser code. `fountain.ts` is the main model.
+- `src/render`: Three.js worlds, sky, pellets and camera.
+- `src/ui`: panels, charts and formatting.
+- `src/tests`: checks against published values, limits and conservation laws.
 
-## Project Layout
-
-- `src/core`: physics and derived-model logic
-- `src/sim`: packet stream simulation
-- `src/render`: Three.js scene and visuals
-- `src/ui`: control, formula, chart, and ledger panels
-- `src/state`: central Zustand store
-- `src/tests`: model tests and invariants
-- `docs/user-guide.md`: end-user walkthrough
-- `docs/developer-guide.md`: architecture and extension notes
-- `validation.md`: hand-worked physics checks
-
-## Static Hosting
-
-Vite is configured with `base: "./"` in `vite.config.ts` for relative asset paths.
-
-Build output is emitted to `dist/`.
+See [docs/physics.md](docs/physics.md) for the model and its limits, and [docs/user-guide.md](docs/user-guide.md) for controls.
