@@ -154,7 +154,7 @@ _Slow._
 
 - correct the diner report, find the clause and show the owner
 - the executed prices determine the profit on one simulated share
-- walk under the bridge, frame the crack and save the photo offline
+- row under the bridge, frame the crack and save the photo offline
 - reversing partway down and leaving gets a specific reaction
 - correct a misdial and connect the requested line
 - launch is separate and available only once all three tasks are done

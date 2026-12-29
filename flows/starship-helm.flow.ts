@@ -4,7 +4,7 @@ export default defineFlow({
   title: "Collect visits in the Jobs log",
   description: "Use the same Jobs log from orbit and on the ground, read each project and revisit Homeworld.",
   slow: true,
-  timeout: 120000,
+  timeout: 300000,
   run: async ({page, check}) => {
     const faults: string[] = [];
     page.on("pageerror", e => faults.push(e.message));

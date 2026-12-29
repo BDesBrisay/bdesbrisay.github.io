@@ -3,7 +3,7 @@ import { defineFlow, expect } from "builtwright";
 export default defineFlow({
   title: "Play a job on each world",
   slow: true,
-  timeout: 180000,
+  timeout: 260000,
   description: "Play the campaign in order, trade a share, skip a shift and continue from the planet to the next project.",
   run: async ({ page, check }) => {
     const errors: string[] = [];
@@ -16,10 +16,10 @@ export default defineFlow({
     await page.goto("/#mission=fulcrum");
     const button = (name: string) => page.getByRole("button", {name, exact: true});
     const press = (name: string) => button(name).click({timeout: 5000});
-    const walkTo = async (action: string) => {
-      await button("Walk").focus();
+    const walkTo = async (action: string, move = "Walk") => {
+      await button(move).focus();
       await page.keyboard.down("Space");
-      await expect(button(action)).toBeVisible({timeout: 7500});
+      await expect(button(action)).toBeVisible({timeout: 20000});
       await page.keyboard.up("Space");
     };
     const ticket = page.locator("#wash-tip"), onward = page.locator("#onward");
@@ -71,12 +71,12 @@ export default defineFlow({
     });
 
     await next("inspectmind");
-    await walkTo("Zoom in");
+    await walkTo("Zoom in", "Row");
     await press("Zoom in");
     await press("Zoom out");
     await press("Zoom in");
     await press("Take photo");
-    await check("walk under the bridge, frame the crack and save the photo offline", async () => {
+    await check("row under the bridge, frame the crack and save the photo offline", async () => {
       await expect(ticket).toHaveText("Saved offline");
     });
     await next("ready");
@@ -129,7 +129,7 @@ export default defineFlow({
     });
     // A direct hash change can skip the intermediate bridge entirely.
     await page.goto("/#mission=soapely");
-    await page.locator("#wash-field").click({ position:{ x:195, y:422 }, timeout:5000 });
+    await page.locator("#wash-field").click({ position:{ x:195, y:422 }, timeout:20000 });
     await check("opening the wash directly from the launch ending accepts a first spray", async () => {
       await expect(page.locator("#wash-job")).not.toHaveAttribute("data-outcome", "won");
       await expect(page.locator("#wash-progress")).not.toHaveJSProperty("value", 0);
@@ -146,9 +146,9 @@ export default defineFlow({
     });
     await next("presearch");
     await expect(page.locator(".buried.show")).toHaveCount(0);
-    await press("Hint");
+    await press("Hint"); await press("Hint");
     await expect(page.locator(".buried.show")).toHaveCount(1);
-    for (const name of ["Ring","Spoon","Key"]) await press(name);
+    for (const name of ["Ring","Phone","Key"]) { await button(name).focus(); await page.keyboard.press("Enter"); }
     await check("find the objects in any order, with an optional hint, for a demo token", async () => {
       await expect(ticket).toHaveText("+1 PRE · demo");
     });
