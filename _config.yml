@@ -4,6 +4,7 @@ exclude:
   - package.json
   - package-lock.json
   - builtwright.config.ts
+  - gallery-room/darkroom
   - flows
   - worklog
   - PRODUCT.md
