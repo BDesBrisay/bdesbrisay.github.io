@@ -14,19 +14,20 @@ export default defineFlow({
       await route.fulfill({ json: { stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(answer) }] }, headers: { "access-control-allow-origin": "*" } });
     });
     await page.getByRole("button", { name: "Setup" }).click();
+    await page.getByText("Extra help with messy notes (optional)").click();
     await page.getByRole("textbox", { name: "Claude API key" }).fill("test-key");
-    await page.getByRole("button", { name: "Save" }).first().click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
     const say = async () => {
       await page.getByRole("button", { name: "Say it" }).click();
-      await page.getByRole("textbox", { name: "What did you do?" }).fill("squat 225 for 5, 5, 5 but I missed the last rep");
-      await page.getByRole("button", { name: "Read it" }).click();
+      await page.getByRole("textbox", { name: "What did you do?" }).fill("squat 225 for 5, 5, 5 except the last one was only 4");
+      await page.getByRole("button", { name: "Check and log" }).click();
     };
     await say();
     await check("Claude's reading counts the missed rep", async () => {
       await expect(page.getByRole("spinbutton", { name: "Reps" })).toHaveCount(3);
       await expect(page.getByRole("spinbutton", { name: "Reps" }).last()).toHaveValue("4");
       expect(sent.key).toBe("test-key");
-      expect(sent.body.messages[0].content).toContain("missed the last rep");
+      expect(sent.body.messages[0].content).toContain("except the last one");
     });
     await page.getByRole("button", { name: "Cancel" }).click();
     up = false;

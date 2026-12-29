@@ -118,13 +118,21 @@ export function readDate(t, today) {
   return day < 0 ? today : addDays(today, -(((weekday(today) - day + 7) % 7) || (/\blast /.test(t) ? 7 : 0)));
 }
 
+// "same as last time", "same as Friday"
+const SAME = /\bsame (?:\w+ )?as (?:on )?(?:(?:last )?(sunday|monday|tuesday|wednesday|thursday|friday|saturday)|last (?:time|week|session|workout)|before)\b/;
+// "missed the last rep", "missed the last two", "failed 2 reps on the last set". Missing whole sets is left to the person.
+const MISSED = /[,\s]*\b(?:but |and |then )*(?:i )?(?:just )?(?:miss(?:ed)?|fail(?:ed)?)(?: on)?(?: the| my)?(?: very)?(?: (?:last|final)(?: (\d+))?| (\d+))(?: reps?)?(?! *(?:sets?|\d))(?: (?:on|of|in) (?:the |my )?(?:last|final) (?:set|1))?/;
+const ALL = /\b(?:everything|as planned|the plan|(?:the|my|today's|whole|full) workout|all (?:of )?(?:it|(?:my |the )?(?:[a-z]+ )?(?:sets|reps|lifts)))\b/;
+
 /**
+ * `last(lift, weekday?)` gives an earlier session's sets and `planned(date)` the sets in the plan, so
+ * "same as Friday" and "did everything" can be read here too.
  * Returns {date, sets: [{lift, weight, reps, rpe?}], moves: [{kind, label?, minutes?, miles?}], unread}.
  * `unread` is true when the note mentions something this could not turn into a set or an activity.
  */
-export function parse(input, lifts, today) {
+export function parse(input, lifts, today, { last, planned } = {}) {
   let t = normalize(input);
-  const date = readDate(t, today);
+  const date = readDate(t.replace(SAME, 'same '), today);
   t = t.replace(/\b(\d+) days ago\b|\b(day before )?yesterday\b|\blast night\b/g, ' ');
   const moves = [];
   let unread = false;
@@ -138,6 +146,15 @@ export function parse(input, lifts, today) {
   }
 
   const sets = [];
+  let handled = t;
+  // Pull "missed the last rep" out of the text, and take the reps off the last set once it is read.
+  const lessMissed = (text) => {
+    const m = text.match(MISSED);
+    if (!m) return [text, 0];
+    handled = handled.replace(m[0], ' ');
+    return [text.replace(m[0], ' '), +(m[1] || m[2] || 1)];
+  };
+  const drop = (list, n) => { const s = list.at(-1); if (!n) return; if (s && s.reps > n) s.reps -= n; else unread = true; };
   let current = null;
   let pos = 0;
   for (const clause of t.split(/(?<!\d)\.(?!\d)|(?<=\d)\.(?!\d)|[;\n]|(?<!\d)\.(?=\d)/)) {
@@ -147,7 +164,9 @@ export function parse(input, lifts, today) {
     const move = here.length ? null : MOVES.find(([, re]) => re.test(clause));
     if (move) { moves.push(readMove(clause, move)); continue; }
     if (!here.length) {
-      if (current && /\d/.test(clause)) sets.push(...readSets(clause, current.body).map((s) => ({ lift: current.id, ...s })));
+      const [, short] = current && sets.length ? lessMissed(clause) : [clause, 0];
+      if (short) drop(sets, short);
+      else if (current && /\d/.test(clause)) sets.push(...readSets(clause, current.body).map((s) => ({ lift: current.id, ...s })));
       else if (/\d/.test(clause)) unread = true;
       continue;
     }
@@ -169,14 +188,24 @@ export function parse(input, lifts, today) {
         moves.push(readMove(piece.slice(split), tailMove));
         piece = piece.slice(0, split);
       }
-      const got = readSets(piece, k.lift.body);
+      const [rest, short] = lessMissed(piece), same = rest.match(SAME);
+      let got = readSets(same ? rest.replace(same[0], ' ') : rest, k.lift.body);
+      if (!got.length && same) got = (last?.(k.lift.id, same[1] ? DAYS.indexOf(same[1]) : null) || []).map(({ weight, reps }) => ({ weight, reps }));
+      if (got.length && same) handled = handled.replace(same[0], ' ');
+      if (!got.length && ALL.test(clause)) got = (planned?.(date) || []).filter((s) => s.lift === k.lift.id).map(({ weight, reps }) => ({ weight, reps }));
+      drop(got, short);
       if (!got.length) unread = true;
       sets.push(...got.map((s) => ({ lift: k.lift.id, ...s })));
       current = k.lift;
     });
   }
+  if (!sets.length && !marks.length && ALL.test(t)) {
+    const [, short] = lessMissed(t);
+    sets.push(...(planned?.(date) || []).map(({ lift, weight, reps }) => ({ lift, weight, reps })));
+    if (sets.length) { drop(sets, short); unread = false; }
+  }
   // Words that change what the numbers mean are past this parser.
-  if (/\b(miss(?:ed)?|fail(?:ed)?|except|instead|same|each arm|per side|drop sets?|warm)/.test(t)) unread = true;
+  if (/\b(miss(?:ed)?|fail(?:ed)?|except|instead|same|each arm|per side|drop sets?|warm)/.test(handled)) unread = true;
   return { date, sets, moves, unread };
 }
 

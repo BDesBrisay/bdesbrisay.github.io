@@ -51,6 +51,29 @@ export const defaultPlan = () => ({
   5: [{ lift: 'squat', sets: 3, reps: 5, add: 5 }, { lift: 'bench', sets: 3, reps: 5, add: 5 }],
 });
 
+/* Ready-made weeks. The first is the 2020 one, stretched or squeezed to the days picked. */
+const SPLITS = {
+  full: [['squat', 'bench', 'row'], ['deadlift', 'ohp', 'pulldown']],
+  ppl: [['bench', 'ohp', 'tricep'], ['deadlift', 'row', 'curl'], ['squat', 'leg-press', 'leg-curl']],
+  upper: [['bench', 'row', 'ohp', 'pulldown'], ['squat', 'rdl', 'leg-curl']],
+};
+export const WEEKS = {
+  classic: ['Squat and bench', 'Your 2020 plan, with a light day'],
+  full: ['Full body', 'Squat, bench, row, then deadlift, press, pulldown'],
+  ppl: ['Push, pull, legs', 'One kind of lift each day'],
+  upper: ['Upper, lower', 'Top half, then bottom half'],
+};
+export const SCHEMES = [[3, 5], [5, 5], [3, 8], [4, 8], [3, 10]];
+export function makePlan(days, week = 'classic', [sets, reps] = [3, 5]) {
+  const order = [...days].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
+  return Object.fromEntries(order.map((d, i) => {
+    if (week !== 'classic') return [d, SPLITS[week][i % SPLITS[week].length].map((lift) => ({ lift, sets, reps, add: LIFTS.find((l) => l.id === lift).bar ? 5 : 2.5 }))];
+    const last = i === order.length - 1;
+    if (i && !last) return [d, [{ lift: 'squat', sets, reps, add: 0, pct: 75 }]];
+    return [d, ['squat', 'bench'].map((lift) => ({ lift, sets, reps, add: last ? 5 : 0 }))];
+  }));
+}
+
 export const emptyState = () => ({
   v: 1, entries: [], plan: defaultPlan(), start: {}, custom: [], ignored: [],
   settings: { bar: 45, plates: [45, 35, 25, 10, 5, 2.5], claudeKey: '' },
@@ -86,22 +109,34 @@ export function addEntry(state, entry) {
   return e;
 }
 
+/** The minute a workout began. The same workout can arrive from the iPhone app, a shortcut and an export, each with its own id. */
+const minuteOf = (h) => (Date.parse(h.start) ? `t${Math.floor(Date.parse(h.start) / 60000)}` : null);
+
 /**
  * Take workouts from Apple Health. Shape: {id, kind, label, start, date, minutes, kcal, hrAvg, hrMax, miles}.
  * Safe to call with the same workouts again. Returns how many were new.
  */
 export function importHealth(state, workouts) {
-  const seen = new Set([...state.ignored, ...state.entries.flatMap((e) => (e.health || []).map((h) => h.id))]);
+  const parts = state.entries.flatMap((e) => e.health || []);
+  const seen = new Set([...state.ignored, ...parts.flatMap((h) => [h.id, minuteOf(h)])]);
   let added = 0;
   for (const w of workouts) {
-    if (!w || !w.id || seen.has(w.id) || !/^\d{4}-\d\d-\d\d$/.test(w.date || '')) continue;
+    if (!w || !w.id || !/^\d{4}-\d\d-\d\d$/.test(w.date || '')) continue;
+    const minute = minuteOf(w);
+    if (seen.has(w.id) || (minute && seen.has(minute))) { // keep the richer copy
+      const old = parts.find((h) => h.id === w.id || (minute && minuteOf(h) === minute));
+      if (old) for (const k of ['kcal', 'hrAvg', 'hrMax', 'miles']) if (!old[k] && Number.isFinite(w[k]) && w[k] > 0) old[k] = Math.round(w[k] * 100) / 100;
+      continue;
+    }
     seen.add(w.id);
+    if (minute) seen.add(minute);
     added += 1;
     const kind = KINDS[w.kind] ? w.kind : 'other';
     const h = { id: String(w.id), start: w.start };
     for (const k of ['minutes', 'kcal', 'hrAvg', 'hrMax', 'miles']) if (Number.isFinite(w[k]) && w[k] > 0) h[k] = Math.round(w[k] * 100) / 100;
     // A lift on the same day, or the same activity logged by hand and not yet matched, is the same workout.
     const match = state.entries.find((e) => e.date === w.date && e.kind === kind && (kind === 'lift' || (!e.health && e.source !== 'health')));
+    parts.push(h);
     if (match) match.health = [...(match.health || []), h];
     else state.entries.push({ id: uid(), date: w.date, at: w.start, kind, label: kind === 'other' ? w.label : undefined, source: 'health', sets: kind === 'lift' ? [] : undefined, health: [h] });
   }
@@ -111,7 +146,7 @@ export function importHealth(state, workouts) {
 export function removeEntry(state, id) {
   const e = state.entries.find((x) => x.id === id);
   if (!e) return;
-  state.ignored.push(...(e.health || []).map((h) => h.id));
+  state.ignored.push(...(e.health || []).flatMap((h) => [h.id, minuteOf(h)]).filter(Boolean));
   state.entries = state.entries.filter((x) => x.id !== id);
 }
 
@@ -198,6 +233,24 @@ export function target(state, item, today = dayKey()) {
   }
   if (item.pct) return { weight: roundTo((work * item.pct) / 100), why: `Light day, ${item.pct}% of ${work}` };
   return { weight: work, why };
+}
+
+/** A light first weight, for a lift with nothing logged. The person changes it to fit. */
+export function opening(item, bar = 45) {
+  const lift = LIFTS.find((l) => l.id === item.lift), ghost = GHOST[item.lift]?.[0][0];
+  const work = ghost ? roundTo(ghost * 0.75) : lift?.bar ? bar : 20;
+  return { weight: item.pct ? Math.max(lift?.bar ? bar : 5, roundTo((work * item.pct) / 100)) : work, why: ghost ? `A light start. You began at ${ghost} in 2020.` : 'A light start. Set what feels right.' };
+}
+
+/** A few easy sets on the way up to a working weight. */
+export function warmup(weight, bar = 45) {
+  if (weight < bar + 40) return [];
+  const out = [{ weight: bar, reps: 5 }];
+  for (const [part, reps] of [[0.5, 5], [0.7, 3], [0.85, 2]]) {
+    const w = roundTo(weight * part);
+    if (w >= out.at(-1).weight + 15 && w < weight) out.push({ weight: w, reps });
+  }
+  return out;
 }
 
 /** Plates for one side of the bar, heaviest first. `off` is what the plates can't make up. */

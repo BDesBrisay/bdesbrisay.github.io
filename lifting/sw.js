@@ -1,6 +1,6 @@
 // Network first so updates arrive, but only for a moment: a gym basement gets the saved copy.
 const CACHE = 'plate-a-day';
-const FILES = ['./', './index.html', './app.css', './app.js', './core.js', './parse.js', './ai.js', './charts.js', './manifest.json', './icons/icon.svg', './icons/180.png', './icons/192.png', './icons/512.png'];
+const FILES = ['./', './index.html', './app.css', './app.js', './core.js', './parse.js', './ai.js', './health.js', './charts.js', './manifest.json', './icons/icon.svg', './icons/180.png', './icons/192.png', './icons/512.png'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));

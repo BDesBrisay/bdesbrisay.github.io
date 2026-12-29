@@ -43,7 +43,8 @@ lifting  Open the lifting app
 ├─ offline  Lift with no signal
 ├─ say-it  Log a workout in one sentence
 ├─ stats-and-plan  Race 2020 and change the plan
-└─ tap-sets  Work through the plan by tapping
+├─ tap-sets  Lift with one button
+└─ watch  Bring in Watch workouts for free
 particles  Open the particle résumé
 projects  Browse vibe projects
 resume-portrait  See the smiling portrait across the résumés
@@ -65,10 +66,11 @@ The site opens on Homeworld, and older Starship bookmarks still open the same en
 
 ### `lifting`: Open the lifting app
 
-On a Monday with nothing logged, Plate a Day shows an empty bar and Monday's squat and bench from the 2020 schedule.
+The first visit asks for days, lifts, sets and reps on one screen that is already filled in. One tap opens Monday's squat and bench.
 
-- the streak starts at zero with a place for today's plate
-- Monday's lifts are squat and bench press
+- the first screen is already filled in
+- one tap later, Monday's squat is ready with a weight on the bar
+- the button for the first set is on screen without scrolling
 - nothing runs off the side of a phone
 
 ### `lifting/any-activity`: Keep the streak with any activity
@@ -109,33 +111,45 @@ _Starts from `lifting`._
 
 ### `lifting/say-it`: Log a workout in one sentence
 
-A spoken-style note becomes sets and a walk. The lifter checks them, fixes one, and saves. A reload keeps them.
+A spoken-style note turns into sets and a walk while it is being said, and one tap logs it. Anything can be fixed by hand.
 
 _Starts from `lifting`._
 
-- the note is read as six sets and a walk
-- saving loads today's plate and logs the corrected sets
+- the sheet shows what it heard before anything is saved
+- one tap loads today's plate and logs it all
 - the log is still there after a reload
+- a fixed note lands on the right day
 
 ### `lifting/stats-and-plan`: Race 2020 and change the plan
 
-Stats set today's squat beside the 2020 chart. The plan takes a new lift, and it shows up in the workout.
+Stats set today's squat beside the 2020 chart. Sets and reps change for every lift at once, a new lift goes into Monday, and another day's workout can be done today.
 
 _Starts from `lifting`._
 
 - stats say how far today's squat is from the 2020 best of 255
-- a lift added to Monday's plan appears in Monday's workout
+- the new lift and the new reps are in Monday's workout
+- Wednesday's workout can be done on a Monday
 
-### `lifting/tap-sets`: Work through the plan by tapping
+### `lifting/tap-sets`: Lift with one button
 
-Set a starting weight, tap each set as it is done, and let the plan decide Wednesday's and Friday's weight.
+Set the weight, then press the same button for every set. Later days work out their own weights from Monday's reps.
 
 _Starts from `lifting`._
 
 - the app says which plates go on each side
-- each tap logs a set
+- the squat folds away and bench is next
+- the last set brings up the summary, with the corrected rep counted
 - Wednesday is light, at 75 percent
 - Friday goes up five pounds because Monday's reps were all made
+
+### `lifting/watch`: Bring in Watch workouts for free
+
+Workouts copied by a shortcut are pasted in from Setup. They join the streak once, however often they are pasted.
+
+_Starts from `lifting`._
+
+- a walk and a game make a two day streak
+- pasting them again adds nothing
 
 ### `particles`: Open the particle résumé
 

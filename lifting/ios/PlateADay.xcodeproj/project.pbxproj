@@ -21,7 +21,7 @@
 			outputPaths = ();
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -e\nweb=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/web\"\nmkdir -p \"$web/icons\"\ncd \"$SRCROOT/..\"\ncp index.html app.css app.js core.js parse.js ai.js charts.js manifest.json \"$web/\"\ncp icons/* \"$web/icons/\"\n";
+			shellScript = "set -e\nweb=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/web\"\nmkdir -p \"$web/icons\"\ncd \"$SRCROOT/..\"\ncp index.html app.css app.js core.js parse.js ai.js health.js charts.js manifest.json \"$web/\"\ncp icons/* \"$web/icons/\"\n";
 		};
 		A10000000000000000000009 /* PlateADay */ = {
 			isa = PBXNativeTarget;
