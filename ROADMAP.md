@@ -8,8 +8,9 @@ Where the project is going, and where it is right now. Keep it short and current
 
 ## Next
 
+- Install Plate a Day on Bryce's iPhone and check it against real Watch workouts.
 - Add a flow per mini-site that people actually visit (andor-collection, gallery).
 
 ## Later
 
-- Nothing yet.
+- Native Apple Watch app for Plate a Day, once there is a paid developer membership.

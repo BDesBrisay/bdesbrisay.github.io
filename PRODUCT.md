@@ -4,7 +4,7 @@ The source of truth for what this product is, how it's built and how to run it. 
 
 ## What it is
 
-Bryce DesBrisay's personal site at https://bdesbrisay.github.io. The homepage is the interactive Starship résumé. The particle résumé and its scroll-through work timeline are available at `/particles.html`. `/projects/` is the Vibe Projects showcase of side projects. Many subfolders are standalone mini-sites and experiments (andor-collection, gallery, spanish, tracker, starship, and more). It's for recruiters, collaborators and anyone curious about Bryce's work.
+Bryce DesBrisay's personal site at https://bdesbrisay.github.io. The homepage is the interactive Starship résumé. The particle résumé and its scroll-through work timeline are available at `/particles.html`. `/projects/` is the Vibe Projects showcase of side projects. Many subfolders are standalone mini-sites and experiments (andor-collection, gallery, spanish, tracker, starship, and more). `/lifting/` is Plate a Day, Bryce's own lifting log and daily-movement streak ([README](lifting/README.md)). The 2020 page it replaced is in `/legacy/lifting/`. It's for recruiters, collaborators and anyone curious about Bryce's work.
 
 ## Direction
 
@@ -16,13 +16,13 @@ Visitors only. No accounts.
 
 ## Architecture
 
-Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the Starship résumé and reads project entries from `PROJECTS.js` and field notes from `starship/missions.json`. The old `/starship.html` URL redirects to the homepage with its query and fragment intact. `particles.html` holds the particle résumé and its canvas script inline. `projects/` is a separate static page. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a chronological Jobs log with Homeworld, all twelve projects and separate visit and completion marks. Homeworld opens in Ship view (`#ship`) above Earth. The lower-right **Enter the bridge** button opens the Homeworld console (`#orbit=bio`) with the same bio, links, Jobs log and course. It changes to **Next planet / Fulcrum** on the default course. Both views show a single bio paragraph with year counts based on 2011 and 2016. The bridge lets visitors swivel to see the command seats and tactical rail, then face forward without losing their place in an entry. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. Pushing to `master` deploys.
+Plain static files on GitHub Pages (Jekyll with `_config.yml`; repo-only files are listed under `exclude`). `index.html` holds the Starship résumé and reads project entries from `PROJECTS.js` and field notes from `starship/missions.json`. The old `/starship.html` URL redirects to the homepage with its query and fragment intact. `particles.html` holds the particle résumé and its canvas script inline. `projects/` is a separate static page. Its star chart derives routes from project tags and founder roles. The full résumé scrolls on the main viewer alongside the planet. The Asteria LCARS helm and ground missions share a chronological Jobs log with Homeworld, all twelve projects and separate visit and completion marks. Homeworld opens in Ship view (`#ship`) above Earth. The lower-right **Enter the bridge** button opens the Homeworld console (`#orbit=bio`) with the same bio, links, Jobs log and course. It changes to **Next planet / Fulcrum** on the default course. Both views show a single bio paragraph with year counts based on 2011 and 2016. The bridge lets visitors swivel to see the command seats and tactical rail, then face forward without losing their place in an entry. See [the tour guide](docs/starship-landing-party.md) for authoring and offline snapshots. `lifting/` is an offline web app that keeps its log in the visitor's browser, and `lifting/ios/` wraps it in an iPhone app that reads Apple Health. Pushing to `master` deploys.
 
 ## Run it locally
 
 `npm run start` starts the app at http://127.0.0.1:8081. `npx builtwright run` starts it too, when it isn't already running.
 
-Nothing else. `npm test` runs the Python preview-server tests in `tests/`.
+Nothing else. `npm test` runs the Python preview-server tests in `tests/`. `node --test lifting/tests.mjs` tests the lifting app's rules.
 
 ## Conventions
 
@@ -36,6 +36,15 @@ _Generated from the flows by `builtwright check`. Edit the flows, not this secti
 
 ```
 home  Open the Starship homepage
+lifting  Open the lifting app
+├─ any-activity  Keep the streak with any activity
+├─ ask-claude  Let Claude read a messy note
+├─ legacy  Visit the original lifting page
+├─ offline  Lift with no signal
+├─ say-it  Log a workout in one sentence
+├─ stats-and-plan  Race 2020 and change the plan
+├─ tap-sets  Lift with one button
+└─ watch  Bring in Watch workouts for free
 particles  Open the particle résumé
 projects  Browse vibe projects
 resume-portrait  See the smiling portrait across the résumés
@@ -54,6 +63,93 @@ The site opens on Homeworld, and older Starship bookmarks still open the same en
 
 - the homepage opens Starship in Ship view
 - older Starship links keep their destination and query parameters
+
+### `lifting`: Open the lifting app
+
+The first visit asks for days, lifts, sets and reps on one screen that is already filled in. One tap opens Monday's squat and bench.
+
+- the first screen is already filled in
+- one tap later, Monday's squat is ready with a weight on the bar
+- the button for the first set is on screen without scrolling
+- nothing runs off the side of a phone
+
+### `lifting/any-activity`: Keep the streak with any activity
+
+A basketball game counts as much as a lift. A mistake can be undone, and a missed day ends a short streak.
+
+_Starts from `lifting`._
+
+- a game of basketball starts the streak
+- undo takes it back off
+- the next morning the streak holds and waits for that day
+- a missed day resets a streak that has not earned a spotter
+
+### `lifting/ask-claude`: Let Claude read a messy note
+
+With an API key saved, a note the phone cannot fully read goes to Claude. If Claude cannot be reached, the phone's own reading is shown. The API is stubbed here.
+
+_Starts from `lifting`._
+
+- Claude's reading counts the missed rep
+- when Claude is down the phone's reading is shown with a warning
+
+### `lifting/legacy`: Visit the original lifting page
+
+The 2020 page still opens from Setup, at its new address.
+
+_Starts from `lifting`._
+
+- the 2020 chart page opens
+
+### `lifting/offline`: Lift with no signal
+
+After one visit the app opens and logs without a connection, for gyms with no signal.
+
+_Starts from `lifting`._
+
+- the app opens offline and logs a walk
+
+### `lifting/say-it`: Log a workout in one sentence
+
+A spoken-style note turns into sets and a walk while it is being said, and one tap logs it. Anything can be fixed by hand.
+
+_Starts from `lifting`._
+
+- the sheet shows what it heard before anything is saved
+- one tap loads today's plate and logs it all
+- the log is still there after a reload
+- a fixed note lands on the right day
+
+### `lifting/stats-and-plan`: Race 2020 and change the plan
+
+Stats set today's squat beside the 2020 chart. Sets and reps change for every lift at once, a new lift goes into Monday, and another day's workout can be done today.
+
+_Starts from `lifting`._
+
+- stats say how far today's squat is from the 2020 best of 255
+- the new lift and the new reps are in Monday's workout
+- Wednesday's workout can be done on a Monday
+
+### `lifting/tap-sets`: Lift with one button
+
+Set the weight, then press the same button for every set. Later days work out their own weights from Monday's reps.
+
+_Starts from `lifting`._
+
+- the app says which plates go on each side
+- the squat folds away and bench is next
+- the last set brings up the summary, with the corrected rep counted
+- Wednesday is light, at 75 percent
+- Friday goes up five pounds because Monday's reps were all made
+
+### `lifting/watch`: Bring in Watch workouts for free
+
+Workouts copied by a shortcut are pasted in from Setup. They join the streak once, however often they are pasted.
+
+_Starts from `lifting`._
+
+- a walk and a game make a two day streak
+- pasting them again adds nothing
 
 ### `particles`: Open the particle résumé
 

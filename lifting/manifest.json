@@ -1,17 +1,15 @@
 {
-  "name": "Spanish",
-  "short_name": "Spanish",
-  "start_url": "https://bdesbrisay.github.io/spanish",
-  "scope": "/",
+  "name": "Plate a Day",
+  "short_name": "Plate a Day",
+  "id": "/lifting/",
+  "start_url": "/lifting/",
+  "scope": "/lifting/",
   "display": "standalone",
-  "theme_color": "#333",
-  "background_color": "#db7121",
-  "orientation": "profile",
+  "orientation": "portrait",
+  "theme_color": "#17191b",
+  "background_color": "#17191b",
   "icons": [
-    {
-      "src": "./favicon.ico",
-      "sizes": "512x512 256x256 192x192 128x128 64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
-    }
+    { "src": "./icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
